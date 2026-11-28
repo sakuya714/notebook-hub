@@ -51,7 +51,7 @@
         const body = n.children.length ? draw(n.children) : `<div class="empty-msg">まだノートがありません</div>`;
         return `<div class="grp-n${open ? " open" : ""}"><button type="button" class="grp-h" data-dir="${esc(n.path)}"><i class="car"></i>${esc(n.name)}<span class="n">${count(n.children)}</span></button><div class="grp-b">${body}</div></div>`;
       }
-      return `<a class="item${HUB.path === n.path ? " on" : ""}" href="${esc(href(n.path))}" title="${esc(n.title)}"><i class="dt"></i><span class="nm">${esc(n.name)}</span></a>`;
+      return `<a class="item${HUB.path === n.path ? " on" : ""}" href="${esc(href(n.path))}" title="${esc(n.title)}"><i class="dt"></i><span class="nm">${esc(n.title || n.name)}</span></a>`;
     }).join("");
     $("nav").innerHTML = draw(TREE);
   }
@@ -103,7 +103,7 @@
     if (!res.length) { $("nav").innerHTML = `<div class="empty-msg">「${esc(q)}」は見つかりません</div>`; return; }
     const qs = "?q=" + encodeURIComponent(q);
     $("nav").innerHTML = `<div class="res-h">${res.length} 冊に見つかった${index ? "" : "（本文を読み込み中…）"}</div>` + res.map((r) =>
-      `<div class="res"><a class="item${HUB.path === r.n.path ? " on" : ""}" href="${esc(href(r.n.path, qs))}"><i class="dt"></i><span class="nm">${esc(r.n.name)}</span><span class="cnt">${r.hits.length ? r.hits.length + "か所" : ""}</span></a>` +
+      `<div class="res"><a class="item${HUB.path === r.n.path ? " on" : ""}" href="${esc(href(r.n.path, qs))}"><i class="dt"></i><span class="nm">${esc(r.n.title || r.n.name)}</span><span class="cnt">${r.hits.length ? r.hits.length + "か所" : ""}</span></a>` +
       r.hits.map((x) => `<a class="hit" href="${esc(href(r.n.path, qs + "#" + encodeURIComponent(x.id)))}"><span class="hl2">${esc(x.label)}</span><span class="sn">${snippet(x.body, toks)}</span></a>`).join("") + "</div>"
     ).join("");
   }

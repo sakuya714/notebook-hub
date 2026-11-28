@@ -140,7 +140,7 @@ def build_note(node, tpl):
             btn.append('<button type="button" data-mode="fx">公式だけ</button>')
         fil = f'<div class="filters" role="group" aria-label="表示の切替">{"".join(btn)}</div>'
     ups = node["path"].split("/")[:-1]
-    crumb = f'<a class="here" href="#top">{"".join(f"<span class=up>{esc(u)}</span><i>/</i>" for u in ups)}{esc(node["name"])}</a>'
+    crumb = f'<a class="here" href="#top">{"".join(f"<span class=up>{esc(u)}</span><i>/</i>" for u in ups)}{esc(cfg.get("title") or node["name"])}</a>'
     head = ""
     if "math" in ctx.uses:
         head = (f'<script>window.NOTE_MACROS = {json.dumps(cfg.get("macros", {}), ensure_ascii=False)};</script>\n'
@@ -175,7 +175,7 @@ def home_html(tree):
         notes = flat(n["children"]) if n["type"] == "dir" else [n]
         if not notes:
             continue
-        cards = "".join(f'<a class="card" href="{attr(href(x["path"]))}"><span class="t">{esc(x["name"])}</span>'
+        cards = "".join(f'<a class="card" href="{attr(href(x["path"]))}"><span class="t">{esc(x.get("title") or x["name"])}</span>'
                         f'<span class="m">{esc(meta(x))}</span></a>' for x in notes)
         sec += f'<h2>{esc(n["name"] if n["type"] == "dir" else "その他")}</h2><div class="cards">{cards}</div>'
     return f'<section class="home"><h1>{esc(SITE[0])} <span>{esc(SITE[1])}</span></h1><p class="lead">試験範囲の総まとめを1か所に。</p>{sec}</section>'
