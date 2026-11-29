@@ -403,3 +403,96 @@ def troubleshoot():
         ("③届く？", "ping・経路表", "FWで止められていないか"),
         ("④名前は引ける？", "nslookup・dig", "DNSの設定・止まっていないか"),
         ("⑤アプリは？", "ポート・サーバの状態", "混雑・負荷")])
+
+# ───────────────────────── N モデルの会社（X社）─────────────────────────
+# 箱の位置（x, y, 幅, 高さ, 名前, 補足）。補足はホスト部（区画の /24 と合わせてIPになる）
+_XN = {
+    "inet": (150, 6, 100, 26, "インターネット", ""),
+    "fw":   (175, 50, 50, 24, "FW", ""),
+    "l2d":  (58, 52, 56, 20, "L2SW0", ""),
+    "web":  (8, 90, 70, 28, "Webサーバ", ".11"),
+    "mail": (94, 90, 68, 28, "メール", ".12"),
+    "px":   (8, 124, 70, 28, "プロキシ", ".13"),
+    "dns":  (94, 124, 68, 28, "外部DNS", ".14"),
+    "l3":   (172, 112, 56, 22, "L3SW1", ""),
+    "wan":  (258, 112, 72, 22, "広域イーサ網", ""),
+    "l3b":  (268, 46, 52, 20, "L3SW2", ""),
+    "bpc":  (332, 46, 56, 20, "PC", ""),
+    "l2a":  (198, 166, 56, 20, "L2SW1", ""),
+    "pc":   (192, 198, 68, 28, "社員のPC", ".21〜"),
+    "l2b":  (314, 166, 64, 20, "L2SW2", ""),
+    "idns": (290, 198, 56, 28, "社内DNS", ".11"),
+    "ap":   (350, 198, 42, 28, "業務", ".12"),
+}
+_XL = {
+    "inet": "M200,32 L200,50",
+    "dmz":  "M175,62 L114,62",
+    "dv1":  "M86,72 L86,104",
+    "dweb": "M86,104 L78,104",
+    "dmail": "M86,104 L94,104",
+    "dv2":  "M86,104 L86,138",
+    "dpx":  "M86,138 L78,138",
+    "ddns": "M86,138 L94,138",
+    "core": "M200,74 L200,112",
+    "wan":  "M228,123 L258,123",
+    "wan2": "M294,112 L294,66",
+    "br":   "M320,56 L332,56",
+    "pcs":  "M200,134 L200,145 L226,145 L226,166",
+    "pc":   "M226,186 L226,198",
+    "srv":  "M200,134 L200,145 L346,145 L346,166",
+    "idns": "M318,186 L318,198",
+    "ap":   "M371,186 L371,198",
+}
+
+def _xmap(order=(), on=(), note=""):
+    """order：通る順の箱（同じ箱を2回通ってもよい）／on：通る線"""
+    hot = set(order)
+    b = ('<rect x="4" y="42" width="162" height="134" rx="10" class="f-sheet st-line"/>'
+         '<rect x="262" y="36" width="132" height="64" rx="10" class="f-sheet st-line"/>'
+         '<rect x="176" y="156" width="106" height="100" rx="10" class="f-sheet st-line"/>'
+         '<rect x="286" y="156" width="108" height="100" rx="10" class="f-sheet st-line"/>')
+    b += text(12, 170, "DMZ　192.168.0.0/24", "t-s f-ink hand")
+    b += text(270, 94, "営業所　10.2.1.0/24", "t-s f-ink hand")
+    b += text(184, 250, "172.16.1.0/24", "t-s f-ink hand")
+    b += text(294, 250, "172.16.2.0/24", "t-s f-ink hand")
+    b += text(206, 96, "NAT", "t-s f-ink3")
+    for k, d in _XL.items():
+        b += f'<path d="{d}" class="{"s-main" if k in on else "s-ax"}"/>'
+    for k, (x, y, w, h, name, sub) in _XN.items():
+        fill = "f-oubg st-ou" if k in hot else ("f-oubg st-line" if k == "fw" else "f-sheet3 st-line")
+        b += f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" class="{fill}"/>'
+        if sub:
+            b += text(x + w / 2, y + h / 2 - 2, name, "t-s f-ink", "middle") + text(x + w / 2, y + h / 2 + 10, sub, "t-s f-ink3", "middle")
+        else:
+            b += text(x + w / 2, y + h / 2 + 4, name, "t-m f-ink" if k in ("inet", "fw") else "t-s f-ink", "middle")
+    seen = {}
+    for i, k in enumerate(order, 1):
+        x, y, w, h = _XN[k][:4]
+        n = seen.get(k, 0)
+        seen[k] = n + 1
+        cx, cy = x + w - 4 - n * 16, y + 2
+        b += f'<circle cx="{cx}" cy="{cy}" r="7" class="f-ou"/>' + text(cx, cy + 4, str(i), "t-s f-bg", "middle")
+    h = 262
+    if note:
+        b += text(200, 280, note, "t-s f-ou hand", "middle")
+        h = 292
+    return svg(400, h, b, "X社のネットワーク図")
+
+def xmodel():
+    return _xmap()
+
+def xflow_ap():
+    return _xmap(("pc", "l2a", "l3", "l2b", "ap"), ("pc", "pcs", "srv", "ap"), "別のネットワークへ行くので、出口（GW）のL3SW1を通る")
+
+def xflow_br():
+    return _xmap(("bpc", "l3b", "wan", "l3", "l2b", "ap"), ("br", "wan2", "wan", "srv", "ap"), "営業所のPCの出口（GW）はL3SW2。L3SW1ではない")
+
+def xflow_web():
+    return _xmap(("pc", "l2a", "l3", "fw", "l2d", "px", "l2d", "fw", "inet"), ("pc", "pcs", "core", "dmz", "dv1", "dv2", "dpx", "inet"),
+                 "PC → プロキシで1本目が終わり、プロキシから2本目が出る")
+
+def xflow_in():
+    return _xmap(("inet", "fw", "l2d", "web"), ("inet", "dmz", "dv1", "dweb"), "FWを通る所で、宛先が 200.α.β.1 → 192.168.0.11 に変わる")
+
+def xflow_mail():
+    return _xmap(("inet", "fw", "l2d", "mail"), ("inet", "dmz", "dv1", "dmail"), "DNSでMX → A を引いてから、FWのNATを通ってメールサーバへ")
