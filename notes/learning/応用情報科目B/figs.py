@@ -252,11 +252,117 @@ def emb3():
         column("③ 競合と上書き", [tile("同時に起きる・上書きされる", "不具合の原因を書く", "o"), tile("2回に1回", tone="s")], center=True))
 
 def taskstate():
+    b = arrow_defs("ts")
+    for x, y, name, hot in ((140, 14, "実行", True), (20, 96, "実行可能", False), (260, 96, "待ち", False)):
+        b += f'<rect x="{x}" y="{y}" width="100" height="38" rx="8" class="{"f-oubg st-ou" if hot else "f-sheet3 st-line"}"/>' + text(x + 50, y + 24, name, "t-m f-ink", "middle")
+    b += '<path d="M110,96 L168,56" class="s-main" marker-end="url(#tso)"/>' + text(150, 88, "①", "t-s f-ou")
+    b += '<path d="M150,54 L92,94" class="s-ax" marker-end="url(#ts)"/>' + text(100, 70, "②", "t-s f-ink2")
+    b += '<path d="M230,54 L288,94" class="s-ax" marker-end="url(#ts)"/>' + text(270, 70, "③", "t-s f-ink2")
+    b += '<path d="M260,115 L122,115" class="s-ax" marker-end="url(#ts)"/>' + text(190, 109, "④", "t-s f-ink2", "middle")
+    return svg(380, 144, b, "タスクの状態") + rows([
+        ("① ディスパッチ", "実行可能の中で優先度がいちばん高いタスクが、CPUをもらって動く", "", True, False),
+        ("② プリエンプション", "もっと優先度の高いタスクが動けるようになり、CPUを取られる", "", False, False),
+        ("③ 待つ", "時間がたつのを待つ・ほかのタスクからの通知を待つ", "", False, False),
+        ("④ 起きる", "待っていた時間・通知が来た。すぐ実行ではなく、まず実行可能へ", "", False, False)])
+
+def embmap():
+    b = arrow_defs("em")
+    def box(x, y, w, h, a, c="", hot=False):
+        s = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" class="{"f-oubg st-ou" if hot else "f-sheet3 st-line"}"/>'
+        if c:
+            return s + text(x + w / 2, y + h / 2 - 2, a, "t-s f-ink", "middle") + text(x + w / 2, y + h / 2 + 11, c, "t-s f-ink3", "middle")
+        return s + text(x + w / 2, y + h / 2 + 4, a, "t-s f-ink", "middle")
+    b += '<rect x="112" y="8" width="176" height="192" rx="10" class="f-sheet st-line"/>'
+    b += text(200, 24, "制御部（CPUは1つ）", "t-s f-ink hand", "middle") + text(200, 38, "RTOSがタスクを切り替える", "t-s f-ink3", "middle")
+    for i, (name, hot) in enumerate([("メイン：通知を受けて指揮", True), ("入力タスク：センサーを読む", False), ("出力タスク：モーターを動かす", False), ("通信タスク：送る・受け取る", False), ("バッファ：データの一時置き場", False)]):
+        b += box(120, 46 + i * 30, 160, 24, name, "", hot)
+    b += box(8, 60, 88, 40, "入力", "センサー・ボタン") + box(304, 40, 88, 40, "出力", "モーター・表示・音") + box(304, 110, 88, 40, "通信モジュール", "スマホ・サーバ")
+    b += box(8, 212, 88, 32, "電池") + box(120, 212, 76, 32, "タイマ") + box(204, 212, 76, 32, "クロック")
+    for d in ("M96,80 L110,80", "M288,60 L302,60", "M158,212 L158,202", "M242,212 L242,202"):
+        b += f'<path d="{d}" class="s-ax" marker-end="url(#em)"/>'
+    b += '<path d="M290,130 L302,130" class="s-ax" marker-end="url(#em)" marker-start="url(#em)"/>'
+    return svg(400, 250, b, "組込みシステムの全体像")
+
+def wmodel():
+    b = arrow_defs("wm")
+    def box(x, y, a, c, hot=False):
+        return (f'<rect x="{x}" y="{y}" width="92" height="36" rx="6" class="{"f-oubg st-ou" if hot else "f-sheet3 st-line"}"/>'
+                + text(x + 46, y + 15, a, "t-s f-ink", "middle") + text(x + 46, y + 28, c, "t-s f-ink3", "middle"))
+    b += '<rect x="134" y="14" width="132" height="148" rx="10" class="f-oubg st-ou"/>'
+    b += text(200, 34, "制御部", "t-m f-ink", "middle") + text(200, 50, "タイマを内蔵", "t-s f-ink3", "middle")
+    for i, t in enumerate(["メインタスク", "センサータスク", "ポンプタスク", "カメラタスク", "通信タスク", "アイドルタスク"]):
+        b += text(200, 70 + i * 15, t, "t-s f-ink2", "middle")
+    b += box(8, 16, "土のセンサー", "乾き・湿り") + box(8, 70, "カメラ", "葉の写真") + box(8, 124, "ボタン", "手動で水やり")
+    b += box(300, 16, "ポンプ", "水を出す") + box(300, 70, "通信モジュール", "スマホと無線") + box(300, 124, "電池", "2,000mAh")
+    for d in ("M100,34 L132,34", "M100,88 L132,88", "M100,142 L132,142", "M266,34 L298,34"):
+        b += f'<path d="{d}" class="s-ax" marker-end="url(#wm)"/>'
+    b += '<path d="M268,88 L298,88" class="s-ax" marker-end="url(#wm)" marker-start="url(#wm)"/>'
+    return svg(400, 172, b, "W機の構成")
+
+def preempt():
+    b = text(8, 34, "センサー（高）", "t-s f-ink") + text(8, 74, "カメラ（低）", "t-s f-ink")
+    x0, k = 110, 7
+    b += f'<path d="M{x0},92 L{x0 + 40 * k},92" class="s-ax"/>'
+    for t in (0, 10, 20, 30, 40):
+        b += f'<path d="M{x0 + t * k},92 L{x0 + t * k},96" class="s-ax"/>' + text(x0 + t * k, 108, str(t), "t-s f-ink3", "middle")
+        if t < 40:
+            b += f'<rect x="{x0 + t * k}" y="20" width="{2 * k}" height="20" rx="3" class="f-ou"/>'
+    for t, w in ((2, 8), (12, 8), (22, 8), (32, 6)):
+        b += f'<rect x="{x0 + t * k}" y="60" width="{w * k}" height="20" rx="3" class="f-sheet3 st-line"/>'
+    b += text(x0 + 40 * k, 120, "ミリ秒", "t-s f-ink3", "end")
+    b += text(x0 + 6 * k, 55, "止められる → 続きから", "t-s f-ink3 hand")
+    return svg(400, 124, b, "優先度の高いタスクが割り込む")
+
+def utilbar():
+    x0, k = 20, 3
+    b = f'<path d="M{x0 + 100 * k},14 L{x0 + 100 * k},128" class="s-dash"/>' + text(x0 + 100 * k, 10, "100%", "t-s f-ink3", "middle")
+    def bar(y, segs, title, verdict, ok):
+        s = text(x0, y - 5, title, "t-s f-ink hand")
+        x = x0
+        for name, v, hot in segs:
+            s += f'<rect x="{x:.1f}" y="{y}" width="{v * k:.1f}" height="20" rx="3" class="{"f-oubg st-ou" if hot else "f-sheet3 st-line"}"/>'
+            s += text(x + v * k / 2, y + 14, name, "t-s f-ink", "middle")
+            x += v * k
+        return s + text(x0, y + 35, verdict, "t-s f-ou" if ok else "t-s f-warn")
+    b += bar(30, [("センサー", 20, False), ("ポンプ", 40, False), ("カメラ", 30, False)], "水やり＋ふつうの撮影", "20＋40＋30＝90% → 1倍のままで間に合う", True)
+    b += bar(92, [("センサー", 20, False), ("ポンプ", 40, False), ("カメラ", 60, True)], "水やり＋高画質の撮影", "20＋40＋60＝120% → ✕。1.5倍にすると 120÷1.5＝80%", False)
+    return svg(400, 134, b, "使用率を足して100%と比べる")
+
+def wstate():
+    b = arrow_defs("ws")
+    for x, name, hot in ((16, "待機", False), (154, "水やり中", True), (292, "異常停止", False)):
+        b += f'<rect x="{x}" y="20" width="92" height="38" rx="8" class="{"f-oubg st-ou" if hot else "f-sheet3 st-line"}"/>' + text(x + 46, 44, name, "t-m f-ink", "middle")
+    b += '<path d="M108,32 L152,32" class="s-main" marker-end="url(#wso)"/>' + text(130, 26, "①", "t-s f-ou", "middle")
+    b += '<path d="M154,48 L110,48" class="s-ax" marker-end="url(#ws)"/>' + text(130, 62, "②", "t-s f-ink2", "middle")
+    b += '<path d="M246,39 L290,39" class="s-ax" marker-end="url(#ws)"/>' + text(268, 33, "③", "t-s f-ink2", "middle")
+    return svg(400, 70, b, "W機の状態遷移図") + rows([
+        ("① 「乾き」を受信", "ポンプを開始。タイマに30秒を設定", "イベント／処理", True, False),
+        ("② 「湿り」を受信", "ポンプを停止。タイマを取り消す。スマホへ完了を送る", "", False, False),
+        ("③ タイマ満了", "30秒たっても湿らない → ポンプを停止。スマホへ異常を送る", "", False, False)])
+
+def wseq():
+    b = arrow_defs("sq")
+    xs = {"s": 52, "m": 156, "p": 260, "c": 348}
+    for k, name in (("s", "センサー"), ("m", "メイン"), ("p", "ポンプ"), ("c", "通信")):
+        x = xs[k]
+        b += f'<rect x="{x - 40}" y="6" width="80" height="24" rx="6" class="{"f-oubg st-ou" if k == "m" else "f-sheet3 st-line"}"/>' + text(x, 22, name, "t-s f-ink", "middle")
+        b += f'<path d="M{x},30 L{x},186" class="s-dash"/>'
+    msgs = [("s", "m", "乾き"), ("m", "p", "開始"), ("p", "m", "開始完了"), ("s", "m", "湿り"), ("m", "p", "停止"), ("m", "c", "完了（日時・水やりの秒数）")]
+    for i, (a, c, lab) in enumerate(msgs):
+        y = 52 + i * 25
+        x1, x2 = xs[a], xs[c]
+        d = 3 if x2 > x1 else -3
+        b += f'<path d="M{x1 + d},{y} L{x2 - d},{y}" class="s-main" marker-end="url(#sqo)"/>'
+        b += text((x1 + x2) / 2 if i < 5 else 252, y - 5, lab, "t-s f-ink", "middle")
+    b += text(8, 198, "上から下へ時間が進む。矢印は 送る側 → 受ける側", "t-s f-ink3")
+    return svg(400, 204, b, "W機のシーケンス図")
+
+def clockwake():
     return chain("", [
-        ("休止", "まだ起動していない", "生成される前"),
-        ("実行可能", "動ける。CPUの順番待ち", "優先度の高い順に"),
-        ("実行", "CPUを使って動いている", "1つのCPUで1つだけ"),
-        ("待ち", "何か（時間・通知）を待つ", "来たら実行可能へ")])
+        ("止める", "クロックの供給を停止", "制御部も止まる"),
+        ("起こせるのは", "自分のクロックで動く部品", "R6秋：通信部"),
+        ("きっかけ", "外からのデータを受信", "クロック部に知らせる"),
+        ("再開", "決まった時間のあとに再開", "R6秋：5ミリ秒後")])
 
 def timerfig():
     return chain("", [
