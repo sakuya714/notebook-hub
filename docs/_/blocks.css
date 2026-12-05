@@ -23,6 +23,9 @@
 /* ───── 2段組（用語・公式が3つ以上続いた所だけ）───── */
 .cols{columns:2 380px; column-gap:44px; column-rule:1px solid var(--rule); margin:0 0 6px}
 .cols > *{break-inside:avoid}
+/* 囲み（box・check・steps・ox）が2つ以上続いた所は横に並べる。幅が足りなければ自動で1列に戻る */
+.duo{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, max(400px, calc(50% - 8px))), 1fr)); column-gap:16px; align-items:start; margin:0}  /* 多くても2列 */
+.duo > *{max-width:none; min-width:0}
 
 /* ───── 文章・数式（1段で読む）───── */
 .sh-body > .note, .bb > .note, .fb > .note{max-width:72ch}
