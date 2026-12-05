@@ -169,7 +169,7 @@ class Builder:
 
     # ── シート（章・ボード）──
     def render_blocks(self):
-        """dense が3つ以上続いた所だけ2段組にする。文章・数式・図は1段のまま"""
+        """dense が3つ以上続いた所だけ2段組にする。文章・数式・図は1段のまま（囲みが続いた所は pair_panels で横に並べる）"""
         res, run = [], []
         def close_run():
             if len(run) >= 3 or (len(run) >= 2 and all(h.startswith('<div class="tcard"') for h in run)):
@@ -185,7 +185,27 @@ class Builder:
                 close_run(); res.append(h)
         close_run()
         self.blocks = []
-        return "".join(res)
+        return "".join(self.pair_panels(res))
+
+    PANELS = ('<div class="box ', '<div class="check"', '<div class="steps"', '<div class="ox"')
+
+    def pair_panels(self, res):
+        """囲み（@box・@check・@steps・@ox）が2つ以上続いた所は横に並べる。1つだけなら今までどおり1段。
+        囲みは読みやすい幅（80ch）で止めているので、縦に積むと広い画面で右半分が空く"""
+        out, run = [], []
+        def close():
+            if len(run) >= 2:
+                out.append('<div class="duo">' + "".join(run) + "</div>")
+            else:
+                out.extend(run)
+            run.clear()
+        for h in res:
+            if h.startswith(self.PANELS):
+                run.append(h)
+            else:
+                close(); out.append(h)
+        close()
+        return out
 
     def close_container(self):
         self.flush_all()
