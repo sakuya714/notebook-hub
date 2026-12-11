@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOCKS = {"map", "stack", "mx", "lad", "html", "flows", "box", "card", "fold", "quiz", "ox", "check", "steps", "stats", "routes", "cover"}
 SINGLE = {"part", "ch", "board", "pair", "toc", "formulas", "pairs", "legend", "fig", "fig!", "flow", "end"}
 BOX_TONES = {"why", "exam", "warn", "goal"}
-NOTE_KEYS = {"title", "type", "labels", "macros"}
+NOTE_KEYS = {"title", "type", "labels", "macros", "moved_from"}
 TYPES = ("整理型", "理解型")
 
 SECRET_PATTERNS = [
@@ -104,6 +104,12 @@ def check_note(note_dir, errors, warns):
         errors.append(f"{name}/note.json: title がない")
     if cfg.get("type") not in TYPES:
         errors.append(f"{name}/note.json: type は 整理型 か 理解型")
+    want = re.sub(r"\s+", "-", str(cfg.get("title", "")).strip())
+    if cfg.get("title") and os.path.basename(note_dir) != want:
+        errors.append(f"{name}: フォルダ名は title の空白を - にしたもの（「{want}」）にする")
+    for old in cfg.get("moved_from", []):
+        if os.path.isdir(os.path.join(ROOT, "notes", *old.split("/"))):
+            errors.append(f"{name}/note.json: moved_from の「{old}」に今もノートがある")
     for k in set(cfg) - NOTE_KEYS:
         warns.append(f"{name}/note.json: 知らない項目 \"{k}\"（使える項目：{', '.join(sorted(NOTE_KEYS))}）")
     files = sorted(glob.glob(os.path.join(note_dir, "content", "*.txt")))

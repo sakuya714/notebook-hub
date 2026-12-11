@@ -6,5 +6,8 @@
     "accent": "応用で増えたやつ",
     "accentShort": "応用",
     "star": "よく出る"
-  }
+  },
+  "moved_from": [
+    "learning/応用情報技術者"
+  ]
 }

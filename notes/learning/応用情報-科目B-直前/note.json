@@ -6,5 +6,8 @@
     "accent": "過去問で間違えた所",
     "accentShort": "ミス",
     "star": "2回以上つまずいた"
-  }
+  },
+  "moved_from": [
+    "learning/応用情報科目B直前"
+  ]
 }

@@ -7,6 +7,19 @@
     get: (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* 保存できなくても動かす */ } },
   };
+  // フォルダ名を変えたノート：前の場所で保存したチェック・表示の切替を引き継ぐ
+  (HUB.moved || []).forEach((old) => {
+    try {
+      const keys = [];
+      for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
+      keys.forEach((k) => {
+        const m = k && k.match(/^(hub-check:|hub-mode:)(.*)$/);
+        if (!m || !(m[2] === old || m[2].startsWith(old + ":"))) return;
+        const nk = m[1] + HUB.path + m[2].slice(old.length);
+        if (localStorage.getItem(nk) == null) localStorage.setItem(nk, localStorage.getItem(k));
+      });
+    } catch (e) { /* 保存できなくても動かす */ }
+  });
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const norm = (s) => s.normalize("NFKC").toLowerCase();
   const href = (p, extra = "") => HUB.root + p.split("/").map(encodeURIComponent).join("/") + "/index.html" + extra;

@@ -18,7 +18,7 @@
       if (localStorage.getItem("hub-pinned") === "1" && matchMedia("(min-width:761px)").matches) r.classList.add("pinned");
     } catch (e) {}
   })();
-  window.HUB = { root: "{{ROOT}}", assets: "{{A}}", path: "{{PATH}}" };
+  window.HUB = { root: "{{ROOT}}", assets: "{{A}}", path: "{{PATH}}", moved: {{MOVED}} };
 </script>
 {{HEAD_EXTRA}}
 </head>

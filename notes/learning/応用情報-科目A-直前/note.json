@@ -6,5 +6,8 @@
     "accent": "過去問で引っかかった所",
     "accentShort": "苦手",
     "star": "何度も聞いた"
-  }
+  },
+  "moved_from": [
+    "learning/応用情報直前対策"
+  ]
 }

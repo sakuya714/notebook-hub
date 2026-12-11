@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """サイトの組み立て：notes/ のノートを theme/ の型に流し込んで docs/ に出す。全ノート共通。"""
 import os, re, json, shutil, glob, importlib.util, inspect
+from urllib.parse import quote
 
 from markup import Ctx, Builder, esc, attr, inline
 from search import text_index
@@ -148,7 +149,7 @@ def build_note(node, tpl):
     tail = ""
     if os.path.exists(os.path.join(src, "lab.js")):  # 動かせるラボだけはノート側に置いてよい
         tail = '<script src="lab.js"></script>'
-    page = fill(tpl, S1=esc(SITE[0]), S2=esc(SITE[1]), TITLE=esc(cfg.get("title", node["name"])), A=f"{rootp}{ASSETS}/", ROOT=rootp, PATH=attr(node["path"]),
+    page = fill(tpl, S1=esc(SITE[0]), S2=esc(SITE[1]), TITLE=esc(cfg.get("title", node["name"])), A=f"{rootp}{ASSETS}/", ROOT=rootp, PATH=attr(node["path"]), MOVED=json.dumps(cfg.get("moved_from", [])),
                 CRUMB=crumb, CHIPS=f'<nav class="chips" aria-label="章">{"".join(chips)}</nav>' if chips else "",
                 FILTERS=fil, BODY=body, HEAD_EXTRA=head, TAIL=tail)
     out = os.path.join(DOCS, *node["path"].split("/"))
@@ -157,6 +158,14 @@ def build_note(node, tpl):
         fh.write(page)
     if tail:
         shutil.copy(os.path.join(src, "lab.js"), out)
+    for old in cfg.get("moved_from", []):  # 名前を変える前の URL から、今の場所へ飛ばす
+        od = os.path.join(DOCS, *old.split("/"))
+        os.makedirs(od, exist_ok=True)
+        to = "../" * (old.count("/") + 1) + "/".join(quote(p) for p in node["path"].split("/")) + "/index.html"
+        with open(os.path.join(od, "index.html"), "w", encoding="utf-8") as fh:
+            fh.write(f'<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex">'
+                     f'<script>location.replace("{to}" + location.search + location.hash)</script>'
+                     f'<a href="{to}">移動しました</a>\n')
     outline = [(f"c-{c}", f"{c} {t}") for p in ctx.parts for c, t, _ in p[4]]
     return {"type": "note", "name": node["name"], "path": node["path"], "title": cfg.get("title", node["name"]), "type_": cfg["type"]}, text_index(page, outline)
 
@@ -218,7 +227,7 @@ def build():
     with open(os.path.join(a, "search.js"), "w", encoding="utf-8") as fh:
         fh.write("window.HUB_SEARCH=" + json.dumps(search, ensure_ascii=False) + ";\n")
     with open(os.path.join(DOCS, "index.html"), "w", encoding="utf-8") as fh:
-        fh.write(fill(tpl, TITLE=esc(" ".join(SITE)), A=f"{ASSETS}/", ROOT="", PATH="", BODY=home_html(tree), S1=esc(SITE[0]), S2=esc(SITE[1]),
+        fh.write(fill(tpl, TITLE=esc(" ".join(SITE)), A=f"{ASSETS}/", ROOT="", PATH="", MOVED="[]", BODY=home_html(tree), S1=esc(SITE[0]), S2=esc(SITE[1]),
                       CRUMB=""))
     open(os.path.join(DOCS, ".nojekyll"), "w").close()  # GitHub Pages で _/ を無視させない
     n = sum(1 for _ in search)
