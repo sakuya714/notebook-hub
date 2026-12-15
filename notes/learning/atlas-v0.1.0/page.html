@@ -1,10 +1,19 @@
 <style>
-/* ファイルのカードと、07 の「つなげて見る」で使う部品。色と文字は theme の変数だけを使う */
-.walk{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:22px; align-items:start}
-@media (max-width:900px){ .walk{grid-template-columns:minmax(0,1fr)} }
-.walk figure{margin:0}
-.walk figcaption{font-size:var(--fs-0); color:var(--ink-3); margin-top:6px}
-svg.map{width:100%; height:auto; display:block}
+/* このページだけの部品（図・フォルダの木・1手の説明）。色と文字は theme の変数だけを使う */
+.ex{display:grid; grid-template-columns:minmax(0,400px) minmax(0,1fr); gap:20px; align-items:start}
+.ex-tree{position:sticky; top:64px; max-height:calc(100vh - 84px); overflow-y:auto; border:1px solid var(--rule); border-radius:12px; background:var(--sheet-2); padding:8px 6px}
+.ex-tree .th{font-size:var(--fs-0); color:var(--ink-3); padding:2px 8px 6px}
+.tr{display:flex; flex-wrap:wrap; align-items:baseline; gap:0 8px; width:100%; border:0; background:none; text-align:left; font:inherit; color:var(--ink); padding:2px 8px; border-radius:6px; line-height:1.5}
+button.tr{cursor:pointer} button.tr:hover{background:var(--hover)}
+.tr .nm{font:12.5px/1.5 var(--f-mono); white-space:nowrap}
+.tr.dir .nm{color:var(--ink-3)}
+.tr .rl{font-size:11.5px; color:var(--ink-3); flex:1 1 9em}
+.tr .no{font:600 10.5px/1.5 var(--f-mono); color:var(--ou); border:1px solid var(--ou); border-radius:999px; padding:0 5px}
+.tr.in .nm{color:var(--ou-2); font-weight:700}
+.tr.cur{background:var(--ou-bg)} .tr.cur .nm{color:var(--ou-2); font-weight:700} .tr.cur .no{background:var(--ou); color:var(--bg)}
+.tr.pick{background:var(--sel)}
+.ex-main figure{margin:0 0 12px}
+svg.map{width:100%; height:auto; display:block; max-height:240px}
 svg.map text{fill:var(--ink); font-size:14px}
 svg.map .sub{fill:var(--ink-3); font-size:12px}
 svg.map .zone{fill:var(--sheet-2); stroke:var(--line); stroke-dasharray:5 4}
@@ -16,82 +25,67 @@ svg.map .edge path{fill:none; stroke:var(--ink-3); stroke-width:1.5}
 svg.map .edge text{fill:var(--ink-3); font-size:13px}
 svg.map .edge.on path{stroke:var(--ou); stroke-width:2.8}
 svg.map .edge.on text{fill:var(--ou-2); font-weight:700}
-svg.map .edge.dim{opacity:.25}
-svg.map.narrow .sub{font-size:11.5px}
-svg.map.narrow .edge text{font-size:12.5px}
-.walk-seg{display:inline-flex; flex-wrap:wrap; border:1px solid var(--line); border-radius:999px; overflow:hidden; margin-bottom:10px}
+svg.map .edge.dim{opacity:.22}
+.walk-seg{display:inline-flex; flex-wrap:wrap; border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-bottom:10px}
 .walk-seg button{border:0; background:transparent; color:var(--ink-2); font:inherit; font-size:var(--fs-1); padding:7px 14px; cursor:pointer}
 .walk-seg button[aria-pressed="true"]{background:var(--ou); color:var(--bg); font-weight:700}
 .walk-no{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px}
 .walk-no button{width:34px; height:34px; border-radius:50%; border:0; background:var(--sheet-3); color:var(--ou); font:600 13px/1 var(--f-mono); cursor:pointer}
 .walk-no button[aria-pressed="true"]{background:var(--ou); color:var(--bg)}
 .walk-panel{background:var(--sheet-2); border:1px solid var(--rule); border-radius:12px; padding:12px 16px 14px}
-.walk-t{font-weight:700; font-size:var(--fs-2); margin:2px 0 6px}
-.walk-f{font:12px/1.5 var(--f-mono); color:var(--link); margin:8px 0 6px; overflow-wrap:anywhere}
-.walk-panel pre.code{margin:0; background:var(--sheet)}
-.sh-body pre.code .ln{display:block; padding-inline:4px; border-radius:3px}
-.sh-body pre.code .ln.hl{background:var(--ou-bg)}
-.walk-go{display:flex; justify-content:space-between; margin-top:10px}
-.walk-go button{border:1px solid var(--line); border-radius:999px; background:transparent; color:var(--ink-2); font:inherit; font-size:var(--fs-1); padding:5px 14px; cursor:pointer}
+.walk-f{font:600 13px/1.5 var(--f-mono); color:var(--ou-2); overflow-wrap:anywhere}
+.walk-t{font-weight:700; font-size:var(--fs-3); margin:2px 0 8px; line-height:1.4}
+.walk-panel .note{font-size:var(--fs-2); color:var(--ink)}
+.walk-panel pre.code{margin:8px 0 0; background:var(--sheet); font-size:13px}
+.walk-panel .ln{display:block; padding-inline:4px; border-radius:3px}
+.walk-panel .ln.hl{background:var(--ou-bg)}
+.walk-term{font-size:var(--fs-0); color:var(--ink-3); margin-top:8px}
+.walk-go{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:12px}
+.walk-go button{border:1px solid var(--line); border-radius:999px; background:transparent; color:var(--ink-2); font:inherit; font-size:var(--fs-1); padding:6px 16px; cursor:pointer}
+.walk-go #next{background:var(--ou); border-color:var(--ou); color:var(--bg); font-weight:700}
 .walk-go button:disabled{opacity:.35; cursor:default}
-.fc{border:1px solid var(--rule); border-radius:12px; background:var(--sheet-2); padding:12px 16px 6px; margin:0 0 16px; max-width:860px}
-.fh{display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; margin-bottom:6px}
-.fh code{font-weight:700; font-size:var(--fs-2); color:var(--ink); overflow-wrap:anywhere}
-.fh .role{font-size:var(--fs-0); color:var(--bg); background:var(--ou); border-radius:999px; padding:1px 10px; font-weight:700}
-.fc pre.code{background:var(--sheet); margin-bottom:10px}
-.pts{margin:0 0 10px; padding-left:1.2em; color:var(--ink-2); line-height:1.75}
-.calls{font-size:var(--fs-0); color:var(--ink-3); margin:0 0 10px}
+.walk-go .nx{font:12px/1.4 var(--f-mono); color:var(--ink-3); flex:1; text-align:right; overflow-wrap:anywhere}
+@media (max-width:860px){
+  .ex{grid-template-columns:minmax(0,1fr)}
+  .ex-tree{position:static; max-height:none; order:2}
+  svg.map text{font-size:19px} svg.map .sub{font-size:15px} svg.map .edge text{font-size:16px}
+}
 </style>
 
-<header class="cover"><div class="eyebrow">atlas ／ v0.1.0 の土台</div><h1><span class="t">atlas v0.1.0</span><span class="k">フォルダとファイルで読む Web アプリ</span></h1><p class="lead">atlas のフォルダとファイルを上から順に見て、1つずつ「Web 開発でいう何の役か」「なぜそこに分けてあるか」「誰に呼ばれて誰を呼ぶか」を、実物のコードの核の数行で確かめます。色の付いた行が、そのファイルでいちばん大事な行です。</p></header>
+<header class="cover"><div class="eyebrow">atlas ／ v0.1.0 の土台</div><h1><span class="t">atlas v0.1.0</span><span class="k">図とフォルダとコードで追う</span></h1><p class="lead">「道」を選んで「次へ」を押すと、上の図で今どこが動いているか、左のフォルダの中で今どのファイルが動いているかが光り、そのファイルの中身（コード）が出ます。左のファイルを直接押しても見られます。</p></header>
 
-<section class="sheet" id="c-01"><header class="sh-head"><div class="divider"><span class="no">01</span></div><h3>全体の地図</h3><div class="sub">Web アプリの部品と、atlas のフォルダの対応</div></header><div class="sh-body">
-<p class="note">Web アプリは、どれも同じような部品でできています。atlas では、部品1つがフォルダ1つになっています。</p>
-<div class="tbw"><table class="tb"><thead><tr><th>部品</th><th>atlas での場所</th><th>今あるもの</th></tr></thead><tbody>
-<tr><td>フロントエンド</td><td><code>apps/web</code>（Next.js）。ブラウザに出す画面</td><td>トップの画面1つ → 02</td></tr>
-<tr><td>バックエンド</td><td><code>apps/api</code>（Hono）。画面からの問い合わせに JSON で答える</td><td>URL 2つ → 03</td></tr>
-<tr><td>非同期の仕事</td><td><code>apps/worker</code>（Python）と Redis。時間のかかる処理を後ろでやる</td><td>仕事1つ → 04</td></tr>
-<tr><td>データベース</td><td><code>packages/db</code>（Prisma）と PostgreSQL。データを残す</td><td>表1つ → 05</td></tr>
-<tr><td>設定・環境</td><td>直下の <code>package.json</code>・<code>compose.yaml</code>・<code>.env</code></td><td>あり → 06</td></tr>
-<tr><td>テスト</td><td>api の <code>*.test.ts</code>、worker の <code>tests/</code></td><td>あり → 03・04</td></tr>
-<tr><td>認証</td><td>まだ無い。ログイン</td><td>v0.2 で作る</td></tr>
-<tr><td>CRUD</td><td>まだ無い。データの追加・一覧・更新・削除</td><td>v0.3（タスク）で作る</td></tr>
-<tr><td>CI・デプロイ</td><td>まだ無い。自動の検査と、本番への公開</td><td>このあとの issue（#10〜#15）</td></tr>
-</tbody></table></div>
-<pre class="code">atlas/
-├ apps/                 単体で動かすもの
-│ ├ web/                フロントエンド
-│ │ └ src/
-│ │   ├ app/            画面。フォルダの形がそのまま URL になる
-│ │   ├ lib/            画面から使う共通の道具（api を呼ぶ口など）
-│ │   └ components/ui/  ボタンや枠などの見た目の部品
-│ ├ api/                バックエンド
-│ │ └ src/
-│ │   ├ index.ts        起動
-│ │   ├ app.ts          URL の一覧
-│ │   ├ features/       機能ごとのフォルダ（URL・入力の形・処理）
-│ │   ├ lib/            どの機能でも使う共通の道具
-│ │   └ middleware/     全部の URL で前後に通る処理
-│ └ worker/             非同期の仕事
-│   ├ src/atlas_worker/
-│   │ ├ intake.py       api から仕事を受ける口
-│   │ ├ celery_app.py   仕事の列の設定
-│   │ └ debug/          機能ごとのフォルダ（仕事・処理・入力の形）
-│   └ tests/
-├ packages/             2つ以上の app が使う部品
-│ └ db/                 表の形と、DB を読み書きするコード
-├ compose.yaml          Docker で動かすものの一覧
-├ .env                  手元の設定（Git に入れない）
-├ package.json          pnpm dev などのコマンド
-└ docs/                 企画・要件・設計</pre>
-<div class="box why"><div class="bh">この形の読み方</div><p class="note">機能1つは、フォルダを縦に貫く1セットです。今ある「動作確認（debug）」なら、api の <code>features/debug/</code>、worker の <code>debug/</code>、DB の <code>DebugJob</code> の3か所。タスクの機能を足すときは、同じ形で <code>features/tasks/</code>・<code>tasks/</code>・<code>Task</code> と画面を増やします。</p></div>
-</div></section>
+<section class="sheet" id="c-01"><header class="sh-head"><div class="divider"><span class="no">01</span></div><h3>1手ずつ追う</h3><div class="sub">道を選ぶ → 「次へ」で進む</div></header><div class="sh-body">
+<div class="ex">
+<div class="ex-tree" id="tree" aria-label="フォルダの構造"></div>
+<div class="ex-main">
+<div class="walk-seg" id="seg" role="group" aria-label="道を選ぶ"></div>
+<figure>
+<svg class="map" id="map" viewBox="0 0 640 300" role="img" aria-label="ブラウザ・web・api・DB・受付・Redis・worker の7つと、そのつながりの図">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<rect class="zone" x="196" y="8" width="436" height="284" rx="14"/>
+<text class="sub" x="210" y="282">Docker の中で動く</text>
+<text class="sub" x="16" y="282">Mac で直接動く</text>
+<g id="edges"></g>
+<g id="boxes"></g>
+</svg>
+</figure>
+<div class="walk-no" id="steps" role="group" aria-label="手の番号"></div>
+<div class="walk-panel" aria-live="polite">
+<div class="walk-f" id="sf"></div>
+<div class="walk-t" id="st"></div>
+<p class="note" id="sx"></p>
+<pre class="code" id="scw"><code id="sc"></code></pre>
+<div class="walk-term" id="sterm"></div>
+<div class="walk-go"><button type="button" id="prev">前へ</button><span class="nx" id="nx"></span><button type="button" id="next">次へ</button></div>
+</div>
+</div>
+</div>
 
-<section class="sheet" id="c-02"><header class="sh-head"><div class="divider"><span class="no">02</span></div><h3>apps/web</h3><div class="sub">フロントエンド。ブラウザに出す画面</div></header><div class="sh-body">
-<p class="note">Next.js は React で画面を作る道具です。<code>src/app/</code> の中のフォルダの形が、そのまま URL になります（<code>app/page.tsx</code> は <code>/</code>、<code>app/tasks/page.tsx</code> を作れば <code>/tasks</code>）。</p>
-
-<div class="fc"><div class="fh"><code>src/app/layout.tsx</code><span class="role">レイアウト</span></div>
-<p class="note">全部の画面を包む枠。どの URL を開いても、まずここが描かれます。全画面で共通にしたいもの（文字の形、データを取る仕組み）はここに置きます。</p>
+<div id="flowdata" hidden>
+<section data-name="① 画面が出るまで" data-edges="page call sel">
+<article data-n="br web" data-e="page" data-f="apps/web/src/app/layout.tsx" data-term="全部の画面を包む枠のことを「レイアウト」と呼ぶ">
+<h4>ブラウザで開くと、まず「枠」が描かれる</h4>
+<p>ブラウザで localhost:3100 を開くと、web が画面を返します。どの画面でも最初に描かれるのが、この枠のファイルです。{children} の所に、開いた URL の画面がはめ込まれます。</p>
 <script type="text/plain">
 export default function RootLayout({ children }) {
   return (
@@ -102,467 +96,365 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
-</script>
-<ul class="pts"><li><code>children</code> は、開いた URL の画面（<code>page.tsx</code>）。枠の中にはめ込まれます。</li><li><code>QueryProvider</code>（<code>lib/query-provider.tsx</code>）で包むと、中のどの画面でも <code>useQuery</code> が使えます。</li></ul></div>
-
-<div class="fc"><div class="fh"><code>src/app/page.tsx</code><span class="role">ページ（コンポーネント）</span></div>
-<p class="note">トップの画面。api にデータを取りに行き、返ってきた結果を HTML の形（JSX）にして返す関数です。画面のファイルは、どれもこの「データを取る → 見た目を返す」の形です。</p>
+</script></article>
+<article data-n="br" data-e="" data-f="apps/web/src/app/page.tsx" data-term="app/ の中の page.tsx が、その場所の URL の画面になる（app/page.tsx は /）">
+<h4>枠の中に、トップの画面が入る</h4>
+<p>これがトップの画面の本体です。ブラウザの中で動き、「api は元気？」を5秒おきに聞きに行きます。聞きに行く係は、次のファイルの apiGet です。</p>
 <script type="text/plain">
-"use client";
+"use client";   // ブラウザの中で動かす、という印
 
 export default function Home() {
   const health = useQuery({
-    queryKey: ["health"],
-    queryFn: () => apiGet<Health>("/health"), ⟦*⟧
-    refetchInterval: 5000,
+    queryFn: () => apiGet("/health"), ⟦*⟧
+    refetchInterval: 5000,   // 5秒おき
   });
-  const status = toStatus(health.isPending, health.error);
-
-  return (
-    <Card>
-      <Row label="api" value={status.api} ok={status.ok} /> ⟦*⟧
-      <Row label="DB" value={status.db} ok={status.ok} />
-    </Card>
-  );
+  ...
 }
-</script>
-<ul class="pts"><li><code>"use client"</code> は「ブラウザで動かす」印。api を呼ぶのはブラウザです。</li><li><code>useQuery</code>（React Query）は、取りに行く・読み込み中・成功・失敗の状態をまとめて面倒を見る道具。5秒おきに取り直します。</li><li><code>&lt;Card&gt;</code> や <code>&lt;Row&gt;</code> はコンポーネント（画面の部品）。値を渡すと、その値で見た目を作ります。</li></ul>
-<p class="calls">呼ぶ：<code>lib/api.ts</code> の apiGet、<code>components/ui/</code> の Card・Badge</p></div>
-
-<div class="fc"><div class="fh"><code>src/lib/api.ts</code><span class="role">API クライアント</span></div>
-<p class="note">api を呼ぶ口。画面が <code>fetch</code> を直接書かず、必ずここを通します。api の場所やエラーの扱いを1か所で決められるからです。</p>
+</script></article>
+<article data-n="br api" data-e="call" data-f="apps/web/src/lib/api.ts" data-term="fetch は、ブラウザから別のサーバーに問い合わせる標準の関数">
+<h4>api に問い合わせる</h4>
+<p>画面が api を呼ぶときは、必ずこのファイルを通します。fetch で http://localhost:8787/health に問い合わせ、返ってきた JSON を画面に渡します。</p>
 <script type="text/plain">
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8787";
+const API_URL = process.env.NEXT_PUBLIC_API_URL;  // http://localhost:8787
 
-export async function apiGet<T>(path: string): Promise<T> {
+export async function apiGet(path) {
   const res = await fetch(`${API_URL}${path}`); ⟦*⟧
   const body = await res.json();
-  if (!res.ok) {
-    throw new ApiError(res.status, code, message); ⟦*⟧
-  }
-  return body as T;
+  if (!res.ok) throw new ApiError(res.status, ...);  // 失敗なら、エラーとして知らせる
+  return body;
 }
-</script>
-<ul class="pts"><li><code>fetch</code> は、ブラウザから HTTP で問い合わせる標準の関数。</li><li>200 番台でなければ <code>ApiError</code> を投げます。画面はそれを見て「DB だけ止まった」と「api ごと止まった」を見分けます。</li><li><code>NEXT_PUBLIC_</code> で始まる環境変数だけが、ブラウザで動くコードに渡ります。</li></ul>
-<p class="calls">呼ばれる：<code>page.tsx</code>　／　呼ぶ：apps/api の <code>/health</code></p></div>
-
-<div class="grp"><div class="gl">そのほか</div><div class="items">
-<span class="t">components/ui/</span><span class="d">shadcn/ui が入れた見た目の部品（Card・Badge）。自分で書かず、借りて使う</span>
-<span class="t">app/globals.css</span><span class="d">全体の見た目。Tailwind CSS（class の名前で見た目を付ける道具）の設定</span>
-<span class="t">next.config.ts</span><span class="d">Next.js の設定。直下の <code>.env</code> を読み込む</span>
-<span class="t">package.json</span><span class="d">web が使う部品の一覧と、<code>next dev --port 3100</code> などのコマンド</span>
-</div></div>
-</div></section>
-
-<section class="sheet" id="c-03"><header class="sh-head"><div class="divider"><span class="no">03</span></div><h3>apps/api</h3><div class="sub">バックエンド。URL ごとに処理を決めて JSON で答える</div></header><div class="sh-body">
-<p class="note">Hono は「この URL に来たら、この関数を動かす」を書く道具です。api の中は、起動・URL の一覧・機能・共通の道具、に分かれています。</p>
-
-<div class="fc"><div class="fh"><code>src/index.ts</code><span class="role">エントリポイント（起動）</span></div>
-<p class="note">最初に動くファイル。設定を読み、DB の口や worker の口などの「本物の部品」を作り、app に渡して待ち受けを始めます。</p>
+</script></article>
+<article data-n="api" data-e="" data-f="apps/api/src/app.ts" data-term="「この URL に来たらこの処理」と決めることを「ルーティング」と呼ぶ">
+<h4>api が URL を見て、動かす処理を決める</h4>
+<p>ここからは api の中です。問い合わせは、まずこのファイルに届きます。URL が /health なので、下の処理が動きます。checkDb で DB につながるかを確かめ、つながれば ok を返します。</p>
 <script type="text/plain">
-const config = loadConfig(process.env);
-const db = createPrisma(config.DATABASE_URL);
-
-const app = createApp({ ⟦*⟧
-  checkDb: async () => { await db.$queryRaw`SELECT 1`; },
-  webOrigin: config.WEB_ORIGIN,
-  appEnv: config.APP_ENV,
-  debug: createDebugService(createWorkerClient(config.WORKER_URL)),
+app.get("/health", async (c) => { ⟦*⟧
+  try {
+    await deps.checkDb();                     // DB につながる？
+    return c.json({ status: "ok" }, 200);     // つながった
+  } catch {
+    return c.json(errorBody("DB_UNAVAILABLE", ...), 503);  // つながらない
+  }
 });
-
-serve({ fetch: app.fetch, port: config.PORT });
-</script>
-<ul class="pts"><li>部品を外で作って渡す形（依存性の注入）です。テストでは、同じ <code>createApp</code> に偽物を渡せます。</li><li>設定が足りなければ <code>loadConfig</code> で止まり、起動しません。</li></ul>
-<p class="calls">呼ぶ：<code>lib/config.ts</code>、<code>@atlas/db</code>、<code>app.ts</code>、<code>lib/worker.ts</code>、<code>features/debug/debug.service.ts</code></p></div>
-
-<div class="fc"><div class="fh"><code>src/app.ts</code><span class="role">ルーティング</span></div>
-<p class="note">URL の一覧。全部の URL に付ける共通の処理（ミドルウェア）と、URL ごとの処理をここでつなぎます。api に何の URL があるかは、このファイルを見れば分かります。</p>
+</script></article>
+<article data-n="api db" data-e="sel" data-f="apps/api/src/index.ts" data-term="SELECT 1 は、DB に送れる一番簡単な命令。返事が来れば「つながっている」">
+<h4>DB に「つながってる？」と聞く</h4>
+<p>checkDb の中身は、api が起動するときにこのファイルで作っています。DB に SELECT 1 を送るだけです。DB とつなぐ道具（db）は、packages/db の createPrisma で作ります。</p>
 <script type="text/plain">
-export function createApp(deps: AppDeps) {
-  const app = new Hono();
+const db = createPrisma(config.DATABASE_URL);   // packages/db から借りる
 
-  app.use(logger);
-  app.use(cors({ origin: deps.webOrigin, credentials: true }));
-  app.onError(handleError);
-
-  app.get("/health", async (c) => { ⟦*⟧
-    try {
-      await deps.checkDb();
-      return c.json({ status: "ok" }, 200);
-    } catch {
-      return c.json(errorBody("DB_UNAVAILABLE", "DB につながりません"), 503);
-    }
-  });
-
-  if (deps.appEnv !== "production") {
-    app.route("/v1/debug", createDebugRoutes(deps.debug)); ⟦*⟧
-  }
-  return app;
+const app = createApp({
+  checkDb: async () => {
+    await db.$queryRaw`SELECT 1`; ⟦*⟧
+  },
+  ...
+});
+</script></article>
+<article data-n="br" data-e="call" data-f="apps/web/src/app/page.tsx" data-term="">
+<h4>返事を見て、画面の表示を決める</h4>
+<p>返事が画面のファイルに戻ってきます。成功なら「動いている」。api が 503 を返したら「DB につながらない」。返事そのものが無ければ「api が止まっている」と出します。</p>
+<script type="text/plain">
+function toStatus(isPending, error) {
+  if (isPending) return pending;                 // まだ待っている
+  if (!error) return healthy;                    // 成功 ⟦*⟧
+  if (error instanceof ApiError) return dbDown;  // api は返事をした（503）
+  return apiDown;                                // 返事が無い
 }
-</script>
-<ul class="pts"><li><code>app.use</code> はミドルウェア（全部の URL の前後に通る処理）を足します。ログと CORS です。</li><li>CORS は、別の場所（web の 3100 番）の画面からブラウザで呼ぶのを許す仕組み。許す相手は web だけです。</li><li><code>app.route</code> で、機能のフォルダの URL を <code>/v1/debug</code> の下につなぎます。機能を足すたびに、ここに1行増えます。</li></ul>
-<p class="calls">呼ばれる：<code>index.ts</code>・<code>app.test.ts</code>　／　呼ぶ：<code>middleware/logger.ts</code>、<code>lib/errors.ts</code>、<code>features/debug/debug.routes.ts</code></p></div>
+</script></article>
+</section>
 
-<div class="sec">features/debug/（機能1つぶんの3ファイル）</div>
-<p class="note">機能は、役目で3つのファイルに分けます。HTTP を知っているのは routes だけ、入力の決まりは schemas だけ、やることの中身は service だけ、と分けておくと、直す場所がすぐ決まります。</p>
-
-<div class="fc"><div class="fh"><code>debug.routes.ts</code><span class="role">ルート（URL の受け口）</span></div>
-<p class="note">HTTP を受け取って返す係。本文を取り出し、形を検査し、service を呼び、状態の番号を付けて返します。</p>
+<section data-name="② 仕事を頼んで DB に残るまで" data-edges="call job push pop ins">
+<article data-n="br api" data-e="call" data-f="apps/api/src/app.ts" data-term="">
+<h4>api に届く。URL を見て debug フォルダに回す</h4>
+<p>ターミナルから curl で /v1/debug/jobs に {"message":"hello"} を送ります。api では、まず app.ts に届きます。/v1/debug で始まる URL は、features/debug/ の担当に回す、と書いてあります。</p>
+<script type="text/plain">
+app.route("/v1/debug", createDebugRoutes(deps.debug)); ⟦*⟧
+</script></article>
+<article data-n="api" data-e="" data-f="apps/api/src/features/debug/debug.routes.ts" data-term="202 は「受け付けた。まだ終わってはいない」という返事の番号">
+<h4>受け取って、形を確かめて、頼んで、返事をする</h4>
+<p>届いた中身を取り出し、形が正しいかを確かめます（決まりは次のファイル）。正しければ仕事を頼み、「受け付けた」とすぐ返します。</p>
 <script type="text/plain">
 routes.post("/jobs", async (c) => {
-  const json = await c.req.json().catch(() => null);
-  const parsed = debugJobRequest.safeParse(json); ⟦*⟧
-  if (!parsed.success) {
-    throw new AppError(400, "VALIDATION_ERROR", "入力の形が違います");
-  }
-  const jobId = await service.enqueue(parsed.data.message); ⟦*⟧
-  return c.json({ jobId }, 202);
+  const json = await c.req.json();                    // 届いた中身
+  const parsed = debugJobRequest.safeParse(json);     // 形を確かめる ⟦*⟧
+  if (!parsed.success) throw new AppError(400, ...);  // 違えば断る
+  const jobId = await service.enqueue(parsed.data.message);  // 頼む ⟦*⟧
+  return c.json({ jobId }, 202);                      // 受け付けた
 });
-</script>
-<ul class="pts"><li>外から来たデータは、まず検査します（バリデーション）。違えば 400 を返して終わり。</li><li>202 は「受け付けた。まだ終わってはいない」。</li></ul></div>
-
-<div class="fc"><div class="fh"><code>debug.schemas.ts</code><span class="role">バリデーション（入力の形）</span></div>
-<p class="note">受け取るデータの形を Zod で書いたもの。</p>
+</script></article>
+<article data-n="api" data-e="" data-f="apps/api/src/features/debug/debug.schemas.ts" data-term="外から来たデータの形を確かめることを「バリデーション」と呼ぶ">
+<h4>「正しい形」の決まりは、ここに書いてある</h4>
+<p>message は文字で、1字以上200字以下。この決まりに合わないものは、さっきのファイルで断られます。</p>
 <script type="text/plain">
 export const debugJobRequest = z.object({
   message: z.string().min(1).max(200), ⟦*⟧
 });
-</script>
-<ul class="pts"><li>「message は1〜200字の文字」という決まり。項目を足したら、ここに足します。</li></ul></div>
-
-<div class="fc"><div class="fh"><code>debug.service.ts</code><span class="role">サービス（処理の中身）</span></div>
-<p class="note">その機能で実際にやること。HTTP のことは知りません。今は worker に頼むだけですが、機能が育つと、計算や DB の読み書きがここに増えます。</p>
+</script></article>
+<article data-n="api in" data-e="job" data-f="apps/api/src/lib/worker.ts" data-term="">
+<h4>worker の受付を呼ぶ</h4>
+<p>service.enqueue の先は、このファイルです。worker の受付（別のプログラム）に、HTTP で「この仕事をお願い」と送ります。</p>
 <script type="text/plain">
-export function createDebugService(worker: WorkerClient) {
-  return {
-    enqueue: (message: string) => worker.enqueueDebugJob(message), ⟦*⟧
-  };
+const res = await fetch(`${baseUrl}/jobs/debug`, {   // http://worker-intake:8000 ⟦*⟧
+  method: "POST",
+  body: JSON.stringify({ message }),
+});
+if (!res?.ok) throw workerUnavailable();   // 受付が止まっていたら 503
+</script></article>
+<article data-n="in rd" data-e="push" data-f="apps/worker/src/atlas_worker/intake.py" data-term="並べておく場所（Redis）を「キュー」、後ろで片付ける仕組みを「非同期処理」と呼ぶ">
+<h4>受付が、仕事を列に並べる</h4>
+<p>ここからは worker（Python）です。受付は仕事をその場ではやらず、Redis の列に並べるだけで、すぐ「受け付けた」と返します。だから api も画面も待たされません。</p>
+<script type="text/plain">
+@app.post("/jobs/debug", status_code=202)
+def enqueue_debug(job: DebugJobIn):
+    result = save_message_task.delay(job.message)   # 列に並べるだけ ⟦*⟧
+    return DebugJobAccepted(job_id=result.id)
+</script></article>
+<article data-n="rd wk" data-e="pop" data-f="apps/worker/src/atlas_worker/debug/tasks.py" data-term="">
+<h4>worker が列から取り出して、動かす</h4>
+<p>worker は列をずっと見張っています。仕事が並ぶと取り出して、この関数を動かします。中身は service に任せます。</p>
+<script type="text/plain">
+@celery_app.task(name="debug.save_message")   # この仕事の名前
+def save_message_task(message: str) -> None:
+    service.save_message(message) ⟦*⟧
+</script></article>
+<article data-n="wk db" data-e="ins" data-f="apps/worker/src/atlas_worker/debug/service.py" data-term="INSERT は、表に1行足す SQL の命令">
+<h4>DB に1行書く</h4>
+<p>DB につないで、debug_jobs という表に1行足します。これで "hello" が DB に残ります。</p>
+<script type="text/plain">
+with psycopg.connect(...) as conn:   # DB につなぐ
+    conn.execute(
+        "INSERT INTO debug_jobs (message) VALUES (%s)", ⟦*⟧
+        (message,),
+    )
+</script></article>
+<article data-n="db" data-e="" data-f="packages/db/prisma/schema.prisma" data-term="表の形を書いたものを「スキーマ」と呼ぶ">
+<h4>書き込み先の表の形は、ここで決めてある</h4>
+<p>debug_jobs という表にどんな列があるかは、このファイルに書いてあります。id と作った日時は、DB が自動で入れます。表を変えたいときは、ここを書き換えます。</p>
+<script type="text/plain">
+model DebugJob {
+  id        String   @id @default(dbgenerated("uuidv7()"))   // 行の番号（自動）
+  message   String                                           // 受け取った文字 ⟦*⟧
+  createdAt DateTime @default(now()) @map("created_at")      // 作った日時（自動）
+
+  @@map("debug_jobs")   // DB の中での表の名前
 }
-</script>
-<p class="calls">呼ばれる：<code>debug.routes.ts</code>　／　呼ぶ：<code>lib/worker.ts</code></p></div>
+</script></article>
+</section>
 
-<div class="sec">lib/ と middleware/（どの機能でも使う共通の道具）</div>
-
-<div class="fc"><div class="fh"><code>lib/config.ts</code><span class="role">設定の読み込み</span></div>
-<p class="note">環境変数を読んで、形を検査します。コードのあちこちで <code>process.env</code> を直接読まず、ここを1回通した結果だけを使います。</p>
+<section data-name="③ pnpm dev で起動するまで" data-edges="">
+<article data-n="br" data-e="" data-f="package.json" data-term="">
+<h4>pnpm dev の中身は、ここに書いてある</h4>
+<p>ターミナルで pnpm dev と打つと、3つのことが順に起きます。①Docker で5つを起動する ②DB に表を作る ③画面を起動する。&& は「前が成功したら次へ」です。</p>
+<script type="text/plain">
+"scripts": {
+  "dev": "docker compose up --detach --build --wait ⟦*⟧
+          && pnpm --filter @atlas/db run migrate:deploy
+          && pnpm --filter @atlas/web dev",
+  "stop": "docker compose down"
+}
+</script></article>
+<article data-n="api db in rd wk" data-e="" data-f="compose.yaml" data-term="Docker は、プログラムを1つずつ箱（コンテナ）に入れて動かす道具">
+<h4>① Docker が、5つのプログラムを起動する</h4>
+<p>docker compose は、このファイルを読みます。db・redis・api・worker-intake（受付）・worker の5つが書いてあり、それぞれを箱に入れて起動します。depends_on は「これが使えるようになってから起動する」という順番です。</p>
+<script type="text/plain">
+services:
+  db:      image: pgvector/pgvector:0.8.7-pg18
+  redis:   image: redis:8.12-alpine
+  api: ⟦*⟧
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    ports: ["127.0.0.1:8787:8787"]      # Mac から 8787 番で呼べる
+    depends_on: { db: ..., worker-intake: ... }
+  worker-intake:  command: uvicorn atlas_worker.intake:app ...
+  worker:         command: celery -A atlas_worker.celery_app worker ...
+</script></article>
+<article data-n="api" data-e="" data-f="apps/api/Dockerfile" data-term="">
+<h4>api の箱は、この手順で作られる</h4>
+<p>箱の作り方を上から順に書いたファイルです。Node.js を用意し、必要な部品を入れ、コードを写し、最後の CMD が「箱を起動したら動かすコマンド」です。ここで api の index.ts が動き出します。</p>
+<script type="text/plain">
+FROM node:26-slim                       # Node.js が入った箱から始める
+RUN pnpm install --frozen-lockfile ...  # 部品を入れる
+COPY apps/api ./apps/api                # コードを写す
+CMD ["node", "src/index.ts"] ⟦*⟧
+</script></article>
+<article data-n="api db" data-e="" data-f="apps/api/src/lib/config.ts" data-term="外から渡す設定を「環境変数」と呼ぶ。箱の中の api には compose.yaml が渡す">
+<h4>api は起動するとき、まず設定を確かめる</h4>
+<p>index.ts は最初に、このファイルで設定（DB のつなぎ先など）を読みます。足りない・形が違うときは、その場で止まります。動かしてから気づくより、起動で止まるほうが安全だからです。</p>
 <script type="text/plain">
 const configSchema = z.object({
-  DATABASE_URL: z.url(), ⟦*⟧
-  PORT: z.coerce.number().int().default(8787),
-  WEB_ORIGIN: z.url().default("http://localhost:3100"),
+  DATABASE_URL: z.url(),                 // 無ければ起動しない ⟦*⟧
+  PORT: z.coerce.number().default(8787),
   WORKER_URL: z.url(),
-  APP_ENV: z.enum(["local", "staging", "production"]).default("local"),
+  ...
 });
-</script>
-<ul class="pts"><li>設定の間違いは、動かしてからではなく起動のときに見つかります。</li></ul></div>
-
-<div class="fc"><div class="fh"><code>lib/errors.ts</code><span class="role">エラーの共通の形</span></div>
-<p class="note">エラーを、どの URL でも同じ形 <code>{ "error": { "code", "message" } }</code> で返す仕組み。画面は <code>code</code> を見れば何が起きたか分かります。</p>
-<script type="text/plain">
-export function handleError(err: Error, c: Context) {
-  if (err instanceof AppError) {
-    return c.json(errorBody(err.code, err.message), err.status); ⟦*⟧
-  }
-  console.error(JSON.stringify({ level: "error", message: err.message, stack: err.stack }));
-  return c.json(errorBody("INTERNAL_ERROR", "サーバーでエラーが起きました"), 500);
-}
-</script>
-<ul class="pts"><li>わざと返すエラー（<code>AppError</code>）はそのまま返します。</li><li>思っていない失敗は、中身をログにだけ残し、利用者には見せません。</li></ul></div>
-
-<div class="fc"><div class="fh"><code>lib/worker.ts</code><span class="role">外のサービスを呼ぶ口</span></div>
-<p class="note">worker の受付を HTTP で呼ぶ口。web の <code>lib/api.ts</code> と同じ役目で、こちらは api から worker へ向かいます。</p>
-<script type="text/plain">
-async enqueueDebugJob(message: string): Promise<string> {
-  const res = await fetch(`${baseUrl}/jobs/debug`, { ⟦*⟧
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ message }),
-  }).catch(() => null);
-  if (!res?.ok) throw workerUnavailable();   // 503
-  return (await res.json()).job_id;
-}
-</script>
-<p class="calls">呼ぶ：apps/worker の <code>intake.py</code>（<code>/jobs/debug</code>）</p></div>
-
-<div class="fc"><div class="fh"><code>middleware/logger.ts</code><span class="role">ミドルウェア</span></div>
-<p class="note">全部のリクエストの前後に通る処理。かかった時間と結果を、ログに1行出します。</p>
-<script type="text/plain">
-export const logger: MiddlewareHandler = async (c, next) => {
-  const start = performance.now();
-  await next(); ⟦*⟧
-  console.log(JSON.stringify({
-    method: c.req.method, path: c.req.path,
-    status: c.res.status, ms: Math.round(performance.now() - start),
-  }));
-};
-</script>
-<ul class="pts"><li><code>await next()</code> が「本来の処理を動かす」。その前が前処理、後ろが後処理です。v0.2 のログインの確認も、この形で足します。</li></ul></div>
-
-<div class="fc"><div class="fh"><code>app.test.ts</code><span class="role">テスト</span></div>
-<p class="note">app が決めたとおりに動くかを、コードで確かめます。<code>createApp</code> に偽物の部品を渡すので、本物の DB は要りません。</p>
-<script type="text/plain">
-it("DB につながらなければ 503 を返す", async () => {
-  const app = createApp({
-    ...base,
-    checkDb: async () => { throw new Error("connection refused"); }, ⟦*⟧
-  });
-  const res = await app.request("/health");
-  expect(res.status).toBe(503);
-});
-</script>
-<ul class="pts"><li><code>index.ts</code> で部品を外から渡す形にしたのは、これをやるためです。</li></ul></div>
-</div></section>
-
-<section class="sheet" id="c-04"><header class="sh-head"><div class="divider"><span class="no">04</span></div><h3>apps/worker</h3><div class="sub">非同期の仕事。時間のかかる処理を後ろで片付ける</div></header><div class="sh-body">
-<p class="note">重い処理を api の中でやると、その間、返事が止まります。そこで api は「受け付けた」だけをすぐ返し、仕事は列（Redis）に並べて、worker が後ろで順に片付けます。worker は Python です。api は TypeScript なので、Python の受付を間に置いています。</p>
-
-<div class="fc"><div class="fh"><code>intake.py</code><span class="role">受付（小さな API）</span></div>
-<p class="note">api から HTTP で仕事を受けて、列に入れる係。FastAPI は Python 版の Hono にあたる道具です。</p>
-<script type="text/plain">
-app = FastAPI(title="atlas worker の受付")
-
-@app.post("/jobs/debug", status_code=202)
-def enqueue_debug(job: DebugJobIn) -> DebugJobAccepted:
-    result = save_message_task.delay(job.message) ⟦*⟧
-    return DebugJobAccepted(job_id=result.id)
-</script>
-<ul class="pts"><li><code>@app.post(...)</code> がルーティング。引数の型 <code>DebugJobIn</code> がバリデーションで、形が違えば FastAPI が 422 を返します。</li><li><code>.delay(...)</code> は「今は実行せず、列に入れるだけ」。</li></ul>
-<p class="calls">呼ばれる：api の <code>lib/worker.ts</code>　／　呼ぶ：<code>debug/tasks.py</code>、<code>debug/schemas.py</code></p></div>
-
-<div class="fc"><div class="fh"><code>celery_app.py</code><span class="role">仕事の列の設定</span></div>
-<p class="note">Celery（列から仕事を取り出して実行する道具）の設定。列をどこに置くかと、どの仕事を知っているかを書きます。</p>
+</script></article>
+<article data-n="in rd wk" data-e="" data-f="apps/worker/src/atlas_worker/celery_app.py" data-term="">
+<h4>worker は起動するとき、列の場所を知る</h4>
+<p>worker が起動すると、このファイルを読みます。「列は Redis に置く」「知っている仕事は debug/tasks.py」と書いてあります。受付と worker は同じ箱（apps/worker/Dockerfile）から、別のコマンドで2つ起動します。</p>
 <script type="text/plain">
 celery_app = Celery(
     "atlas_worker",
-    broker=str(get_settings().redis_url), ⟦*⟧
-    include=["atlas_worker.debug.tasks"],
+    broker=str(get_settings().redis_url),   # 列の置き場所 ⟦*⟧
+    include=["atlas_worker.debug.tasks"],   # 知っている仕事
 )
-</script>
-<ul class="pts"><li><code>broker</code> は列の置き場所（Redis）。</li><li>機能を足したら、<code>include</code> に仕事のファイルを足します。</li></ul></div>
-
-<div class="fc"><div class="fh"><code>debug/tasks.py</code><span class="role">仕事（タスク）</span></div>
-<p class="note">列に入れられる仕事の定義。worker が列から取り出して、この関数を動かします。api の routes と同じで、中身は service に任せます。</p>
-<script type="text/plain">
-@celery_app.task(name="debug.save_message") ⟦*⟧
-def save_message_task(message: str) -> None:
-    service.save_message(message)
-</script></div>
-
-<div class="fc"><div class="fh"><code>debug/service.py</code><span class="role">サービス（処理の中身）</span></div>
-<p class="note">実際にやること。DB に1行書きます。</p>
-<script type="text/plain">
-def save_message(message: str) -> None:
-    with psycopg.connect(str(get_settings().database_url)) as conn:
-        conn.execute(
-            "INSERT INTO debug_jobs (message) VALUES (%s)", ⟦*⟧
-            (message,),
-        )
-</script>
-<ul class="pts"><li>値は SQL の文字に直接つなげず、<code>%s</code> に別で渡します。SQL を壊す文字が来ても安全です（SQL インジェクションの対策）。</li><li>worker は Python なので Prisma を使わず、SQL を直接書きます。表の形は <code>packages/db</code> の決めたとおりです。</li></ul></div>
-
-<div class="grp"><div class="gl">そのほか</div><div class="items">
-<span class="t">debug/schemas.py</span><span class="d">受け取る形（Pydantic）。api の <code>debug.schemas.ts</code> と同じ役目</span>
-<span class="t">config.py</span><span class="d">環境変数を読んで検査する。api の <code>lib/config.ts</code> と同じ役目</span>
-<span class="t">tests/</span><span class="d">受付と仕事のテスト。列に入れる所を偽物に差し替えて確かめる</span>
-<span class="t">pyproject.toml</span><span class="d">worker が使う部品の一覧。api の <code>package.json</code> と同じ役目</span>
-<span class="t">Dockerfile</span><span class="d">worker の箱の作り方。受付と worker は、同じ箱を別のコマンドで動かす</span>
-</div></div>
-</div></section>
-
-<section class="sheet" id="c-05"><header class="sh-head"><div class="divider"><span class="no">05</span></div><h3>packages/db</h3><div class="sub">データベース。表の形と、読み書きするコード</div></header><div class="sh-body">
-<p class="note">表の形は、ここにだけ書きます。Prisma は、表の形を書いたファイルから「DB を変える SQL」と「TypeScript から読み書きするコード」の両方を作る道具（ORM）です。</p>
-
-<div class="fc"><div class="fh"><code>prisma/schema.prisma</code><span class="role">スキーマ（表の定義）</span></div>
-<p class="note">どんな表があり、どんな列があるかを書くファイル。DB を変えたいときは、まずここを書き換えます。</p>
-<script type="text/plain">
-model DebugJob {
-  id        String   @id @default(dbgenerated("uuidv7()")) @db.Uuid ⟦*⟧
-  message   String
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
-
-  @@map("debug_jobs")
-}
-</script>
-<ul class="pts"><li><code>model</code> 1つが表1つ。1行が列1つで、名前・型・決まりを書きます。</li><li><code>@id</code> は行を見分ける列（主キー）。<code>@default</code> は、書かなかったときに DB が入れる値。</li><li>コードでは <code>DebugJob</code>・<code>createdAt</code>、DB の中では <code>debug_jobs</code>・<code>created_at</code> と呼びます（<code>@map</code>）。</li></ul></div>
-
-<div class="fc"><div class="fh"><code>prisma/migrations/…/migration.sql</code><span class="role">マイグレーション</span></div>
-<p class="note">表をどう変えたかの記録。<code>schema.prisma</code> を書き換えて <code>pnpm db:migrate</code> を打つと、Prisma が前との違いから SQL を作って、ここに置きます。自分では書きません。</p>
+</script></article>
+<article data-n="db" data-e="" data-f="packages/db/prisma/migrations/20261215083752_init/migration.sql" data-term="表をどう変えたかの記録を「マイグレーション」と呼ぶ">
+<h4>② DB に表を作る</h4>
+<p>2つ目のコマンド（migrate:deploy）が、この SQL を DB に流します。この SQL は、schema.prisma から Prisma が自動で作ったものです。まだ流していない分だけが流れます。</p>
 <script type="text/plain">
 CREATE TABLE "debug_jobs" ( ⟦*⟧
     "id" UUID NOT NULL DEFAULT uuidv7(),
     "message" TEXT NOT NULL,
-    "created_at" TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT "debug_jobs_pkey" PRIMARY KEY ("id")
+    "created_at" TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
-</script>
-<ul class="pts"><li>Git に入れるので、ほかの環境（本番など）でも同じ順で同じ変更を流せます。どこまで流したかは DB が覚えています。</li></ul></div>
-
-<div class="fc"><div class="fh"><code>src/index.ts</code><span class="role">DB クライアントの入口</span></div>
-<p class="note">ほかのフォルダが <code>import { createPrisma } from "@atlas/db"</code> と書くと、ここが読まれます。</p>
-<script type="text/plain">
-export function createPrisma(databaseUrl: string) {
-  const adapter = new PrismaPg({ connectionString: databaseUrl });
-  return new PrismaClient({ adapter }); ⟦*⟧
-}
-</script>
-<ul class="pts"><li>返ってきた物で、<code>db.debugJob.create({ data: { message: "hello" } })</code> のように、SQL を書かずに読み書きできます。</li><li><code>src/generated/</code> は Prisma が自動で作るコード。Git には入れません。</li></ul>
-<p class="calls">呼ばれる：api の <code>index.ts</code></p></div>
-</div></section>
-
-<section class="sheet" id="c-06"><header class="sh-head"><div class="divider"><span class="no">06</span></div><h3>直下のファイル</h3><div class="sub">コマンド・開発環境・設定</div></header><div class="sh-body">
-
-<div class="fc"><div class="fh"><code>package.json</code><span class="role">コマンドの一覧</span></div>
-<p class="note"><code>pnpm dev</code> のように打つコマンドの中身は、ここの <code>scripts</code> に書いてあります。</p>
+</script></article>
+<article data-n="web br" data-e="" data-f="apps/web/package.json" data-term="">
+<h4>③ 画面を起動する</h4>
+<p>3つ目のコマンドが、web の dev を動かします。画面だけは Docker に入れず、Mac で直接動かします。コードを保存すると、すぐ画面に出るからです。これで localhost:3100 が開けます。</p>
 <script type="text/plain">
 "scripts": {
-  "dev": "docker compose up --detach --build --wait && pnpm --filter @atlas/db run migrate:deploy && pnpm --filter @atlas/web dev", ⟦*⟧
-  "stop": "docker compose down",
-  "test": "pnpm -r --if-present test",
-  "db:migrate": "pnpm --filter @atlas/db migrate"
+  "dev": "next dev --port 3100" ⟦*⟧
 }
-</script>
-<ul class="pts"><li><code>dev</code> は3つを順にやります：Docker の箱を起動する → DB に表を作る → 画面を起動する。</li><li><code>--filter @atlas/web</code> は「そのフォルダのコマンドを動かす」。フォルダごとに自分の <code>package.json</code> があります。</li><li>1つのリポに複数のアプリを入れる形（モノレポ）で、まとめ方は <code>pnpm-workspace.yaml</code> に書いています。</li></ul></div>
-
-<div class="fc"><div class="fh"><code>compose.yaml</code><span class="role">開発環境（Docker）</span></div>
-<p class="note">手元で動かすものの一覧。db・redis・api・worker-intake・worker の5つを、それぞれ箱（コンテナ）で動かします。web だけは Mac で直接動かします。</p>
-<script type="text/plain">
-api:
-  build:
-    context: .
-    dockerfile: apps/api/Dockerfile
-  environment:
-    DATABASE_URL: postgresql://atlas:atlas@db:5432/atlas ⟦*⟧
-    WORKER_URL: http://worker-intake:8000
-  ports:
-    - "127.0.0.1:8787:8787"
-  depends_on:
-    db:
-      condition: service_healthy
-</script>
-<ul class="pts"><li>箱どうしは、箱の名前（<code>db</code>・<code>worker-intake</code>）でつながります。</li><li><code>ports</code> は Mac から箱へ入る入口。受付には書いていないので、外からは呼べません。</li><li><code>depends_on</code> は起動の順番。api は DB が使えるようになってから起動します。</li><li>箱の作り方は、各フォルダの <code>Dockerfile</code> に書いています。</li></ul></div>
-
-<div class="fc"><div class="fh"><code>.env.example</code><span class="role">環境変数</span></div>
-<p class="note">つなぎ先など、環境ごとに変わる値はコードに書かず、外から渡します。<code>.env</code> は Git に入れず、見本の <code>.env.example</code> だけを入れます。</p>
-<script type="text/plain">
-DATABASE_URL="postgresql://atlas:atlas@127.0.0.1:5433/atlas" ⟦*⟧
-NEXT_PUBLIC_API_URL="http://localhost:8787"
-</script>
-<ul class="pts"><li>同じ DB でも、Mac からは <code>127.0.0.1:5433</code>、箱の中からは <code>db:5432</code> と呼びます。</li><li>読むのは、web の <code>next.config.ts</code>、db の <code>prisma.config.ts</code>。箱の中の api と worker は <code>compose.yaml</code> の値を使います。</li></ul></div>
-</div></section>
-
-<section class="sheet" id="c-07"><header class="sh-head"><div class="divider"><span class="no">07</span></div><h3>つなげて見る</h3><div class="sub">1回の操作が、どのファイルを順に通るか</div></header><div class="sh-body">
-<p class="note">ここまでのファイルが、動くときにどうつながるかを追います。流れを選び、番号を押すと、通る場所とファイルが1手ずつ進みます。</p>
-<div class="walk">
-<figure>
-<svg class="map" id="map" viewBox="0 0 640 380" role="img" aria-label="ブラウザは web から画面をもらい、api に問い合わせる。api は DB を読み、重い仕事は受付から Redis の列を通って worker に渡り、worker が DB に書く。api・DB・受付・Redis・worker は Docker の中で動く。">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
-<rect class="zone" id="zone" rx="14"/>
-<text id="zlabel" class="sub">Docker の中（compose.yaml の5つの箱）</text>
-<text id="mlabel" class="sub">Mac で直接動く</text>
-<g id="edges"></g>
-<g id="boxes"></g>
-</svg>
-<figcaption>オレンジの線が、今選んでいる流れの道。塗りつぶした箱が、今の1手で動いている所です。</figcaption>
-</figure>
-<div>
-<div class="walk-seg" role="group" aria-label="流れを選ぶ">
-<button type="button" id="f0" aria-pressed="true">画面に状態が出るまで</button><button type="button" id="f1" aria-pressed="false">仕事が DB に残るまで</button>
-</div>
-<div class="walk-no" id="steps" role="group" aria-label="手の番号"></div>
-<div class="walk-panel" aria-live="polite">
-<div class="walk-t" id="st"></div>
-<p class="note" id="sx"></p>
-<div class="walk-f" id="sf"></div>
-<pre class="code"><code id="sc"></code></pre>
-<div class="walk-go"><button type="button" id="prev">前へ</button><button type="button" id="next">次へ</button></div>
-</div>
-</div>
+</script></article>
+</section>
 </div>
 </div></section>
 
 <script>
-// ファイルのカードのコードを描く。行末の ⟦*⟧ は、いちばん大事な行（色を付ける）
-document.querySelectorAll('script[type="text/plain"]').forEach(s => {
-  const pre = document.createElement("pre"); pre.className = "code";
-  pre.innerHTML = s.textContent.replace(/^\n|\n$/g, "").split("\n").map(line => { const m = line.match(/^(.*?)\s*⟦\*⟧$/); const t = (m ? m[1] : line).replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c])); return `<span class="ln${m ? " hl" : ""}">${t || " "}</span>`; }).join("");
-  s.replaceWith(pre);
-});
 (() => {
 const $ = id => document.getElementById(id);
 const esc = s => s.replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;"}[c]));
 
-// 図。広い画面は横長、スマホは縦長に組む
-const L = {
-  wide: {vb: "0 0 640 380", W: 118, H: 56, zone: [196, 10, 436, 360], zl: [210, 360], ml: [16, 360],
-    B: {br: [16, 36], web: [16, 276], api: [214, 36], db: [500, 36], in: [214, 276], rd: [357, 276], wk: [500, 276]},
-    E: {page: ["M75 92V276", "画面をもらう", 83, 190, "start"], call: ["M134 64H214", "HTTP", 174, 56, "middle"],
-      sel: ["M332 58H500", "SELECT 1", 416, 50, "middle"], ins: ["M559 276V92", "INSERT", 567, 190, "start"],
-      job: ["M273 92V276", "POST /jobs/debug", 281, 190, "start"], push: ["M332 304H357", ""], pop: ["M475 304H500", ""]}},
-  narrow: {vb: "0 0 360 442", W: 100, H: 54, zone: [12, 140, 342, 292], zl: [20, 424], ml: [20, 44],
-    B: {web: [20, 52], br: [246, 52], db: [20, 184], api: [246, 184], wk: [20, 340], rd: [133, 340], in: [246, 340]},
-    E: {page: ["M246 79H120", "画面をもらう", 183, 71, "middle"], call: ["M296 106V184", "HTTP", 304, 148, "start"],
-      sel: ["M246 211H120", "SELECT 1", 183, 203, "middle"], ins: ["M70 340V238", "INSERT", 78, 294, "start"],
-      job: ["M296 238V340", "POST /jobs/debug", 288, 294, "end"], push: ["M246 367H233", ""], pop: ["M133 367H120", ""]}}
-};
-const NAMES = {br: ["ブラウザ", "ターミナルも"], web: ["web", "Next.js・3100"], api: ["api", "Hono・8787"], db: ["DB", "PostgreSQL・5433", "PostgreSQL"],
-  in: ["受付", "FastAPI・8000"], rd: ["Redis", "仕事の列・6380"], wk: ["worker", "Celery"]};
+// フォルダの木：[深さ, 表示する名前, 場所（フォルダは ""）, 役目]
+const A = "apps/api/", AS = "apps/api/src/", W = "apps/web/", WS = "apps/web/src/", K = "apps/worker/", KS = "apps/worker/src/atlas_worker/", D = "packages/db/";
+const T = [
+[0, "apps/", "", "単体で動かすもの"],
+[1, "web/", "", "画面（Next.js）"],
+[2, "package.json", W + "package.json", "web のコマンドと部品の一覧"],
+[2, "next.config.ts", W + "next.config.ts", "Next.js の設定。直下の .env を読む"],
+[2, "src/app/", "", "画面。フォルダの形が URL になる"],
+[3, "layout.tsx", WS + "app/layout.tsx", "全部の画面を包む枠"],
+[3, "page.tsx", WS + "app/page.tsx", "トップの画面"],
+[3, "globals.css", WS + "app/globals.css", "全体の見た目"],
+[2, "src/lib/", "", "画面から使う共通の道具"],
+[3, "api.ts", WS + "lib/api.ts", "api を呼ぶ口"],
+[3, "query-provider.tsx", WS + "lib/query-provider.tsx", "データを取る道具（useQuery）を全部の画面で使えるようにする"],
+[3, "utils.ts", WS + "lib/utils.ts", "見た目の指定をつなぐ小道具"],
+[2, "src/components/ui/", "", "枠や札など、見た目の部品（借り物）"],
+[1, "api/", "", "窓口（Hono）"],
+[2, "Dockerfile", A + "Dockerfile", "api の箱の作り方"],
+[2, "package.json", A + "package.json", "api のコマンドと部品の一覧"],
+[2, "src/", "", ""],
+[3, "index.ts", AS + "index.ts", "最初に動く。部品を作って待ち受けを始める"],
+[3, "app.ts", AS + "app.ts", "URL の一覧。届いた URL を担当に回す"],
+[3, "app.test.ts", AS + "app.test.ts", "app.ts が決めたとおりに動くかのテスト"],
+[3, "features/debug/", "", "機能1つぶん（動作確認）"],
+[4, "debug.routes.ts", AS + "features/debug/debug.routes.ts", "受け取って、確かめて、頼んで、返す"],
+[4, "debug.schemas.ts", AS + "features/debug/debug.schemas.ts", "受け取るデータの形の決まり"],
+[4, "debug.service.ts", AS + "features/debug/debug.service.ts", "やることの中身。今は worker.ts に頼むだけ"],
+[4, "debug.routes.test.ts", AS + "features/debug/debug.routes.test.ts", "debug.routes.ts のテスト"],
+[3, "lib/", "", "どの機能でも使う共通の道具"],
+[4, "config.ts", AS + "lib/config.ts", "設定を読んで確かめる"],
+[4, "errors.ts", AS + "lib/errors.ts", "エラーを、どの URL でも同じ形で返す"],
+[4, "worker.ts", AS + "lib/worker.ts", "worker の受付を呼ぶ口"],
+[4, "config.test.ts", AS + "lib/config.test.ts", "config.ts のテスト"],
+[3, "middleware/logger.ts", AS + "middleware/logger.ts", "全部の問い合わせで、記録（ログ）を1行出す"],
+[1, "worker/", "", "後ろの仕事（Python）"],
+[2, "Dockerfile", K + "Dockerfile", "worker の箱の作り方。受付と worker で同じ箱を使う"],
+[2, "pyproject.toml", K + "pyproject.toml", "worker の部品の一覧"],
+[2, "src/atlas_worker/", "", ""],
+[3, "intake.py", KS + "intake.py", "受付。api から仕事を受けて列に並べる"],
+[3, "celery_app.py", KS + "celery_app.py", "列の場所と、知っている仕事の設定"],
+[3, "config.py", KS + "config.py", "設定を読んで確かめる"],
+[3, "debug/", "", "機能1つぶん（動作確認）"],
+[4, "tasks.py", KS + "debug/tasks.py", "列から取り出されて動く仕事"],
+[4, "service.py", KS + "debug/service.py", "DB に書く"],
+[4, "schemas.py", KS + "debug/schemas.py", "受け取るデータの形の決まり"],
+[2, "tests/", "", "受付と仕事のテスト"],
+[0, "packages/", "", "2つ以上の app が使う部品"],
+[1, "db/", "", "表の形と、DB を読み書きするコード"],
+[2, "package.json", D + "package.json", "表を作る・変えるコマンド"],
+[2, "prisma.config.ts", D + "prisma.config.ts", "Prisma（DB の道具）の設定"],
+[2, "prisma/schema.prisma", D + "prisma/schema.prisma", "表の形を書く所"],
+[2, "prisma/migrations/…/migration.sql", D + "prisma/migrations/20261215083752_init/migration.sql", "表を作る SQL（自動で作られる）"],
+[2, "src/index.ts", D + "src/index.ts", "DB とつなぐ道具を作る関数（createPrisma）"],
+[1, "typescript-config/", "", "TypeScript の共通の設定"],
+[0, "package.json", "package.json", "pnpm dev などのコマンド"],
+[0, "pnpm-workspace.yaml", "pnpm-workspace.yaml", "apps と packages を1つのリポとして扱う設定"],
+[0, "compose.yaml", "compose.yaml", "Docker で動かすものの一覧"],
+[0, ".env.example", ".env.example", "つなぎ先などの設定の見本。写して .env を作る"],
+[0, "biome.jsonc", "biome.jsonc", "コードの書き方を検査する道具の設定"],
+[0, "docs/", "", "企画・要件・設計"],
+];
+
+// 道のデータを読む
+const F = [...document.querySelectorAll("#flowdata > section")].map(s => ({
+  name: s.dataset.name, edges: s.dataset.edges.split(" ").filter(Boolean),
+  steps: [...s.querySelectorAll("article")].map(a => ({
+    n: a.dataset.n.split(" "), e: a.dataset.e.split(" ").filter(Boolean), f: a.dataset.f, term: a.dataset.term,
+    t: a.querySelector("h4").textContent, x: a.querySelector("p").textContent, c: a.querySelector("script").textContent.replace(/^\n|\n$/g, "")
+  }))
+}));
+
+// 図
+const B = {br: [16, 28], web: [16, 208], api: [214, 28], db: [500, 28], in: [214, 208], rd: [357, 208], wk: [500, 208]};
+const NAMES = {br: ["ブラウザ", "ターミナルも"], web: ["web", "画面・3100"], api: ["api", "窓口・8787"], db: ["DB", "PostgreSQL"], in: ["受付", "worker の入口"], rd: ["Redis", "仕事の列"], wk: ["worker", "後ろの仕事"]};
+const E = {page: ["M75 84V208", "画面をもらう", 83, 150, "start"], call: ["M134 56H214", "聞く", 174, 48, "middle"], sel: ["M332 50H500", "つながる？", 416, 42, "middle"],
+  ins: ["M559 208V84", "1行書く", 567, 150, "start"], job: ["M273 84V208", "仕事を頼む", 281, 150, "start"], push: ["M332 236H357", ""], pop: ["M475 236H500", ""]};
 const ns = "http://www.w3.org/2000/svg";
 const el = (t, a, p) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); p && p.appendChild(e); return e; };
 const eEl = {}, bEl = {};
-const narrowMq = matchMedia("(max-width: 600px)");
-const buildMap = () => {
-  const n = narrowMq.matches, l = n ? L.narrow : L.wide, svg = $("map");
-  svg.setAttribute("viewBox", l.vb); svg.classList.toggle("narrow", n);
-  const z = $("zone"); [["x", 0], ["y", 1], ["width", 2], ["height", 3]].forEach(([k, i]) => z.setAttribute(k, l.zone[i]));
-  $("zlabel").setAttribute("x", l.zl[0]); $("zlabel").setAttribute("y", l.zl[1]);
-  $("mlabel").setAttribute("x", l.ml[0]); $("mlabel").setAttribute("y", l.ml[1]);
-  $("edges").replaceChildren(); $("boxes").replaceChildren();
-  for (const k in l.E) { const d = l.E[k]; const g = el("g", {class: "edge"}, $("edges")); el("path", {d: d[0], "marker-end": "url(#ah)"}, g); if (d[1]) { const t = el("text", {x: d[2], y: d[3], "text-anchor": d[4]}, g); t.textContent = d[1]; } eEl[k] = g; }
-  for (const k in l.B) {
-    const [x, y] = l.B[k], {W, H} = l, nm = NAMES[k];
-    const g = el("g", {class: "box"}, $("boxes"));
-    el("rect", {x, y, width: W, height: H, rx: 8}, g);
-    const t = el("text", {x: x + W / 2, y: y + H * 0.43, "text-anchor": "middle", "font-weight": "700"}, g); t.textContent = nm[0];
-    const s = el("text", {x: x + W / 2, y: y + H * 0.77, "text-anchor": "middle", class: "sub"}, g); s.textContent = n && nm[2] ? nm[2] : nm[1];
-    bEl[k] = g;
-  }
-};
-buildMap();
+for (const k in E) { const d = E[k]; const g = el("g", {class: "edge"}, $("edges")); el("path", {d: d[0], "marker-end": "url(#ah)"}, g); if (d[1]) el("text", {x: d[2], y: d[3], "text-anchor": d[4]}, g).textContent = d[1]; eEl[k] = g; }
+for (const k in B) { const [x, y] = B[k]; const g = el("g", {class: "box"}, $("boxes")); el("rect", {x, y, width: 118, height: 56, rx: 8}, g);
+  el("text", {x: x + 59, y: y + 24, "text-anchor": "middle", "font-weight": "700"}, g).textContent = NAMES[k][0];
+  el("text", {x: x + 59, y: y + 43, "text-anchor": "middle", class: "sub"}, g).textContent = NAMES[k][1]; bEl[k] = g; }
 
-// 流れ。c の行末の ⟦*⟧ は、その手でいちばん大事な行（色を付ける）
-const F = [
-{edges: ["page", "call", "sel"], steps: [
- {n: ["br", "web"], e: ["page"], t: "ブラウザが web から画面をもらう", x: "localhost:3100 を開くと、web（Next.js）が画面の部品（HTML と JavaScript）を返します。web の仕事はここまでです。先頭の \"use client\" は「この画面はブラウザの中で動く」という印です。", f: "apps/web/src/app/page.tsx", c: "\"use client\";⟦*⟧\n\nexport default function Home() {\n  const health = useQuery({ ... });"},
- {n: ["br", "api"], e: ["call"], t: "ブラウザが api に「元気？」と聞く", x: "画面の useQuery が、5秒おきに apiGet(\"/health\") を呼びます。apiGet は fetch で、api の場所（.env の NEXT_PUBLIC_API_URL）に問い合わせます。聞いているのは web のサーバーではなく、ブラウザです。", f: "apps/web/src/app/page.tsx → apps/web/src/lib/api.ts", c: "useQuery({\n  queryKey: [\"health\"],\n  queryFn: () => apiGet<Health>(\"/health\"),⟦*⟧\n  refetchInterval: 5000,\n});\n\n// lib/api.ts\nconst res = await fetch(`${API_URL}${path}`);⟦*⟧"},
- {n: ["api"], e: [], t: "api が URL を見て、動かす処理を決める", x: "index.ts が起動したときに設定を読み、DB の口を作って、8787 番で待っています。届いた問い合わせは app.ts で、ログ → CORS（web からなら通す）→ URL ごとの処理、の順に通ります。", f: "apps/api/src/index.ts → apps/api/src/app.ts", c: "app.use(logger);\napp.use(cors({ origin: deps.webOrigin }));\n\napp.get(\"/health\", async (c) => {⟦*⟧\n  await deps.checkDb();\n  return c.json({ status: \"ok\" }, 200);\n});"},
- {n: ["api", "db"], e: ["sel"], t: "api が DB に一番簡単な SQL を送る", x: "checkDb の中身は SELECT 1 です。返事が来れば DB はつながっています。この DB の口（Prisma のクライアント）は packages/db で作り、api が借りて使っています。", f: "apps/api/src/index.ts", c: "const db = createPrisma(config.DATABASE_URL);\n\ncheckDb: async () => {\n  await db.$queryRaw`SELECT 1`;⟦*⟧\n},"},
- {n: ["br"], e: ["call"], t: "返事で、画面の札が決まる", x: "200 なら「動いている／つながっている」。DB が止まっていれば api が 503 を返し、画面は「つながらない」。api が止まっていれば返事そのものが無く、「止まっている」になります。", f: "apps/web/src/app/page.tsx", c: "function toStatus(isPending, error) {\n  if (isPending) return pending;\n  if (!error) return healthy;      // 200⟦*⟧\n  if (error instanceof ApiError)\n    return dbDown;                 // 503 など⟦*⟧\n  return apiDown;                  // 返事が無い⟦*⟧\n}"}
-]},
-{edges: ["call", "job", "push", "pop", "ins"], steps: [
- {n: ["br", "api"], e: ["call"], t: "ターミナルから api に仕事を頼む", x: "まだ画面にボタンは無いので、curl で送ります。動作確認用の URL なので、本番（APP_ENV=production）ではつながず 404 になります。", f: "ターミナル", c: "curl -X POST localhost:8787/v1/debug/jobs \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"message\":\"hello\"}'⟦*⟧"},
- {n: ["api"], e: [], t: "api が形を検査する", x: "Zod で「message が1〜200字の文字か」を確かめます。違えば 400 を返して終わり。通れば service に渡します。", f: "apps/api/src/features/debug/debug.routes.ts", c: "const parsed = debugJobRequest.safeParse(json);⟦*⟧\nif (!parsed.success) {\n  throw new AppError(400, \"VALIDATION_ERROR\", ...);\n}\nconst jobId = await service.enqueue(parsed.data.message);\nreturn c.json({ jobId }, 202);"},
- {n: ["api", "in"], e: ["job"], t: "api が受付を HTTP で呼ぶ", x: "WORKER_URL（Docker の中では http://worker-intake:8000）に POST します。受付が止まっていれば、api は 503 WORKER_UNAVAILABLE を返します。", f: "apps/api/src/lib/worker.ts", c: "const res = await fetch(`${baseUrl}/jobs/debug`, {⟦*⟧\n  method: \"POST\",\n  body: JSON.stringify({ message }),\n}).catch(() => null);\nif (!res?.ok) throw workerUnavailable();"},
- {n: ["in", "rd"], e: ["push"], t: "受付が列に並べて、すぐ返事をする", x: "delay は「今は実行せず、Redis の列に入れるだけ」。受付は仕事の番号を付けて 202 を返し、api もそのまま 202 を返します。頼んだ人への返事は、ここで終わりです。", f: "apps/worker/src/atlas_worker/intake.py", c: "@app.post(\"/jobs/debug\", status_code=202)\ndef enqueue_debug(job: DebugJobIn):\n    result = save_message_task.delay(job.message)⟦*⟧\n    return DebugJobAccepted(job_id=result.id)"},
- {n: ["rd", "wk"], e: ["pop"], t: "worker が列から仕事を取り出す", x: "worker（Celery）は Redis の列をずっと見張っていて、仕事が並ぶと取り出します。どの仕事かは名前（debug.save_message）で見分けます。", f: "apps/worker/src/atlas_worker/debug/tasks.py", c: "@celery_app.task(name=\"debug.save_message\")⟦*⟧\ndef save_message_task(message: str) -> None:\n    service.save_message(message)"},
- {n: ["wk", "db"], e: ["ins"], t: "worker が DB に1行書く", x: "debug_jobs の表に1行足します。id と作った日時は、DB が自動で入れます（表の形は schema.prisma）。worker のログに succeeded が出れば成功です。", f: "apps/worker/src/atlas_worker/debug/service.py", c: "with psycopg.connect(...) as conn:\n    conn.execute(\n        \"INSERT INTO debug_jobs (message) VALUES (%s)\",⟦*⟧\n        (message,),\n    )"}
-]}
-];
-let fi = 0, si = 0;
-const code = src => src.split("\n").map(line => { const m = line.match(/^(.*?)\s*⟦\*⟧$/); return m ? `<span class="ln hl">${esc(m[1])}</span>` : `<span class="ln">${esc(line) || " "}</span>`; }).join("");
-const draw = () => {
+let fi = 0, si = 0, pick = null;  // pick：木で直接押した、道に出てこないファイル
+const code = src => src.split("\n").map(line => { const m = line.match(/^(.*?)\s*⟦\*⟧$/); return `<span class="ln${m ? " hl" : ""}">${esc(m ? m[1] : line) || " "}</span>`; }).join("");
+const short = p => p.split("/").slice(-2).join("/");
+
+function drawTree() {
+  const f = F[fi], cur = pick || f.steps[si].f;
+  $("tree").innerHTML = '<div class="th">フォルダの構造（番号＝この道で通る順）</div>' + T.map(([d, nm, p, rl]) => {
+    const nos = p ? f.steps.map((s, i) => s.f === p ? i + 1 : 0).filter(Boolean) : [];
+    const cls = "tr" + (p ? "" : " dir") + (nos.length ? " in" : "") + (p && p === cur ? (pick ? " pick" : " cur") : "");
+    const inner = `<span class="nm">${esc(nm)}</span>${nos.map(n => `<span class="no">${n}</span>`).join("")}<span class="rl">${esc(rl)}</span>`;
+    return p ? `<button type="button" class="${cls}" data-p="${esc(p)}" data-d="${d}">${inner}</button>` : `<div class="${cls}" data-d="${d}">${inner}</div>`;
+  }).join("");
+  $("tree").querySelectorAll(".tr").forEach(r => { r.style.paddingLeft = 8 + 14 * r.dataset.d + "px"; });
+  const c = $("tree").querySelector(".cur, .pick"), box = $("tree");
+  if (c && box.scrollHeight > box.clientHeight) box.scrollTop = c.offsetTop - box.clientHeight / 2;
+}
+function draw() {
   const f = F[fi], s = f.steps[si];
   const pathN = new Set(f.steps.flatMap(x => x.n));
-  for (const k in eEl) eEl[k].setAttribute("class", "edge" + (f.edges.includes(k) ? (s.e.includes(k) ? " on" : "") : " dim"));
-  for (const k in bEl) bEl[k].setAttribute("class", "box" + (s.n.includes(k) ? " cur" : pathN.has(k) ? " on" : ""));
-  $("f0").setAttribute("aria-pressed", fi === 0); $("f1").setAttribute("aria-pressed", fi === 1);
-  $("steps").innerHTML = f.steps.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === si}" aria-label="${i + 1}手目">${i + 1}</button>`).join("");
-  $("st").textContent = `${si + 1}. ${s.t}`; $("sx").textContent = s.x; $("sf").textContent = s.f; $("sc").innerHTML = code(s.c);
-  $("prev").disabled = si === 0; $("next").disabled = si === f.steps.length - 1;
+  for (const k in eEl) eEl[k].setAttribute("class", "edge" + (f.edges.includes(k) ? (!pick && s.e.includes(k) ? " on" : "") : " dim"));
+  for (const k in bEl) bEl[k].setAttribute("class", "box" + (!pick && s.n.includes(k) ? " cur" : pathN.has(k) ? " on" : ""));
+  $("seg").innerHTML = F.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === fi}">${esc(x.name)}</button>`).join("");
+  $("steps").innerHTML = f.steps.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${!pick && i === si}" aria-label="${i + 1}手目">${i + 1}</button>`).join("");
+  if (pick) {
+    const row = T.find(r => r[2] === pick);
+    $("sf").textContent = pick; $("st").textContent = row[3]; $("sx").textContent = "このファイルは、3本の道には出てきません。番号か「次へ」を押すと、道に戻ります。";
+    $("scw").hidden = true; $("sterm").textContent = ""; $("nx").textContent = "";
+  } else {
+    $("sf").textContent = s.f; $("st").textContent = `${si + 1}. ${s.t}`; $("sx").textContent = s.x;
+    $("scw").hidden = false; $("sc").innerHTML = code(s.c); $("sterm").textContent = s.term ? "言葉：" + s.term : "";
+    const nx = f.steps[si + 1]; $("nx").textContent = nx ? "次は " + short(nx.f) : "この道はここまで";
+  }
+  $("prev").disabled = !pick && si === 0; $("next").disabled = !pick && si === f.steps.length - 1;
+  drawTree();
+}
+$("seg").onclick = e => { const b = e.target.closest("button"); if (b) { fi = +b.dataset.i; si = 0; pick = null; draw(); } };
+$("steps").onclick = e => { const b = e.target.closest("button"); if (b) { si = +b.dataset.i; pick = null; draw(); } };
+$("prev").onclick = () => { if (pick) pick = null; else if (si > 0) si--; draw(); };
+$("next").onclick = () => { if (pick) pick = null; else if (si < F[fi].steps.length - 1) si++; draw(); };
+$("tree").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const p = b.dataset.p; let i = F[fi].steps.findIndex(s => s.f === p), g = fi;
+  if (i < 0) for (g = 0; g < F.length; g++) { i = F[g].steps.findIndex(s => s.f === p); if (i >= 0) break; }
+  if (i >= 0) { fi = g; si = i; pick = null; } else pick = p;
+  draw();
+  if (matchMedia("(max-width:860px)").matches) $("seg").scrollIntoView({block: "start"});
 };
-$("f0").onclick = () => { fi = 0; si = 0; draw(); }; $("f1").onclick = () => { fi = 1; si = 0; draw(); };
-$("steps").onclick = e => { const b = e.target.closest("button"); if (b) { si = +b.dataset.i; draw(); } };
-$("prev").onclick = () => { if (si > 0) { si--; draw(); } }; $("next").onclick = () => { if (si < F[fi].steps.length - 1) { si++; draw(); } };
-narrowMq.addEventListener("change", () => { buildMap(); draw(); });
 draw();
 })();
 </script>
