@@ -1,0 +1,62 @@
+<div class="blk wide lead">
+<h2>atlas v0.1.0 は「空の土台」</h2>
+<p>まだ機能はありません。画面・api・worker・DB が1本ずつつながり、<code>pnpm dev</code> で全部が起動する所までができています。この上に、v0.2 でログイン、v0.3 でタスクを足していきます。</p>
+<p><b>このページの使い方</b>：上の ①〜⑧ を押すと、その流れを1手ずつ追えます。1手ごとに「どのファイルのどの行が動き、次にどのファイルを呼ぶか」が出ます。左のファイルを押すと、そのファイルの全部の行を説明つきで読めます。</p>
+</div>
+<div class="blk wide">
+<h2>動いているプログラムは6つ</h2>
+<div class="duo2"><div class="map-wrap"><svg class="map" id="ovmap" viewBox="0 0 640 300" role="img" aria-label="ブラウザ・web・api・DB・受付・Redis・worker のつながり"></svg></div>
+<div class="tbw"><table class="tb"><thead><tr><th>名前</th><th>役目</th><th>フォルダ</th><th>道具</th><th>番号</th></tr></thead><tbody>
+<tr><td>web</td><td>フロントエンド。ブラウザに画面を渡す</td><td><code>apps/web</code></td><td>Next.js・React（TypeScript）</td><td>3100</td></tr>
+<tr><td>api</td><td>バックエンド。画面からの問い合わせに JSON で答える</td><td><code>apps/api</code></td><td>Hono（TypeScript）</td><td>8787</td></tr>
+<tr><td>DB</td><td>データを残す</td><td>表の形は <code>packages/db</code></td><td>PostgreSQL・Prisma</td><td>5433</td></tr>
+<tr><td>受付</td><td>api から仕事を受けて、列に並べる</td><td><code>apps/worker</code> の intake.py</td><td>FastAPI（Python）</td><td>8000（外に開けない）</td></tr>
+<tr><td>Redis</td><td>仕事の列</td><td>—</td><td>Redis</td><td>6380</td></tr>
+<tr><td>worker</td><td>列から仕事を取り出して実行する</td><td><code>apps/worker</code></td><td>Celery（Python）</td><td>—</td></tr>
+</tbody></table></div></div>
+<p>web だけ Mac で直接動き、ほかの5つは Docker の箱の中で動きます（③）。</p>
+</div>
+<div class="blk">
+<h2>なぜこの形か（設計の判断）</h2>
+<ul>
+<li><b>1つのリポに全部入れる（モノレポ）</b>：画面と api を同じ PR で直せる。表の形（<code>packages/db</code>）を1か所で決めて、みんなで使える。</li>
+<li><b>api と worker を分ける</b>：時間のかかる処理を api の中でやると、その間、画面が待たされる。api は「受け付けた」とすぐ返し、worker が後ろで片付ける（②）。</li>
+<li><b>受付（intake）を挟む</b>：api は TypeScript、worker の道具（Celery）は Python。言葉が違うので、api は列に直接入れられない。Python の受付を HTTP で呼ぶ。</li>
+<li><b>機能ごとにフォルダを切る（features/）</b>：1つの機能は routes（URL）・schemas（形）・service（中身）の3ファイル。機能を足すときは同じ形を増やすだけで、ほかの機能に触らない（⑧）。</li>
+<li><b>部品を外から渡す</b>：<code>createApp</code> は DB や worker を引数で受け取る。テストでは偽物を渡せるので、DB が無くてもテストできる（⑦）。</li>
+<li><b>設定は起動のときに確かめる</b>：足りない設定は、動かしてからではなく起動で止める（⑤）。</li>
+<li><b>エラーの形を1つにする</b>：どの URL も <code>{ "error": { "code", "message" } }</code> で返す。画面は同じ読み方で全部扱える（④）。</li>
+</ul>
+<p>AI（LLM）を呼ぶ機能を api と worker のどちらに置くかは、まだ決めていません（基本設計書の「決めること」）。</p>
+</div>
+<div class="blk">
+<h2>よく使うコマンド</h2>
+<div class="tbw"><table class="tb"><thead><tr><th>打つもの</th><th>起きること</th></tr></thead><tbody>
+<tr><td><code>pnpm dev</code></td><td>全部を起動する（Docker の5つ → 表を作る → 画面）。api や worker のコードを変えたあとも、これを打ち直す</td></tr>
+<tr><td><code>pnpm stop</code></td><td>Docker の箱を止める</td></tr>
+<tr><td><code>pnpm lint</code>／<code>pnpm typecheck</code>／<code>pnpm test</code></td><td>書き方・型・テストの検査。PR の前に通す</td></tr>
+<tr><td><code>pnpm db:migrate</code></td><td>schema.prisma を変えたあとに打つ。SQL を作って DB に流す</td></tr>
+<tr><td><code>docker compose ps</code></td><td>どの箱が動いているかを見る</td></tr>
+<tr><td><code>docker compose logs api</code></td><td>その箱のログを読む（api の所を db・worker・worker-intake・redis に替えられる）</td></tr>
+</tbody></table></div>
+</div>
+<div class="blk">
+<h2>困ったとき：症状から見る所</h2>
+<div class="tbw"><table class="tb"><thead><tr><th>症状</th><th>原因</th><th>見る所</th></tr></thead><tbody>
+<tr><td>画面が「api 止まっている」</td><td>api が返事をしていない</td><td><code>docker compose logs api</code></td></tr>
+<tr><td>画面が「DB つながらない」</td><td>api は動くが DB に届かない</td><td><code>docker compose logs db</code></td></tr>
+<tr><td>POST が 503</td><td>受付が止まっている</td><td><code>docker compose logs worker-intake</code></td></tr>
+<tr><td>202 なのに DB に行が無い</td><td>worker が止まっているか、仕事が失敗</td><td><code>docker compose logs worker</code></td></tr>
+<tr><td>POST が 400</td><td>送った形が違う</td><td>debug.schemas.ts の決まり</td></tr>
+<tr><td>コードを変えたのに動きが同じ</td><td>箱が古いコードのまま</td><td><code>pnpm dev</code> を打ち直す</td></tr>
+<tr><td>port is already allocated</td><td>別のアプリが同じ番号を使っている</td><td><code>lsof -i :番号</code></td></tr>
+</tbody></table></div>
+</div>
+<div class="blk">
+<h2>まだ無いもの・この先</h2>
+<ul>
+<li>v0.1 の残り：依存の向きの検査（#10）、PR の自動検査（#11）、サーバーとドメイン・HTTPS（#12）、staging への自動反映（#13）、web の公開（#14）、版のタグで本番へ（#15）</li>
+<li>v0.2：ログイン（認証）</li>
+<li>v0.3：タスク（データの追加・一覧・更新・削除）</li>
+</ul>
+</div>

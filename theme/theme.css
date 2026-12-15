@@ -100,13 +100,12 @@ b,strong{font-weight:700; color:var(--ink)}
 @media (min-width:761px){
   .pinned .drawer{transform:none}
   .pinned .page{margin-left:280px}
-  .pinned .menu{display:none}
+  .pinned .top .menu{display:none}
 }
-.dr-head{display:flex; align-items:center; justify-content:space-between; padding:18px 14px 10px 22px}
+/* 閉じるボタンは、閉じているときのメニューボタンと同じ場所に置く（開け閉めでカーソルを動かさなくてよい） */
+.dr-head{display:flex; align-items:center; gap:12px; min-height:50px; padding:6px 14px 6px max(10px, env(safe-area-inset-left,0px))}
 .dr-brand{font:600 19px var(--f-hand); letter-spacing:.04em; text-decoration:none; color:var(--ink)}
 .dr-brand span{color:var(--ou)}
-.dr-close{width:32px; height:32px; border:0; border-radius:8px; background:none; color:var(--ink-3); font-size:20px; line-height:1; cursor:pointer}
-.dr-close:hover{background:var(--hover); color:var(--ink)}
 .dr-search{padding:4px 14px 12px}
 .dr-search input{width:100%; height:34px; padding:0 12px; border:1px solid var(--rule); border-radius:9px; background:var(--bg); color:var(--ink); font:inherit; font-size:13px; outline:none}
 .dr-search input:focus{border-color:var(--line)}

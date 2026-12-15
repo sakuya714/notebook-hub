@@ -2,7 +2,7 @@
 """Notebook Hub：notes/ のノートを、全ノート共通の見た目（theme/）で1つのサイト（docs/）にする。
 
   python3 hub.py build                     notes/ → docs/ を作り直す（docs/index.html を開けば見られる）
-  python3 hub.py new  university/統計-期末 整理型   ノートのひな形を作る（型は 整理型 か 理解型）
+  python3 hub.py new  university/統計-期末 整理型   ノートのひな形を作る（型は 整理型・理解型・探索型）
   python3 hub.py mkdir university/2年後期    フォルダを作る
   python3 hub.py check                     書き間違い・公開してはいけない情報がないか調べる（build でも毎回やる）
   python3 hub.py serve                     作り直して http://127.0.0.1:8765 で開く
@@ -38,12 +38,64 @@ def safe_rel(rel):
         raise SystemExit("パスが不正です: " + rel)
     return os.path.join(builder.NOTES, *parts)
 
+SPEC_SAMPLE = '''# 探索型のページの中身（このノートだけの物）。書き方の見本は notes/learning/atlas-v0.1.0/spec.py
+# ページは python3 tools/explore.py <ノートの場所> <元のリポの場所> で作る
+
+# 載せないファイル（正規表現。元のリポの git ls-files のパスに当てる）
+SKIP = r"^docs/|lock|\\.png$|\\.ico$|\\.svg$|^README|^\\.github/"
+# フォルダの木：先に出す一番上のフォルダと、同じ階層での順番（名前 → 並べ替えに使う文字）
+TOP = []
+RANK = {}
+# import の書き方 → ファイルの場所（「呼ぶ・呼ばれる」を自動で出すため）。"@/" のように / で終わる物は前置き
+IMPORTS = {}
+PY_ROOTS = {}
+# 図（無ければ None）。箱は幅118・高さ56。{"view", "zones": [[x, y, 幅, 高さ]], "labels": [[x, y, 文字]],
+#   "boxes": {名前: [x, y, 名前, 補足]}, "edges": {名前: [path, 文字, 文字の x, y, "start" か "middle"]}}
+MAP = None
+# コメントを書けないファイル（package.json など）の行の説明：{ファイル: {行に含まれる文字: 説明}}
+NOTES = {}
+# ファイルの説明（先頭のコメントが無いファイルだけ）・いつ触るか・フォルダの一言
+DESC = {}
+WHEN = {}
+DIRS = {}
+# import では分からないつながり（HTTP・コマンド・設定）：[(呼ぶファイル, 呼ばれるファイル)]
+EXTRA = []
+# 流れで使う短い名前 → ファイルの場所
+ALIAS = {}
+# 流れ：(名前, 図で通る線, [(ファイル, [色を付ける行に含まれる文字], 図で光る箱, 図で光る線, 見出し, 説明)])
+FLOWS = []
+'''
+OVERVIEW_SAMPLE = '''<div class="blk wide lead">
+<h2>これは何か</h2>
+<p>（何をする物か・今どこまで出来ているか）</p>
+<p><b>このページの使い方</b>：上の番号を押すと、その流れを1手ずつ追えます。左のファイルを押すと、そのファイルの全部の行を説明つきで読めます。</p>
+</div>
+<div class="blk wide">
+<h2>動いているプログラム</h2>
+<div class="duo2"><div class="map-wrap"><svg class="map" id="ovmap" role="img" aria-label="全体の図"></svg></div>
+<div class="tbw"><table class="tb"><thead><tr><th>名前</th><th>役目</th><th>フォルダ</th><th>道具</th></tr></thead><tbody>
+</tbody></table></div></div>
+</div>
+<div class="blk"><h2>なぜこの形か（設計の判断）</h2><ul></ul></div>
+<div class="blk"><h2>よく使うコマンド</h2></div>
+<div class="blk"><h2>困ったとき：症状から見る所</h2></div>
+<div class="blk"><h2>まだ無いもの・この先</h2><ul></ul></div>
+'''
+
 def new_note(rel, kind):
     if kind not in builder.TYPES:
-        raise SystemExit("型を 整理型 か 理解型 で指定してください（例：python3 hub.py new university/統計-期末 理解型）")
+        raise SystemExit("型を 整理型・理解型・探索型 のどれかで指定してください（例：python3 hub.py new university/統計-期末 理解型）")
     d = safe_rel(rel)
     if os.path.exists(d):
         raise SystemExit("もうあります: " + rel)
+    if kind == "探索型":  # 本文は書かない。中身の材料（spec.py・overview.html）のひな形を置く
+        os.makedirs(d)
+        with open(os.path.join(d, "note.json"), "w", encoding="utf-8") as fh:
+            json.dump({"title": os.path.basename(d), "type": kind}, fh, ensure_ascii=False)
+        for name, text in (("spec.py", SPEC_SAMPLE), ("overview.html", OVERVIEW_SAMPLE)):
+            with open(os.path.join(d, name), "w", encoding="utf-8") as fh:
+                fh.write(text)
+        return d
     os.makedirs(os.path.join(d, "content"))
     with open(os.path.join(d, "note.json"), "w", encoding="utf-8") as fh:
         json.dump({"title": os.path.basename(d), "type": kind}, fh, ensure_ascii=False, indent=2)
@@ -79,7 +131,9 @@ if __name__ == "__main__":
     elif cmd == "check":
         sys.exit(0 if builder.run_check() else 1)
     elif cmd == "new" and len(args) >= 2:
-        print("作成:", os.path.relpath(new_note(args[1], args[2] if len(args) > 2 else ""), ROOT)); builder.build()
+        print("作成:", os.path.relpath(new_note(args[1], args[2] if len(args) > 2 else ""), ROOT))
+        if args[2:3] != ["探索型"]:  # 探索型は、tools/explore.py で page.html を作ってから build する
+            builder.build()
     elif cmd == "mkdir" and len(args) >= 2:
         print("作成:", os.path.relpath(new_folder(args[1]), ROOT)); builder.build()
     elif cmd == "serve":

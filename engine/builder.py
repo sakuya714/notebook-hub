@@ -102,13 +102,13 @@ def pairs_html(ctx):
     return out
 
 # ───────────── 1冊を組み立てる ─────────────
-TYPES = ("整理型", "理解型", "ページ型")  # どう書いたか（書く前に決めて note.json に入れる。整理型と理解型は見た目・部品が同じ。ページ型は自分で作った1枚のページ）
+TYPES = ("整理型", "理解型", "探索型")  # どう書いたか（書く前に決めて note.json に入れる。整理型と理解型は見た目・部品が同じ。探索型はコードやリポを押して回って読む1画面）
 
 def build_note(node, tpl):
     cfg, src = node["cfg"], node["dir"]
     if cfg.get("type") not in TYPES:
-        raise SystemExit(f"{node['path']}/note.json: \"type\" に 整理型・理解型・ページ型 のどれかを書いてください")
-    if cfg["type"] == "ページ型":
+        raise SystemExit(f"{node['path']}/note.json: \"type\" に 整理型・理解型・探索型 のどれかを書いてください")
+    if cfg["type"] == "探索型":
         return build_page(node, tpl)
     ctx = Ctx(load_figs(src))
     ctx.root = "../" * (node["path"].count("/") + 1)  # 別のノートへのリンク用
@@ -150,7 +150,7 @@ def build_note(node, tpl):
     tail = ""
     if os.path.exists(os.path.join(src, "lab.js")):  # 動かせるラボだけはノート側に置いてよい
         tail = '<script src="lab.js"></script>'
-    page = fill(tpl, S1=esc(SITE[0]), S2=esc(SITE[1]), TITLE=esc(cfg.get("title", node["name"])), A=f"{rootp}{ASSETS}/", ROOT=rootp, PATH=attr(node["path"]), MOVED=json.dumps(cfg.get("moved_from", [])),
+    page = fill(tpl, S1=esc(SITE[0]), S2=esc(SITE[1]), TITLE=esc(tab_title(node, cfg)), A=f"{rootp}{ASSETS}/", ROOT=rootp, PATH=attr(node["path"]), MOVED=json.dumps(cfg.get("moved_from", [])),
                 CRUMB=crumb, CHIPS=f'<nav class="chips" aria-label="章">{"".join(chips)}</nav>' if chips else "",
                 FILTERS=fil, BODY=body, HEAD_EXTRA=head, TAIL=tail)
     out = os.path.join(DOCS, *node["path"].split("/"))
@@ -159,6 +159,16 @@ def build_note(node, tpl):
         fh.write(page)
     if tail:
         shutil.copy(os.path.join(src, "lab.js"), out)
+    write_redirects(node, cfg)
+    outline = [(f"c-{c}", f"{c} {t}") for p in ctx.parts for c, t, _ in p[4]]
+    return {"type": "note", "name": node["name"], "path": node["path"], "title": cfg.get("title", node["name"]), "type_": cfg["type"]}, text_index(page, outline)
+
+def tab_title(node, cfg):
+    """ブラウザのタブに出す名前。フォルダの中のノート（learning/◯◯/科目A）は、上のフォルダの名前を前に付ける"""
+    ups = node["path"].split("/")[1:-1]
+    return " ".join(ups[-1:] + [cfg.get("title", node["name"])])
+
+def write_redirects(node, cfg):
     for old in cfg.get("moved_from", []):  # 名前を変える前の URL から、今の場所へ飛ばす
         od = os.path.join(DOCS, *old.split("/"))
         os.makedirs(od, exist_ok=True)
@@ -167,15 +177,13 @@ def build_note(node, tpl):
             fh.write(f'<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex">'
                      f'<script>location.replace("{to}" + location.search + location.hash)</script>'
                      f'<a href="{to}">移動しました</a>\n')
-    outline = [(f"c-{c}", f"{c} {t}") for p in ctx.parts for c, t, _ in p[4]]
-    return {"type": "note", "name": node["name"], "path": node["path"], "title": cfg.get("title", node["name"]), "type_": cfg["type"]}, text_index(page, outline)
 
 def crumb_html(node, cfg):
     ups = node["path"].split("/")[:-1]
     return f'<a class="here" href="#top">{"".join(f"<span class=up>{esc(u)}</span><i>/</i>" for u in ups)}{esc(cfg.get("title") or node["name"])}</a>'
 
 def build_page(node, tpl):
-    """ページ型：notes/…/page.html（本文だけの断片）を、ほかのノートと同じ外枠（上部バー・サイドバー・色・文字）に入れる。
+    """探索型：notes/…/page.html（tools/explore.py が作った本文の断片）を、ほかのノートと同じ外枠（上部バー・サイドバー・色・文字）に入れる。
     章は <section class="sheet" id="c-…"> で書く。上部バーには章の番号が並ぶ。<style> は head に移す"""
     cfg = node["cfg"]
     with open(os.path.join(node["dir"], "page.html"), encoding="utf-8") as fh:
@@ -185,12 +193,13 @@ def build_page(node, tpl):
     body = re.sub(r"<style>.*?</style>\s*", "", src, flags=re.S)
     sheets = [(c, re.sub(r"<[^>]+>", "", h)) for c, h in re.findall(r'<section class="sheet" id="c-([^"]+)">.*?<h3>(.*?)</h3>', body, re.S)]
     chips = "".join(f'<a href="#c-{attr(c)}">{esc(c)}</a>' for c, _ in sheets)
-    page = fill(tpl, S1=esc(SITE[0]), S2=esc(SITE[1]), TITLE=esc(cfg.get("title", node["name"])), A=f"{rootp}{ASSETS}/", ROOT=rootp, PATH=attr(node["path"]), MOVED="[]",
+    page = fill(tpl, S1=esc(SITE[0]), S2=esc(SITE[1]), TITLE=esc(tab_title(node, cfg)), A=f"{rootp}{ASSETS}/", ROOT=rootp, PATH=attr(node["path"]), MOVED=json.dumps(cfg.get("moved_from", [])),
                 CRUMB=crumb_html(node, cfg), CHIPS=f'<nav class="chips" aria-label="章">{chips}</nav>' if chips else "", FILTERS="", BODY=body, HEAD_EXTRA=styles, TAIL="")
     out = os.path.join(DOCS, *node["path"].split("/"))
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as fh:
         fh.write(page)
+    write_redirects(node, cfg)
     outline = [(f"c-{c}", f"{c} {t}") for c, t in sheets]
     return {"type": "note", "name": node["name"], "path": node["path"], "title": cfg.get("title", node["name"]), "type_": cfg["type"]}, text_index(page, outline)
 
@@ -204,14 +213,14 @@ def meta(x):
 def home_html(tree):
     flat = lambda ns: [x for n in ns for x in (flat(n["children"]) if n["type"] == "dir" else [n])]
     href = lambda p: "/".join(p.split("/")) + "/index.html"
+    groups = {}  # 見出しは、ノートが入っているフォルダ（深いフォルダは「上 / 下」と書く）
+    for x in flat(tree):
+        groups.setdefault(" / ".join(x["path"].split("/")[:-1]) or "その他", []).append(x)
     sec = ""
-    for n in tree:
-        notes = flat(n["children"]) if n["type"] == "dir" else [n]
-        if not notes:
-            continue
+    for name, notes in groups.items():
         cards = "".join(f'<a class="card" href="{attr(href(x["path"]))}"><span class="t">{esc(x.get("title") or x["name"])}</span>'
                         f'<span class="m">{esc(meta(x))}</span></a>' for x in notes)
-        sec += f'<h2>{esc(n["name"] if n["type"] == "dir" else "その他")}</h2><div class="cards">{cards}</div>'
+        sec += f'<h2>{esc(name)}</h2><div class="cards">{cards}</div>'
     return f'<section class="home"><h1>{esc(SITE[0])} <span>{esc(SITE[1])}</span></h1><p class="lead">試験範囲の総まとめを1か所に。</p>{sec}</section>'
 
 # ───────────── 全部 ─────────────
