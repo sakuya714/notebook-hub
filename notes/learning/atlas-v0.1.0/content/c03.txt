@@ -1,0 +1,63 @@
+@part p2 | 部品を1つずつ | リポ・Docker・DB・api・web・worker | 部品
+@ch 02 | リポの形 | 第2章 ── 1つの置き場に全部（#3）
+言葉の違う5種類のプログラムを、1つの置き場でどう管理する？
+@map
+flow: モノレポ::1つのリポに全部 > apps と packages::動かすものと部品 > pnpm::部品を入れる係 > +版の固定::いつでも同じ物 > 2つの検査::型と書き方
+道の話に入る前に、コードがどこに置いてあり、どう入れて、どう検査するかを押さえる。
+@end
+@box goal
+1. apps と packages の違いと、依存してよい向きを言える
+2. pnpm install・pnpm-lock.yaml・workspace:* が何をしているか言える
+3. 版を固定する理由と、出たばかりの版を1日待つ理由を言える
+@end
+
+## モノレポ：1つのリポに全部
+**リポ**（＝リポジトリ。Git で履歴を管理する、プロジェクトの置き場）。atlas は画面・api・worker を、全部1つのリポに入れている。これを**モノレポ**と言う。
+理由は2つ（ADR 0001）。画面と api は同じ型（タスクの形など）を使う。そして、作るのは1人。リポを分けると、同じ型を2か所に書いて食い違ったり、変更のたびに2つのリポを行き来したりする。
+@fig repo_tree | フォルダの地図 | apps は動かすもの、packages は2つ以上の app が使う部品。何を変えたいかで、開くフォルダが決まる
+
+## apps と packages
+| フォルダ | 中身 | 例 |
+| apps/ | 単体で動かすもの | web・api・worker |
+| packages/ | 2つ以上の app が使う部品 | db（表の形と読み書き）・typescript-config（型の検査の設定） |
+依存してよい向きは **apps → packages** だけ。packages が apps を使ったり、apps どうしが互いのファイルを直接使ったりすると、どこを変えるとどこが壊れるかが追えなくなる。この向きを検査で守らせるのが、残りの issue の #10（→ {{10}}）。
+同じ機能は、全部の app で同じ名前にそろえる（ADR 0002）。例：動作確認の機能は、api では `features/debug/`、worker では `debug/`。
+
+## pnpm：部品を入れる係
+**pnpm**（＝外の部品（ライブラリ）を入れたり、決めておいたコマンドを動かしたりする道具。npm の仲間）。直下で `pnpm install` を1回打つと、全部の app の部品がそろう。どのフォルダを1つのまとまりとして扱うかは、`pnpm-workspace.yaml` に書いてある。
+| 書き方 | 意味 |
+| workspace:* | 外からではなく、このリポの中の部品を使う。例：api の "@atlas/db" |
+| --filter @atlas/web | web の分だけ動かす |
+| -r | 全部の app で順に動かす |
+
+よく打つコマンドは、直下の `package.json` の scripts にまとめてある。
+| コマンド | 何をするか |
++| pnpm dev | 全部を起動する（→ {{08}}） |
+| pnpm stop | Docker の箱を止める |
+| pnpm test | テスト |
+| pnpm typecheck | 型の検査 |
+| pnpm lint | 書き方の検査 |
+| pnpm db:migrate | 表の形を変えたとき（→ {{04}}） |
+
+## 版の固定：いつでも同じ物
+`package.json` には、部品の版を `"hono": "4.13.26"` のように1つに決めて書く。頭に ^ を付けた `^4.13.26`（4 の中で新しいものなら何でもよい）とは書かない。
+さらに、部品が使っている部品まで含めた正確な版を、pnpm が `pnpm-lock.yaml` に自動で書く。人は触らず、Git に入れる。これで、誰がいつ `pnpm install` しても同じ物が入る。Python の worker では、uv（＝Python の部品を入れる係）が `uv.lock` に同じことをする。
+@box why 出たばかりの版を1日待つのはなぜ？
+人気の部品が乗っ取られ、悪いコードを入れた新しい版が出される事件がある。多くは、数時間から1日で見つかって消される。pnpm は、出てから1日たっていない版を入れないようになっていて、uv にも `exclude-newer = "1 day"` で同じ決まりを入れた。#7・#8 で実際に止められ、1つ前の版を使った。
+@end
+! `npm install` を打つと、npm 用の記録 `package-lock.json` ができて、記録が2つになる。atlas では pnpm だけを使う。
+
+## TypeScript と型
+**TypeScript**（＝JavaScript に「型」を足した言葉）。**型**は「ここには数字」「ここには文字」という約束で、破ると `pnpm typecheck` が、動かす前に教えてくれる。共通の設定は `packages/typescript-config` に置き、厳しい検査（strict）を全部オンにしている。
+**Node.js**（＝JavaScript を、ブラウザの外のパソコンの上で動かす道具）の 26 は、`.ts` のファイルをそのまま動かせる。中でやっているのは、型の部分を消すことだけ。だから api では、型を消すだけで JavaScript になる書き方しか使わない設定（erasableSyntaxOnly）にしている。
+
+## Biome：書き方の検査
+**Biome**（＝コードの書き方を検査し、整形もする道具）。字下げ・使っていない変数などを `pnpm lint` で検査し、`pnpm format` で直す。設定は直下の `biome.jsonc`。
+Biome は Python を読めないので、worker のコードの書き方はまだ検査していない。#10・#11 で決める。
+
+@check
+apps と packages の違いと、依存してよい向きを言える
+pnpm-lock.yaml を Git に入れる理由を言える
+出たばかりの版を1日待つ理由を言える
+typecheck と lint が、それぞれ何を見ているか言える
+@end

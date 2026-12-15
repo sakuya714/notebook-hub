@@ -1,0 +1,103 @@
+@ch 05 | api | 第5章 ── カウンターの店員（#6）
+届いた問い合わせを、どの処理に渡し、どう返す？
+@map
+flow: index.ts::本物を作ってつなぐ > app.ts::URL の一覧 > +1回の通り道::ログ → CORS → 処理 > 決まった形::エラー・設定・ログ > テスト::偽物を渡す
+api は全部の問い合わせの入口。DB の読み書きも、worker への依頼も、必ずここを通る。
+@end
+@box goal
+1. index.ts と app.ts を分けた理由を言える
+2. 1回の問い合わせが、api の中を通る順を言える
+3. エラーの形と、500 のときに中身を見せない理由を言える
+@end
+
+## Hono：URL で処理を選ぶ
+**Hono**（＝URL とメソッドの組ごとに、動かす処理を決める道具）。
+```
+app.get("/health", async (c) => {
+  try {
+    await deps.checkDb();                                 // DB に SELECT 1 を送る
+    return c.json({ status: "ok" }, 200);
+  } catch {
+    return c.json(errorBody("DB_UNAVAILABLE", "DB につながりません"), 503);
+  }
+});
+```
+「GET で /health に来たら、この関数を動かす」と読む。`c` は、その1回の問い合わせの情報と、返事を作る道具が入った物。
+
+## index.ts と app.ts を分ける
+| ファイル | 役目 |
+| index.ts | 設定を読み、本物の DB の口・受付の口を作って app に渡す。8787 番で待ち受ける |
++| app.ts | URL の一覧。渡された物（deps）を使うだけで、自分では作らない |
+```
+// index.ts
+const config = loadConfig(process.env);
+const db = createPrisma(config.DATABASE_URL);
+const app = createApp({
+  checkDb: async () => { await db.$queryRaw`SELECT 1`; },
+  webOrigin: config.WEB_ORIGIN,
+  appEnv: config.APP_ENV,
+  debug: createDebugService(createWorkerClient(config.WORKER_URL)),
+});
+serve({ fetch: app.fetch, port: config.PORT });
+```
+@box why 分けるのは、テストで偽物を渡すため
+app.ts が自分で DB につないでいたら、テストのたびに本物の DB が要る。外から渡す形なら、テストでは「わざと失敗する checkDb」を渡して、DB が止まったときの 503 も、DB 無しで試せる。このやり方を**依存性の注入**（＝使う物を中で作らず、外から渡してもらう）と言う。
+@end
+
+## 1回の問い合わせが通る順
+@fig api_path | api の中の通り道 | app.use で登録したものは、全部の URL で必ず通る。途中で throw されたら onError が受け取り、決まった形の返事にする
+**middleware**（＝全部の URL の前後に必ず通す処理）。logger と cors がこれ。
+| 部品 | 何をするか |
+| logger | 時間を測り、終わったらログを JSON で1行出す |
+| cors | ブラウザから呼んでよい相手かを返事に書く（→ {{06}}） |
+| URL ごとの処理 | /health や /v1/debug/jobs |
+| onError | どこかで throw されたエラーを、決まった形の返事にする |
+| notFound | 無い URL に、決まった形で 404 を返す |
+
+## エラーを同じ形で返す
+どの URL でも、エラーの本文はこの形にそろえる（基本設計書 3章）。画面は code を見て、何が起きたかを判断する。
+```
+{ "error": { "code": "VALIDATION_ERROR", "message": "入力の形が違います" } }
+```
+| エラー | 返し方 |
+| わざと返すエラー | throw new AppError(400, "VALIDATION_ERROR", …) と書くと、その番号と code で返る |
++| 思っていない失敗 | 中身（どのファイルの何行目か）はログにだけ残し、利用者には 500 と「サーバーでエラーが起きました」だけ返す |
+! 500 のときに中身を見せないのは、コードの仕組みを外の人に知られないため。自分で原因を見るときは、ログを読む（docker compose logs api）。
+
+## 設定を起動時に検査する
+**Zod**（＝データの形を書いて、合っているかを検査する道具）。api は起動したとき、環境変数を `lib/config.ts` の形で1回だけ検査する。
+| 設定 | 形 | 無いとき |
+| DATABASE_URL | URL | 起動しない |
+| WORKER_URL | URL | 起動しない |
+| PORT | 整数 | 8787 |
+| WEB_ORIGIN | URL | http://localhost:3100 |
+| APP_ENV | local・staging・production のどれか | local |
+足りなければ、その場でエラーを出して起動しない。動き出してから「DB の場所が無い」で落ちるより、起動のときに気づける方が、原因が分かりやすい。店で言うと、開店前の点検。
+
+## ログは JSON で1行
+1回の問い合わせごとに、logger が1行出す。JSON にしておくと、あとで「503 だけ」「遅いものだけ」を機械で探せる。
+```
+{"time":"2026-12-15T10:00:00.000Z","level":"info","method":"GET","path":"/health","status":200,"ms":3}
+```
+
+## features：機能ごとのフォルダ
+URL が増えても app.ts が膨らまないよう、機能ごとに `features/{機能名}/` を作り、ファイル名の頭に機能名を付ける（ADR 0002）。
+| ファイル | 役目 |
+| debug.routes.ts | URL と、受け取った本文の検査（Zod） |
+| debug.schemas.ts | 受け取る形。message は1〜200字 |
+| debug.service.ts | 中身の処理。ここでは受付に頼む |
+app.ts は `app.route("/v1/debug", createDebugRoutes(deps.debug))` でつなぐだけ。APP_ENV が production のときはつながないので、本番では 404 になる。v0.2 から足す機能も、同じ形で並ぶ。
+
+## テスト
+**Vitest**（＝TypeScript のテストを動かす道具）。テストは、試したいファイルの隣に `.test.ts` で置く。createApp に偽物を渡すので、DB も受付も無しで動く。今は11件。
+| ファイル | 試していること |
+| app.test.ts | DB が動けば 200・止まれば 503、無い URL は 404、CORS は web だけ許す |
+| debug.routes.test.ts | 202 と仕事の番号、空なら 400、受付が止まれば 503、本番は 404 |
+| config.test.ts | DATABASE_URL が無いと落ちる、PORT が無ければ 8787 |
+
+@check
+index.ts と app.ts の役目の違いと、分けた理由を言える
+logger・cors・onError がいつ動くか言える
+思っていない失敗のとき、利用者とログにそれぞれ何が出るか言える
+新しい機能を足すとき、どのフォルダにどのファイルを作るか言える
+@end

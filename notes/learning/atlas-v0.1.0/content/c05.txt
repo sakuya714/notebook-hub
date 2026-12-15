@@ -1,0 +1,78 @@
+@ch 04 | DB | 第4章 ── 帳簿と、その欄の変え方（#5）
+データを、消えない形で残すには？
+@map
+flow: 表・行・列::帳簿の形 > schema.prisma::表の形をコードで書く > +マイグレーション::表の変え方の記録 > generate::読み書きのコードを作る > 使う側::api は Prisma、worker は SQL
+表の形を決めるのは schema.prisma の1つだけ。DB の表も、api の読み書きのコードも、ここから作る。
+@end
+@box goal
+1. 表・行・列・主キーを、debug_jobs で説明できる
+2. migrate dev と migrate deploy の違いを言える
+3. 表に列を足すとき、どのファイルを変えて何を打つか言える
+@end
+
+## 表・行・列
+**PostgreSQL**（＝データを表にして預かる DB のアプリ）。データは**表**に入り、1件が**行**、項目が**列**。今ある表は、動作確認用の `debug_jobs` 1つだけ。
+| 列 | 型 | 値を入れるのは | 意味 |
++| id | UUID | DB（自動） | 行を見分ける番号（主キー） |
+| message | TEXT | worker | 受け取った文字 |
+| created_at | TIMESTAMPTZ | DB（自動） | 作った日時 |
+**主キー**（＝その行を1つに決める列。同じ値は2つ入らない）。
+
+## schema.prisma：表の形をコードで書く
+**Prisma**（＝表の形を書いて、表を作ったり読み書きしたりする道具）。表の形は `packages/db/prisma/schema.prisma` に書く。
+```
+model DebugJob {
+  id        String   @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  message   String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@map("debug_jobs")
+}
+```
+( schema.prisma の書き方
+- @id — この列が主キー
+- @default(…) — 書かなければ、DB が入れる値
+- @map・@@map — DB の中での名前。コードでは DebugJob・createdAt、DB では debug_jobs・created_at
+)
+コードと DB で名前を分けるのは、それぞれの世界の書き方に合わせるため。TypeScript では createdAt、SQL では created_at と書くのがふつう。
+
+## id は uuidv7
+**UUID**（＝世界中で重ならない、長い番号）。1, 2, 3 と数える番号だと、番号から件数が分かってしまい、別の場所で作った行どうしの番号がぶつかることもある。UUID ならその心配が無い。
+v7 は UUID の中でも、**作った順に並ぶ**形。順に並ぶので、DB の索引（＝探すための目次）が散らからず、速いまま保てる。作るのは PostgreSQL 18 に入っている `uuidv7()` で、アプリは何もしない。
+
+## マイグレーション：表の変え方の記録
+**マイグレーション**（＝表の形をどう変えたかを、SQL で順番に記録したもの）。schema.prisma を書き換えると、Prisma が差分を SQL にして、`prisma/migrations/` に1つ足す。最初の1つ（20261215083752_init）は、debug_jobs を作る SQL。
+```
+CREATE TABLE "debug_jobs" (
+    "id" UUID NOT NULL DEFAULT uuidv7(),
+    "message" TEXT NOT NULL,
+    "created_at" TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "debug_jobs_pkey" PRIMARY KEY ("id")
+);
+```
+DB は、どのマイグレーションをもう流したかを、自分の中の表に覚えている。だから同じものを2回は流さない。
+| コマンド | 何をするか | いつ使う |
++| pnpm db:migrate | 差分から新しいマイグレーションを作り、流す（migrate dev） | 表の形を変えたとき |
+| migrate:deploy | まだ流していないものを流すだけ。作らない・聞いてこない（migrate deploy） | pnpm dev・本番に置くとき |
+@box why 表を直接いじらず、記録を残す理由
+手元・staging・本番の3つの DB を、同じ形にそろえる必要がある。変え方が記録として Git に入っていれば、どの DB にも同じ順で流すだけで同じ形になる。店で言うと、帳簿に欄を足した記録を残しておき、支店の帳簿にも同じ順で足す。
+@end
+
+## generate：読み書きのコードを作る
+`prisma generate` は、schema.prisma から TypeScript の読み書きのコードを作る（`packages/db/src/generated/`）。作られる物なので Git には入れず、要るときに作る（Docker の箱を作るとき・typecheck の前）。
+api は `createPrisma(url)` でこれを受け取って使う。つなぎ先の URL は、使う側（api）が自分の設定から渡す。
+```
+const db = createPrisma(config.DATABASE_URL);
+await db.$queryRaw`SELECT 1`;                        // /health で使う
+// 例：db.debugJob.create({ data: { message: "hello" } }) で1行書ける
+```
+
+## worker は Prisma を使わない
+worker は Python なので、TypeScript の Prisma は使えない。psycopg（＝Python から PostgreSQL を使う道具）で、SQL を直接書く（→ {{07}}）。それでも、表の形を決めるのは schema.prisma だけ。worker は決まった表に書くだけで、表の形は変えない。
+
+@check
+debug_jobs の3つの列と、誰が値を入れるかを言える
+migrate dev と migrate deploy の違いを言える
+表に列を足すときの手順（どのファイル・どのコマンド）を言える
+generated のフォルダを Git に入れない理由を言える
+@end

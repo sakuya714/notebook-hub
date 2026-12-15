@@ -1,0 +1,71 @@
+@ch 03 | Docker | 第3章 ── 箱で動かす（#4・#8・#9）
+PostgreSQL や Redis を Mac に入れずに、どうやって動かす？
+@map
+flow: イメージ::箱の元 > コンテナ::動いている箱 > +compose.yaml::5つの箱の注文書 > 中の名前と外の番号::db:5432 と 5433 > 待つ・残す::healthcheck・volume
+Docker は「プログラムを、要る物ごと箱に入れて動かす」道具。atlas では web 以外の5つが、この中で動く。
+@end
+@box goal
+1. イメージとコンテナの違いを言える
+2. 同じ DB を、Docker の中からは db:5432、Mac からは 127.0.0.1:5433 で呼ぶ理由を言える
+3. 受付を Mac から呼べない理由を、compose.yaml で示せる
+@end
+
+## イメージとコンテナ
+**Docker**（＝プログラムを、要る物ごと区切った箱の中で動かす道具）。
+| 言葉 | 意味 | 店で言うと |
+| イメージ | 箱の元。OS の一部・道具・コードを固めたもの | 部屋のひな形 |
+| コンテナ | イメージから起動した、動いている箱 | 実際の部屋 |
+DB と Redis は、公開されているイメージをそのまま使う（pgvector/pgvector:0.8.7-pg18 と redis:8.12-alpine）。版を固定しているので、いつ起動しても同じ物になる。api と worker は自分のコードなので、作り方（**Dockerfile**）を書いてイメージを作る。
+@box why Mac に直接入れない理由
+Mac に PostgreSQL を直接入れると、版や設定が人ごとに違い、ほかの開発とぶつかる。Docker なら、どの Mac でも同じ版・同じ設定の箱が立ち、要らなくなれば箱ごと消せる。本番のサーバーでも、同じ箱を動かす（→ {{10}}）。
+@end
+
+## compose.yaml：5つの箱の注文書
+**Docker Compose**（＝いくつもの箱を、1つのファイルでまとめて動かす道具）。そのファイルが直下の `compose.yaml`。
+| 箱 | 元 | 番号（外→中） | 待つ相手 |
+| db | pgvector のイメージ | 5433→5432 | なし |
+| redis | redis のイメージ | 6380→6379 | なし |
++| api | apps/api/Dockerfile | 8787→8787 | db・受付 |
+| 受付 | apps/worker/Dockerfile | 開けない | redis |
+| worker | apps/worker/Dockerfile | 開けない | db・redis |
+受付の箱の名前は `worker-intake`。受付と worker は、同じ Dockerfile から作った箱を、別のコマンドで起動している（→ {{07}}）。
+
+## 中の名前と外の番号
+同じ Docker の中の箱どうしは、**箱の名前と中の番号**で呼び合う。api から DB は `db:5432`、受付は `worker-intake:8000`。Mac からは、`ports` で開けた**外の番号**で呼ぶ。DB なら `127.0.0.1:5433`。
+@flow Mac::Prisma など >[127.0.0.1:5433] +ports::5433→5432 > DB の箱::5432 || ports は、Mac の番号を、箱の中の番号につなぐ穴。左が Mac 側、右が箱の中
+| 誰が呼ぶか | 書く場所 | DB の場所 |
+| Docker の中の api・worker | compose.yaml の environment | …@db:5432/atlas |
+| Mac で動かす Prisma など | .env | …@127.0.0.1:5433/atlas |
+外の番号を 5432 ではなく 5433 にしたのは、5432 がよく使われる番号で、ほかの開発の DB とぶつかるから。Redis の 6380 も同じ理由。
+受付には `ports` を書いていない。だから Mac からは呼べず、Docker の中の api だけが呼べる。外に開ける窓口が少ないほど、外から触られる所が減る。
+! 箱の中で `127.0.0.1` と書くと、それは**その箱自身**を指す。api の箱から DB を呼ぶときに 127.0.0.1:5433 と書いても届かない。
+
+## 使えるまで待つ・データを残す
+**healthcheck**（＝「起動した」ではなく「使える」かを確かめる仕組み）。db は `pg_isready`、redis は `ping`、受付は `/health` で、5秒おきに聞く。`depends_on` に `service_healthy` と書くと、相手が使えるようになるまで起動を待つ。api は、DB と受付が使えるようになってから起動する。
+**volume**（＝箱の外に置くデータの置き場所）。DB のデータは `db-data` に置くので、箱を止めても消しても残る。消えるのは `docker compose down --volumes` を打ったときだけ。
+
+## Dockerfile：箱の作り方
+api の箱は、apps/api/Dockerfile を上から順に実行して作る。
+@steps api の箱ができるまで
+FROM node:26-slim :: Node.js 26 が入った、小さい箱から始める
+pnpm を入れる :: リポと同じ版（12.29.0）
+package.json と pnpm-lock.yaml だけ先に写して pnpm install :: 部品の一覧が変わらなければ、次に作るときこの段を使い回せる
+pnpm --filter @atlas/db generate :: schema.prisma から、DB の読み書きのコードを作る（→ {{04}}）
+api のコードを写す :: コードだけ変えたときは、ここから下だけ作り直す
+USER node :: 管理者（root）ではない利用者で動かす
+CMD node src/index.ts :: 箱を起動したときに動かすコマンド
+@end
+Docker は段ごとに結果を覚えておく。だから、変わりにくい物（部品の一覧）を上、変わりやすいコードを下に書くと、作り直しが速い。worker の Dockerfile も同じ形で、pnpm の代わりに uv を使う。
+@box warn コードを変えても、箱の中は変わらない
+api と worker の箱は、作ったときのコードを中に写して固めている。コードを書き換えたら、`pnpm dev` をもう一度打って箱を作り直す（中で `--build` が付いている）。画面（web）は Docker に入れていないので、保存するとすぐ変わる。
+@end
+@box why root で動かさない理由
+root（＝何でもできる管理者）で動かすと、もし箱の中に入られたとき、できることが多すぎる。api は node、worker は atlas という、できることの少ない利用者で動かしている。Celery は、root で動かすと警告を出す。
+@end
+
+@check
+イメージとコンテナの違いを言える
+api は DB を db:5432 で呼び、Mac は 127.0.0.1:5433 で呼ぶ理由を言える
+受付を Mac から呼べない理由を言える
+api のコードを変えたあと、何を打てば反映されるか言える
+@end
