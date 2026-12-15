@@ -122,7 +122,7 @@ def check_note(note_dir, errors, warns):
         if os.path.exists(os.path.join(note_dir, "page.html")):
             with open(os.path.join(note_dir, "page.html"), encoding="utf-8") as fh:
                 page = fh.read()
-            if re.search(r"<!doctype|<(html|head|body|link)\b", page, re.I):
+            if re.search(r"<!doctype|<(html|head|body|link)\b", re.sub(r"<script\b.*?</script>", "", page, flags=re.S), re.I):  # script の中（載せるコードの見本）は見ない
                 errors.append(f"{name}/page.html: 本文の断片だけを書く（html・head・body・link は外枠が持つ）")
             css = " ".join(re.findall(r"<style>(.*?)</style>", page, re.S))
             if re.search(r"#[0-9a-fA-F]{3,8}\b|\b(rgba?|hsla?|light-dark)\(|font-family", css):

@@ -1,5 +1,5 @@
 <style>
-/* 01 の「流れを追う」だけで使う部品。色と文字は theme の変数だけを使う */
+/* ファイルのカードと、07 の「つなげて見る」で使う部品。色と文字は theme の変数だけを使う */
 .walk{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:22px; align-items:start}
 @media (max-width:900px){ .walk{grid-template-columns:minmax(0,1fr)} }
 .walk figure{margin:0}
@@ -29,16 +29,429 @@ svg.map.narrow .edge text{font-size:12.5px}
 .walk-t{font-weight:700; font-size:var(--fs-2); margin:2px 0 6px}
 .walk-f{font:12px/1.5 var(--f-mono); color:var(--link); margin:8px 0 6px; overflow-wrap:anywhere}
 .walk-panel pre.code{margin:0; background:var(--sheet)}
-.walk-panel .ln{display:block; padding-inline:4px; border-radius:3px}
-.walk-panel .ln.hl{background:var(--ou-bg)}
+.sh-body pre.code .ln{display:block; padding-inline:4px; border-radius:3px}
+.sh-body pre.code .ln.hl{background:var(--ou-bg)}
 .walk-go{display:flex; justify-content:space-between; margin-top:10px}
 .walk-go button{border:1px solid var(--line); border-radius:999px; background:transparent; color:var(--ink-2); font:inherit; font-size:var(--fs-1); padding:5px 14px; cursor:pointer}
 .walk-go button:disabled{opacity:.35; cursor:default}
+.fc{border:1px solid var(--rule); border-radius:12px; background:var(--sheet-2); padding:12px 16px 6px; margin:0 0 16px; max-width:860px}
+.fh{display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; margin-bottom:6px}
+.fh code{font-weight:700; font-size:var(--fs-2); color:var(--ink); overflow-wrap:anywhere}
+.fh .role{font-size:var(--fs-0); color:var(--bg); background:var(--ou); border-radius:999px; padding:1px 10px; font-weight:700}
+.fc pre.code{background:var(--sheet); margin-bottom:10px}
+.pts{margin:0 0 10px; padding-left:1.2em; color:var(--ink-2); line-height:1.75}
+.calls{font-size:var(--fs-0); color:var(--ink-3); margin:0 0 10px}
 </style>
 
-<header class="cover"><div class="eyebrow">atlas ／ v0.1.0 の土台</div><h1><span class="t">atlas v0.1.0</span><span class="k">今の仕組みを流れで追う</span></h1><p class="lead">画面は api に聞き、重い仕事は列を通って worker が片付ける。今の atlas は、この2本の道でできています。01 で流れを選び、番号を押すと、データがどの箱をどの順に通り、どのファイルのどの行が動くかを1手ずつ追えます。</p></header>
+<header class="cover"><div class="eyebrow">atlas ／ v0.1.0 の土台</div><h1><span class="t">atlas v0.1.0</span><span class="k">フォルダとファイルで読む Web アプリ</span></h1><p class="lead">atlas のフォルダとファイルを上から順に見て、1つずつ「Web 開発でいう何の役か」「なぜそこに分けてあるか」「誰に呼ばれて誰を呼ぶか」を、実物のコードの核の数行で確かめます。色の付いた行が、そのファイルでいちばん大事な行です。</p></header>
 
-<section class="sheet" id="c-01"><header class="sh-head"><div class="divider"><span class="no">01</span></div><h3>流れを追う</h3><div class="sub">流れを選び、番号を押して1手ずつ進む</div></header><div class="sh-body">
+<section class="sheet" id="c-01"><header class="sh-head"><div class="divider"><span class="no">01</span></div><h3>全体の地図</h3><div class="sub">Web アプリの部品と、atlas のフォルダの対応</div></header><div class="sh-body">
+<p class="note">Web アプリは、どれも同じような部品でできています。atlas では、部品1つがフォルダ1つになっています。</p>
+<div class="tbw"><table class="tb"><thead><tr><th>Web アプリの部品</th><th>atlas での場所</th><th>今あるもの</th></tr></thead><tbody>
+<tr><td>フロントエンド</td><td><code>apps/web</code>（Next.js）。ブラウザに出す画面</td><td>トップの画面1つ → 02</td></tr>
+<tr><td>バックエンド（API）</td><td><code>apps/api</code>（Hono）。画面からの問い合わせに JSON で答える</td><td>URL 2つ → 03</td></tr>
+<tr><td>非同期の仕事</td><td><code>apps/worker</code>（Python）と Redis。時間のかかる処理を後ろでやる</td><td>仕事1つ → 04</td></tr>
+<tr><td>データベース</td><td><code>packages/db</code>（Prisma）と PostgreSQL。データを残す</td><td>表1つ → 05</td></tr>
+<tr><td>設定と開発環境</td><td>直下の <code>package.json</code>・<code>compose.yaml</code>・<code>.env</code></td><td>あり → 06</td></tr>
+<tr><td>テスト</td><td>api の <code>*.test.ts</code>、worker の <code>tests/</code></td><td>あり → 03・04</td></tr>
+<tr><td>ログイン（認証）</td><td>まだ無い</td><td>v0.2 で作る</td></tr>
+<tr><td>データの追加・一覧・更新・削除</td><td>まだ無い</td><td>v0.3（タスク）で作る</td></tr>
+<tr><td>自動の検査・本番への公開</td><td>まだ無い</td><td>このあとの issue（#10〜#15）</td></tr>
+</tbody></table></div>
+<pre class="code">atlas/
+├ apps/                 単体で動かすもの
+│ ├ web/                フロントエンド
+│ │ └ src/
+│ │   ├ app/            画面。フォルダの形がそのまま URL になる
+│ │   ├ lib/            画面から使う共通の道具（api を呼ぶ口など）
+│ │   └ components/ui/  ボタンや枠などの見た目の部品
+│ ├ api/                バックエンド
+│ │ └ src/
+│ │   ├ index.ts        起動
+│ │   ├ app.ts          URL の一覧
+│ │   ├ features/       機能ごとのフォルダ（URL・入力の形・処理）
+│ │   ├ lib/            どの機能でも使う共通の道具
+│ │   └ middleware/     全部の URL で前後に通る処理
+│ └ worker/             非同期の仕事
+│   ├ src/atlas_worker/
+│   │ ├ intake.py       api から仕事を受ける口
+│   │ ├ celery_app.py   仕事の列の設定
+│   │ └ debug/          機能ごとのフォルダ（仕事・処理・入力の形）
+│   └ tests/
+├ packages/             2つ以上の app が使う部品
+│ └ db/                 表の形と、DB を読み書きするコード
+├ compose.yaml          Docker で動かすものの一覧
+├ .env                  手元の設定（Git に入れない）
+├ package.json          pnpm dev などのコマンド
+└ docs/                 企画・要件・設計</pre>
+<div class="box why"><div class="bh">この形の読み方</div><p class="note">機能1つは、フォルダを縦に貫く1セットです。今ある「動作確認（debug）」なら、api の <code>features/debug/</code>、worker の <code>debug/</code>、DB の <code>DebugJob</code> の3か所。タスクの機能を足すときは、同じ形で <code>features/tasks/</code>・<code>tasks/</code>・<code>Task</code> と画面を増やします。</p></div>
+</div></section>
+
+<section class="sheet" id="c-02"><header class="sh-head"><div class="divider"><span class="no">02</span></div><h3>apps/web</h3><div class="sub">フロントエンド。ブラウザに出す画面</div></header><div class="sh-body">
+<p class="note">Next.js は React で画面を作る道具です。<code>src/app/</code> の中のフォルダの形が、そのまま URL になります（<code>app/page.tsx</code> は <code>/</code>、<code>app/tasks/page.tsx</code> を作れば <code>/tasks</code>）。</p>
+
+<div class="fc"><div class="fh"><code>src/app/layout.tsx</code><span class="role">レイアウト</span></div>
+<p class="note">全部の画面を包む枠。どの URL を開いても、まずここが描かれます。全画面で共通にしたいもの（文字の形、データを取る仕組み）はここに置きます。</p>
+<script type="text/plain">
+export default function RootLayout({ children }) {
+  return (
+    <html lang="ja">
+      <body>
+        <QueryProvider>{children}</QueryProvider> ⟦*⟧
+      </body>
+    </html>
+  );
+}
+</script>
+<ul class="pts"><li><code>children</code> は、開いた URL の画面（<code>page.tsx</code>）。枠の中にはめ込まれます。</li><li><code>QueryProvider</code>（<code>lib/query-provider.tsx</code>）で包むと、中のどの画面でも <code>useQuery</code> が使えます。</li></ul></div>
+
+<div class="fc"><div class="fh"><code>src/app/page.tsx</code><span class="role">ページ（コンポーネント）</span></div>
+<p class="note">トップの画面。api にデータを取りに行き、返ってきた結果を HTML の形（JSX）にして返す関数です。画面のファイルは、どれもこの「データを取る → 見た目を返す」の形です。</p>
+<script type="text/plain">
+"use client";
+
+export default function Home() {
+  const health = useQuery({
+    queryKey: ["health"],
+    queryFn: () => apiGet<Health>("/health"), ⟦*⟧
+    refetchInterval: 5000,
+  });
+  const status = toStatus(health.isPending, health.error);
+
+  return (
+    <Card>
+      <Row label="api" value={status.api} ok={status.ok} /> ⟦*⟧
+      <Row label="DB" value={status.db} ok={status.ok} />
+    </Card>
+  );
+}
+</script>
+<ul class="pts"><li><code>"use client"</code> は「ブラウザで動かす」印。api を呼ぶのはブラウザです。</li><li><code>useQuery</code>（React Query）は、取りに行く・読み込み中・成功・失敗の状態をまとめて面倒を見る道具。5秒おきに取り直します。</li><li><code>&lt;Card&gt;</code> や <code>&lt;Row&gt;</code> はコンポーネント（画面の部品）。値を渡すと、その値で見た目を作ります。</li></ul>
+<p class="calls">呼ぶ：<code>lib/api.ts</code> の apiGet、<code>components/ui/</code> の Card・Badge</p></div>
+
+<div class="fc"><div class="fh"><code>src/lib/api.ts</code><span class="role">API クライアント</span></div>
+<p class="note">api を呼ぶ口。画面が <code>fetch</code> を直接書かず、必ずここを通します。api の場所やエラーの扱いを1か所で決められるからです。</p>
+<script type="text/plain">
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8787";
+
+export async function apiGet<T>(path: string): Promise<T> {
+  const res = await fetch(`${API_URL}${path}`); ⟦*⟧
+  const body = await res.json();
+  if (!res.ok) {
+    throw new ApiError(res.status, code, message); ⟦*⟧
+  }
+  return body as T;
+}
+</script>
+<ul class="pts"><li><code>fetch</code> は、ブラウザから HTTP で問い合わせる標準の関数。</li><li>200 番台でなければ <code>ApiError</code> を投げます。画面はそれを見て「DB だけ止まった」と「api ごと止まった」を見分けます。</li><li><code>NEXT_PUBLIC_</code> で始まる環境変数だけが、ブラウザで動くコードに渡ります。</li></ul>
+<p class="calls">呼ばれる：<code>page.tsx</code>　／　呼ぶ：apps/api の <code>/health</code></p></div>
+
+<div class="grp"><div class="gl">そのほか</div><div class="items">
+<span class="t">components/ui/</span><span class="d">shadcn/ui が入れた見た目の部品（Card・Badge）。自分で書かず、借りて使う</span>
+<span class="t">app/globals.css</span><span class="d">全体の見た目。Tailwind CSS（class の名前で見た目を付ける道具）の設定</span>
+<span class="t">next.config.ts</span><span class="d">Next.js の設定。直下の <code>.env</code> を読み込む</span>
+<span class="t">package.json</span><span class="d">web が使う部品の一覧と、<code>next dev --port 3100</code> などのコマンド</span>
+</div></div>
+</div></section>
+
+<section class="sheet" id="c-03"><header class="sh-head"><div class="divider"><span class="no">03</span></div><h3>apps/api</h3><div class="sub">バックエンド。URL ごとに処理を決めて JSON で答える</div></header><div class="sh-body">
+<p class="note">Hono は「この URL に来たら、この関数を動かす」を書く道具です。api の中は、起動・URL の一覧・機能・共通の道具、に分かれています。</p>
+
+<div class="fc"><div class="fh"><code>src/index.ts</code><span class="role">エントリポイント（起動）</span></div>
+<p class="note">最初に動くファイル。設定を読み、DB の口や worker の口などの「本物の部品」を作り、app に渡して待ち受けを始めます。</p>
+<script type="text/plain">
+const config = loadConfig(process.env);
+const db = createPrisma(config.DATABASE_URL);
+
+const app = createApp({ ⟦*⟧
+  checkDb: async () => { await db.$queryRaw`SELECT 1`; },
+  webOrigin: config.WEB_ORIGIN,
+  appEnv: config.APP_ENV,
+  debug: createDebugService(createWorkerClient(config.WORKER_URL)),
+});
+
+serve({ fetch: app.fetch, port: config.PORT });
+</script>
+<ul class="pts"><li>部品を外で作って渡す形（依存性の注入）です。テストでは、同じ <code>createApp</code> に偽物を渡せます。</li><li>設定が足りなければ <code>loadConfig</code> で止まり、起動しません。</li></ul>
+<p class="calls">呼ぶ：<code>lib/config.ts</code>、<code>@atlas/db</code>、<code>app.ts</code>、<code>lib/worker.ts</code>、<code>features/debug/debug.service.ts</code></p></div>
+
+<div class="fc"><div class="fh"><code>src/app.ts</code><span class="role">ルーティング</span></div>
+<p class="note">URL の一覧。全部の URL に付ける共通の処理（ミドルウェア）と、URL ごとの処理をここでつなぎます。api に何の URL があるかは、このファイルを見れば分かります。</p>
+<script type="text/plain">
+export function createApp(deps: AppDeps) {
+  const app = new Hono();
+
+  app.use(logger);
+  app.use(cors({ origin: deps.webOrigin, credentials: true }));
+  app.onError(handleError);
+
+  app.get("/health", async (c) => { ⟦*⟧
+    try {
+      await deps.checkDb();
+      return c.json({ status: "ok" }, 200);
+    } catch {
+      return c.json(errorBody("DB_UNAVAILABLE", "DB につながりません"), 503);
+    }
+  });
+
+  if (deps.appEnv !== "production") {
+    app.route("/v1/debug", createDebugRoutes(deps.debug)); ⟦*⟧
+  }
+  return app;
+}
+</script>
+<ul class="pts"><li><code>app.use</code> はミドルウェア（全部の URL の前後に通る処理）を足します。ログと CORS です。</li><li>CORS は、別の場所（web の 3100 番）の画面からブラウザで呼ぶのを許す仕組み。許す相手は web だけです。</li><li><code>app.route</code> で、機能のフォルダの URL を <code>/v1/debug</code> の下につなぎます。機能を足すたびに、ここに1行増えます。</li></ul>
+<p class="calls">呼ばれる：<code>index.ts</code>・<code>app.test.ts</code>　／　呼ぶ：<code>middleware/logger.ts</code>、<code>lib/errors.ts</code>、<code>features/debug/debug.routes.ts</code></p></div>
+
+<div class="sec">features/debug/（機能1つぶんの3ファイル）</div>
+<p class="note">機能は、役目で3つのファイルに分けます。HTTP を知っているのは routes だけ、入力の決まりは schemas だけ、やることの中身は service だけ、と分けておくと、直す場所がすぐ決まります。</p>
+
+<div class="fc"><div class="fh"><code>debug.routes.ts</code><span class="role">ルート（URL の受け口）</span></div>
+<p class="note">HTTP を受け取って返す係。本文を取り出し、形を検査し、service を呼び、状態の番号を付けて返します。</p>
+<script type="text/plain">
+routes.post("/jobs", async (c) => {
+  const json = await c.req.json().catch(() => null);
+  const parsed = debugJobRequest.safeParse(json); ⟦*⟧
+  if (!parsed.success) {
+    throw new AppError(400, "VALIDATION_ERROR", "入力の形が違います");
+  }
+  const jobId = await service.enqueue(parsed.data.message); ⟦*⟧
+  return c.json({ jobId }, 202);
+});
+</script>
+<ul class="pts"><li>外から来たデータは、まず検査します（バリデーション）。違えば 400 を返して終わり。</li><li>202 は「受け付けた。まだ終わってはいない」。</li></ul></div>
+
+<div class="fc"><div class="fh"><code>debug.schemas.ts</code><span class="role">バリデーション（入力の形）</span></div>
+<p class="note">受け取るデータの形を Zod で書いたもの。</p>
+<script type="text/plain">
+export const debugJobRequest = z.object({
+  message: z.string().min(1).max(200), ⟦*⟧
+});
+</script>
+<ul class="pts"><li>「message は1〜200字の文字」という決まり。項目を足したら、ここに足します。</li></ul></div>
+
+<div class="fc"><div class="fh"><code>debug.service.ts</code><span class="role">サービス（処理の中身）</span></div>
+<p class="note">その機能で実際にやること。HTTP のことは知りません。今は worker に頼むだけですが、機能が育つと、計算や DB の読み書きがここに増えます。</p>
+<script type="text/plain">
+export function createDebugService(worker: WorkerClient) {
+  return {
+    enqueue: (message: string) => worker.enqueueDebugJob(message), ⟦*⟧
+  };
+}
+</script>
+<p class="calls">呼ばれる：<code>debug.routes.ts</code>　／　呼ぶ：<code>lib/worker.ts</code></p></div>
+
+<div class="sec">lib/ と middleware/（どの機能でも使う共通の道具）</div>
+
+<div class="fc"><div class="fh"><code>lib/config.ts</code><span class="role">設定の読み込み</span></div>
+<p class="note">環境変数を読んで、形を検査します。コードのあちこちで <code>process.env</code> を直接読まず、ここを1回通した結果だけを使います。</p>
+<script type="text/plain">
+const configSchema = z.object({
+  DATABASE_URL: z.url(), ⟦*⟧
+  PORT: z.coerce.number().int().default(8787),
+  WEB_ORIGIN: z.url().default("http://localhost:3100"),
+  WORKER_URL: z.url(),
+  APP_ENV: z.enum(["local", "staging", "production"]).default("local"),
+});
+</script>
+<ul class="pts"><li>設定の間違いは、動かしてからではなく起動のときに見つかります。</li></ul></div>
+
+<div class="fc"><div class="fh"><code>lib/errors.ts</code><span class="role">エラーの共通の形</span></div>
+<p class="note">エラーを、どの URL でも同じ形 <code>{ "error": { "code", "message" } }</code> で返す仕組み。画面は <code>code</code> を見れば何が起きたか分かります。</p>
+<script type="text/plain">
+export function handleError(err: Error, c: Context) {
+  if (err instanceof AppError) {
+    return c.json(errorBody(err.code, err.message), err.status); ⟦*⟧
+  }
+  console.error(JSON.stringify({ level: "error", message: err.message, stack: err.stack }));
+  return c.json(errorBody("INTERNAL_ERROR", "サーバーでエラーが起きました"), 500);
+}
+</script>
+<ul class="pts"><li>わざと返すエラー（<code>AppError</code>）はそのまま返します。</li><li>思っていない失敗は、中身をログにだけ残し、利用者には見せません。</li></ul></div>
+
+<div class="fc"><div class="fh"><code>lib/worker.ts</code><span class="role">外のサービスを呼ぶ口</span></div>
+<p class="note">worker の受付を HTTP で呼ぶ口。web の <code>lib/api.ts</code> と同じ役目で、こちらは api から worker へ向かいます。</p>
+<script type="text/plain">
+async enqueueDebugJob(message: string): Promise<string> {
+  const res = await fetch(`${baseUrl}/jobs/debug`, { ⟦*⟧
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message }),
+  }).catch(() => null);
+  if (!res?.ok) throw workerUnavailable();   // 503
+  return (await res.json()).job_id;
+}
+</script>
+<p class="calls">呼ぶ：apps/worker の <code>intake.py</code>（<code>/jobs/debug</code>）</p></div>
+
+<div class="fc"><div class="fh"><code>middleware/logger.ts</code><span class="role">ミドルウェア</span></div>
+<p class="note">全部のリクエストの前後に通る処理。かかった時間と結果を、ログに1行出します。</p>
+<script type="text/plain">
+export const logger: MiddlewareHandler = async (c, next) => {
+  const start = performance.now();
+  await next(); ⟦*⟧
+  console.log(JSON.stringify({
+    method: c.req.method, path: c.req.path,
+    status: c.res.status, ms: Math.round(performance.now() - start),
+  }));
+};
+</script>
+<ul class="pts"><li><code>await next()</code> が「本来の処理を動かす」。その前が前処理、後ろが後処理です。v0.2 のログインの確認も、この形で足します。</li></ul></div>
+
+<div class="fc"><div class="fh"><code>app.test.ts</code><span class="role">テスト</span></div>
+<p class="note">app が決めたとおりに動くかを、コードで確かめます。<code>createApp</code> に偽物の部品を渡すので、本物の DB は要りません。</p>
+<script type="text/plain">
+it("DB につながらなければ 503 を返す", async () => {
+  const app = createApp({
+    ...base,
+    checkDb: async () => { throw new Error("connection refused"); }, ⟦*⟧
+  });
+  const res = await app.request("/health");
+  expect(res.status).toBe(503);
+});
+</script>
+<ul class="pts"><li><code>index.ts</code> で部品を外から渡す形にしたのは、これをやるためです。</li></ul></div>
+</div></section>
+
+<section class="sheet" id="c-04"><header class="sh-head"><div class="divider"><span class="no">04</span></div><h3>apps/worker</h3><div class="sub">非同期の仕事。時間のかかる処理を後ろで片付ける</div></header><div class="sh-body">
+<p class="note">重い処理を api の中でやると、その間、返事が止まります。そこで api は「受け付けた」だけをすぐ返し、仕事は列（Redis）に並べて、worker が後ろで順に片付けます。worker は Python です。api は TypeScript なので、Python の受付を間に置いています。</p>
+
+<div class="fc"><div class="fh"><code>intake.py</code><span class="role">受付（小さな API）</span></div>
+<p class="note">api から HTTP で仕事を受けて、列に入れる係。FastAPI は Python 版の Hono にあたる道具です。</p>
+<script type="text/plain">
+app = FastAPI(title="atlas worker の受付")
+
+@app.post("/jobs/debug", status_code=202)
+def enqueue_debug(job: DebugJobIn) -> DebugJobAccepted:
+    result = save_message_task.delay(job.message) ⟦*⟧
+    return DebugJobAccepted(job_id=result.id)
+</script>
+<ul class="pts"><li><code>@app.post(...)</code> がルーティング。引数の型 <code>DebugJobIn</code> がバリデーションで、形が違えば FastAPI が 422 を返します。</li><li><code>.delay(...)</code> は「今は実行せず、列に入れるだけ」。</li></ul>
+<p class="calls">呼ばれる：api の <code>lib/worker.ts</code>　／　呼ぶ：<code>debug/tasks.py</code>、<code>debug/schemas.py</code></p></div>
+
+<div class="fc"><div class="fh"><code>celery_app.py</code><span class="role">仕事の列の設定</span></div>
+<p class="note">Celery（列から仕事を取り出して実行する道具）の設定。列をどこに置くかと、どの仕事を知っているかを書きます。</p>
+<script type="text/plain">
+celery_app = Celery(
+    "atlas_worker",
+    broker=str(get_settings().redis_url), ⟦*⟧
+    include=["atlas_worker.debug.tasks"],
+)
+</script>
+<ul class="pts"><li><code>broker</code> は列の置き場所（Redis）。</li><li>機能を足したら、<code>include</code> に仕事のファイルを足します。</li></ul></div>
+
+<div class="fc"><div class="fh"><code>debug/tasks.py</code><span class="role">仕事（タスク）</span></div>
+<p class="note">列に入れられる仕事の定義。worker が列から取り出して、この関数を動かします。api の routes と同じで、中身は service に任せます。</p>
+<script type="text/plain">
+@celery_app.task(name="debug.save_message") ⟦*⟧
+def save_message_task(message: str) -> None:
+    service.save_message(message)
+</script></div>
+
+<div class="fc"><div class="fh"><code>debug/service.py</code><span class="role">サービス（処理の中身）</span></div>
+<p class="note">実際にやること。DB に1行書きます。</p>
+<script type="text/plain">
+def save_message(message: str) -> None:
+    with psycopg.connect(str(get_settings().database_url)) as conn:
+        conn.execute(
+            "INSERT INTO debug_jobs (message) VALUES (%s)", ⟦*⟧
+            (message,),
+        )
+</script>
+<ul class="pts"><li>値は SQL の文字に直接つなげず、<code>%s</code> に別で渡します。SQL を壊す文字が来ても安全です（SQL インジェクションの対策）。</li><li>worker は Python なので Prisma を使わず、SQL を直接書きます。表の形は <code>packages/db</code> の決めたとおりです。</li></ul></div>
+
+<div class="grp"><div class="gl">そのほか</div><div class="items">
+<span class="t">debug/schemas.py</span><span class="d">受け取る形（Pydantic）。api の <code>debug.schemas.ts</code> と同じ役目</span>
+<span class="t">config.py</span><span class="d">環境変数を読んで検査する。api の <code>lib/config.ts</code> と同じ役目</span>
+<span class="t">tests/</span><span class="d">受付と仕事のテスト。列に入れる所を偽物に差し替えて確かめる</span>
+<span class="t">pyproject.toml</span><span class="d">worker が使う部品の一覧。api の <code>package.json</code> と同じ役目</span>
+<span class="t">Dockerfile</span><span class="d">worker の箱の作り方。受付と worker は、同じ箱を別のコマンドで動かす</span>
+</div></div>
+</div></section>
+
+<section class="sheet" id="c-05"><header class="sh-head"><div class="divider"><span class="no">05</span></div><h3>packages/db</h3><div class="sub">データベース。表の形と、読み書きするコード</div></header><div class="sh-body">
+<p class="note">表の形は、ここにだけ書きます。Prisma は、表の形を書いたファイルから「DB を変える SQL」と「TypeScript から読み書きするコード」の両方を作る道具（ORM）です。</p>
+
+<div class="fc"><div class="fh"><code>prisma/schema.prisma</code><span class="role">スキーマ（表の定義）</span></div>
+<p class="note">どんな表があり、どんな列があるかを書くファイル。DB を変えたいときは、まずここを書き換えます。</p>
+<script type="text/plain">
+model DebugJob {
+  id        String   @id @default(dbgenerated("uuidv7()")) @db.Uuid ⟦*⟧
+  message   String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@map("debug_jobs")
+}
+</script>
+<ul class="pts"><li><code>model</code> 1つが表1つ。1行が列1つで、名前・型・決まりを書きます。</li><li><code>@id</code> は行を見分ける列（主キー）。<code>@default</code> は、書かなかったときに DB が入れる値。</li><li>コードでは <code>DebugJob</code>・<code>createdAt</code>、DB の中では <code>debug_jobs</code>・<code>created_at</code> と呼びます（<code>@map</code>）。</li></ul></div>
+
+<div class="fc"><div class="fh"><code>prisma/migrations/…/migration.sql</code><span class="role">マイグレーション</span></div>
+<p class="note">表をどう変えたかの記録。<code>schema.prisma</code> を書き換えて <code>pnpm db:migrate</code> を打つと、Prisma が前との違いから SQL を作って、ここに置きます。自分では書きません。</p>
+<script type="text/plain">
+CREATE TABLE "debug_jobs" ( ⟦*⟧
+    "id" UUID NOT NULL DEFAULT uuidv7(),
+    "message" TEXT NOT NULL,
+    "created_at" TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "debug_jobs_pkey" PRIMARY KEY ("id")
+);
+</script>
+<ul class="pts"><li>Git に入れるので、ほかの環境（本番など）でも同じ順で同じ変更を流せます。どこまで流したかは DB が覚えています。</li></ul></div>
+
+<div class="fc"><div class="fh"><code>src/index.ts</code><span class="role">DB クライアントの入口</span></div>
+<p class="note">ほかのフォルダが <code>import { createPrisma } from "@atlas/db"</code> と書くと、ここが読まれます。</p>
+<script type="text/plain">
+export function createPrisma(databaseUrl: string) {
+  const adapter = new PrismaPg({ connectionString: databaseUrl });
+  return new PrismaClient({ adapter }); ⟦*⟧
+}
+</script>
+<ul class="pts"><li>返ってきた物で、<code>db.debugJob.create({ data: { message: "hello" } })</code> のように、SQL を書かずに読み書きできます。</li><li><code>src/generated/</code> は Prisma が自動で作るコード。Git には入れません。</li></ul>
+<p class="calls">呼ばれる：api の <code>index.ts</code></p></div>
+</div></section>
+
+<section class="sheet" id="c-06"><header class="sh-head"><div class="divider"><span class="no">06</span></div><h3>直下のファイル</h3><div class="sub">コマンド・開発環境・設定</div></header><div class="sh-body">
+
+<div class="fc"><div class="fh"><code>package.json</code><span class="role">コマンドの一覧</span></div>
+<p class="note"><code>pnpm dev</code> のように打つコマンドの中身は、ここの <code>scripts</code> に書いてあります。</p>
+<script type="text/plain">
+"scripts": {
+  "dev": "docker compose up --detach --build --wait && pnpm --filter @atlas/db run migrate:deploy && pnpm --filter @atlas/web dev", ⟦*⟧
+  "stop": "docker compose down",
+  "test": "pnpm -r --if-present test",
+  "db:migrate": "pnpm --filter @atlas/db migrate"
+}
+</script>
+<ul class="pts"><li><code>dev</code> は3つを順にやります：Docker の箱を起動する → DB に表を作る → 画面を起動する。</li><li><code>--filter @atlas/web</code> は「そのフォルダのコマンドを動かす」。フォルダごとに自分の <code>package.json</code> があります。</li><li>1つのリポに複数のアプリを入れる形（モノレポ）で、まとめ方は <code>pnpm-workspace.yaml</code> に書いています。</li></ul></div>
+
+<div class="fc"><div class="fh"><code>compose.yaml</code><span class="role">開発環境（Docker）</span></div>
+<p class="note">手元で動かすものの一覧。db・redis・api・worker-intake・worker の5つを、それぞれ箱（コンテナ）で動かします。web だけは Mac で直接動かします。</p>
+<script type="text/plain">
+api:
+  build:
+    context: .
+    dockerfile: apps/api/Dockerfile
+  environment:
+    DATABASE_URL: postgresql://atlas:atlas@db:5432/atlas ⟦*⟧
+    WORKER_URL: http://worker-intake:8000
+  ports:
+    - "127.0.0.1:8787:8787"
+  depends_on:
+    db:
+      condition: service_healthy
+</script>
+<ul class="pts"><li>箱どうしは、箱の名前（<code>db</code>・<code>worker-intake</code>）でつながります。</li><li><code>ports</code> は Mac から箱へ入る入口。受付には書いていないので、外からは呼べません。</li><li><code>depends_on</code> は起動の順番。api は DB が使えるようになってから起動します。</li><li>箱の作り方は、各フォルダの <code>Dockerfile</code> に書いています。</li></ul></div>
+
+<div class="fc"><div class="fh"><code>.env.example</code><span class="role">環境変数</span></div>
+<p class="note">つなぎ先など、環境ごとに変わる値はコードに書かず、外から渡します。<code>.env</code> は Git に入れず、見本の <code>.env.example</code> だけを入れます。</p>
+<script type="text/plain">
+DATABASE_URL="postgresql://atlas:atlas@127.0.0.1:5433/atlas" ⟦*⟧
+NEXT_PUBLIC_API_URL="http://localhost:8787"
+</script>
+<ul class="pts"><li>同じ DB でも、Mac からは <code>127.0.0.1:5433</code>、箱の中からは <code>db:5432</code> と呼びます。</li><li>読むのは、web の <code>next.config.ts</code>、db の <code>prisma.config.ts</code>。箱の中の api と worker は <code>compose.yaml</code> の値を使います。</li></ul></div>
+</div></section>
+
+<section class="sheet" id="c-07"><header class="sh-head"><div class="divider"><span class="no">07</span></div><h3>つなげて見る</h3><div class="sub">1回の操作が、どのファイルを順に通るか</div></header><div class="sh-body">
+<p class="note">ここまでのファイルが、動くときにどうつながるかを追います。流れを選び、番号を押すと、通る場所とファイルが1手ずつ進みます。</p>
 <div class="walk">
 <figure>
 <svg class="map" id="map" viewBox="0 0 640 380" role="img" aria-label="ブラウザは web から画面をもらい、api に問い合わせる。api は DB を読み、重い仕事は受付から Redis の列を通って worker に渡り、worker が DB に書く。api・DB・受付・Redis・worker は Docker の中で動く。">
@@ -67,117 +480,13 @@ svg.map.narrow .edge text{font-size:12.5px}
 </div>
 </div></section>
 
-<section class="sheet" id="c-02"><header class="sh-head"><div class="divider"><span class="no">02</span></div><h3>6つの箱</h3><div class="sub">動いている箱は6つ。どれも役目は1つだけ</div></header><div class="sh-body">
-<p class="note">「箱」は1つずつ別に動くプログラムです。番号（ポート）は、その箱に話しかけるときの宛先です。</p>
-<div class="tbw"><table class="tb"><thead><tr><th>箱</th><th>役目</th><th>道具／置き場所／番号／動く所</th></tr></thead><tbody>
-<tr><td>web</td><td>画面。ブラウザに画面の部品を渡す</td><td>Next.js・React／<code>apps/web</code>／3100／Mac で直接</td></tr>
-<tr><td>api</td><td>窓口。URL ごとに処理を決め、DB を読み、重い仕事を受付に頼む</td><td>Hono（TypeScript）／<code>apps/api</code>／8787／Docker</td></tr>
-<tr><td>DB</td><td>データを残す。消えない置き場所に保存する</td><td>PostgreSQL＋pgvector／表の形は <code>packages/db</code>／5433／Docker</td></tr>
-<tr><td>受付</td><td>worker への仕事を受け取り、列に並べる</td><td>FastAPI（Python）／<code>intake.py</code>／8000（Mac には開けない）／Docker</td></tr>
-<tr><td>Redis</td><td>仕事の列。並んだ仕事を、取り出されるまで置いておく</td><td>Redis／設定は <code>compose.yaml</code>／6380／Docker</td></tr>
-<tr><td>worker</td><td>列から仕事を取り出して実行する</td><td>Celery（Python）／<code>debug/tasks.py</code>／番号なし／Docker</td></tr>
-</tbody></table></div>
-<p class="note">受付と worker は、同じ箱の作り方（<code>apps/worker/Dockerfile</code>）から、別のコマンドで2つ起動しています。</p>
-</div></section>
-
-<section class="sheet" id="c-03"><header class="sh-head"><div class="divider"><span class="no">03</span></div><h3>なぜ2本の道か</h3><div class="sub">画面を待たせないため。受付があるのは言葉が違うため</div></header><div class="sh-body">
-<div class="sec">道を2本に分けたのは、画面を待たせないため</div>
-<p class="note">何十秒もかかる重い処理を api の中でやると、その間ずっと返事が止まり、画面も止まります。</p>
-<p class="note">そこで api は「受け付けた」（202）だけをすぐ返し、本当の仕事は worker が後ろで片付けます。間に入る Redis は「仕事の列」で、受付が仕事を並べ、worker が順に取り出します。基本設計書 1章では、worker の役目を「重い処理・定時の処理」としています。</p>
-<div class="box warn"><div class="bh">まだ決めていないこと</div><p class="note">AI（LLM）を呼ぶ機能をどちらの道に置くかは、まだ決めていません（基本設計書 7章「決めること」）。その機能を作る前に決めます。</p></div>
-<div class="sec">受付があるのは、言葉が違うから</div>
-<p class="note">api は TypeScript、worker は Python で書いています。Celery（worker の道具）は Python の道具なので、TypeScript の api は Celery の列に直接は入れません。Python で書いた受付を HTTP で呼び、受付が列に入れます（基本設計書 1章）。</p>
-<p class="note">受付は Docker の外に開けていません。呼べるのは同じ Docker の中の api だけです。</p>
-</div></section>
-
-<section class="sheet" id="c-04"><header class="sh-head"><div class="divider"><span class="no">04</span></div><h3>フォルダの地図</h3><div class="sub">何を変えたいかで開く場所が決まる</div></header><div class="sh-body">
-<pre class="code">atlas/
-├ apps/
-│ ├ web/            画面（Next.js）
-│ │ └ src/app/page.tsx   今ある唯一の画面
-│ ├ api/            窓口（Hono）
-│ │ └ src/
-│ │   ├ index.ts       起動して部品をつなぐ
-│ │   ├ app.ts         URL の一覧
-│ │   ├ features/      機能ごとの URL と処理
-│ │   └ lib/           設定・エラー・受付を呼ぶ口
-│ └ worker/         後ろの仕事（Python）
-│   └ src/atlas_worker/
-│     ├ intake.py      受付
-│     ├ celery_app.py  列の設定
-│     └ debug/         機能ごとの仕事
-├ packages/db/      表の形とマイグレーション
-├ compose.yaml      Docker で動かす箱の一覧
-├ .env              手元の設定（Git に入れない）
-├ docs/             企画・要件・設計・ADR
-└ package.json      pnpm dev などのコマンド</pre>
-<div class="grp"><div class="gl">変えたいこと — 開く場所。そのあと打つもの</div><div class="items">
-<span class="t">画面を変えたい</span><span class="d"><code>apps/web/src/app/</code>。保存するとすぐ変わる</span>
-<span class="t">URL を足したい</span><span class="d"><code>apps/api/src/features/{機能}/</code> を作り、<code>app.ts</code> でつなぐ。<code>pnpm dev</code> で箱を作り直す</span>
-<span class="t">表に列を足したい</span><span class="d"><code>packages/db/prisma/schema.prisma</code>。<code>pnpm db:migrate</code></span>
-<span class="t">後ろの仕事を足したい</span><span class="d"><code>apps/worker/.../{機能}/tasks.py</code>、<code>celery_app.py</code> の include。<code>pnpm dev</code> で箱を作り直す</span>
-<span class="t">箱を足したい・番号を変えたい</span><span class="d"><code>compose.yaml</code>。<code>pnpm dev</code></span>
-</div></div>
-</div></section>
-
-<section class="sheet" id="c-05"><header class="sh-head"><div class="divider"><span class="no">05</span></div><h3>起動の流れ</h3><div class="sub"><code>pnpm dev</code> 1つで、3つのことが順に起きる</div></header><div class="sh-body">
-<p class="note">直下の <code>package.json</code> の <code>dev</code> に、3つのコマンドを <code>&amp;&amp;</code>（前が成功したら次へ）でつないで書いています。</p>
-<div class="steps"><ol>
-<li><b>Docker の箱を作って起動し、使えるまで待つ</b><span><code>docker compose up --detach --build --wait</code>。<code>compose.yaml</code> を読み、5つの箱を起動します。<code>depends_on</code> の順を守るので、api は DB と受付が「使える」（healthy）になってから起動します。</span></li>
-<li><b>DB に表を作る</b><span><code>prisma migrate deploy</code>。<code>packages/db/prisma/migrations/</code> の SQL のうち、まだ流していないものだけを流します。ここで <code>debug_jobs</code> の表ができます。</span></li>
-<li><b>画面を Mac で起動する</b><span><code>next dev</code> を 3100 番で。画面は Docker に入れていないので、保存するとすぐ変わります。Ctrl+C で止まるのはこの画面だけで、Docker の箱は <code>pnpm stop</code> で止めます。</span></li>
-</ol></div>
-</div></section>
-
-<section class="sheet" id="c-06"><header class="sh-head"><div class="divider"><span class="no">06</span></div><h3>設定の通り道</h3><div class="sub">Docker の中は名前で、外からは番号で呼ぶ</div></header><div class="sh-body">
-<p class="note">同じ DB でも、api（Docker の中）からは <span class="hl">db:5432</span>、Mac からは <span class="hl">127.0.0.1:5433</span> と呼びます。</p>
-<div class="sec">Docker の中の箱</div>
-<p class="note"><code>compose.yaml</code> の <code>environment</code> に書いた値を使います。箱どうしは、箱の名前（<code>db</code>・<code>redis</code>・<code>worker-intake</code>）と中の番号でつながります。</p>
-<pre class="code">DATABASE_URL: postgresql://atlas:atlas@db:5432/atlas
-WORKER_URL:   http://worker-intake:8000
-REDIS_URL:    redis://redis:6379/0</pre>
-<div class="sec">Mac で動くもの</div>
-<p class="note">直下の <code>.env</code> を読みます。<code>.env.example</code> を写して作るファイルで、Git には入れません。画面は <code>next.config.ts</code> が <code>.env</code> を読み、<code>NEXT_PUBLIC_API_URL</code> で api の場所を知ります。</p>
-<pre class="code">NEXT_PUBLIC_API_URL="http://localhost:8787"</pre>
-<p class="note">起動するとき、api は <code>lib/config.ts</code>、worker は <code>config.py</code> で設定を検査します。足りなければ、その場で止まります。</p>
-</div></section>
-
-<section class="sheet" id="c-07"><header class="sh-head"><div class="divider"><span class="no">07</span></div><h3>壊れたら</h3><div class="sub">出た症状から、見る箱が決まる</div></header><div class="sh-body">
-<p class="note">まず <code>docker compose ps</code> で、どの箱が動いていないかを見ます。そのあと、その箱のログを <code>docker compose logs {箱の名前}</code> で読みます。</p>
-<div class="grp"><div class="gl">症状 — 原因。見るもの</div><div class="items">
-<span class="t">画面が「止まっている」</span><span class="d">api が返事をしていない。<code>docker compose logs api</code></span>
-<span class="t">画面が「つながらない」</span><span class="d">api は動いているが、DB につながらない。<code>docker compose logs db</code></span>
-<span class="t">POST が 503 WORKER_UNAVAILABLE</span><span class="d">受付が止まっている。<code>docker compose logs worker-intake</code></span>
-<span class="t">202 は返るのに、表に行が無い</span><span class="d">worker が止まっているか、仕事が失敗した。<code>docker compose logs worker</code>（succeeded か、エラーか）</span>
-<span class="t">POST が 400 VALIDATION_ERROR</span><span class="d">送った JSON の形が違う。<code>debug.schemas.ts</code> の決まりと見比べる</span>
-<span class="t">起動で port is already allocated</span><span class="d">別のアプリが同じ番号を使っている。<code>lsof -i :{番号}</code> で使っているアプリを調べる</span>
-<span class="t">「表が無い」というエラー</span><span class="d">マイグレーションを流していない。<code>pnpm --filter @atlas/db run migrate:deploy</code></span>
-</div></div>
-</div></section>
-
-<section class="sheet" id="c-08"><header class="sh-head"><div class="divider"><span class="no">08</span></div><h3>確かめる問い</h3><div class="sub">答えを開く前に、自分の言葉で言ってみる</div></header><div class="sh-body">
-<p class="note">6つとも答えられれば、今の atlas の地図は頭に入っています。</p>
-<details class="fold quiz"><summary><span class="qt">確認</span><span>画面の「api 動いている」は、誰が誰に聞いた結果？</span></summary><div class="fb"><p class="note">ブラウザが api の /health に聞いた結果です。web のサーバーは画面の部品を渡すだけで、api には聞いていません。api はそのとき DB に SELECT 1 を送り、DB の状態も一緒に返します。</p></div></details>
-<details class="fold quiz"><summary><span class="qt">確認</span><span>POST /v1/debug/jobs が 202 を返した瞬間、DB に行はある？</span></summary><div class="fb"><p class="note">まだ無いかもしれません。202 は「受け付けた」で、仕事は Redis の列に並んだだけです。DB に書くのは、そのあと worker が取り出してからです。</p></div></details>
-<details class="fold quiz"><summary><span class="qt">確認</span><span>worker だけが止まっていたら、POST はどうなる？</span></summary><div class="fb"><p class="note">202 は返ります。受付と Redis が動いていれば、仕事は列に並ぶからです。仕事は列で待ち、worker が戻ると実行されます。</p></div></details>
-<details class="fold quiz"><summary><span class="qt">確認</span><span>タスクの表に「締め切り」の列を足したい。どのファイルを変えて、何を打つ？</span></summary><div class="fb"><p class="note"><code>packages/db/prisma/schema.prisma</code> に列を書き足して、<code>pnpm db:migrate</code> を打ちます。マイグレーション（表を変える SQL）が作られ、DB に流れます。</p></div></details>
-<details class="fold quiz"><summary><span class="qt">確認</span><span>受付（8000番）を Mac から curl で呼べないのはなぜ？</span></summary><div class="fb"><p class="note"><code>compose.yaml</code> の受付に <code>ports</code> を書いていないからです。Docker の外には開いておらず、同じ Docker の中の api だけが <code>worker-intake:8000</code> で呼べます。</p></div></details>
-<details class="fold quiz"><summary><span class="qt">確認</span><span>api のコードを書き換えたのに、動きが変わらない。なぜ？</span></summary><div class="fb"><p class="note">api は Docker の箱の中で動いていて、箱は作ったときのコードのままだからです。もう一度 <code>pnpm dev</code> を打つと、箱が作り直されます。</p></div></details>
-</div></section>
-
-<section class="sheet" id="c-09"><header class="sh-head"><div class="divider"><span class="no">09</span></div><h3>出てきた言葉</h3><div class="sub">意味と、atlas ではどこのことか</div></header><div class="sh-body">
-<div class="grp"><div class="items">
-<span class="t">API</span><span class="d">プログラムどうしが話す窓口。atlas では、画面や curl からの問い合わせを受ける api の箱</span>
-<span class="t">Docker・箱</span><span class="d">プログラムを、要る物ごと1つの箱に入れて動かす仕組み。どの Mac でも同じに動く。<code>compose.yaml</code> で箱をまとめて動かす</span>
-<span class="t">番号（ポート）</span><span class="d">1台の中で、話しかける相手を区別する番号。例：api は 8787。Docker の中と外で番号が違うことがある（DB は中 5432、外 5433）</span>
-<span class="t">列（キュー）</span><span class="d">仕事を並べておき、順に取り出す仕組み。atlas では Redis。受付が並べ、worker が取り出す</span>
-<span class="t">マイグレーション</span><span class="d">表の形を変える SQL を、順番に記録したもの。<code>packages/db/prisma/migrations/</code>。流したものは DB が覚えている</span>
-<span class="t">CORS</span><span class="d">別の場所の画面から api を呼んでよいかを、ブラウザが確かめる仕組み。api は web（3100）からの呼び出しだけを許す</span>
-<span class="t">202・400・503</span><span class="d">返事に付く番号。202＝受け付けた、400＝送った形が違う、503＝今は使えない</span>
-</div></div>
-</div></section>
-
 <script>
+// ファイルのカードのコードを描く。行末の ⟦*⟧ は、いちばん大事な行（色を付ける）
+document.querySelectorAll('script[type="text/plain"]').forEach(s => {
+  const pre = document.createElement("pre"); pre.className = "code";
+  pre.innerHTML = s.textContent.replace(/^\n|\n$/g, "").split("\n").map(line => { const m = line.match(/^(.*?)\s*⟦\*⟧$/); const t = (m ? m[1] : line).replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c])); return `<span class="ln${m ? " hl" : ""}">${t || " "}</span>`; }).join("");
+  s.replaceWith(pre);
+});
 (() => {
 const $ = id => document.getElementById(id);
 const esc = s => s.replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;"}[c]));
