@@ -102,12 +102,14 @@ def pairs_html(ctx):
     return out
 
 # ───────────── 1冊を組み立てる ─────────────
-TYPES = ("整理型", "理解型")  # どう書いたか（書く前に決めて note.json に入れる。見た目・部品は同じ）
+TYPES = ("整理型", "理解型", "ページ型")  # どう書いたか（書く前に決めて note.json に入れる。整理型と理解型は見た目・部品が同じ。ページ型は自分で作った1枚のページ）
 
 def build_note(node, tpl):
     cfg, src = node["cfg"], node["dir"]
     if cfg.get("type") not in TYPES:
-        raise SystemExit(f"{node['path']}/note.json: \"type\" に 整理型 か 理解型 を書いてください")
+        raise SystemExit(f"{node['path']}/note.json: \"type\" に 整理型・理解型・ページ型 のどれかを書いてください")
+    if cfg["type"] == "ページ型":
+        return build_page(node)
     ctx = Ctx(load_figs(src))
     ctx.root = "../" * (node["path"].count("/") + 1)  # 別のノートへのリンク用
     b = Builder(ctx)
@@ -168,6 +170,17 @@ def build_note(node, tpl):
                      f'<a href="{to}">移動しました</a>\n')
     outline = [(f"c-{c}", f"{c} {t}") for p in ctx.parts for c, t, _ in p[4]]
     return {"type": "note", "name": node["name"], "path": node["path"], "title": cfg.get("title", node["name"]), "type_": cfg["type"]}, text_index(page, outline)
+
+def build_page(node):
+    """ページ型：notes/…/page.html をそのまま1枚のページにする。{{ROOT}}（サイトの先頭への道）と {{PATH}} だけ埋める"""
+    cfg = node["cfg"]
+    with open(os.path.join(node["dir"], "page.html"), encoding="utf-8") as fh:
+        page = fill(fh.read(), ROOT="../" * (node["path"].count("/") + 1), PATH=attr(node["path"]))
+    out = os.path.join(DOCS, *node["path"].split("/"))
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as fh:
+        fh.write(page)
+    return {"type": "note", "name": node["name"], "path": node["path"], "title": cfg.get("title", node["name"]), "type_": cfg["type"]}, text_index(page, [])
 
 def fill(tpl, **kw):
     return re.sub(r"\{\{(\w+)\}\}", lambda m: kw.get(m.group(1), ""), tpl)

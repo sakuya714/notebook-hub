@@ -3,6 +3,7 @@
 
 1. 書き間違い：知らない @記法・@xxx と @end の数の食い違い・存在しない章へのリンク・note.json の不備
    ＋置き場所：ノート側（本文・figs.py）に見た目（style= ・<style>・var(--…)）を書いていないか
+   （ページ型の page.html は、見た目もページの中に書く1枚なので、ここは見ない。公開NGの検査は同じようにかける）
 2. 公開してはいけない情報：メール・電話・学籍番号・APIキー・Mac のパス・.private-words に書いた言葉
    （このサイトは GitHub で公開する。.private-words は公開しない＝.gitignore 済み）
 """
@@ -16,10 +17,10 @@ BLOCKS = {"map", "stack", "mx", "lad", "html", "flows", "box", "card", "fold", "
 SINGLE = {"part", "ch", "board", "pair", "toc", "formulas", "pairs", "legend", "fig", "fig!", "flow", "end"}
 BOX_TONES = {"why", "exam", "warn", "goal"}
 NOTE_KEYS = {"title", "type", "labels", "macros", "moved_from"}
-TYPES = ("整理型", "理解型")
+TYPES = ("整理型", "理解型", "ページ型")
 
 SECRET_PATTERNS = [
-    (r"[\w.+-]+@[\w-]+\.[\w.-]+", "メールアドレス"),
+    (r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}\b", "メールアドレス"),  # 最後が英字のドメインだけ（pnpm@12.29.0 のような版の指定は除く）
     (r"(?<!\d)0\d{1,4}-\d{1,4}-\d{3,4}(?!\d)", "電話番号"),
     (r"(?<!\d)\d{2}-\d-\d{3}-\d{4}(?!\d)", "学籍番号の形"),
     (r"\b(sk-[A-Za-z0-9_-]{16,}|ghp_[A-Za-z0-9]{20,}|github_pat_\w{20,}|AKIA[0-9A-Z]{16}|xox[bpa]-[\w-]{10,})", "APIキー・トークン"),
@@ -103,7 +104,7 @@ def check_note(note_dir, errors, warns):
     if not cfg.get("title"):
         errors.append(f"{name}/note.json: title がない")
     if cfg.get("type") not in TYPES:
-        errors.append(f"{name}/note.json: type は 整理型 か 理解型")
+        errors.append(f"{name}/note.json: type は 整理型・理解型・ページ型 のどれか")
     want = re.sub(r"\s+", "-", str(cfg.get("title", "")).strip())
     if cfg.get("title") and os.path.basename(note_dir) != want:
         errors.append(f"{name}: フォルダ名は title の空白を - にしたもの（「{want}」）にする")
@@ -112,6 +113,13 @@ def check_note(note_dir, errors, warns):
             errors.append(f"{name}/note.json: moved_from の「{old}」に今もノートがある")
     for k in set(cfg) - NOTE_KEYS:
         warns.append(f"{name}/note.json: 知らない項目 \"{k}\"（使える項目：{', '.join(sorted(NOTE_KEYS))}）")
+    if cfg.get("type") == "ページ型":  # 自分で作った1枚のページ。本文の記法は使わないので、page.html があるかだけ見る
+        if not os.path.exists(os.path.join(note_dir, "page.html")):
+            errors.append(f"{name}: ページ型なのに page.html がない")
+        for extra in ("content", "figs.py", "lab.js"):
+            if os.path.exists(os.path.join(note_dir, extra)):
+                errors.append(f"{name}: ページ型に {extra} は使わない（page.html 1つにまとめる）")
+        return
     files = sorted(glob.glob(os.path.join(note_dir, "content", "*.txt")))
     if not files:
         errors.append(f"{name}: content/*.txt がない"); return
