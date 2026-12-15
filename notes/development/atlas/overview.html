@@ -1,5 +1,6 @@
 <div class="blk wide lead">
-<h2>atlas v0.1.0 は「空の土台」</h2>
+<h2>atlas（今は v0.1.0）は「空の土台」</h2>
+<p>このページは、atlas の今のコード（main）から作っています。版が上がるたびに作り直し、増えたものを下の「版ごとに増えたもの」に足します。</p>
 <p>まだ機能はありません。画面・api・worker・DB が1本ずつつながり、<code>pnpm dev</code> で全部が起動する所までができています。この上に、v0.2 でログイン、v0.3 でタスクを足していきます。</p>
 <p><b>このページの使い方</b>：上のバーの ①〜⑧ を押すと、その流れを1手ずつ追えます。1手ごとに「どのファイルのどの行が動き、次にどのファイルを呼ぶか」が出ます。左のファイルを押すと、そのファイルの全部の行を説明つきで読めます。</p>
 </div>
@@ -14,7 +15,7 @@
 <tr><td>Redis</td><td>仕事の列</td><td>—</td><td>Redis</td><td>6380</td></tr>
 <tr><td>worker</td><td>列から仕事を取り出して実行する</td><td><code>apps/worker</code></td><td>Celery（Python）</td><td>—</td></tr>
 </tbody></table></div></div>
-<p>web だけ Mac で直接動き、ほかの5つは Docker の箱の中で動きます（③）。</p>
+<p>web だけ Mac で直接動き、ほかの5つは Docker の箱の中で動きます（③）。箱の名前は <code>compose.yaml</code> に書いた <code>db</code>・<code>redis</code>・<code>api</code>・<code>worker-intake</code>（受付）・<code>worker</code> です。</p>
 </div>
 <div class="blk">
 <h2>なぜこの形か（設計の判断）</h2>
@@ -32,7 +33,7 @@
 <div class="blk">
 <h2>よく使うコマンド</h2>
 <div class="tbw"><table class="tb"><thead><tr><th>打つもの</th><th>起きること</th></tr></thead><tbody>
-<tr><td><code>pnpm dev</code></td><td>全部を起動する（Docker の5つ → 表を作る → 画面）。api や worker のコードを変えたあとも、これを打ち直す</td></tr>
+<tr><td><code>pnpm dev</code></td><td>全部を起動する（Docker の5つの箱 → 表を作る → 画面）。api や worker のコードを変えたあとも、これを打ち直す</td></tr>
 <tr><td><code>pnpm stop</code></td><td>Docker の箱を止める</td></tr>
 <tr><td><code>pnpm lint</code>／<code>pnpm typecheck</code>／<code>pnpm test</code></td><td>書き方・型・テストの検査。PR の前に通す</td></tr>
 <tr><td><code>pnpm db:migrate</code></td><td>schema.prisma を変えたあとに打つ。SQL を作って DB に流す</td></tr>
@@ -59,4 +60,10 @@
 <li>v0.2：ログイン（認証）</li>
 <li>v0.3：タスク（データの追加・一覧・更新・削除）</li>
 </ul>
+</div>
+<div class="blk wide">
+<h2>版ごとに増えたもの</h2>
+<div class="tbw"><table class="tb"><thead><tr><th>版</th><th>増えたもの</th><th>読む所</th></tr></thead><tbody>
+<tr><td>v0.1.0</td><td>土台。画面・api・worker・DB が1本ずつつながり、<code>pnpm dev</code> で全部が起動する。機能は動作確認（debug）だけ</td><td>①〜⑧ 全部</td></tr>
+</tbody></table></div>
 </div>

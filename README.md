@@ -106,8 +106,8 @@ notebook-hub/
 読む人が、フォルダとファイルを押して回りながら、コードの流れを1手ずつ追う形。本（章・用語・確認）にはしない。上部バーと色はほかのノートと同じで、中は「左＝フォルダの木、右＝解説」の1画面。
 
 ```
-notes/development/atlas/v0.1.0/
-├── note.json      … {"title": "v0.1.0", "type": "探索型"}
+notes/development/atlas/
+├── note.json      … {"title": "atlas", "type": "探索型"}
 ├── spec.py        … 中身（流れ・図・コメントの無いファイルの説明・フォルダの一言）。自分で書く
 ├── overview.html  … 最初の画面（全体像）。自分で書く
 └── page.html      … 完成品。tools/explore.py が作る（手で直さない）
@@ -131,8 +131,9 @@ python3 hub.py build
 uv run --with playwright python -I tools/explore_qa.py development/名前 出力先   # 全部押して調べる＋スクショ
 ```
 
+- **1つのリポに1枚**（`development/{リポ名}`）。版ごとに別のページを作らず、元のリポの今のコード（main）から作り直して育てる。版が上がったら、overview.html の「版ごとに増えたもの」に1行足す
 - **元のコードを変えたら、`tools/explore.py` をもう一度動かす**。流れで指した行が無くなっていたら、そこで止まって教える
-- spec.py の書き方は、ひな形のコメントと `notes/development/atlas/v0.1.0/spec.py`（見本）のとおり。流れの1手は `(ファイル, [色を付ける行に含まれる文字], 図で光る箱, 図で光る線, 見出し, 説明)`
+- spec.py の書き方は、ひな形のコメントと `notes/development/atlas/spec.py`（見本）のとおり。流れの1手は `(ファイル, [色を付ける行に含まれる文字], 図で光る箱, 図で光る線, 見出し, 説明)`
 - ページの形（`engine/explore.html`）はどのノートでも同じ。形を変えたら、探索型のノートを全部作り直す
 - overview.html は本文の断片。カードは `<div class="blk">`（横いっぱいは `blk wide`）、図を置く所は `<svg class="map" id="ovmap">`。`html`・`head`・`body`・`link`、色の値、フォントは書かない（チェックで止まる）
 - 公開NGのチェックは、ほかのノートと同じようにかかる（載せるコードの中身にもかかる）

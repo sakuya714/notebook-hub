@@ -38,7 +38,7 @@ def safe_rel(rel):
         raise SystemExit("パスが不正です: " + rel)
     return os.path.join(builder.NOTES, *parts)
 
-SPEC_SAMPLE = '''# 探索型のページの中身（このノートだけの物）。書き方の見本は notes/learning/atlas-v0.1.0/spec.py
+SPEC_SAMPLE = '''# 探索型のページの中身（このノートだけの物）。書き方の見本は notes/development/atlas/spec.py
 # ページは python3 tools/explore.py <ノートの場所> <元のリポの場所> で作る
 
 # 載せないファイル（正規表現。元のリポの git ls-files のパスに当てる）

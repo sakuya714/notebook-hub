@@ -1,7 +1,7 @@
 """探索型のページを作る：元のリポのファイルを読み、ノートの spec.py・overview.html と合わせて page.html を書く。
 
   python3 tools/explore.py <ノートの場所> <元のリポの場所>
-  例）python3 tools/explore.py development/atlas/v0.1.0 ../atlas
+  例）python3 tools/explore.py development/atlas ../atlas
 
 ページの形（左＝フォルダ、右＝解説）は engine/explore.html。ノートごとに変わるのは spec.py と overview.html だけ。
 元のコードを変えたら、もう一度これを動かして page.html を作り直す（page.html は手で直さない）。
@@ -45,7 +45,7 @@ def main(note, src):
     spec = load_spec(os.path.join(note_dir, "spec.py"))
     with open(os.path.join(note_dir, "note.json"), encoding="utf-8") as fh:
         title = json.load(fh)["title"]
-    if note.count("/") > 1:  # フォルダの中のノート（development/atlas/v0.1.0）は、上のフォルダの名前を前に付ける
+    if note.count("/") > 1:  # フォルダの中のノート（development/{まとめ}/{リポ名} のような形）は、上のフォルダの名前を前に付ける
         title = f'{note.split("/")[-2]} {title}'
     skip = re.compile(spec.SKIP)
     paths = [p for p in subprocess.check_output(["git", "ls-files"], cwd=src, text=True).split("\n") if p and not p.startswith('"') and not skip.search(p)]
