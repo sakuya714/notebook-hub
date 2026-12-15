@@ -3,7 +3,6 @@
 main.wrap{max-width:none; padding:0}
 .app{display:grid; grid-template-columns:clamp(320px,27vw,460px) minmax(0,1fr); height:calc(100dvh - 51px)}
 .side{overflow-y:auto; border-right:1px solid var(--rule); background:var(--sheet); padding:10px 6px 30px}
-.side h1{font:600 var(--fs-3) var(--f-hand); margin:2px 8px 8px}
 .tr{display:flex; align-items:baseline; gap:0 8px; width:100%; border:0; background:none; text-align:left; font:inherit; color:var(--ink); padding:3px 8px; border-radius:6px; line-height:1.5}
 button.tr{cursor:pointer} button.tr:hover{background:var(--hover)}
 .tr{position:relative}
@@ -103,7 +102,6 @@ svg.map .edge.dim{opacity:.22}
 <button type="button" class="side-toggle" id="sideToggle">フォルダとファイルの一覧を開く ▾</button>
 <div class="app">
 <nav class="side" id="side" aria-label="フォルダの構造">
-<h1 id="sideTitle"></h1>
 <div id="tree"></div>
 </nav>
 <div class="main" id="main">
@@ -138,7 +136,6 @@ function mapSvg(flow, step) {
     h += `<g class="box${cls}"><rect x="${x}" y="${y}" width="118" height="56" rx="8"/><text x="${x + 59}" y="${y + 24}" text-anchor="middle" font-weight="700">${esc(n1)}</text><text x="${x + 59}" y="${y + 43}" text-anchor="middle" class="sub">${esc(n2)}</text></g>`; }
   return h;
 }
-$("sideTitle").textContent = D.title;
 if ($("ovmap") && M) { $("ovmap").setAttribute("viewBox", M.view); $("ovmap").innerHTML = mapSvg(null, null); }
 
 // 今見ている物：{mode: "ov"} ／ {mode: "flow", fi, si, full} ／ {mode: "file", path}
