@@ -109,7 +109,7 @@ def build_note(node, tpl):
     if cfg.get("type") not in TYPES:
         raise SystemExit(f"{node['path']}/note.json: \"type\" に 整理型・理解型・ページ型 のどれかを書いてください")
     if cfg["type"] == "ページ型":
-        return build_page(node)
+        return build_page(node, tpl)
     ctx = Ctx(load_figs(src))
     ctx.root = "../" * (node["path"].count("/") + 1)  # 別のノートへのリンク用
     b = Builder(ctx)
@@ -142,8 +142,7 @@ def build_note(node, tpl):
         if "formula" in ctx.uses:
             btn.append('<button type="button" data-mode="fx">公式だけ</button>')
         fil = f'<div class="filters" role="group" aria-label="表示の切替">{"".join(btn)}</div>'
-    ups = node["path"].split("/")[:-1]
-    crumb = f'<a class="here" href="#top">{"".join(f"<span class=up>{esc(u)}</span><i>/</i>" for u in ups)}{esc(cfg.get("title") or node["name"])}</a>'
+    crumb = crumb_html(node, cfg)
     head = ""
     if "math" in ctx.uses:
         head = (f'<script>window.NOTE_MACROS = {json.dumps(cfg.get("macros", {}), ensure_ascii=False)};</script>\n'
@@ -171,16 +170,29 @@ def build_note(node, tpl):
     outline = [(f"c-{c}", f"{c} {t}") for p in ctx.parts for c, t, _ in p[4]]
     return {"type": "note", "name": node["name"], "path": node["path"], "title": cfg.get("title", node["name"]), "type_": cfg["type"]}, text_index(page, outline)
 
-def build_page(node):
-    """ページ型：notes/…/page.html をそのまま1枚のページにする。{{ROOT}}（サイトの先頭への道）と {{PATH}} だけ埋める"""
+def crumb_html(node, cfg):
+    ups = node["path"].split("/")[:-1]
+    return f'<a class="here" href="#top">{"".join(f"<span class=up>{esc(u)}</span><i>/</i>" for u in ups)}{esc(cfg.get("title") or node["name"])}</a>'
+
+def build_page(node, tpl):
+    """ページ型：notes/…/page.html（本文だけの断片）を、ほかのノートと同じ外枠（上部バー・サイドバー・色・文字）に入れる。
+    章は <section class="sheet" id="c-…"> で書く。上部バーには章の番号が並ぶ。<style> は head に移す"""
     cfg = node["cfg"]
     with open(os.path.join(node["dir"], "page.html"), encoding="utf-8") as fh:
-        page = fill(fh.read(), ROOT="../" * (node["path"].count("/") + 1), PATH=attr(node["path"]))
+        src = fh.read()
+    rootp = "../" * (node["path"].count("/") + 1)
+    styles = "\n".join(re.findall(r"<style>.*?</style>", src, re.S))
+    body = re.sub(r"<style>.*?</style>\s*", "", src, flags=re.S)
+    sheets = [(c, re.sub(r"<[^>]+>", "", h)) for c, h in re.findall(r'<section class="sheet" id="c-([^"]+)">.*?<h3>(.*?)</h3>', body, re.S)]
+    chips = "".join(f'<a href="#c-{attr(c)}">{esc(c)}</a>' for c, _ in sheets)
+    page = fill(tpl, S1=esc(SITE[0]), S2=esc(SITE[1]), TITLE=esc(cfg.get("title", node["name"])), A=f"{rootp}{ASSETS}/", ROOT=rootp, PATH=attr(node["path"]), MOVED="[]",
+                CRUMB=crumb_html(node, cfg), CHIPS=f'<nav class="chips" aria-label="章">{chips}</nav>' if chips else "", FILTERS="", BODY=body, HEAD_EXTRA=styles, TAIL="")
     out = os.path.join(DOCS, *node["path"].split("/"))
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as fh:
         fh.write(page)
-    return {"type": "note", "name": node["name"], "path": node["path"], "title": cfg.get("title", node["name"]), "type_": cfg["type"]}, text_index(page, [])
+    outline = [(f"c-{c}", f"{c} {t}") for c, t in sheets]
+    return {"type": "note", "name": node["name"], "path": node["path"], "title": cfg.get("title", node["name"]), "type_": cfg["type"]}, text_index(page, outline)
 
 def fill(tpl, **kw):
     return re.sub(r"\{\{(\w+)\}\}", lambda m: kw.get(m.group(1), ""), tpl)

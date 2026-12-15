@@ -74,7 +74,7 @@ notebook-hub/
 │       ├── content/*.txt       …   本文（ファイル名の順に読む）
 │       ├── figs.py             …   図（任意）。def した関数名がそのまま @fig の名前
 │       ├── lab.js              …   動かせるラボ（任意。どうしても必要なときだけ）
-│       └── page.html           …   ページ型だけ：完成した1枚のページ（このときは content/ を置かない）
+│       └── page.html           …   ページ型だけ：本文の断片（外枠はほかのノートと同じ。このときは content/ を置かない）
 └── docs/                       … 完成品（毎回作り直す。手で触らない。GitHub Pages 用）
 ```
 
@@ -105,14 +105,13 @@ notebook-hub/
 ```
 notes/learning/atlas-v0.1.0/
 ├── note.json   … {"title": "atlas v0.1.0", "type": "ページ型"}
-└── page.html   … 完成した1枚のページ（CSS と JavaScript もこの中に書く）
+└── page.html   … 本文の断片（表紙・章・動く部品の <style> と <script>）
 ```
 
-- build は `page.html` をそのまま `docs/…/index.html` に置く。`{{ROOT}}`（サイトの先頭への道。例：`{{ROOT}}index.html` でホームへ）だけ埋める
-- 見た目もページの中に書いてよい（置き場所のルールの、ここだけの例外）。`content/`・`figs.py`・`lab.js` は置かない
-- テーマは、ほかのノートと同じ `localStorage` の `hub-theme` を読み書きする。ページの先頭にホームへ戻るリンクを置く
-- 公開NGのチェックは同じようにかかる。`tools/qa.py` は `main.custom` の直下の `section` を1つずつ測るので、ページの本文は `<main class="custom">` の中に `section` で並べる
-- 検索は、ページの中の `id` の付いた `section` ごとに1件になる（`script` の中は探さない）
+- build は `page.html` を、ほかのノートと同じ外枠（上部バー・サイドバー・検索・テーマ）に入れる。`html`・`head`・`body`・`link` は書かない（チェックで止まる）
+- 色・文字・ページの組み方はほかのノートと同じにする：表紙は `<header class="cover">`、章は `<section class="sheet" id="c-01">`（中は `sh-head` と `sh-body`）。上部バーには章の番号が並ぶ。中身も、表・用語グループ・囲み・確認・コードなど theme の部品をそのまま使う
+- `<style>` は、そのページだけの動く部品のためだけに書く（head に移される）。色の値・フォントは書かず、theme の `var(--…)` を使う（チェックで止まる）。`content/`・`figs.py`・`lab.js` は置かない
+- 公開NGのチェックと `tools/qa.py` は、ほかのノートと同じようにかかる。検索は章ごと・節ごとに1件（`script` の中は探さない）
 
 ## 本文の書き方（content/*.txt）
 

@@ -20,7 +20,7 @@ MEASURE = r"""
 () => {
   const res = {overflow: [], imbalance: [], hscroll: document.scrollingElement.scrollWidth > innerWidth + 1};
   const scrollable = el => { for (let e = el.parentElement; e; e = e.parentElement) { const o = getComputedStyle(e).overflowX; if (o === 'auto' || o === 'scroll') return true; } return false; };
-  document.querySelectorAll('section.sheet, section.board, main.custom > section').forEach(sec => {
+  document.querySelectorAll('section.sheet, section.board').forEach(sec => {
     const sr = sec.getBoundingClientRect();
     sec.querySelectorAll('*').forEach(el => {
       if (el.closest('mjx-assistive-mml')) return;
@@ -71,7 +71,7 @@ async def main():
                 if SHOTS and w == 1200:
                     os.makedirs(SHOTS, exist_ok=True)
                     await pg.add_style_tag(content=".top{position:static !important}")
-                    for sid in await pg.evaluate("() => [...document.querySelectorAll('section.sheet, section.board, main.custom > section')].map(s => s.id)"):
+                    for sid in await pg.evaluate("() => [...document.querySelectorAll('section.sheet, section.board')].map(s => s.id)"):
                         await (await pg.query_selector(f"#{sid}")).screenshot(path=os.path.join(SHOTS, f"{name.replace('/', '_')}_{sid}.png"))
                 await ctx.close()
         await b.close()

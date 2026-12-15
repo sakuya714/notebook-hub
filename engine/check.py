@@ -3,7 +3,7 @@
 
 1. 書き間違い：知らない @記法・@xxx と @end の数の食い違い・存在しない章へのリンク・note.json の不備
    ＋置き場所：ノート側（本文・figs.py）に見た目（style= ・<style>・var(--…)）を書いていないか
-   （ページ型の page.html は、見た目もページの中に書く1枚なので、ここは見ない。公開NGの検査は同じようにかける）
+   （ページ型の page.html は、外枠の中に入る本文の断片。<style> はノート固有の動く部品のためだけで、色・文字は theme の変数を使う）
 2. 公開してはいけない情報：メール・電話・学籍番号・APIキー・Mac のパス・.private-words に書いた言葉
    （このサイトは GitHub で公開する。.private-words は公開しない＝.gitignore 済み）
 """
@@ -113,12 +113,20 @@ def check_note(note_dir, errors, warns):
             errors.append(f"{name}/note.json: moved_from の「{old}」に今もノートがある")
     for k in set(cfg) - NOTE_KEYS:
         warns.append(f"{name}/note.json: 知らない項目 \"{k}\"（使える項目：{', '.join(sorted(NOTE_KEYS))}）")
-    if cfg.get("type") == "ページ型":  # 自分で作った1枚のページ。本文の記法は使わないので、page.html があるかだけ見る
+    if cfg.get("type") == "ページ型":  # 自分で作った1枚のページ。本文の記法は使わないので、page.html の形だけ見る
         if not os.path.exists(os.path.join(note_dir, "page.html")):
             errors.append(f"{name}: ページ型なのに page.html がない")
         for extra in ("content", "figs.py", "lab.js"):
             if os.path.exists(os.path.join(note_dir, extra)):
                 errors.append(f"{name}: ページ型に {extra} は使わない（page.html 1つにまとめる）")
+        if os.path.exists(os.path.join(note_dir, "page.html")):
+            with open(os.path.join(note_dir, "page.html"), encoding="utf-8") as fh:
+                page = fh.read()
+            if re.search(r"<!doctype|<(html|head|body|link)\b", page, re.I):
+                errors.append(f"{name}/page.html: 本文の断片だけを書く（html・head・body・link は外枠が持つ）")
+            css = " ".join(re.findall(r"<style>(.*?)</style>", page, re.S))
+            if re.search(r"#[0-9a-fA-F]{3,8}\b|\b(rgba?|hsla?|light-dark)\(|font-family", css):
+                errors.append(f"{name}/page.html: <style> に色の値・フォントを書かない（theme の var(--…) を使う）")
         return
     files = sorted(glob.glob(os.path.join(note_dir, "content", "*.txt")))
     if not files:
