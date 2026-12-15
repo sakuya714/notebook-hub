@@ -193,8 +193,11 @@ def build_page(node, tpl):
     body = re.sub(r"<style>.*?</style>\s*", "", src, flags=re.S)
     sheets = [(c, re.sub(r"<[^>]+>", "", h)) for c, h in re.findall(r'<section class="sheet" id="c-([^"]+)">.*?<h3>(.*?)</h3>', body, re.S)]
     chips = "".join(f'<a href="#c-{attr(c)}">{esc(c)}</a>' for c, _ in sheets)
+    nav = re.search(r'<nav class="chips"[^>]*>.*?</nav>\s*', body, re.S)  # ページが自分で持つ目次（探索型の「全体像と流れ」）は、上部バーへ移す
+    if nav:
+        body = body.replace(nav.group(0), "", 1)
     page = fill(tpl, S1=esc(SITE[0]), S2=esc(SITE[1]), TITLE=esc(tab_title(node, cfg)), A=f"{rootp}{ASSETS}/", ROOT=rootp, PATH=attr(node["path"]), MOVED=json.dumps(cfg.get("moved_from", [])),
-                CRUMB=crumb_html(node, cfg), CHIPS=f'<nav class="chips" aria-label="章">{chips}</nav>' if chips else "", FILTERS="", BODY=body, HEAD_EXTRA=styles, TAIL="")
+                CRUMB=crumb_html(node, cfg), CHIPS=nav.group(0).strip() if nav else f'<nav class="chips" aria-label="章">{chips}</nav>' if chips else "", FILTERS="", BODY=body, HEAD_EXTRA=styles, TAIL="")
     out = os.path.join(DOCS, *node["path"].split("/"))
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as fh:

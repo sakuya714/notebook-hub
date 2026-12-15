@@ -23,8 +23,8 @@ async def main(note, out):
             if out: await pg.screenshot(path=f"{out}/{w}-overview.png")
             over = lambda: pg.evaluate("() => (document.documentElement.scrollWidth > innerWidth ? 1 : 0) + [...document.querySelectorAll('.main *')].filter(e => e.getBoundingClientRect().width && e.getBoundingClientRect().right > innerWidth + 1).length")
             wide = await over(); steps = 0; miss = []
-            for i in range(await pg.locator("#pills button").count()):
-                await pg.locator("#pills button").nth(i).click()
+            for i in range(await pg.locator("#pills a[data-flow]").count()):
+                await pg.locator("#pills a[data-flow]").nth(i).click()
                 for j in range(await pg.locator(".nos button").count()):
                     await pg.locator(".nos button").nth(j).click(); steps += 1
                     if await pg.locator(".row.hl").count() == 0 or await pg.locator("#tree .cur").count() != 1: miss.append(f"{i + 1}-{j + 1}")

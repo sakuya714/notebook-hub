@@ -4,8 +4,6 @@ main.wrap{max-width:none; padding:0}
 .app{display:grid; grid-template-columns:clamp(320px,27vw,460px) minmax(0,1fr); height:calc(100dvh - 51px)}
 .side{overflow-y:auto; border-right:1px solid var(--rule); background:var(--sheet); padding:10px 6px 30px}
 .side h1{font:600 var(--fs-3) var(--f-hand); margin:2px 8px 8px}
-.side .home{display:block; width:calc(100% - 12px); margin:0 6px 8px; text-align:left; border:1px solid var(--line); border-radius:8px; background:none; color:var(--ink); font:inherit; padding:6px 10px; cursor:pointer}
-.side .home[aria-pressed="true"]{background:var(--ou); border-color:var(--ou); color:var(--bg); font-weight:700}
 .tr{display:flex; align-items:baseline; gap:0 8px; width:100%; border:0; background:none; text-align:left; font:inherit; color:var(--ink); padding:3px 8px; border-radius:6px; line-height:1.5}
 button.tr{cursor:pointer} button.tr:hover{background:var(--hover)}
 .tr{position:relative}
@@ -19,9 +17,8 @@ button.tr{cursor:pointer} button.tr:hover{background:var(--hover)}
 .tr.cur{background:var(--ou-bg)} .tr.cur .nm{color:var(--ou-2); font-weight:700} .tr.cur .bn{background:var(--ou); color:var(--bg)}
 .main{overflow-y:auto; padding:16px 26px 60px; container-type:inline-size}
 .main > *{max-width:1500px; margin-inline:auto}
-.pills{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px}
-.pills button{border:1px solid var(--line); border-radius:999px; background:none; color:var(--ink-2); font:inherit; font-size:var(--fs-1); padding:5px 13px; cursor:pointer}
-.pills button[aria-pressed="true"]{background:var(--ou); border-color:var(--ou); color:var(--bg); font-weight:700}
+/* 上部バーの目次（全体像と流れ）。今いる所に色を付ける */
+.chips a[aria-current="true"]{background:var(--ou); border-color:var(--ou); color:var(--bg); font-weight:700}
 .side-toggle{display:none}
 /* 1手の説明 */
 .step{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,440px); gap:26px; align-items:start; background:var(--sheet); border:1px solid var(--rule); border-radius:12px; padding:14px 18px; margin-bottom:14px}
@@ -102,22 +99,21 @@ svg.map .edge.dim{opacity:.22}
 }
 </style>
 
+<nav class="chips" id="pills" aria-label="全体像と流れ"></nav>
 <button type="button" class="side-toggle" id="sideToggle">フォルダとファイルの一覧を開く ▾</button>
 <div class="app">
 <nav class="side" id="side" aria-label="フォルダの構造">
 <h1 id="sideTitle"></h1>
-<button type="button" class="home" id="home">全体像（まずここ）</button>
 <div id="tree"></div>
 </nav>
 <div class="main" id="main">
-<div class="pills" id="pills" role="group" aria-label="流れを選ぶ"></div>
 <div id="view"></div>
 
 <section class="ov" id="overview">
 <div class="blk wide lead">
 <h2>atlas v0.1.0 は「空の土台」</h2>
 <p>まだ機能はありません。画面・api・worker・DB が1本ずつつながり、<code>pnpm dev</code> で全部が起動する所までができています。この上に、v0.2 でログイン、v0.3 でタスクを足していきます。</p>
-<p><b>このページの使い方</b>：上の ①〜⑧ を押すと、その流れを1手ずつ追えます。1手ごとに「どのファイルのどの行が動き、次にどのファイルを呼ぶか」が出ます。左のファイルを押すと、そのファイルの全部の行を説明つきで読めます。</p>
+<p><b>このページの使い方</b>：上のバーの ①〜⑧ を押すと、その流れを1手ずつ追えます。1手ごとに「どのファイルのどの行が動き、次にどのファイルを呼ぶか」が出ます。左のファイルを押すと、そのファイルの全部の行を説明つきで読めます。</p>
 </div>
 <div class="blk wide">
 <h2>動いているプログラムは6つ</h2>
@@ -238,8 +234,9 @@ function fileHtml(p, hl, excerpt) {
 function render(keepScroll) {
   const cur = S.mode === "flow" ? D.flows[S.fi].steps[S.si].f : S.mode === "file" ? S.path : null;
   const fl = S.mode === "flow" ? D.flows[S.fi] : null;
-  $("pills").innerHTML = D.flows.map((f, i) => `<button type="button" data-flow="${i}" aria-pressed="${S.mode === "flow" && S.fi === i}">${esc(f.name)}</button>`).join("");
-  $("home").setAttribute("aria-pressed", S.mode === "ov");
+  $("pills").innerHTML = `<a href="#" data-home="1" aria-current="${S.mode === "ov"}">全体像</a>`
+    + D.flows.map((f, i) => `<a href="#f${i + 1}-1" data-flow="${i}" aria-current="${S.mode === "flow" && S.fi === i}" title="${esc(f.name)}">${esc(f.name.replace(/（[^）]*）/g, ""))}</a>`).join("");
+  const on = $("pills").querySelector('[aria-current="true"]'); if (on) on.scrollIntoView({block: "nearest", inline: "nearest"});
   $("tree").innerHTML = D.tree.map(([d, nm, p, rl]) => {
     const nos = p && fl ? fl.steps.map((s, i) => s.f === p ? i + 1 : 0).filter(Boolean) : [];
     const cls = "tr" + (p ? "" : " dir") + (nos.length ? " in" : "") + (p && p === cur ? " cur" : "");
@@ -263,18 +260,23 @@ function render(keepScroll) {
   $("view").innerHTML = h;
   const c = $("tree").querySelector(".cur"), side = $("side");
   if (c && side.scrollHeight > side.clientHeight && (c.offsetTop < side.scrollTop + 60 || c.offsetTop > side.scrollTop + side.clientHeight - 60)) side.scrollTop = c.offsetTop - side.clientHeight / 2;
-  if (!keepScroll) { $("main").scrollTop = 0; if (matchMedia("(max-width:860px)").matches) { $("side").classList.remove("open"); $("main").scrollIntoView({block: "start"}); } }
+  if (!keepScroll) { $("main").scrollTop = 0; if (matchMedia("(max-width:860px)").matches) { $("side").classList.remove("open"); window.scrollTo(0, 0); } }
   try { history.replaceState(null, "", S.mode === "flow" ? `#f${S.fi + 1}-${S.si + 1}` : S.mode === "file" ? "#" + encodeURIComponent(S.path) : "#"); } catch (e) {}
 }
 document.querySelector(".app").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.id === "home") S = {mode: "ov"};
-  else if (b.dataset.full) { S.full = true; render(true); return; }
+  if (b.dataset.full) { S.full = true; render(true); return; }
   else if (b.dataset.go) S = {mode: "flow", fi: S.fi, si: S.si + +b.dataset.go};
   else if (b.dataset.flow !== undefined) S = {mode: "flow", fi: +b.dataset.flow, si: +(b.dataset.step || 0)};
   else if (b.dataset.step !== undefined) S = {mode: "flow", fi: S.fi, si: +b.dataset.step};
   else if (b.dataset.file) S = {mode: "file", path: b.dataset.file};
   else return;
+  render();
+});
+$("pills").addEventListener("click", e => {  // 上部バーの目次
+  const a = e.target.closest("a"); if (!a) return;
+  e.preventDefault();
+  S = a.dataset.home ? {mode: "ov"} : {mode: "flow", fi: +a.dataset.flow, si: 0};
   render();
 });
 $("sideToggle").onclick = () => $("side").classList.toggle("open");
