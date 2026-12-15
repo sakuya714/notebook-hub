@@ -95,16 +95,16 @@ svg.map.narrow .edge text{font-size:12.5px}
 
 <section class="sheet" id="c-01"><header class="sh-head"><div class="divider"><span class="no">01</span></div><h3>全体の地図</h3><div class="sub">Web アプリの部品と、atlas のフォルダの対応</div></header><div class="sh-body">
 <p class="note">Web アプリは、どれも同じような部品でできています。atlas では、部品1つがフォルダ1つになっています。</p>
-<div class="tbw"><table class="tb"><thead><tr><th>Web アプリの部品</th><th>atlas での場所</th><th>今あるもの</th></tr></thead><tbody>
+<div class="tbw"><table class="tb"><thead><tr><th>部品</th><th>atlas での場所</th><th>今あるもの</th></tr></thead><tbody>
 <tr><td>フロントエンド</td><td><code>apps/web</code>（Next.js）。ブラウザに出す画面</td><td>トップの画面1つ → 02</td></tr>
-<tr><td>バックエンド（API）</td><td><code>apps/api</code>（Hono）。画面からの問い合わせに JSON で答える</td><td>URL 2つ → 03</td></tr>
+<tr><td>バックエンド</td><td><code>apps/api</code>（Hono）。画面からの問い合わせに JSON で答える</td><td>URL 2つ → 03</td></tr>
 <tr><td>非同期の仕事</td><td><code>apps/worker</code>（Python）と Redis。時間のかかる処理を後ろでやる</td><td>仕事1つ → 04</td></tr>
 <tr><td>データベース</td><td><code>packages/db</code>（Prisma）と PostgreSQL。データを残す</td><td>表1つ → 05</td></tr>
-<tr><td>設定と開発環境</td><td>直下の <code>package.json</code>・<code>compose.yaml</code>・<code>.env</code></td><td>あり → 06</td></tr>
+<tr><td>設定・環境</td><td>直下の <code>package.json</code>・<code>compose.yaml</code>・<code>.env</code></td><td>あり → 06</td></tr>
 <tr><td>テスト</td><td>api の <code>*.test.ts</code>、worker の <code>tests/</code></td><td>あり → 03・04</td></tr>
-<tr><td>ログイン（認証）</td><td>まだ無い</td><td>v0.2 で作る</td></tr>
-<tr><td>データの追加・一覧・更新・削除</td><td>まだ無い</td><td>v0.3（タスク）で作る</td></tr>
-<tr><td>自動の検査・本番への公開</td><td>まだ無い</td><td>このあとの issue（#10〜#15）</td></tr>
+<tr><td>認証</td><td>まだ無い。ログイン</td><td>v0.2 で作る</td></tr>
+<tr><td>CRUD</td><td>まだ無い。データの追加・一覧・更新・削除</td><td>v0.3（タスク）で作る</td></tr>
+<tr><td>CI・デプロイ</td><td>まだ無い。自動の検査と、本番への公開</td><td>このあとの issue（#10〜#15）</td></tr>
 </tbody></table></div>
 <pre class="code">atlas/
 ├ apps/                 単体で動かすもの
