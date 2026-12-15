@@ -1,460 +1,270 @@
 <style>
-/* このページだけの部品（図・フォルダの木・1手の説明）。色と文字は theme の変数だけを使う */
-.ex{display:grid; grid-template-columns:minmax(0,400px) minmax(0,1fr); gap:20px; align-items:start}
-.ex-tree{position:sticky; top:64px; max-height:calc(100vh - 84px); overflow-y:auto; border:1px solid var(--rule); border-radius:12px; background:var(--sheet-2); padding:8px 6px}
-.ex-tree .th{font-size:var(--fs-0); color:var(--ink-3); padding:2px 8px 6px}
+/* このページは、本の形ではなく1つの画面として組む（左＝フォルダ、右＝解説）。色と文字は theme の変数だけを使う */
+main.wrap{max-width:none; padding:0}
+.app{display:grid; grid-template-columns:330px minmax(0,1fr); height:calc(100dvh - 51px)}
+.side{overflow-y:auto; border-right:1px solid var(--rule); background:var(--sheet); padding:10px 6px 30px}
+.side h1{font:600 var(--fs-3) var(--f-hand); margin:2px 8px 8px}
+.side .home{display:block; width:calc(100% - 12px); margin:0 6px 8px; text-align:left; border:1px solid var(--line); border-radius:8px; background:none; color:var(--ink); font:inherit; padding:6px 10px; cursor:pointer}
+.side .home[aria-pressed="true"]{background:var(--ou); border-color:var(--ou); color:var(--bg); font-weight:700}
 .tr{display:flex; flex-wrap:wrap; align-items:baseline; gap:0 8px; width:100%; border:0; background:none; text-align:left; font:inherit; color:var(--ink); padding:2px 8px; border-radius:6px; line-height:1.5}
 button.tr{cursor:pointer} button.tr:hover{background:var(--hover)}
 .tr .nm{font:12.5px/1.5 var(--f-mono); white-space:nowrap}
 .tr.dir .nm{color:var(--ink-3)}
-.tr .rl{font-size:11.5px; color:var(--ink-3); flex:1 1 9em}
-.tr .no{font:600 10.5px/1.5 var(--f-mono); color:var(--ou); border:1px solid var(--ou); border-radius:999px; padding:0 5px}
+.tr .rl{font-size:11px; color:var(--ink-3); flex:1 1 8em}
+.tr .bn{font:600 10.5px/1.5 var(--f-mono); color:var(--ou); border:1px solid var(--ou); border-radius:999px; padding:0 5px}
 .tr.in .nm{color:var(--ou-2); font-weight:700}
-.tr.cur{background:var(--ou-bg)} .tr.cur .nm{color:var(--ou-2); font-weight:700} .tr.cur .no{background:var(--ou); color:var(--bg)}
-.tr.pick{background:var(--sel)}
-.ex-main figure{margin:0 0 12px}
-svg.map{width:100%; height:auto; display:block; max-height:240px}
-svg.map text{fill:var(--ink); font-size:14px}
-svg.map .sub{fill:var(--ink-3); font-size:12px}
+.tr.cur{background:var(--ou-bg)} .tr.cur .nm{color:var(--ou-2); font-weight:700} .tr.cur .bn{background:var(--ou); color:var(--bg)}
+.main{overflow-y:auto; padding:14px 22px 60px}
+.pills{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px}
+.pills button{border:1px solid var(--line); border-radius:999px; background:none; color:var(--ink-2); font:inherit; font-size:var(--fs-1); padding:5px 13px; cursor:pointer}
+.pills button[aria-pressed="true"]{background:var(--ou); border-color:var(--ou); color:var(--bg); font-weight:700}
+.side-toggle{display:none}
+/* 1手の説明 */
+.step{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,330px); gap:18px; align-items:start; background:var(--sheet); border:1px solid var(--rule); border-radius:12px; padding:14px 18px; margin-bottom:14px}
+.step.nomap{grid-template-columns:minmax(0,1fr)}
+.nos{display:flex; flex-wrap:wrap; gap:5px; margin-bottom:10px}
+.nos button{width:30px; height:30px; border-radius:50%; border:0; background:var(--sheet-3); color:var(--ou); font:600 12px/1 var(--f-mono); cursor:pointer}
+.nos button[aria-pressed="true"]{background:var(--ou); color:var(--bg)}
+.step h2{font-size:var(--fs-3); margin:0 0 8px; line-height:1.45}
+.step p{font-size:var(--fs-2); line-height:1.85; margin:0; color:var(--ink)}
+.go{display:flex; align-items:center; gap:10px; margin-top:12px}
+.go button{border:1px solid var(--line); border-radius:999px; background:none; color:var(--ink-2); font:inherit; padding:6px 16px; cursor:pointer}
+.go .nx{background:var(--ou); border-color:var(--ou); color:var(--bg); font-weight:700}
+.go button:disabled{opacity:.35; cursor:default}
+.go span{font:12px/1.4 var(--f-mono); color:var(--ink-3); overflow-wrap:anywhere}
+svg.map{width:100%; height:auto; display:block}
+svg.map text{fill:var(--ink); font-size:15px}
+svg.map .sub{fill:var(--ink-3); font-size:12.5px}
 svg.map .zone{fill:var(--sheet-2); stroke:var(--line); stroke-dasharray:5 4}
 svg.map .box rect{fill:var(--sheet); stroke:var(--line); stroke-width:1.4}
 svg.map .box.on rect{stroke:var(--ou); stroke-width:2.6}
 svg.map .box.cur rect{fill:var(--ou); stroke:var(--ou)}
 svg.map .box.cur text{fill:var(--bg)}
 svg.map .edge path{fill:none; stroke:var(--ink-3); stroke-width:1.5}
-svg.map .edge text{fill:var(--ink-3); font-size:13px}
+svg.map .edge text{fill:var(--ink-3); font-size:13.5px}
 svg.map .edge.on path{stroke:var(--ou); stroke-width:2.8}
 svg.map .edge.on text{fill:var(--ou-2); font-weight:700}
 svg.map .edge.dim{opacity:.22}
-.walk-seg{display:inline-flex; flex-wrap:wrap; border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-bottom:10px}
-.walk-seg button{border:0; background:transparent; color:var(--ink-2); font:inherit; font-size:var(--fs-1); padding:7px 14px; cursor:pointer}
-.walk-seg button[aria-pressed="true"]{background:var(--ou); color:var(--bg); font-weight:700}
-.walk-no{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px}
-.walk-no button{width:34px; height:34px; border-radius:50%; border:0; background:var(--sheet-3); color:var(--ou); font:600 13px/1 var(--f-mono); cursor:pointer}
-.walk-no button[aria-pressed="true"]{background:var(--ou); color:var(--bg)}
-.walk-panel{background:var(--sheet-2); border:1px solid var(--rule); border-radius:12px; padding:12px 16px 14px}
-.walk-f{font:600 13px/1.5 var(--f-mono); color:var(--ou-2); overflow-wrap:anywhere}
-.walk-t{font-weight:700; font-size:var(--fs-3); margin:2px 0 8px; line-height:1.4}
-.walk-panel .note{font-size:var(--fs-2); color:var(--ink)}
-.walk-panel pre.code{margin:8px 0 0; background:var(--sheet); font-size:13px}
-.walk-panel .ln{display:block; padding-inline:4px; border-radius:3px}
-.walk-panel .ln.hl{background:var(--ou-bg)}
-.walk-term{font-size:var(--fs-0); color:var(--ink-3); margin-top:8px}
-.walk-go{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:12px}
-.walk-go button{border:1px solid var(--line); border-radius:999px; background:transparent; color:var(--ink-2); font:inherit; font-size:var(--fs-1); padding:6px 16px; cursor:pointer}
-.walk-go #next{background:var(--ou); border-color:var(--ou); color:var(--bg); font-weight:700}
-.walk-go button:disabled{opacity:.35; cursor:default}
-.walk-go .nx{font:12px/1.4 var(--f-mono); color:var(--ink-3); flex:1; text-align:right; overflow-wrap:anywhere}
+/* ファイルの中身（コード｜その行の説明） */
+.file{background:var(--sheet); border:1px solid var(--rule); border-radius:12px; overflow:hidden}
+.fhead{padding:12px 16px; border-bottom:1px solid var(--rule)}
+.fpath{font:600 14px/1.5 var(--f-mono); color:var(--ou-2); overflow-wrap:anywhere}
+.fdesc{font-size:var(--fs-2); margin:4px 0 0; color:var(--ink); line-height:1.75}
+.fmeta{font-size:var(--fs-1); color:var(--ink-2); margin-top:6px; display:flex; flex-wrap:wrap; gap:4px 8px; align-items:baseline}
+.fmeta b{color:var(--ink-3); font-weight:500; font-size:var(--fs-0)}
+.fmeta button{border:1px solid var(--line); border-radius:6px; background:none; color:var(--link); font:12px/1.5 var(--f-mono); padding:0 7px; cursor:pointer}
+.fmeta button:hover{background:var(--link-bg)}
+.rows{padding:8px 6px 10px}
+.colh{display:grid; grid-template-columns:2.4em minmax(0,1.1fr) minmax(0,1fr); gap:0 14px; padding:0 8px 4px; font-size:var(--fs-0); color:var(--ink-3)}
+.row{display:grid; grid-template-columns:2.4em minmax(0,1.1fr) minmax(0,1fr); gap:0 14px; padding:2px 8px; border-radius:4px; align-items:baseline}
+.row .no{font:11px/1.7 var(--f-mono); color:var(--ink-3); text-align:right; opacity:.7}
+.row .cd{font:12.5px/1.7 var(--f-mono); white-space:pre-wrap; overflow-wrap:anywhere; color:var(--ink)}
+.row .nt{font-size:12.5px; line-height:1.7; color:var(--ink-2)}
+.row.cm .nt{grid-column:2 / -1; color:var(--ink-3)}
+.row.hl{background:var(--ou-bg)} .row.hl .nt{color:var(--ink)} .row.hl .no{color:var(--ou); opacity:1; font-weight:700}
+.gap{padding:2px 8px 2px 3.4em; color:var(--ink-3); font-size:var(--fs-0)}
+.more{margin:4px 14px 10px; border:1px solid var(--line); border-radius:999px; background:none; color:var(--ink-2); font:inherit; font-size:var(--fs-1); padding:5px 14px; cursor:pointer}
+/* 全体像 */
+.ov{max-width:980px}
+.ov h2{font:600 var(--fs-4) var(--f-hand); margin:26px 0 8px}
+.ov h2:first-child{margin-top:4px}
+.ov p{font-size:var(--fs-2); line-height:1.85; margin:0 0 10px; max-width:74ch}
+.ov .tb{font-size:var(--fs-1)} .ov .tb td:first-child{white-space:normal}
+.ov .map-wrap{max-width:660px; margin:6px 0 4px}
+.ov ul{margin:0 0 10px; padding-left:1.3em; line-height:1.85; font-size:var(--fs-2); max-width:76ch}
+.ov code{background:var(--sheet-2); padding:1px 5px; border-radius:4px}
 @media (max-width:860px){
-  .ex{grid-template-columns:minmax(0,1fr)}
-  .ex-tree{position:static; max-height:none; order:2}
+  .app{display:block; height:auto}
+  .side{border-right:0; border-bottom:1px solid var(--rule); max-height:46vh; display:none; padding-bottom:10px}
+  .side.open{display:block}
+  .side-toggle{display:block; width:100%; border:0; border-bottom:1px solid var(--rule); background:var(--sheet-2); color:var(--ink); font:inherit; font-weight:700; padding:9px 14px; text-align:left; cursor:pointer}
+  .main{overflow:visible; padding:12px 12px 50px}
+  .step{grid-template-columns:minmax(0,1fr); padding:12px 14px}
+  .step .mapcol{order:-1}
+  .colh{display:none}
+  .row{grid-template-columns:2em minmax(0,1fr)}
+  .row .nt{grid-column:2; padding-bottom:3px}
+  .row.cm .nt{grid-column:2}
   svg.map text{font-size:19px} svg.map .sub{font-size:15px} svg.map .edge text{font-size:16px}
 }
 </style>
 
-<header class="cover"><div class="eyebrow">atlas ／ v0.1.0 の土台</div><h1><span class="t">atlas v0.1.0</span><span class="k">図とフォルダとコードで追う</span></h1><p class="lead">「道」を選んで「次へ」を押すと、上の図で今どこが動いているか、左のフォルダの中で今どのファイルが動いているかが光り、そのファイルの中身（コード）が出ます。左のファイルを直接押しても見られます。</p></header>
+<button type="button" class="side-toggle" id="sideToggle">フォルダとファイルの一覧を開く ▾</button>
+<div class="app">
+<nav class="side" id="side" aria-label="フォルダの構造">
+<h1>atlas v0.1.0</h1>
+<button type="button" class="home" id="home">全体像（まずここ）</button>
+<div id="tree"></div>
+</nav>
+<div class="main" id="main">
+<div class="pills" id="pills" role="group" aria-label="流れを選ぶ"></div>
+<div id="view"></div>
 
-<section class="sheet" id="c-01"><header class="sh-head"><div class="divider"><span class="no">01</span></div><h3>1手ずつ追う</h3><div class="sub">道を選ぶ → 「次へ」で進む</div></header><div class="sh-body">
-<div class="ex">
-<div class="ex-tree" id="tree" aria-label="フォルダの構造"></div>
-<div class="ex-main">
-<div class="walk-seg" id="seg" role="group" aria-label="道を選ぶ"></div>
-<figure>
-<svg class="map" id="map" viewBox="0 0 640 300" role="img" aria-label="ブラウザ・web・api・DB・受付・Redis・worker の7つと、そのつながりの図">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
-<rect class="zone" x="196" y="8" width="436" height="284" rx="14"/>
-<text class="sub" x="210" y="282">Docker の中で動く</text>
-<text class="sub" x="16" y="282">Mac で直接動く</text>
-<g id="edges"></g>
-<g id="boxes"></g>
-</svg>
-</figure>
-<div class="walk-no" id="steps" role="group" aria-label="手の番号"></div>
-<div class="walk-panel" aria-live="polite">
-<div class="walk-f" id="sf"></div>
-<div class="walk-t" id="st"></div>
-<p class="note" id="sx"></p>
-<pre class="code" id="scw"><code id="sc"></code></pre>
-<div class="walk-term" id="sterm"></div>
-<div class="walk-go"><button type="button" id="prev">前へ</button><span class="nx" id="nx"></span><button type="button" id="next">次へ</button></div>
-</div>
-</div>
-</div>
+<section class="ov" id="overview">
+<h2>atlas v0.1.0 は「空の土台」</h2>
+<p>まだ機能はありません。画面・api・worker・DB が1本ずつつながり、<code>pnpm dev</code> で全部が起動する所までができています。この上に、v0.2 でログイン、v0.3 でタスクを足していきます。</p>
+<p><b>このページの使い方</b>：上の ①〜⑧ を押すと、その流れを1手ずつ追えます。1手ごとに「どのファイルのどの行が動き、次にどのファイルを呼ぶか」が出ます。左のファイルを押すと、そのファイルの全部の行を説明つきで読めます。</p>
 
-<div id="flowdata" hidden>
-<section data-name="① 画面が出るまで" data-edges="page call sel">
-<article data-n="br web" data-e="page" data-f="apps/web/src/app/layout.tsx" data-term="全部の画面を包む枠のことを「レイアウト」と呼ぶ">
-<h4>ブラウザで開くと、まず「枠」が描かれる</h4>
-<p>ブラウザで localhost:3100 を開くと、web が画面を返します。どの画面でも最初に描かれるのが、この枠のファイルです。{children} の所に、開いた URL の画面がはめ込まれます。</p>
-<script type="text/plain">
-export default function RootLayout({ children }) {
-  return (
-    <html lang="ja">
-      <body>
-        <QueryProvider>{children}</QueryProvider> ⟦*⟧
-      </body>
-    </html>
-  );
-}
-</script></article>
-<article data-n="br" data-e="" data-f="apps/web/src/app/page.tsx" data-term="app/ の中の page.tsx が、その場所の URL の画面になる（app/page.tsx は /）">
-<h4>枠の中に、トップの画面が入る</h4>
-<p>これがトップの画面の本体です。ブラウザの中で動き、「api は元気？」を5秒おきに聞きに行きます。聞きに行く係は、次のファイルの apiGet です。</p>
-<script type="text/plain">
-"use client";   // ブラウザの中で動かす、という印
+<h2>動いているプログラムは6つ</h2>
+<div class="map-wrap"><svg class="map" id="ovmap" viewBox="0 0 640 300" role="img" aria-label="ブラウザ・web・api・DB・受付・Redis・worker のつながり"></svg></div>
+<div class="tbw"><table class="tb"><thead><tr><th>名前</th><th>役目</th><th>フォルダ</th><th>道具</th><th>番号</th></tr></thead><tbody>
+<tr><td>web</td><td>フロントエンド。ブラウザに画面を渡す</td><td><code>apps/web</code></td><td>Next.js・React（TypeScript）</td><td>3100</td></tr>
+<tr><td>api</td><td>バックエンド。画面からの問い合わせに JSON で答える</td><td><code>apps/api</code></td><td>Hono（TypeScript）</td><td>8787</td></tr>
+<tr><td>DB</td><td>データを残す</td><td>表の形は <code>packages/db</code></td><td>PostgreSQL・Prisma</td><td>5433</td></tr>
+<tr><td>受付</td><td>api から仕事を受けて、列に並べる</td><td><code>apps/worker</code> の intake.py</td><td>FastAPI（Python）</td><td>8000（外に開けない）</td></tr>
+<tr><td>Redis</td><td>仕事の列</td><td>—</td><td>Redis</td><td>6380</td></tr>
+<tr><td>worker</td><td>列から仕事を取り出して実行する</td><td><code>apps/worker</code></td><td>Celery（Python）</td><td>—</td></tr>
+</tbody></table></div>
+<p>web だけ Mac で直接動き、ほかの5つは Docker の箱の中で動きます（③）。</p>
 
-export default function Home() {
-  const health = useQuery({
-    queryFn: () => apiGet("/health"), ⟦*⟧
-    refetchInterval: 5000,   // 5秒おき
-  });
-  ...
-}
-</script></article>
-<article data-n="br api" data-e="call" data-f="apps/web/src/lib/api.ts" data-term="fetch は、ブラウザから別のサーバーに問い合わせる標準の関数">
-<h4>api に問い合わせる</h4>
-<p>画面が api を呼ぶときは、必ずこのファイルを通します。fetch で http://localhost:8787/health に問い合わせ、返ってきた JSON を画面に渡します。</p>
-<script type="text/plain">
-const API_URL = process.env.NEXT_PUBLIC_API_URL;  // http://localhost:8787
+<h2>なぜこの形か（設計の判断）</h2>
+<ul>
+<li><b>1つのリポに全部入れる（モノレポ）</b>：画面と api を同じ PR で直せる。表の形（<code>packages/db</code>）を1か所で決めて、みんなで使える。</li>
+<li><b>api と worker を分ける</b>：時間のかかる処理を api の中でやると、その間、画面が待たされる。api は「受け付けた」とすぐ返し、worker が後ろで片付ける（②）。</li>
+<li><b>受付（intake）を挟む</b>：api は TypeScript、worker の道具（Celery）は Python。言葉が違うので、api は列に直接入れられない。Python の受付を HTTP で呼ぶ。</li>
+<li><b>機能ごとにフォルダを切る（features/）</b>：1つの機能は routes（URL）・schemas（形）・service（中身）の3ファイル。機能を足すときは同じ形を増やすだけで、ほかの機能に触らない（⑧）。</li>
+<li><b>部品を外から渡す</b>：<code>createApp</code> は DB や worker を引数で受け取る。テストでは偽物を渡せるので、DB が無くてもテストできる（⑦）。</li>
+<li><b>設定は起動のときに確かめる</b>：足りない設定は、動かしてからではなく起動で止める（⑤）。</li>
+<li><b>エラーの形を1つにする</b>：どの URL も <code>{ "error": { "code", "message" } }</code> で返す。画面は同じ読み方で全部扱える（④）。</li>
+</ul>
+<p>AI（LLM）を呼ぶ機能を api と worker のどちらに置くかは、まだ決めていません（基本設計書の「決めること」）。</p>
 
-export async function apiGet(path) {
-  const res = await fetch(`${API_URL}${path}`); ⟦*⟧
-  const body = await res.json();
-  if (!res.ok) throw new ApiError(res.status, ...);  // 失敗なら、エラーとして知らせる
-  return body;
-}
-</script></article>
-<article data-n="api" data-e="" data-f="apps/api/src/app.ts" data-term="「この URL に来たらこの処理」と決めることを「ルーティング」と呼ぶ">
-<h4>api が URL を見て、動かす処理を決める</h4>
-<p>ここからは api の中です。問い合わせは、まずこのファイルに届きます。URL が /health なので、下の処理が動きます。checkDb で DB につながるかを確かめ、つながれば ok を返します。</p>
-<script type="text/plain">
-app.get("/health", async (c) => { ⟦*⟧
-  try {
-    await deps.checkDb();                     // DB につながる？
-    return c.json({ status: "ok" }, 200);     // つながった
-  } catch {
-    return c.json(errorBody("DB_UNAVAILABLE", ...), 503);  // つながらない
-  }
-});
-</script></article>
-<article data-n="api db" data-e="sel" data-f="apps/api/src/index.ts" data-term="SELECT 1 は、DB に送れる一番簡単な命令。返事が来れば「つながっている」">
-<h4>DB に「つながってる？」と聞く</h4>
-<p>checkDb の中身は、api が起動するときにこのファイルで作っています。DB に SELECT 1 を送るだけです。DB とつなぐ道具（db）は、packages/db の createPrisma で作ります。</p>
-<script type="text/plain">
-const db = createPrisma(config.DATABASE_URL);   // packages/db から借りる
+<h2>よく使うコマンド</h2>
+<div class="tbw"><table class="tb"><thead><tr><th>打つもの</th><th>起きること</th></tr></thead><tbody>
+<tr><td><code>pnpm dev</code></td><td>全部を起動する（Docker の5つ → 表を作る → 画面）。api や worker のコードを変えたあとも、これを打ち直す</td></tr>
+<tr><td><code>pnpm stop</code></td><td>Docker の箱を止める</td></tr>
+<tr><td><code>pnpm lint</code>／<code>pnpm typecheck</code>／<code>pnpm test</code></td><td>書き方・型・テストの検査。PR の前に通す</td></tr>
+<tr><td><code>pnpm db:migrate</code></td><td>schema.prisma を変えたあとに打つ。SQL を作って DB に流す</td></tr>
+<tr><td><code>docker compose ps</code></td><td>どの箱が動いているかを見る</td></tr>
+<tr><td><code>docker compose logs api</code></td><td>その箱のログを読む（api の所を db・worker・worker-intake・redis に替えられる）</td></tr>
+</tbody></table></div>
 
-const app = createApp({
-  checkDb: async () => {
-    await db.$queryRaw`SELECT 1`; ⟦*⟧
-  },
-  ...
-});
-</script></article>
-<article data-n="br" data-e="call" data-f="apps/web/src/app/page.tsx" data-term="">
-<h4>返事を見て、画面の表示を決める</h4>
-<p>返事が画面のファイルに戻ってきます。成功なら「動いている」。api が 503 を返したら「DB につながらない」。返事そのものが無ければ「api が止まっている」と出します。</p>
-<script type="text/plain">
-function toStatus(isPending, error) {
-  if (isPending) return pending;                 // まだ待っている
-  if (!error) return healthy;                    // 成功 ⟦*⟧
-  if (error instanceof ApiError) return dbDown;  // api は返事をした（503）
-  return apiDown;                                // 返事が無い
-}
-</script></article>
-</section>
+<h2>困ったとき：症状から見る所</h2>
+<div class="tbw"><table class="tb"><thead><tr><th>症状</th><th>原因</th><th>見る所</th></tr></thead><tbody>
+<tr><td>画面が「api 止まっている」</td><td>api が返事をしていない</td><td><code>docker compose logs api</code></td></tr>
+<tr><td>画面が「DB つながらない」</td><td>api は動くが DB に届かない</td><td><code>docker compose logs db</code></td></tr>
+<tr><td>POST が 503</td><td>受付が止まっている</td><td><code>docker compose logs worker-intake</code></td></tr>
+<tr><td>202 なのに DB に行が無い</td><td>worker が止まっているか、仕事が失敗</td><td><code>docker compose logs worker</code></td></tr>
+<tr><td>POST が 400</td><td>送った形が違う</td><td>debug.schemas.ts の決まり</td></tr>
+<tr><td>コードを変えたのに動きが同じ</td><td>箱が古いコードのまま</td><td><code>pnpm dev</code> を打ち直す</td></tr>
+<tr><td>port is already allocated</td><td>別のアプリが同じ番号を使っている</td><td><code>lsof -i :番号</code></td></tr>
+</tbody></table></div>
 
-<section data-name="② 仕事を頼んで DB に残るまで" data-edges="call job push pop ins">
-<article data-n="br api" data-e="call" data-f="apps/api/src/app.ts" data-term="">
-<h4>api に届く。URL を見て debug フォルダに回す</h4>
-<p>ターミナルから curl で /v1/debug/jobs に {"message":"hello"} を送ります。api では、まず app.ts に届きます。/v1/debug で始まる URL は、features/debug/ の担当に回す、と書いてあります。</p>
-<script type="text/plain">
-app.route("/v1/debug", createDebugRoutes(deps.debug)); ⟦*⟧
-</script></article>
-<article data-n="api" data-e="" data-f="apps/api/src/features/debug/debug.routes.ts" data-term="202 は「受け付けた。まだ終わってはいない」という返事の番号">
-<h4>受け取って、形を確かめて、頼んで、返事をする</h4>
-<p>届いた中身を取り出し、形が正しいかを確かめます（決まりは次のファイル）。正しければ仕事を頼み、「受け付けた」とすぐ返します。</p>
-<script type="text/plain">
-routes.post("/jobs", async (c) => {
-  const json = await c.req.json();                    // 届いた中身
-  const parsed = debugJobRequest.safeParse(json);     // 形を確かめる ⟦*⟧
-  if (!parsed.success) throw new AppError(400, ...);  // 違えば断る
-  const jobId = await service.enqueue(parsed.data.message);  // 頼む ⟦*⟧
-  return c.json({ jobId }, 202);                      // 受け付けた
-});
-</script></article>
-<article data-n="api" data-e="" data-f="apps/api/src/features/debug/debug.schemas.ts" data-term="外から来たデータの形を確かめることを「バリデーション」と呼ぶ">
-<h4>「正しい形」の決まりは、ここに書いてある</h4>
-<p>message は文字で、1字以上200字以下。この決まりに合わないものは、さっきのファイルで断られます。</p>
-<script type="text/plain">
-export const debugJobRequest = z.object({
-  message: z.string().min(1).max(200), ⟦*⟧
-});
-</script></article>
-<article data-n="api in" data-e="job" data-f="apps/api/src/lib/worker.ts" data-term="">
-<h4>worker の受付を呼ぶ</h4>
-<p>service.enqueue の先は、このファイルです。worker の受付（別のプログラム）に、HTTP で「この仕事をお願い」と送ります。</p>
-<script type="text/plain">
-const res = await fetch(`${baseUrl}/jobs/debug`, {   // http://worker-intake:8000 ⟦*⟧
-  method: "POST",
-  body: JSON.stringify({ message }),
-});
-if (!res?.ok) throw workerUnavailable();   // 受付が止まっていたら 503
-</script></article>
-<article data-n="in rd" data-e="push" data-f="apps/worker/src/atlas_worker/intake.py" data-term="並べておく場所（Redis）を「キュー」、後ろで片付ける仕組みを「非同期処理」と呼ぶ">
-<h4>受付が、仕事を列に並べる</h4>
-<p>ここからは worker（Python）です。受付は仕事をその場ではやらず、Redis の列に並べるだけで、すぐ「受け付けた」と返します。だから api も画面も待たされません。</p>
-<script type="text/plain">
-@app.post("/jobs/debug", status_code=202)
-def enqueue_debug(job: DebugJobIn):
-    result = save_message_task.delay(job.message)   # 列に並べるだけ ⟦*⟧
-    return DebugJobAccepted(job_id=result.id)
-</script></article>
-<article data-n="rd wk" data-e="pop" data-f="apps/worker/src/atlas_worker/debug/tasks.py" data-term="">
-<h4>worker が列から取り出して、動かす</h4>
-<p>worker は列をずっと見張っています。仕事が並ぶと取り出して、この関数を動かします。中身は service に任せます。</p>
-<script type="text/plain">
-@celery_app.task(name="debug.save_message")   # この仕事の名前
-def save_message_task(message: str) -> None:
-    service.save_message(message) ⟦*⟧
-</script></article>
-<article data-n="wk db" data-e="ins" data-f="apps/worker/src/atlas_worker/debug/service.py" data-term="INSERT は、表に1行足す SQL の命令">
-<h4>DB に1行書く</h4>
-<p>DB につないで、debug_jobs という表に1行足します。これで "hello" が DB に残ります。</p>
-<script type="text/plain">
-with psycopg.connect(...) as conn:   # DB につなぐ
-    conn.execute(
-        "INSERT INTO debug_jobs (message) VALUES (%s)", ⟦*⟧
-        (message,),
-    )
-</script></article>
-<article data-n="db" data-e="" data-f="packages/db/prisma/schema.prisma" data-term="表の形を書いたものを「スキーマ」と呼ぶ">
-<h4>書き込み先の表の形は、ここで決めてある</h4>
-<p>debug_jobs という表にどんな列があるかは、このファイルに書いてあります。id と作った日時は、DB が自動で入れます。表を変えたいときは、ここを書き換えます。</p>
-<script type="text/plain">
-model DebugJob {
-  id        String   @id @default(dbgenerated("uuidv7()"))   // 行の番号（自動）
-  message   String                                           // 受け取った文字 ⟦*⟧
-  createdAt DateTime @default(now()) @map("created_at")      // 作った日時（自動）
-
-  @@map("debug_jobs")   // DB の中での表の名前
-}
-</script></article>
-</section>
-
-<section data-name="③ pnpm dev で起動するまで" data-edges="">
-<article data-n="br" data-e="" data-f="package.json" data-term="">
-<h4>pnpm dev の中身は、ここに書いてある</h4>
-<p>ターミナルで pnpm dev と打つと、3つのことが順に起きます。①Docker で5つを起動する ②DB に表を作る ③画面を起動する。&& は「前が成功したら次へ」です。</p>
-<script type="text/plain">
-"scripts": {
-  "dev": "docker compose up --detach --build --wait ⟦*⟧
-          && pnpm --filter @atlas/db run migrate:deploy
-          && pnpm --filter @atlas/web dev",
-  "stop": "docker compose down"
-}
-</script></article>
-<article data-n="api db in rd wk" data-e="" data-f="compose.yaml" data-term="Docker は、プログラムを1つずつ箱（コンテナ）に入れて動かす道具">
-<h4>① Docker が、5つのプログラムを起動する</h4>
-<p>docker compose は、このファイルを読みます。db・redis・api・worker-intake（受付）・worker の5つが書いてあり、それぞれを箱に入れて起動します。depends_on は「これが使えるようになってから起動する」という順番です。</p>
-<script type="text/plain">
-services:
-  db:      image: pgvector/pgvector:0.8.7-pg18
-  redis:   image: redis:8.12-alpine
-  api: ⟦*⟧
-    build: { context: ., dockerfile: apps/api/Dockerfile }
-    ports: ["127.0.0.1:8787:8787"]      # Mac から 8787 番で呼べる
-    depends_on: { db: ..., worker-intake: ... }
-  worker-intake:  command: uvicorn atlas_worker.intake:app ...
-  worker:         command: celery -A atlas_worker.celery_app worker ...
-</script></article>
-<article data-n="api" data-e="" data-f="apps/api/Dockerfile" data-term="">
-<h4>api の箱は、この手順で作られる</h4>
-<p>箱の作り方を上から順に書いたファイルです。Node.js を用意し、必要な部品を入れ、コードを写し、最後の CMD が「箱を起動したら動かすコマンド」です。ここで api の index.ts が動き出します。</p>
-<script type="text/plain">
-FROM node:26-slim                       # Node.js が入った箱から始める
-RUN pnpm install --frozen-lockfile ...  # 部品を入れる
-COPY apps/api ./apps/api                # コードを写す
-CMD ["node", "src/index.ts"] ⟦*⟧
-</script></article>
-<article data-n="api db" data-e="" data-f="apps/api/src/lib/config.ts" data-term="外から渡す設定を「環境変数」と呼ぶ。箱の中の api には compose.yaml が渡す">
-<h4>api は起動するとき、まず設定を確かめる</h4>
-<p>index.ts は最初に、このファイルで設定（DB のつなぎ先など）を読みます。足りない・形が違うときは、その場で止まります。動かしてから気づくより、起動で止まるほうが安全だからです。</p>
-<script type="text/plain">
-const configSchema = z.object({
-  DATABASE_URL: z.url(),                 // 無ければ起動しない ⟦*⟧
-  PORT: z.coerce.number().default(8787),
-  WORKER_URL: z.url(),
-  ...
-});
-</script></article>
-<article data-n="in rd wk" data-e="" data-f="apps/worker/src/atlas_worker/celery_app.py" data-term="">
-<h4>worker は起動するとき、列の場所を知る</h4>
-<p>worker が起動すると、このファイルを読みます。「列は Redis に置く」「知っている仕事は debug/tasks.py」と書いてあります。受付と worker は同じ箱（apps/worker/Dockerfile）から、別のコマンドで2つ起動します。</p>
-<script type="text/plain">
-celery_app = Celery(
-    "atlas_worker",
-    broker=str(get_settings().redis_url),   # 列の置き場所 ⟦*⟧
-    include=["atlas_worker.debug.tasks"],   # 知っている仕事
-)
-</script></article>
-<article data-n="db" data-e="" data-f="packages/db/prisma/migrations/20261215083752_init/migration.sql" data-term="表をどう変えたかの記録を「マイグレーション」と呼ぶ">
-<h4>② DB に表を作る</h4>
-<p>2つ目のコマンド（migrate:deploy）が、この SQL を DB に流します。この SQL は、schema.prisma から Prisma が自動で作ったものです。まだ流していない分だけが流れます。</p>
-<script type="text/plain">
-CREATE TABLE "debug_jobs" ( ⟦*⟧
-    "id" UUID NOT NULL DEFAULT uuidv7(),
-    "message" TEXT NOT NULL,
-    "created_at" TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-</script></article>
-<article data-n="web br" data-e="" data-f="apps/web/package.json" data-term="">
-<h4>③ 画面を起動する</h4>
-<p>3つ目のコマンドが、web の dev を動かします。画面だけは Docker に入れず、Mac で直接動かします。コードを保存すると、すぐ画面に出るからです。これで localhost:3100 が開けます。</p>
-<script type="text/plain">
-"scripts": {
-  "dev": "next dev --port 3100" ⟦*⟧
-}
-</script></article>
+<h2>まだ無いもの・この先</h2>
+<ul>
+<li>v0.1 の残り：依存の向きの検査（#10）、PR の自動検査（#11）、サーバーとドメイン・HTTPS（#12）、staging への自動反映（#13）、web の公開（#14）、版のタグで本番へ（#15）</li>
+<li>v0.2：ログイン（認証）</li>
+<li>v0.3：タスク（データの追加・一覧・更新・削除）</li>
+</ul>
 </section>
 </div>
-</div></section>
+</div>
 
+<script type="application/json" id="data">{"files":{".dockerignore":{"rows":[["","Docker のイメージを作るときに、送らないファイル。送る量を減らし、秘密や手元だけの物を箱に入れないため"],["**/node_modules",""],["**/.next",""],["**/.venv",""],["**/__pycache__",""],["packages/db/src/generated",""],[".env",""],[".env.*",""],[".git",""]],"desc":"Docker のイメージを作るときに、送らないファイル。送る量を減らし、秘密や手元だけの物を箱に入れないため","when":"","uses":[],"usedBy":[]},".env.example":{"rows":[["","環境変数（アプリに外から渡す設定）の見本。`cp .env.example .env` で写して使う"],["","本物の .env には秘密の情報が入るので、リポに入れない（.gitignore で外してある）。ここには、手元だけで使う値を書く"],["DATABASE_URL=\"postgresql://atlas:atlas@127.0.0.1:5433/atlas\"","DB のつなぎ先。postgresql://{ユーザー名}:{パスワード}@{場所}:{番号}/{DB の名前}。compose.yaml の db と同じ値"],["REDIS_URL=\"redis://127.0.0.1:6380/0\"","Redis のつなぎ先。最後の 0 は、Redis の中の何番目の置き場を使うか（0 から数える）"],["WEB_ORIGIN=\"http://localhost:3100\"","画面（web）の場所。api は、ここからの呼び出しだけを許す"],["NEXT_PUBLIC_API_URL=\"http://localhost:8787\"","画面から見た api の場所。NEXT_PUBLIC_ で始まる名前だけが、ブラウザに渡る"],["WORKER_URL=\"http://worker-intake:8000\"","worker の受付の場所。受付は Docker の外に開けていないので、Docker の中の api だけが呼べる"]],"desc":"環境変数（アプリに外から渡す設定）の見本。`cp .env.example .env` で写して使う 本物の .env には秘密の情報が入るので、リポに入れない（.gitignore で外してある）。ここには、手元だけで使う値を書く","when":"設定を足したとき。見本にも足しておく","uses":[],"usedBy":["apps/web/next.config.ts","packages/db/prisma.config.ts"]},".gitignore":{"rows":[["","秘密の情報（絶対に入れない）"],[".env",""],[".env.*",""],["!.env.example",""],["*.pem",""],["*.key",""],["secrets/",""],["private/",""],["",""],["","依存とビルドの成果物"],["node_modules/",""],[".pnpm-store/",""],["dist/",""],["build/",""],[".next/",""],["next-env.d.ts",""],["*.tsbuildinfo",""],[".turbo/",""],["coverage/",""],["playwright-report/",""],["test-results/",""],["packages/db/src/generated/",""],["",""],["","Python"],[".venv/",""],["__pycache__/",""],["*.pyc",""],[".pytest_cache/",""],["",""],["","Terraform（state には秘密が入る）"],[".terraform/",""],["*.tfstate",""],["*.tfstate.*",""],["*.tfvars",""],["!*.tfvars.example",""],["",""],["","OS・エディタ"],[".DS_Store",""],[".idea/",""],[".vscode/",""],["*.log",""]],"desc":"Git に入れないファイルの一覧。秘密の情報（.env）と、自動で作られる物を外す","when":"","uses":[],"usedBy":[]},"apps/api/Dockerfile":{"rows":[["","api の箱（イメージ）の作り方。`docker compose up` のとき、Docker がこのファイルを上から順に実行して箱を作る"],["","リポの直下から作る（compose.yaml の context）。api は packages/db も使うため"],["FROM node:26-slim",""],["","道具を入れる係（pnpm）を、リポと同じ版で入れる"],["RUN npm install --global pnpm@12.29.0",""],["",""],["WORKDIR /repo",""],["","道具の一覧を先に写して入れる。コードだけ変えたときは、この段を作り直さずに済む（Docker は段ごとに結果を覚えておく）"],["COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./",""],["COPY packages ./packages",""],["COPY apps/api/package.json ./apps/api/",""],["","api と、api が使う部品の分だけ入れる。--frozen-lockfile：pnpm-lock.yaml と違う版は入れない"],["RUN pnpm install --frozen-lockfile --filter \"@atlas/api...\"",""],["","schema.prisma から、DB を読み書きするコードを作る"],["RUN pnpm --filter @atlas/db generate",""],["",""],["COPY apps/api ./apps/api",""],["WORKDIR /repo/apps/api",""],["","管理者（root）ではない利用者で動かす。node の箱に最初からいる利用者 node を使う"],["USER node",""],["","箱を起動したときに動かすコマンド"],["CMD [\"node\", \"src/index.ts\"]",""]],"desc":"api の箱（イメージ）の作り方。`docker compose up` のとき、Docker がこのファイルを上から順に実行して箱を作る リポの直下から作る（compose.yaml の context）。api は packages/db も使うため","when":"","uses":["apps/api/src/index.ts"],"usedBy":["compose.yaml"]},"apps/api/package.json":{"rows":[["{",""],["  \"name\": \"@atlas/api\",","このフォルダの名前。pnpm --filter @atlas/api … で、ここのコマンドを動かせる"],["  \"private\": true,",""],["  \"type\": \"module\",",""],["  \"scripts\": {",""],["    \"dev\": \"node --watch --env-file-if-exists=../../.env src/index.ts\",","Docker を使わずに api だけ動かすとき用。--watch：保存するたびに動かし直す。--env-file-if-exists：直下の .env を読む"],["    \"start\": \"node --env-file-if-exists=../../.env src/index.ts\",","動かし直しなしで起動する"],["    \"test\": \"vitest run\",","Vitest でテストを動かす（*.test.ts を探して実行する）"],["    \"typecheck\": \"tsc --noEmit\"","型を検査する"],["  },",""],["  \"dependencies\": {",""],["    \"@atlas/db\": \"workspace:*\",","packages/db を使う。workspace:* は「このリポの中の物」"],["    \"@hono/node-server\": \"2.1.11\",","Hono を Node.js の上で待ち受けさせる道具"],["    \"hono\": \"4.13.26\",","Hono。URL ごとに動かす処理を決める道具"],["    \"zod\": \"4.6.7\"","Zod。データの形を書いて検査する道具"],["  },",""],["  \"devDependencies\": {",""],["    \"@atlas/typescript-config\": \"workspace:*\",",""],["    \"@types/node\": \"26.6.12\",",""],["    \"vitest\": \"5.1.2\"","テストを動かす道具"],["  }",""],["}",""]],"desc":"api が使う部品の一覧と、api のコマンド","when":"","uses":[],"usedBy":[]},"apps/api/src/app.test.ts":{"rows":[["","app.ts のテスト。`pnpm --filter @atlas/api test` で Vitest が動かす"],["","本物の DB は使わず、checkDb に偽物を渡して、つながる場合とつながらない場合を作る"],["import { describe, expect, it } from \"vitest\";","describe：テストのまとまり、it：テスト1つ、expect：結果がこうなるはず"],["",""],["import { createApp } from \"./app.ts\";",""],["",""],["const WEB = \"http://localhost:3100\";","テストで使う画面の場所"],["",""],["","テストで毎回渡す物。checkDb だけ、テストごとに差し替える"],["const base = {",""],["  webOrigin: WEB,",""],["  appEnv: \"local\" as const,",""],["  debug: { enqueue: async () => \"job-1\" },",""],["};",""],["",""],["describe(\"GET /health\", () => {",""],["  it(\"DB につながれば 200 を返す\", async () => {",""],["    const app = createApp({ ...base, checkDb: async () => {} });","何もせず成功する偽物"],["    const res = await app.request(\"/health\");","サーバーを起動せずに、app に直接リクエストを送る"],["    expect(res.status).toBe(200);",""],["    expect(await res.json()).toEqual({ status: \"ok\" });",""],["  });",""],["",""],["  it(\"DB につながらなければ 503 を返す\", async () => {",""],["    const app = createApp({",""],["      checkDb: async () => {",""],["        throw new Error(\"connection refused\");","つながらない場合を作る"],["      },",""],["      ...base,",""],["    });",""],["    const res = await app.request(\"/health\");",""],["    expect(res.status).toBe(503);",""],["    expect(await res.json()).toEqual({",""],["      error: { code: \"DB_UNAVAILABLE\", message: \"DB につながりません\" },",""],["    });",""],["  });",""],["});",""],["",""],["describe(\"無い URL\", () => {",""],["  it(\"決まった形で 404 を返す\", async () => {",""],["    const app = createApp({ ...base, checkDb: async () => {} });",""],["    const res = await app.request(\"/nothing\");",""],["    expect(res.status).toBe(404);",""],["    expect(await res.json()).toEqual({",""],["      error: { code: \"NOT_FOUND\", message: \"見つかりません\" },",""],["    });",""],["  });",""],["});",""],["",""],["describe(\"CORS\", () => {",""],["  it(\"web の画面からの呼び出しを許す\", async () => {",""],["    const app = createApp({ ...base, checkDb: async () => {} });",""],["    const res = await app.request(\"/health\", { headers: { Origin: WEB } });","Origin：どの場所の画面から呼んだか。ブラウザが自動で付ける"],["    expect(res.headers.get(\"Access-Control-Allow-Origin\")).toBe(WEB);","「この場所なら読んでよい」という返事"],["  });",""],["",""],["  it(\"ほかの場所の画面には許さない\", async () => {",""],["    const app = createApp({ ...base, checkDb: async () => {} });",""],["    const res = await app.request(\"/health\", {",""],["      headers: { Origin: \"https://example.com\" },",""],["    });",""],["    expect(res.headers.get(\"Access-Control-Allow-Origin\")).toBeNull();","返事に許可が無いので、ブラウザが読ませない"],["  });",""],["});",""]],"desc":"app.ts のテスト。`pnpm --filter @atlas/api test` で Vitest が動かす 本物の DB は使わず、checkDb に偽物を渡して、つながる場合とつながらない場合を作る","when":"","uses":["apps/api/src/app.ts"],"usedBy":[]},"apps/api/src/app.ts":{"rows":[["","api の組み立て。middleware とエラーの扱いを付け、各機能の URL をつなぐ"],["","起動（index.ts）とテスト（app.test.ts）の両方から呼ばれる"],["import { Hono } from \"hono\";","Hono：URL ごとに、どの処理を動かすかを決める道具"],["import { cors } from \"hono/cors\";","CORS：別の場所（web）の画面から、ブラウザで api を呼ぶのを許す仕組み"],["import { createDebugRoutes } from \"./features/debug/debug.routes.ts\";",""],["import type { DebugService } from \"./features/debug/debug.service.ts\";",""],["import { errorBody, handleError } from \"./lib/errors.ts\";",""],["import { logger } from \"./middleware/logger.ts\";",""],["",""],["","app が外から受け取る物。テストでは偽物を渡せる"],["export type AppDeps = {",""],["  checkDb: () => Promise<void>;","DB につながるかを確かめる。つながらなければ throw する"],["  webOrigin: string;","api を呼んでよい画面の場所。例：http://localhost:3100"],["  appEnv: \"local\" | \"staging\" | \"production\";","どの環境で動いているか"],["  debug: DebugService;","動作確認の機能の処理"],["};",""],["",""],["export function createApp(deps: AppDeps) {",""],["  const app = new Hono();",""],["",""],["  app.use(logger);","全部の URL で、ログの middleware を通す"],["  app.use(cors({ origin: deps.webOrigin, credentials: true }));","web の画面からだけ呼べるようにする。credentials：ログインの Cookie も送れるようにする（v0.2 で使う）"],["  app.onError(handleError);","どこかで throw されたら、決まった形で返す"],["  app.notFound((c) => c.json(errorBody(\"NOT_FOUND\", \"見つかりません\"), 404));","無い URL も、決まった形で返す"],["",""],["","動作確認の URL。どの機能の物でもないので、features/ ではなくここに置く"],["  app.get(\"/health\", async (c) => {",""],["    try {",""],["      await deps.checkDb();","DB に SELECT 1 を投げる"],["      return c.json({ status: \"ok\" }, 200);","つながった"],["    } catch {",""],["      return c.json(errorBody(\"DB_UNAVAILABLE\", \"DB につながりません\"), 503);","つながらない。503＝今は使えない"],["    }",""],["  });",""],["",""],["","動作確認の URL は、本番ではつながない。本番で呼ぶと 404 になる（staging までで使う）"],["  if (deps.appEnv !== \"production\") {",""],["    app.route(\"/v1/debug\", createDebugRoutes(deps.debug));",""],["  }",""],["",""],["  return app;",""],["}",""]],"desc":"api の組み立て。middleware とエラーの扱いを付け、各機能の URL をつなぐ 起動（index.ts）とテスト（app.test.ts）の両方から呼ばれる","when":"機能（URL のまとまり）を足すとき。app.route を1行足す","uses":["apps/api/src/features/debug/debug.routes.ts","apps/api/src/features/debug/debug.service.ts","apps/api/src/lib/errors.ts","apps/api/src/middleware/logger.ts"],"usedBy":["apps/api/src/app.test.ts","apps/api/src/features/debug/debug.routes.test.ts","apps/api/src/index.ts","apps/web/src/lib/api.ts"]},"apps/api/src/features/debug/debug.routes.test.ts":{"rows":[["","動作確認の URL のテスト。worker は使わず、処理（service）を偽物に差し替える"],["import { describe, expect, it } from \"vitest\";",""],["import { createApp } from \"../../app.ts\";",""],["import { AppError } from \"../../lib/errors.ts\";",""],["import type { DebugService } from \"./debug.service.ts\";",""],["",""],["","環境と、worker に頼む処理の偽物を渡して、app を作る"],["function makeApp(appEnv: \"local\" | \"production\", debug: DebugService) {",""],["  return createApp({",""],["    checkDb: async () => {},",""],["    webOrigin: \"http://localhost:3100\",",""],["    appEnv,",""],["    debug,",""],["  });",""],["}",""],["",""],["","JSON を POST する"],["function post(app: ReturnType<typeof makeApp>, body: string) {",""],["  return app.request(\"/v1/debug/jobs\", {",""],["    method: \"POST\",",""],["    headers: { \"Content-Type\": \"application/json\" },",""],["    body,",""],["  });",""],["}",""],["",""],["describe(\"POST /v1/debug/jobs\", () => {",""],["  it(\"受け取った文字を worker に頼み、202 と仕事の番号を返す\", async () => {",""],["    const sent: string[] = [];","worker に頼んだ文字を記録する"],["","頼まれた文字を記録して、仕事の番号を返す偽物"],["    const app = makeApp(\"local\", {",""],["      enqueue: async (message) => {",""],["        sent.push(message);",""],["        return \"job-1\";",""],["      },",""],["    });",""],["    const res = await post(app, JSON.stringify({ message: \"hello\" }));",""],["    expect(res.status).toBe(202);",""],["    expect(await res.json()).toEqual({ jobId: \"job-1\" });",""],["    expect(sent).toEqual([\"hello\"]);",""],["  });",""],["",""],["  it(\"空の文字は 400 を返す\", async () => {",""],["    const app = makeApp(\"local\", { enqueue: async () => \"job-1\" });",""],["    const res = await post(app, JSON.stringify({ message: \"\" }));",""],["    expect(res.status).toBe(400);",""],["  });",""],["",""],["  it(\"worker につながらなければ 503 を返す\", async () => {",""],["    const down = new AppError(",""],["      503,",""],["      \"WORKER_UNAVAILABLE\",",""],["      \"worker につながりません\",",""],["    );",""],["    const app = makeApp(\"local\", { enqueue: async () => Promise.reject(down) });",""],["    const res = await post(app, JSON.stringify({ message: \"hello\" }));",""],["    expect(res.status).toBe(503);",""],["  });",""],["",""],["  it(\"本番では 404 を返す\", async () => {",""],["    const app = makeApp(\"production\", { enqueue: async () => \"job-1\" });",""],["    const res = await post(app, JSON.stringify({ message: \"hello\" }));",""],["    expect(res.status).toBe(404);",""],["  });",""],["});",""]],"desc":"動作確認の URL のテスト。worker は使わず、処理（service）を偽物に差し替える","when":"","uses":["apps/api/src/app.ts","apps/api/src/lib/errors.ts","apps/api/src/features/debug/debug.service.ts"],"usedBy":[]},"apps/api/src/features/debug/debug.routes.ts":{"rows":[["","動作確認の機能の URL。app.ts が /v1/debug につなぐので、下の \"/jobs\" は /v1/debug/jobs になる"],["import { Hono } from \"hono\";",""],["import { AppError } from \"../../lib/errors.ts\";",""],["import { debugJobRequest } from \"./debug.schemas.ts\";",""],["import type { DebugService } from \"./debug.service.ts\";",""],["",""],["export function createDebugRoutes(service: DebugService) {",""],["  const routes = new Hono();",""],["",""],["","届いた文字を worker に頼み、仕事の番号を返す。worker がこの後、DB の debug_jobs に書く"],["  routes.post(\"/jobs\", async (c) => {",""],["    const json: unknown = await c.req.json().catch(() => null);","本文が JSON でなければ null"],["    const parsed = debugJobRequest.safeParse(json);","形を検査する"],["","形が違えば 400 を返す"],["    if (!parsed.success) {",""],["      throw new AppError(400, \"VALIDATION_ERROR\", \"入力の形が違います\");",""],["    }",""],["    const jobId = await service.enqueue(parsed.data.message);",""],["    return c.json({ jobId }, 202);","202：受け付けた（まだ終わってはいない）"],["  });",""],["",""],["  return routes;",""],["}",""]],"desc":"動作確認の機能の URL。app.ts が /v1/debug につなぐので、下の \"/jobs\" は /v1/debug/jobs になる","when":"この機能の URL を足す・変えるとき","uses":["apps/api/src/lib/errors.ts","apps/api/src/features/debug/debug.schemas.ts","apps/api/src/features/debug/debug.service.ts"],"usedBy":["apps/api/src/app.ts"]},"apps/api/src/features/debug/debug.schemas.ts":{"rows":[["","動作確認の機能で受け取るデータの形（Zod）"],["import { z } from \"zod\";",""],["",""],["export const debugJobRequest = z.object({",""],["  message: z.string().min(1).max(200),","DB に書く文字。空と、200字を超えるものは受け付けない"],["});",""]],"desc":"動作確認の機能で受け取るデータの形（Zod）","when":"受け取る項目を足す・決まりを変えるとき","uses":[],"usedBy":["apps/api/src/features/debug/debug.routes.ts"]},"apps/api/src/features/debug/debug.service.ts":{"rows":[["","動作確認の機能の処理。受け取った文字を、worker に仕事として頼む"],["import type { WorkerClient } from \"../../lib/worker.ts\";",""],["",""],["export function createDebugService(worker: WorkerClient) {",""],["  return {",""],["    enqueue: (message: string) => worker.enqueueDebugJob(message),","仕事の番号を返す"],["  };",""],["}",""],["",""],["export type DebugService = ReturnType<typeof createDebugService>;",""]],"desc":"動作確認の機能の処理。受け取った文字を、worker に仕事として頼む","when":"この機能でやることの中身を変えるとき","uses":["apps/api/src/lib/worker.ts"],"usedBy":["apps/api/src/app.ts","apps/api/src/features/debug/debug.routes.test.ts","apps/api/src/features/debug/debug.routes.ts","apps/api/src/index.ts"]},"apps/api/src/index.ts":{"rows":[["","api の起動。`pnpm --filter @atlas/api dev` で、Node.js がこのファイルから動かす"],["import { createPrisma } from \"@atlas/db\";","#5 で作った、DB を読み書きする部品"],["import { serve } from \"@hono/node-server\";","Hono の app を、Node.js の上で待ち受けさせる道具"],["import { createApp } from \"./app.ts\";",""],["import { createDebugService } from \"./features/debug/debug.service.ts\";",""],["import { loadConfig } from \"./lib/config.ts\";",""],["import { createWorkerClient } from \"./lib/worker.ts\";",""],["",""],["const config = loadConfig(process.env);","設定を読む。足りなければ、ここで落ちて起動しない"],["const db = createPrisma(config.DATABASE_URL);","DB に接続するクライアントを作る"],["",""],["const app = createApp({",""],["  checkDb: async () => {",""],["    await db.$queryRaw`SELECT 1`;","DB に一番簡単な SQL を送る。返事が来ればつながっている"],["  },",""],["  webOrigin: config.WEB_ORIGIN,","画面の場所"],["  appEnv: config.APP_ENV,",""],["  debug: createDebugService(createWorkerClient(config.WORKER_URL)),","worker の受付を呼ぶ口を作り、動作確認の処理に渡す"],["});",""],["",""],["","待ち受けを始める。始まったら、何番で待っているかをログに出す"],["serve({ fetch: app.fetch, port: config.PORT }, (info) => {",""],["  console.log(",""],["    JSON.stringify({",""],["      time: new Date().toISOString(),",""],["      level: \"info\",",""],["      message: `api を ${info.port} 番で起動しました`,",""],["    }),",""],["  );",""],["});",""]],"desc":"api の起動。`pnpm --filter @atlas/api dev` で、Node.js がこのファイルから動かす","when":"新しい部品（service など）を作って app に渡すとき","uses":["packages/db/src/index.ts","apps/api/src/app.ts","apps/api/src/features/debug/debug.service.ts","apps/api/src/lib/config.ts","apps/api/src/lib/worker.ts"],"usedBy":["apps/api/Dockerfile"]},"apps/api/src/lib/config.test.ts":{"rows":[["","config.ts のテスト。設定が足りないときに、起動の時点で落ちるかを確かめる"],["import { describe, expect, it } from \"vitest\";",""],["",""],["import { loadConfig } from \"./config.ts\";",""],["",""],["describe(\"loadConfig\", () => {",""],["  it(\"DATABASE_URL が無いと落ちる\", () => {",""],["    expect(() => loadConfig({})).toThrow(\"DATABASE_URL\");","エラーの文に、足りない設定の名前が入っている"],["  });",""],["",""],["  it(\"PORT が無ければ 8787 を使う\", () => {",""],["    const config = loadConfig({",""],["      DATABASE_URL: \"postgresql://atlas:atlas@127.0.0.1:5433/atlas\",",""],["      WORKER_URL: \"http://127.0.0.1:8000\",",""],["    });",""],["    expect(config.PORT).toBe(8787);",""],["  });",""],["});",""]],"desc":"config.ts のテスト。設定が足りないときに、起動の時点で落ちるかを確かめる","when":"","uses":["apps/api/src/lib/config.ts"],"usedBy":[]},"apps/api/src/lib/config.ts":{"rows":[["","api の設定（環境変数）を読んで検査する。起動したときに index.ts が1回だけ呼ぶ"],["import { z } from \"zod\";","Zod：データの形を書いて、その形に合っているかを検査する道具"],["",""],["","要る設定と、その形の一覧"],["const configSchema = z.object({",""],["  DATABASE_URL: z.url(),","DB のつなぎ先。URL の形でなければ落とす"],["  PORT: z.coerce.number().int().default(8787),","api が待ち受ける番号。環境変数は全部文字なので、数字に直す（coerce）。無ければ 8787"],["  WEB_ORIGIN: z.url().default(\"http://localhost:3100\"),","画面（web）の場所。ブラウザから api を呼んでよい相手として、CORS に使う"],["  WORKER_URL: z.url(),","worker の受付の場所。例：http://worker-intake:8000"],["  APP_ENV: z.enum([\"local\", \"staging\", \"production\"]).default(\"local\"),","どの環境で動いているか。本番だけ閉じる URL があるため"],["});",""],["",""],["export type Config = z.infer<typeof configSchema>;","上の形から型を作る。例：config.PORT は number だと TypeScript が分かる"],["",""],["","設定を検査して返す。env は、外から渡された環境変数の全部"],["export function loadConfig(env: NodeJS.ProcessEnv): Config {",""],["  const result = configSchema.safeParse(env);","検査する。safeParse は、合わなくても止まらずに結果を返す"],["  if (!result.success) {",""],["    const detail = z.prettifyError(result.error);","何が足りないかを、人が読める文にする"],["    throw new Error(`設定が足りないか、形が違います\\n${detail}`);","起動を止める"],["  }",""],["  return result.data;","検査を通った設定"],["}",""]],"desc":"api の設定（環境変数）を読んで検査する。起動したときに index.ts が1回だけ呼ぶ","when":"設定（環境変数）を足すとき。ここと .env.example と compose.yaml の3か所を直す","uses":[],"usedBy":["apps/api/src/index.ts","apps/api/src/lib/config.test.ts"]},"apps/api/src/lib/errors.ts":{"rows":[["","エラーを、どの API も同じ形（基本設計書 3章）で返す仕組み"],["","返す形：{ \"error\": { \"code\": \"TASK_NOT_FOUND\", \"message\": \"タスクが見つかりません\" } }"],["import type { Context } from \"hono\";","Context：1回のリクエストの情報と、返事を作る道具が入った物"],["import type { ContentfulStatusCode } from \"hono/utils/http-status\";","本文を付けて返せる状態の番号（200・404 など）の型"],["",""],["","「わざと返すエラー」の型。例：throw new AppError(404, \"TASK_NOT_FOUND\", \"タスクが見つかりません\")"],["export class AppError extends Error {",""],["  readonly status: ContentfulStatusCode;","状態の番号"],["  readonly code: string;","エラーの名前。画面はこれを見て、何が起きたかを判断する"],["",""],["  constructor(status: ContentfulStatusCode, code: string, message: string) {",""],["    super(message);","message は Error（親）に渡す"],["    this.status = status;",""],["    this.code = code;",""],["  }",""],["}",""],["",""],["","決まった形の本文を作る"],["export function errorBody(code: string, message: string) {",""],["  return { error: { code, message } };",""],["}",""],["",""],["","どこかで throw されたエラーは、全部ここに来る（app.ts の onError から呼ばれる）"],["export function handleError(err: Error, c: Context) {",""],["  if (err instanceof AppError) {",""],["    return c.json(errorBody(err.code, err.message), err.status);","わざと返すエラーは、そのまま返す"],["  }",""],["","思っていない失敗は、中身をログに残す"],["  console.error(",""],["    JSON.stringify({",""],["      time: new Date().toISOString(),","いつ"],["      level: \"error\",","ログの重さ"],["      message: err.message,","何が起きたか"],["      stack: err.stack,","どのファイルの何行目で起きたか"],["    }),",""],["  );",""],["  const body = errorBody(\"INTERNAL_ERROR\", \"サーバーでエラーが起きました\");",""],["  return c.json(body, 500);","利用者には中身を見せない。仕組みを知られないため"],["}",""]],"desc":"エラーを、どの API も同じ形（基本設計書 3章）で返す仕組み 返す形：{ \"error\": { \"code\": \"TASK_NOT_FOUND\", \"message\": \"タスクが見つかりません\" } }","when":"ほぼ触らない。エラーを返したいときは、各所で throw new AppError(…) と書くだけ","uses":[],"usedBy":["apps/api/src/app.ts","apps/api/src/features/debug/debug.routes.test.ts","apps/api/src/features/debug/debug.routes.ts","apps/api/src/lib/worker.ts"]},"apps/api/src/lib/worker.ts":{"rows":[["","worker の受付を呼ぶ口。api から worker に仕事を頼むときは、ここを通す"],["import { AppError } from \"./errors.ts\";",""],["",""],["type Accepted = { job_id: string };","受付が返す形"],["",""],["","受付の場所（baseUrl）を受け取り、仕事を頼む関数をまとめて返す"],["export function createWorkerClient(baseUrl: string) {",""],["  return {",""],["","動作確認の仕事を頼む。受付が列に入れたら、仕事の番号を返す"],["    async enqueueDebugJob(message: string): Promise<string> {",""],["      const res = await fetch(`${baseUrl}/jobs/debug`, {",""],["        method: \"POST\",","仕事を足すので POST"],["        headers: { \"Content-Type\": \"application/json\" },","本文は JSON だと伝える"],["        body: JSON.stringify({ message }),","例：{\"message\":\"hello\"}"],["      }).catch(() => null);","受付が止まっていると fetch がエラーを投げるので、null にして下で扱う"],["      if (!res?.ok) throw workerUnavailable();","返事が無いか、200 番台でない"],["      const body = (await res.json()) as Accepted;",""],["      return body.job_id;",""],["    },",""],["  };",""],["}",""],["",""],["export type WorkerClient = ReturnType<typeof createWorkerClient>;","上で返す物の型。テストで偽物を作るときに使う"],["",""],["function workerUnavailable() {",""],["  return new AppError(503, \"WORKER_UNAVAILABLE\", \"worker につながりません\");","503：今は使えない"],["}",""]],"desc":"worker の受付を呼ぶ口。api から worker に仕事を頼むときは、ここを通す","when":"worker に頼む仕事の種類を足すとき","uses":["apps/api/src/lib/errors.ts","apps/worker/src/atlas_worker/intake.py"],"usedBy":["apps/api/src/features/debug/debug.service.ts","apps/api/src/index.ts"]},"apps/api/src/middleware/logger.ts":{"rows":[["","リクエストごとに、ログを JSON で1行出す（基本設計書 6章）"],["","例：{\"time\":\"2027-01-10T03:00:00.000Z\",\"level\":\"info\",\"method\":\"GET\",\"path\":\"/health\",\"status\":200,\"ms\":3}"],["import type { MiddlewareHandler } from \"hono\";","middleware：各 API の前後に必ず通る処理"],["",""],["export const logger: MiddlewareHandler = async (c, next) => {",""],["  const start = performance.now();","始めた時刻（ミリ秒）"],["  await next();","本来の API の処理を動かす。終わるまで待つ"],["  console.log(",""],["    JSON.stringify({",""],["      time: new Date().toISOString(),","いつ。UTC で書く"],["      level: \"info\",","ログの重さ。エラーは errors.ts で \"error\" を出す"],["      method: c.req.method,","どの API（GET・POST など）"],["      path: c.req.path,","どの API（URL）"],["      status: c.res.status,","結果（状態の番号）"],["      ms: Math.round(performance.now() - start),","何 ms かかったか"],["    }),","「誰」は、ログインを作る v0.2 で足す"],["  );",""],["};",""]],"desc":"リクエストごとに、ログを JSON で1行出す（基本設計書 6章） 例：{\"time\":\"2027-01-10T03:00:00.000Z\",\"level\":\"info\",\"method\":\"GET\",\"path\":\"/health\",\"status\":200,\"ms\":3}","when":"ログに出す項目を足すとき（v0.2 で「誰」を足す）","uses":[],"usedBy":["apps/api/src/app.ts"]},"apps/api/tsconfig.json":{"rows":[["","apps/api の TypeScript の設定。`pnpm typecheck` で型を検査するときに読まれる"],["{",""],["  \"extends\": \"@atlas/typescript-config/tsconfig.base.json\",","共通の設定（#3）を読み込み、足りない分だけ下に書く"],["  \"compilerOptions\": {",""],["    \"module\": \"nodenext\",","import の書き方を、Node.js が実際に読む決まりに合わせる"],["    \"target\": \"es2024\",","どの年の JavaScript の書き方まで使ってよいか"],["    \"allowImportingTsExtensions\": true,","import で「.ts」まで書いてよい。Node.js が .ts をそのまま動かすため"],["    \"erasableSyntaxOnly\": true,","型を消すだけで JavaScript になる書き方だけを許す。Node.js は型を消して動かすだけで、変換はしないため"],["    \"noEmit\": true,","検査だけして、JavaScript のファイルは書き出さない"],["    \"types\": [\"node\"]","process など、Node.js に付いている物の型を読み込む"],["  },",""],["  \"include\": [\"src\"]","検査するフォルダ"],["}",""]],"desc":"apps/api の TypeScript の設定。`pnpm typecheck` で型を検査するときに読まれる","when":"","uses":[],"usedBy":[]},"apps/web/next.config.ts":{"rows":[["","Next.js の設定。`pnpm --filter @atlas/web dev` や `build` で、Next.js が最初に読む"],["import { existsSync } from \"node:fs\";","ファイルがあるかを調べる、Node.js に付いている道具"],["import type { NextConfig } from \"next\";",""],["",""],["const envFile = \"../../.env\";","リポの直下の .env。Next.js は apps/web の .env しか自分で読まないため、ここで読む"],["if (existsSync(envFile)) process.loadEnvFile(envFile);","あれば読む。無ければ、外から渡された設定を使う"],["",""],["const nextConfig: NextConfig = {",""],["  agentRules: false,","AI 向けの説明ファイル（AGENTS.md）を自動で作らせない。AI 向けの決まりは直下の CLAUDE.md にまとめるため"],["  experimental: { agentUpgrade: false },","同じく、版を上げる手順を AGENTS.md に書き足させない"],["};",""],["",""],["export default nextConfig;",""]],"desc":"Next.js の設定。`pnpm --filter @atlas/web dev` や `build` で、Next.js が最初に読む","when":"","uses":[".env.example"],"usedBy":[]},"apps/web/package.json":{"rows":[["{",""],["  \"name\": \"@atlas/web\",","このフォルダの名前。pnpm --filter @atlas/web … で、ここのコマンドを動かせる"],["  \"private\": true,",""],["  \"type\": \"module\",",""],["  \"scripts\": {",""],["    \"dev\": \"next dev --port 3100\",","開発用に画面を起動する。保存するとすぐ画面に出る。番号は 3100"],["    \"build\": \"next build\",","本番用に変換する"],["    \"start\": \"next start --port 3100\",","変換した物を起動する"],["    \"typecheck\": \"next typegen && tsc --noEmit\"","型を検査する"],["  },",""],["  \"dependencies\": {",""],["    \"@base-ui/react\": \"1.9.0\",",""],["    \"@tanstack/react-query\": \"5.108.7\",","api からデータを取ってきて、状態（読み込み中・成功・失敗）を管理する道具（useQuery）"],["    \"class-variance-authority\": \"0.7.1\",",""],["    \"cn\": \"0.5.2\",",""],["    \"lucide-react\": \"1.91.0\",",""],["    \"next\": \"16.5.1\",","Next.js。React で画面を作る土台"],["    \"react\": \"19.3.1\",","React。画面を部品（コンポーネント）で組む道具"],["    \"react-dom\": \"19.3.1\",",""],["    \"shadcn\": \"4.24.1\",","見た目の部品（Card・Badge）を入れる道具"],["    \"tw-animate-css\": \"1.4.0\"",""],["  },",""],["  \"devDependencies\": {",""],["    \"@atlas/typescript-config\": \"workspace:*\",","packages/typescript-config を使う。workspace:* は「このリポの中の物」"],["    \"@tailwindcss/postcss\": \"4.3.5\",",""],["    \"@types/node\": \"26.6.12\",",""],["    \"@types/react\": \"19.3.3\",",""],["    \"@types/react-dom\": \"19.3.0\",",""],["    \"tailwindcss\": \"4.3.5\"","class の名前で見た目を付ける道具"],["  }",""],["}",""]],"desc":"web（画面）が使う部品の一覧と、web のコマンド","when":"","uses":[],"usedBy":["package.json"]},"apps/web/src/app/globals.css":{"rows":[["@import \"tailwindcss\";",""],["@import \"tw-animate-css\";",""],["@import \"shadcn/tailwind.css\";",""],["",""],["@custom-variant dark (&:is(.dark *));",""],["",""],["@theme inline {",""],["  --font-heading: var(--font-sans);",""],["  --font-sans: var(--font-sans);",""],["  --color-sidebar-ring: var(--sidebar-ring);",""],["  --color-sidebar-border: var(--sidebar-border);",""],["  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);",""],["  --color-sidebar-accent: var(--sidebar-accent);",""],["  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);",""],["  --color-sidebar-primary: var(--sidebar-primary);",""],["  --color-sidebar-foreground: var(--sidebar-foreground);",""],["  --color-sidebar: var(--sidebar);",""],["  --color-chart-5: var(--chart-5);",""],["  --color-chart-4: var(--chart-4);",""],["  --color-chart-3: var(--chart-3);",""],["  --color-chart-2: var(--chart-2);",""],["  --color-chart-1: var(--chart-1);",""],["  --color-ring: var(--ring);",""],["  --color-input: var(--input);",""],["  --color-border: var(--border);",""],["  --color-destructive: var(--destructive);",""],["  --color-accent-foreground: var(--accent-foreground);",""],["  --color-accent: var(--accent);",""],["  --color-muted-foreground: var(--muted-foreground);",""],["  --color-muted: var(--muted);",""],["  --color-secondary-foreground: var(--secondary-foreground);",""],["  --color-secondary: var(--secondary);",""],["  --color-primary-foreground: var(--primary-foreground);",""],["  --color-primary: var(--primary);",""],["  --color-popover-foreground: var(--popover-foreground);",""],["  --color-popover: var(--popover);",""],["  --color-card-foreground: var(--card-foreground);",""],["  --color-card: var(--card);",""],["  --color-foreground: var(--foreground);",""],["  --color-background: var(--background);",""],["  --radius-sm: calc(var(--radius) * 0.6);",""],["  --radius-md: calc(var(--radius) * 0.8);",""],["  --radius-lg: var(--radius);",""],["  --radius-xl: calc(var(--radius) * 1.4);",""],["  --radius-2xl: calc(var(--radius) * 1.8);",""],["  --radius-3xl: calc(var(--radius) * 2.2);",""],["  --radius-4xl: calc(var(--radius) * 2.6);",""],["}",""],["",""],[":root {",""],["  --background: oklch(1 0 0);",""],["  --foreground: oklch(0.145 0 0);",""],["  --card: oklch(1 0 0);",""],["  --card-foreground: oklch(0.145 0 0);",""],["  --popover: oklch(1 0 0);",""],["  --popover-foreground: oklch(0.145 0 0);",""],["  --primary: oklch(0.205 0 0);",""],["  --primary-foreground: oklch(0.985 0 0);",""],["  --secondary: oklch(0.97 0 0);",""],["  --secondary-foreground: oklch(0.205 0 0);",""],["  --muted: oklch(0.97 0 0);",""],["  --muted-foreground: oklch(0.556 0 0);",""],["  --accent: oklch(0.97 0 0);",""],["  --accent-foreground: oklch(0.205 0 0);",""],["  --destructive: oklch(0.577 0.245 27.325);",""],["  --border: oklch(0.922 0 0);",""],["  --input: oklch(0.922 0 0);",""],["  --ring: oklch(0.708 0 0);",""],["  --chart-1: oklch(0.87 0 0);",""],["  --chart-2: oklch(0.556 0 0);",""],["  --chart-3: oklch(0.439 0 0);",""],["  --chart-4: oklch(0.371 0 0);",""],["  --chart-5: oklch(0.269 0 0);",""],["  --radius: 0.625rem;",""],["  --sidebar: oklch(0.985 0 0);",""],["  --sidebar-foreground: oklch(0.145 0 0);",""],["  --sidebar-primary: oklch(0.205 0 0);",""],["  --sidebar-primary-foreground: oklch(0.985 0 0);",""],["  --sidebar-accent: oklch(0.97 0 0);",""],["  --sidebar-accent-foreground: oklch(0.205 0 0);",""],["  --sidebar-border: oklch(0.922 0 0);",""],["  --sidebar-ring: oklch(0.708 0 0);",""],["}",""],["",""],[".dark {",""],["  --background: oklch(0.145 0 0);",""],["  --foreground: oklch(0.985 0 0);",""],["  --card: oklch(0.205 0 0);",""],["  --card-foreground: oklch(0.985 0 0);",""],["  --popover: oklch(0.205 0 0);",""],["  --popover-foreground: oklch(0.985 0 0);",""],["  --primary: oklch(0.922 0 0);",""],["  --primary-foreground: oklch(0.205 0 0);",""],["  --secondary: oklch(0.269 0 0);",""],["  --secondary-foreground: oklch(0.985 0 0);",""],["  --muted: oklch(0.269 0 0);",""],["  --muted-foreground: oklch(0.708 0 0);",""],["  --accent: oklch(0.269 0 0);",""],["  --accent-foreground: oklch(0.985 0 0);",""],["  --destructive: oklch(0.704 0.191 22.216);",""],["  --border: oklch(1 0 0 / 10%);",""],["  --input: oklch(1 0 0 / 15%);",""],["  --ring: oklch(0.556 0 0);",""],["  --chart-1: oklch(0.87 0 0);",""],["  --chart-2: oklch(0.556 0 0);",""],["  --chart-3: oklch(0.439 0 0);",""],["  --chart-4: oklch(0.371 0 0);",""],["  --chart-5: oklch(0.269 0 0);",""],["  --sidebar: oklch(0.205 0 0);",""],["  --sidebar-foreground: oklch(0.985 0 0);",""],["  --sidebar-primary: oklch(0.488 0.243 264.376);",""],["  --sidebar-primary-foreground: oklch(0.985 0 0);",""],["  --sidebar-accent: oklch(0.269 0 0);",""],["  --sidebar-accent-foreground: oklch(0.985 0 0);",""],["  --sidebar-border: oklch(1 0 0 / 10%);",""],["  --sidebar-ring: oklch(0.556 0 0);",""],["}",""],["",""],["@layer base {",""],["  * {",""],["    @apply border-border outline-ring/50;",""],["  }",""],["  body {",""],["    @apply bg-background text-foreground;",""],["  }",""],["  html {",""],["    @apply font-sans;",""],["  }",""],["}",""]],"desc":"全体の見た目。Tailwind CSS と shadcn/ui の色の設定。shadcn/ui が作ったもので、自分ではほぼ触らない","when":"","uses":[],"usedBy":["apps/web/src/app/layout.tsx"]},"apps/web/src/app/layout.tsx":{"rows":[["","全部の画面を包む枠。どの URL を開いても、Next.js はまずここを描く"],["import type { Metadata } from \"next\";",""],["import { Geist } from \"next/font/google\";","文字の形（フォント）。Next.js が取ってきて、atlas と一緒に配る"],["import { QueryProvider } from \"@/lib/query-provider\";",""],["import { cn } from \"@/lib/utils\";","class の名前をつなぐ道具（shadcn/ui が入れた）"],["import \"./globals.css\";","全体の見た目（Tailwind CSS と shadcn/ui の色）"],["",""],["const geist = Geist({ subsets: [\"latin\"], variable: \"--font-sans\" });","英数字の形。日本語は端末の文字の形を使う"],["",""],["export const metadata: Metadata = { title: \"atlas\" };","ブラウザのタブに出る名前"],["",""],["","children：開いた URL の画面。この枠の中に入れて描く"],["export default function RootLayout({",""],["  children,",""],["}: {",""],["  children: React.ReactNode;",""],["}) {",""],["  return (",""],["    <html lang=\"ja\" className={cn(\"font-sans\", geist.variable)}>",""],["      <body>",""],["        <QueryProvider>{children}<\/QueryProvider>",""],["      <\/body>",""],["    <\/html>",""],["  );",""],["}",""]],"desc":"全部の画面を包む枠。どの URL を開いても、Next.js はまずここを描く","when":"全部の画面で共通の物（文字の形・上のバーなど）を変えるとき","uses":["apps/web/src/lib/query-provider.tsx","apps/web/src/lib/utils.ts","apps/web/src/app/globals.css"],"usedBy":[]},"apps/web/src/app/page.tsx":{"rows":[["","トップの画面（URL は /）。api の /health を呼び、api と DB の状態を出す"],["\"use client\";","ブラウザで動かす画面の印。ブラウザから api を呼ぶため"],["",""],["import { useQuery } from \"@tanstack/react-query\";","api からデータを取ってきて、状態（読み込み中・成功・失敗）を教えてくれる"],["import { Badge } from \"@/components/ui/badge\";","状態を出す小さな札（shadcn/ui）"],["import { Card, CardContent, CardHeader, CardTitle } from \"@/components/ui/card\";","枠（shadcn/ui）"],["import { ApiError, apiGet } from \"@/lib/api\";",""],["",""],["type Health = { status: \"ok\" };","/health が返す形"],["",""],["type Status = { api: string; db: string; ok: boolean };","画面に出す内容"],["",""],["export default function Home() {",""],["  const health = useQuery({",""],["    queryKey: [\"health\"],","このデータの名前。同じ名前なら、覚えておいた結果を使い回す"],["    queryFn: () => apiGet<Health>(\"/health\"),","取ってくる方法"],["    retry: false,","失敗しても、すぐには取り直さない。止まっていることをすぐ出すため"],["    refetchInterval: 5000,","5秒おきに取り直す。api や DB を止めたり戻したりすると、画面も変わる"],["  });",""],["",""],["  const status = toStatus(health.isPending, health.error);","取ってきた結果を、画面に出す内容に直す"],["",""],["","真ん中に幅を絞った枠を置き、api と DB の状態を1行ずつ出す"],["  return (",""],["    <main className=\"mx-auto max-w-md p-8\">",""],["      <Card>",""],["        <CardHeader>",""],["          <CardTitle>atlas の状態<\/CardTitle>",""],["        <\/CardHeader>",""],["        <CardContent className=\"space-y-2\">",""],["          <Row label=\"api\" value={status.api} ok={status.ok} />",""],["          <Row label=\"DB\" value={status.db} ok={status.ok} />",""],["        <\/CardContent>",""],["      <\/Card>",""],["    <\/main>",""],["  );",""],["}",""],["",""],["","画面に出す内容。返事を待っている・全部動く・DB だけ止まる・api が止まる、の4つ"],["const pending: Status = {",""],["  api: \"確かめています\",",""],["  db: \"確かめています\",",""],["  ok: true,",""],["};",""],["const healthy: Status = { api: \"動いている\", db: \"つながっている\", ok: true };",""],["const dbDown: Status = { api: \"動いている\", db: \"つながらない\", ok: false };",""],["const apiDown: Status = { api: \"止まっている\", db: \"分からない\", ok: false };",""],["",""],["","読み込み中か・どんなエラーかから、画面に出す文を決める"],["function toStatus(isPending: boolean, error: Error | null): Status {",""],["  if (isPending) return pending;","まだ返事を待っている"],["  if (!error) return healthy;","200 が返った"],["  if (error instanceof ApiError) return dbDown;","api は返事をした（503 など）"],["  return apiDown;","返事が無い。api に聞けないので、DB の状態も分からない"],["}",""],["",""],["","1行分の表示。左に名前、右に状態の札（問題があれば赤）"],["function Row({",""],["  label,",""],["  value,",""],["  ok,",""],["}: {",""],["  label: string;",""],["  value: string;",""],["  ok: boolean;",""],["}) {",""],["  return (",""],["    <div className=\"flex items-center justify-between\">",""],["      <span>{label}<\/span>",""],["      <Badge variant={ok ? \"secondary\" : \"destructive\"}>{value}<\/Badge>",""],["    <\/div>",""],["  );",""],["}",""]],"desc":"トップの画面（URL は /）。api の /health を呼び、api と DB の状態を出す","when":"画面の表示を変えるとき。新しい画面は app/{名前}/page.tsx を作る","uses":["apps/web/src/lib/api.ts"],"usedBy":[]},"apps/web/src/lib/api.ts":{"rows":[["","api を呼ぶ口。画面のどこからでも、api を呼ぶときはここを通す"],["","api が決まった形 { \"error\": { \"code\", \"message\" } } で返したエラーは、ApiError にして投げる"],["",""],["const API_URL = process.env.NEXT_PUBLIC_API_URL ?? \"http://localhost:8787\";","api の場所。NEXT_PUBLIC_ で始まる環境変数だけが、ブラウザで動くコードに渡る"],["",""],["","api が返したエラー。例：503 の DB_UNAVAILABLE"],["export class ApiError extends Error {",""],["  readonly status: number;","状態の番号"],["  readonly code: string;","エラーの名前"],["",""],["  constructor(status: number, code: string, message: string) {",""],["    super(message);",""],["    this.status = status;",""],["    this.code = code;",""],["  }",""],["}",""],["",""],["type ErrorBody = { error?: { code?: string; message?: string } };","api のエラーの形。違う形が来ても落ちないよう、全部「無いかも」にする"],["",""],["","GET で api を呼び、返ってきた JSON を返す。api が止まっていると、fetch がエラーを投げる"],["export async function apiGet<T>(path: string): Promise<T> {",""],["  const res = await fetch(`${API_URL}${path}`);","例：http://localhost:8787/health"],["  const body: unknown = await res.json();","本文を JSON として読む"],["","200 番台でなければ、エラーとして投げる"],["  if (!res.ok) {",""],["    const err = (body as ErrorBody).error;","決まった形の中身。違う形なら undefined"],["    const code = err?.code ?? \"UNKNOWN\";","?? ：左が無ければ右を使う"],["    const message = err?.message ?? \"エラーが起きました\";",""],["    throw new ApiError(res.status, code, message);",""],["  }",""],["  return body as T;","T：呼ぶ側が決める、返ってくる形"],["}",""]],"desc":"api を呼ぶ口。画面のどこからでも、api を呼ぶときはここを通す api が決まった形 { \"error\": { \"code\", \"message\" } } で返したエラーは、ApiError にして投げる","when":"api の呼び方を変える・POST など呼び方を足すとき","uses":["apps/api/src/app.ts"],"usedBy":["apps/web/src/app/page.tsx"]},"apps/web/src/lib/query-provider.tsx":{"rows":[["","React Query（api から取ってきたデータを覚えておき、取り直しも任せられる道具）を、画面の全体で使えるようにする"],["\"use client\";","ブラウザで動かす部品の印。React Query はブラウザで動くため"],["",""],["import { QueryClient, QueryClientProvider } from \"@tanstack/react-query\";",""],["import { useState } from \"react\";",""],["",""],["","children：この部品で包む中身（全部の画面）"],["export function QueryProvider({ children }: { children: React.ReactNode }) {",""],["  const [queryClient] = useState(() => new QueryClient());","データを覚えておく箱。画面を描き直すたびに作り直さないよう、useState で1回だけ作る"],["","中の画面すべてが、この箱を使えるようにする"],["  return (",""],["    <QueryClientProvider client={queryClient}>{children}<\/QueryClientProvider>",""],["  );",""],["}",""]],"desc":"React Query（api から取ってきたデータを覚えておき、取り直しも任せられる道具）を、画面の全体で使えるようにする","when":"","uses":[],"usedBy":["apps/web/src/app/layout.tsx"]},"apps/web/src/lib/utils.ts":{"rows":[["export { cn } from \"cn\";",""]],"desc":"class の名前をつなぐ小道具 cn を、shadcn/ui の部品が探す場所（@/lib/utils）に置き直しているだけ","when":"","uses":[],"usedBy":["apps/web/src/app/layout.tsx"]},"apps/web/tsconfig.json":{"rows":[["","apps/web の TypeScript の設定。`pnpm typecheck` と、Next.js の `next build` が読む"],["{",""],["  \"extends\": \"@atlas/typescript-config/tsconfig.base.json\",","共通の設定（#3）を読み込み、足りない分だけ下に書く"],["  \"compilerOptions\": {",""],["    \"target\": \"es2024\",","どの年の JavaScript の書き方まで使ってよいか"],["    \"lib\": [\"dom\", \"dom.iterable\", \"es2024\"],","使える物の型。dom＝ブラウザの物（画面・fetch など）"],["    \"module\": \"esnext\",","import の書き方。変換は Next.js がするので、一番新しい書き方でよい"],["    \"moduleResolution\": \"bundler\",","import の探し方を、Next.js（まとめて変換する道具）に合わせる"],["    \"jsx\": \"react-jsx\",","画面を書く記法（<div> など）を、React の形で読む"],["    \"noEmit\": true,","検査だけして、JavaScript のファイルは書き出さない"],["    \"incremental\": true,","前回の検査の結果を使い、変えた所だけ検査し直す"],["    \"plugins\": [{ \"name\": \"next\" }],","エディタに、Next.js 用の注意を出させる"],["    \"paths\": { \"@/*\": [\"./src/*\"] }","`@/lib/api` と書くと src/lib/api を指す。../../ を重ねずに済む"],["  },",""],["  \"include\": [\"next-env.d.ts\", \"src\", \".next/types/**/*.ts\", \"next.config.ts\"],","検査するファイル。next-env.d.ts と .next/types は Next.js が作る型"],["  \"exclude\": [\"node_modules\"]",""],["}",""]],"desc":"apps/web の TypeScript の設定。`pnpm typecheck` と、Next.js の `next build` が読む","when":"","uses":[],"usedBy":[]},"apps/worker/Dockerfile":{"rows":[["","worker の箱（イメージ）の作り方。受付（FastAPI）と worker（Celery）は、同じ箱を別のコマンドで動かす（compose.yaml の command）"],["FROM python:3.14-slim",""],["","Python の道具を入れる係（uv）を、公式の箱から写す"],["COPY --from=ghcr.io/astral-sh/uv:0.11.18 /uv /usr/local/bin/uv",""],["",""],["WORKDIR /app",""],["","先にコードを .pyc（Python が読みやすい形）に直しておき、起動を速くする"],["ENV UV_COMPILE_BYTECODE=1",""],["","道具の一覧を先に写して入れる。コードだけ変えたときは、この段を作り直さずに済む"],["COPY pyproject.toml uv.lock .python-version ./",""],["","--frozen：uv.lock と違う版は入れない。--no-dev：テストの道具は入れない"],["RUN uv sync --frozen --no-dev --no-install-project",""],["COPY src ./src",""],["RUN uv sync --frozen --no-dev",""],["","uv が入れた道具（uvicorn・celery）を、名前だけで呼べるようにする"],["ENV PATH=\"/app/.venv/bin:$PATH\"",""],["","管理者（root）ではない利用者で動かす。中に入られても、できることを減らすため"],["RUN useradd --create-home atlas",""],["USER atlas",""]],"desc":"worker の箱（イメージ）の作り方。受付（FastAPI）と worker（Celery）は、同じ箱を別のコマンドで動かす（compose.yaml の command）","when":"","uses":[],"usedBy":["compose.yaml"]},"apps/worker/pyproject.toml":{"rows":[["[project]",""],["name = \"atlas-worker\"","worker の名前"],["version = \"0.1.0\"",""],["requires-python = \">=3.14,<3.15\"","使う Python の版"],["dependencies = [",""],["    \"celery[redis]>=5.7.0\",","Celery。列から仕事を取り出して実行する道具。[redis] は、列に Redis を使うための部品も入れる指定"],["    \"fastapi>=0.168.0\",","FastAPI。受付（intake.py）を作る道具"],["    \"psycopg[binary]>=3.3.10\",","Python から PostgreSQL を使う道具"],["    \"pydantic>=2.14.4\",","データの形を検査する道具"],["    \"pydantic-settings>=2.16.4\",","環境変数を、型を決めて読む道具"],["    \"uvicorn>=0.56.0\",","FastAPI の app を待ち受けさせる道具"],["]",""],["",""],["[build-system]",""],["requires = [\"uv_build>=0.11,<0.12\"]",""],["build-backend = \"uv_build\"",""],["",""],["[tool.uv]",""],["exclude-newer = \"1 day\"","出たばかりの版は入れない。出た直後に問題が見つかることがあるため"],["",""],["[dependency-groups]",""],["dev = [",""],["    \"httpx2>=2.18.1\",","テストで、受付にリクエストを送る道具"],["    \"pytest>=9.2.0\",","テストを動かす道具"],["]",""],["",""],["[tool.pytest.ini_options]","テストを動かす道具"],["testpaths = [\"tests\"]","テストを探すフォルダ"],["addopts = \"--import-mode=importlib\"",""]],"desc":"worker が使う部品の一覧。api の package.json と同じ役目（Python 版）","when":"","uses":[],"usedBy":[]},"apps/worker/src/atlas_worker/celery_app.py":{"rows":[["","Celery（列から仕事を取り出して実行する道具）の設定"],["","`celery -A atlas_worker.celery_app worker` で worker を起動すると、Celery がここを読む"],["from celery import Celery",""],["",""],["from atlas_worker.config import get_settings",""],["",""],["celery_app = Celery(",""],["    \"atlas_worker\",","この worker の名前"],["    broker=str(get_settings().redis_url),","仕事の列を置く場所。Redis を使う"],["    include=[\"atlas_worker.debug.tasks\"],","起動したときに読み込む仕事のファイル。機能を足したら、ここにも足す"],[")",""],["celery_app.conf.task_ignore_result = True","仕事の結果は Redis に残さない。結果は仕事が自分で DB に書くため"]],"desc":"Celery（列から仕事を取り出して実行する道具）の設定 `celery -A atlas_worker.celery_app worker` で worker を起動すると、Celery がここを読む","when":"仕事のファイルを足したとき。include に足す","uses":["apps/worker/src/atlas_worker/config.py"],"usedBy":["apps/worker/src/atlas_worker/debug/tasks.py","compose.yaml"]},"apps/worker/src/atlas_worker/config.py":{"rows":[["","worker の設定（環境変数）を読んで検査する。受付と worker の両方が、起動したときに読む"],["from functools import lru_cache","1回読んだら結果を覚えておき、2回目からはそれを返す道具"],["",""],["from pydantic import PostgresDsn, RedisDsn","つなぎ先の URL の形（postgresql://… と redis://…）"],["from pydantic_settings import BaseSettings","環境変数を、型を決めて読む道具。api の Zod と同じ役目"],["",""],["",""],["class Settings(BaseSettings):","要る設定と、その形の一覧。足りないか形が違えば、作った時点でエラーになる"],["    database_url: PostgresDsn","DB のつなぎ先。環境変数 DATABASE_URL から読む（大文字・小文字は区別しない）"],["    redis_url: RedisDsn","Redis のつなぎ先。仕事の列に使う"],["",""],["",""],["@lru_cache",""],["def get_settings() -> Settings:","設定を返す。どこから呼んでも、同じ1つを使う"],["    return Settings()  # type: ignore[call-arg]","値は環境変数から入るので、ここでは渡さない"]],"desc":"worker の設定（環境変数）を読んで検査する。受付と worker の両方が、起動したときに読む","when":"","uses":[],"usedBy":["apps/worker/src/atlas_worker/celery_app.py","apps/worker/src/atlas_worker/debug/service.py"]},"apps/worker/src/atlas_worker/debug/schemas.py":{"rows":[["","動作確認の機能でやり取りするデータの形。Pydantic（データの形を検査する道具。api の Zod と同じ役目）で書く"],["from pydantic import BaseModel, Field",""],["",""],["",""],["class DebugJobIn(BaseModel):","受付が受け取る形"],["    message: str = Field(min_length=1, max_length=200)","DB に書く文字。空と、長すぎるものは受け付けない"],["",""],["",""],["class DebugJobAccepted(BaseModel):","受け付けたときに返す形"],["    job_id: str","Celery が付けた仕事の番号"]],"desc":"動作確認の機能でやり取りするデータの形。Pydantic（データの形を検査する道具。api の Zod と同じ役目）で書く","when":"","uses":[],"usedBy":["apps/worker/src/atlas_worker/intake.py"]},"apps/worker/src/atlas_worker/debug/service.py":{"rows":[["","動作確認の機能の処理。DB に書く"],["import psycopg","Python から PostgreSQL を使う道具"],["",""],["from atlas_worker.config import get_settings",""],["",""],["",""],["def save_message(message: str) -> None:","受け取った文字を debug_jobs に1行書く"],["    with psycopg.connect(str(get_settings().database_url)) as conn:","DB につなぐ。with を抜けると、書いた内容を確定して切る"],["        conn.execute(",""],["            \"INSERT INTO debug_jobs (message) VALUES (%s)\",","id と created_at は DB が自動で入れる（#5 の schema.prisma）"],["            (message,),","%s に入る値。文字を SQL に直接つなげず、別に渡す。SQL を壊す文字が来ても安全"],["        )",""]],"desc":"動作確認の機能の処理。DB に書く","when":"仕事の中身を変えるとき。表の形を変えたら、ここの SQL も直す","uses":["apps/worker/src/atlas_worker/config.py","packages/db/prisma/schema.prisma"],"usedBy":["apps/worker/src/atlas_worker/debug/tasks.py","apps/worker/tests/debug/test_tasks.py"]},"apps/worker/src/atlas_worker/debug/tasks.py":{"rows":[["","動作確認の機能の仕事。worker が Redis の列から取り出して実行する"],["from atlas_worker.celery_app import celery_app",""],["from atlas_worker.debug import service",""],["",""],["",""],["@celery_app.task(name=\"debug.save_message\")","列の中で、この仕事を見分ける名前"],["def save_message_task(message: str) -> None:","受付が delay で入れた仕事。中身は service に任せる"],["    service.save_message(message)",""]],"desc":"動作確認の機能の仕事。worker が Redis の列から取り出して実行する","when":"後ろでやる仕事を足すとき","uses":["apps/worker/src/atlas_worker/celery_app.py","apps/worker/src/atlas_worker/debug/service.py"],"usedBy":["apps/worker/src/atlas_worker/intake.py","apps/worker/tests/debug/test_tasks.py"]},"apps/worker/src/atlas_worker/intake.py":{"rows":[["","worker の受付（FastAPI）。api から HTTP で仕事を受けて、Redis の列に入れる"],["","api は TypeScript、worker は Python なので、api は Celery に直接入れられない。間に、この受付を置く（基本設計書 1章）"],["","Docker の中のネットワークからしか呼べない（compose.yaml で外に開けていない）"],["from fastapi import FastAPI","FastAPI：URL ごとに、どの処理を動かすかを決める道具。api の Hono と同じ役目"],["",""],["from atlas_worker.debug.schemas import DebugJobAccepted, DebugJobIn",""],["from atlas_worker.debug.tasks import save_message_task",""],["",""],["app = FastAPI(title=\"atlas worker の受付\")",""],["",""],["",""],["@app.get(\"/health\")",""],["def health() -> dict[str, str]:","受付が動いているか。compose.yaml の healthcheck が呼ぶ"],["    return {\"status\": \"ok\"}",""],["",""],["",""],["@app.post(\"/jobs/debug\", status_code=202)","202：受け付けた（まだ終わってはいない）"],["def enqueue_debug(job: DebugJobIn) -> DebugJobAccepted:","job：届いた JSON。DebugJobIn の形でなければ、FastAPI が 422 で返す"],["    result = save_message_task.delay(job.message)","delay：今は実行せず、Redis の列に入れるだけ"],["    return DebugJobAccepted(job_id=result.id)","仕事の番号を返す"]],"desc":"worker の受付（FastAPI）。api から HTTP で仕事を受けて、Redis の列に入れる api は TypeScript、worker は Python なので、api は Celery に直接入れられない。間に、この受付を置く（基本設計書 1章） Docker の中のネットワークからしか呼べない（compose.yaml で外に開けていない）","when":"worker に頼める仕事の種類を足すとき（URL を1つ足す）","uses":["apps/worker/src/atlas_worker/debug/schemas.py","apps/worker/src/atlas_worker/debug/tasks.py"],"usedBy":["apps/api/src/lib/worker.ts","apps/worker/tests/debug/test_intake.py","compose.yaml"]},"apps/worker/tests/conftest.py":{"rows":[["","テストの前に必ず読まれるファイル。設定を読むときに要る環境変数を、テスト用の値で入れておく"],["import os",""],["",""],["os.environ.setdefault(\"DATABASE_URL\", \"postgresql://atlas:atlas@127.0.0.1:5433/atlas\")","無ければ入れる。テストでは実際にはつながない"],["os.environ.setdefault(\"REDIS_URL\", \"redis://127.0.0.1:6380/0\")",""]],"desc":"テストの前に必ず読まれるファイル。設定を読むときに要る環境変数を、テスト用の値で入れておく","when":"","uses":[],"usedBy":[]},"apps/worker/tests/debug/test_intake.py":{"rows":[["","受付（intake.py）のテスト。`uv run pytest` で動く"],["","本物の Redis は使わず、列に入れる所（delay）を偽物に差し替えて確かめる"],["from types import SimpleNamespace","中身を自由に決められる、簡単な入れ物"],["",""],["import pytest",""],["from fastapi.testclient import TestClient","サーバーを起動せずに、FastAPI の app に直接リクエストを送る道具"],["",""],["from atlas_worker import intake",""],["",""],["client = TestClient(intake.app)",""],["",""],["",""],["def test_受け取った文字を列に入れて202を返す(monkeypatch: pytest.MonkeyPatch) -> None:","monkeypatch：テストの間だけ、中身を差し替える道具"],["    queued: list[str] = []","列に入れられた文字を記録する"],["",""],["    def fake_delay(message: str) -> SimpleNamespace:","本物の delay の代わり"],["        queued.append(message)",""],["        return SimpleNamespace(id=\"job-1\")","本物と同じく、id を持つ物を返す"],["",""],["    monkeypatch.setattr(intake.save_message_task, \"delay\", fake_delay)",""],["    res = client.post(\"/jobs/debug\", json={\"message\": \"hello\"})",""],["    assert res.status_code == 202",""],["    assert res.json() == {\"job_id\": \"job-1\"}",""],["    assert queued == [\"hello\"]","列に hello が1つ入った"],["",""],["",""],["def test_空の文字は受け付けない() -> None:",""],["    res = client.post(\"/jobs/debug\", json={\"message\": \"\"})",""],["    assert res.status_code == 422","422：形が違う（FastAPI が自動で返す）"]],"desc":"受付（intake.py）のテスト。`uv run pytest` で動く 本物の Redis は使わず、列に入れる所（delay）を偽物に差し替えて確かめる","when":"","uses":["apps/worker/src/atlas_worker/intake.py"],"usedBy":[]},"apps/worker/tests/debug/test_tasks.py":{"rows":[["","仕事（tasks.py）のテスト。本物の DB は使わず、書く所（service）を偽物に差し替える"],["import pytest",""],["",""],["from atlas_worker.debug import service, tasks",""],["",""],["",""],["def test_仕事は受け取った文字をDBに書く(monkeypatch: pytest.MonkeyPatch) -> None:",""],["    saved: list[str] = []",""],["    monkeypatch.setattr(service, \"save_message\", saved.append)","書く代わりに、記録だけする"],["    tasks.save_message_task(\"hello\")","列を通さず、その場で実行する"],["    assert saved == [\"hello\"]",""]],"desc":"仕事（tasks.py）のテスト。本物の DB は使わず、書く所（service）を偽物に差し替える","when":"","uses":["apps/worker/src/atlas_worker/debug/service.py","apps/worker/src/atlas_worker/debug/tasks.py"],"usedBy":[]},"biome.jsonc":{"rows":[["","Biome（コードの書き方を検査して、整形もする道具）の設定。`pnpm lint` と `pnpm format` を打つと、Biome がここを読む"],["{",""],["  \"$schema\": \"./node_modules/@biomejs/biome/configuration_schema.json\",","エディタ用。書ける項目の候補が出る"],["  \"vcs\": {",""],["    \"enabled\": true,","履歴の道具と連携する"],["    \"clientKind\": \"git\",","使っている履歴の道具は Git"],["    \"useIgnoreFile\": true",".gitignore に書いたもの（node_modules など）は検査しない。自分が書いたコードではないため"],["  },",""],["  \"files\": {",""],["    \"includes\": [\"**\", \"!**/*.md\"],","検査する範囲。\"**\"＝全部、\"!\"＝除く。.md（文書）は日本語の表が大きく書き換わるので除く"],["    \"ignoreUnknown\": true","Biome が読めない種類のファイル（.nvmrc など）は、エラーにせず飛ばす"],["  },",""],["  \"css\": {",""],["    \"parser\": {",""],["      \"tailwindDirectives\": true","Tailwind CSS の書き方（@theme・@apply など）を、CSS の間違いと見なさない"],["    }",""],["  },",""],["  \"formatter\": {",""],["    \"indentStyle\": \"space\"","字下げはタブではなく空白。幅は書いていないので、初期値の2文字"],["  }",""],["}",""]],"desc":"Biome（コードの書き方を検査して、整形もする道具）の設定。`pnpm lint` と `pnpm format` を打つと、Biome がここを読む","when":"","uses":[],"usedBy":[]},"compose.yaml":{"rows":[["","Docker（プログラムを、区切った箱＝コンテナの中で動かす道具）への注文書。`docker compose up -d` と打つと、Docker がここを読む"],["","手元の Mac 専用。本番の分は infra/compose/ に別で作る"],["services:","動かすプログラムの一覧。1つにつきコンテナが1つできる"],["  db:","PostgreSQL（データを表にして預かるアプリ）。名前は自分で決めてよい"],["    image: pgvector/pgvector:0.8.7-pg18","使うイメージ（箱の元）。PostgreSQL 18 に、意味の近さで検索する部品 pgvector を足したもの。版を固定して、いつでも同じ物を使う"],["    environment:","初めて起動するときに、PostgreSQL へ渡す設定"],["      POSTGRES_USER: atlas","DB に入るときのユーザー名"],["      POSTGRES_PASSWORD: atlas","パスワード。手元だけで使うので簡単でよい。本番のパスワードはリポに書かない"],["      POSTGRES_DB: atlas","最初に作っておく DB の名前"],["    ports:","Mac から箱の中につなぐための入口"],["      - \"127.0.0.1:5433:5432\"","左＝Mac 側の番号、右＝箱の中の番号。よく使われる 5432 は、ほかの開発とぶつかるのでずらす。127.0.0.1 は「この Mac からだけ」"],["    volumes:","データの置き場所"],["      - db-data:/var/lib/postgresql","左＝置き場所の名前、右＝箱の中のフォルダ。箱を消しても、左のデータは残る"],["    healthcheck:","「起動した」だけでなく「使える」かを、Docker に確かめさせる"],["      test: [\"CMD-SHELL\", \"pg_isready -h 127.0.0.1 -U atlas -d atlas\"]","pg_isready は、PostgreSQL に「もう受け付けてる？」と聞くコマンド"],["      interval: 5s","5秒おきに聞く"],["      timeout: 3s","3秒待って返事が無ければ、失敗と数える"],["      retries: 10","10回続けて失敗したら「使えない」と判断する"],["",""],["  redis:","Redis（データをメモリに置く、速いアプリ）。時間のかかる仕事を並べておく列に使う"],["    image: redis:8.12-alpine","Redis 8.12。alpine は、中身を減らした小さい版"],["    ports:",""],["      - \"127.0.0.1:6380:6379\"","Redis がよく使う番号は 6379。これもずらす"],["    volumes:",""],["      - redis-data:/data","Redis は、メモリの中身の控えを /data に書く。止めても、並んだ仕事が残る"],["    healthcheck:",""],["      test: [\"CMD\", \"redis-cli\", \"ping\"]","Redis に ping と送る。使えるなら PONG と返る"],["      interval: 5s",""],["      timeout: 3s",""],["      retries: 10",""],["",""],["  api:","api（Hono）。画面からの窓口"],["    build:","箱を、下の作り方から作る"],["      context: .","リポの直下を送る。api は packages/db も使うため"],["      dockerfile: apps/api/Dockerfile",""],["    environment:",""],["      DATABASE_URL: postgresql://atlas:atlas@db:5432/atlas","箱どうしは、名前（db）と中の番号（5432）でつながる"],["      WORKER_URL: http://worker-intake:8000","worker の受付の場所"],["      WEB_ORIGIN: http://localhost:3100","画面の場所。ブラウザから見た場所なので localhost"],["      APP_ENV: local",""],["    ports:",""],["      - \"127.0.0.1:8787:8787\"","画面（ブラウザ）から呼ぶので、Mac に開ける"],["    depends_on:","先に起動して、使える状態になるのを待つ箱"],["      db:",""],["        condition: service_healthy",""],["      worker-intake:",""],["        condition: service_healthy",""],["",""],["  worker-intake:","worker の受付（FastAPI）。api から仕事を受けて、Redis の列に入れる"],["    build: apps/worker",""],["    command: uvicorn atlas_worker.intake:app --host 0.0.0.0 --port 8000","0.0.0.0：Docker の中のほかの箱から受ける"],["    environment: &worker-env","&：この設定に名前を付ける。下の worker で同じ物を使う"],["      DATABASE_URL: postgresql://atlas:atlas@db:5432/atlas",""],["      REDIS_URL: redis://redis:6379/0",""],["","ports を書かない。Docker の外（Mac・インターネット）からは呼べず、api だけが呼べる"],["    healthcheck:",""],["      test: python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')\"","/health が返事をするか"],["      interval: 5s",""],["      timeout: 3s",""],["      retries: 10",""],["    depends_on:",""],["      redis:",""],["        condition: service_healthy",""],["",""],["  worker:","worker（Celery）。Redis の列から仕事を取り出して実行する"],["    build: apps/worker",""],["    command: celery -A atlas_worker.celery_app worker --loglevel=info","-A：設定のファイル。--loglevel=info：受け取った仕事をログに出す"],["    environment: *worker-env","*：上で名前を付けた設定を、そのまま使う"],["    depends_on:",""],["      db:",""],["        condition: service_healthy",""],["      redis:",""],["        condition: service_healthy",""],["",""],["volumes:","上で使った置き場所を、Docker に用意してもらう。中身の設定は要らないので、名前だけ書く"],["  db-data:",""],["  redis-data:",""]],"desc":"Docker（プログラムを、区切った箱＝コンテナの中で動かす道具）への注文書。`docker compose up -d` と打つと、Docker がここを読む 手元の Mac 専用。本番の分は infra/compose/ に別で作る","when":"動かすプログラム・番号・箱に渡す設定を変えるとき","uses":["apps/api/Dockerfile","apps/worker/Dockerfile","apps/worker/src/atlas_worker/intake.py","apps/worker/src/atlas_worker/celery_app.py"],"usedBy":["package.json"]},"package.json":{"rows":[["{",""],["  \"name\": \"atlas\",",""],["  \"private\": true,",""],["  \"packageManager\": \"pnpm@12.29.0\",","部品を入れる道具（pnpm）の版。全員が同じ版を使う"],["  \"scripts\": {",""],["    \"dev\": \"docker compose up --detach --build --wait && pnpm --filter @atlas/db run migrate:deploy && pnpm --filter @atlas/web dev\",","pnpm dev の中身。①Docker の箱を作って起動し、使えるまで待つ ②DB に表を作る ③画面を起動する。&& は「前が成功したら次へ」"],["    \"stop\": \"docker compose down\",","Docker の箱を全部止める。Ctrl+C で止まるのは画面だけなので、箱はこれで止める"],["    \"lint\": \"biome check\",","コードの書き方を検査する（Biome）"],["    \"format\": \"biome check --write\",","書き方を自動で直す"],["    \"typecheck\": \"pnpm -r --if-present typecheck\",","型の間違いを検査する。-r は「全部のフォルダで」、--if-present は「そのコマンドがあるフォルダだけ」"],["    \"test\": \"pnpm -r --if-present test\",","全部のフォルダのテストを動かす（api の Vitest）。worker のテストは apps/worker で uv run pytest"],["    \"db:migrate\": \"pnpm --filter @atlas/db migrate\"","表の形を変えたときに打つ。packages/db の migrate を動かす"],["  },",""],["  \"devDependencies\": {",""],["    \"@biomejs/biome\": \"2.6.10\",","書き方の検査と整形の道具"],["    \"typescript\": \"7.0.2\"","TypeScript の本体。全フォルダで同じ版を使うので、直下に置く"],["  }",""],["}",""]],"desc":"リポの直下の設定。pnpm dev などのコマンドの中身は、ここの scripts に書いてある","when":"リポ全体のコマンドを足すとき","uses":["compose.yaml","packages/db/package.json","apps/web/package.json"],"usedBy":[]},"packages/db/package.json":{"rows":[["{",""],["  \"name\": \"@atlas/db\",","ほかのフォルダは、この名前で import する（import { createPrisma } from \"@atlas/db\"）"],["  \"private\": true,",""],["  \"type\": \"module\",",""],["  \"exports\": {","import されたときに読まれるファイル"],["    \".\": \"./src/index.ts\"",""],["  },",""],["  \"scripts\": {",""],["    \"generate\": \"prisma generate\",","schema.prisma から、読み書き用のコード（src/generated/）を作る"],["    \"migrate\": \"prisma migrate dev\",","開発用。schema.prisma と今の DB の違いから SQL を作って流す（直下の pnpm db:migrate がこれを呼ぶ）"],["    \"migrate:deploy\": \"prisma migrate deploy\",","もうある SQL を流すだけ。まだ流していない分だけ流れる（pnpm dev と本番で使う）"],["    \"typecheck\": \"tsc --noEmit\"",""],["  },",""],["  \"dependencies\": {",""],["    \"@prisma/adapter-pg\": \"7.10.1\",","Prisma と PostgreSQL をつなぐ部品"],["    \"@prisma/client\": \"7.10.1\"","DB を読み書きするコードの土台"],["  },",""],["  \"devDependencies\": {",""],["    \"@atlas/typescript-config\": \"workspace:*\",",""],["    \"prisma\": \"7.10.1\"","Prisma の本体（表を作る・コードを作るコマンド）"],["  }",""],["}",""]],"desc":"packages/db の設定。表を作る・変えるコマンドがここにある","when":"","uses":["packages/db/prisma.config.ts"],"usedBy":["package.json"]},"packages/db/prisma.config.ts":{"rows":[["","Prisma（DB の表の形を書いて、表を作ったり読み書きしたりする道具）の設定"],["","`pnpm db:migrate` などで Prisma を動かすと、Prisma が最初にここを読む"],["import { existsSync } from \"node:fs\";","ファイルがあるかを調べる、Node.js に付いている道具"],["import { defineConfig } from \"prisma/config\";","Prisma の設定を書くための道具。書ける項目の候補がエディタに出る"],["",""],["const envFile = \"../../.env\";","リポの直下の .env。Prisma は packages/db で動くので、2つ上のフォルダ"],["if (existsSync(envFile)) process.loadEnvFile(envFile);",".env があれば読み込む。CI など .env が無い所では、外から渡された設定を使う"],["",""],["export default defineConfig({",""],["  schema: \"prisma/schema.prisma\",","表の形を書いたファイル"],["  migrations: { path: \"prisma/migrations\" },","マイグレーション（表をどう変えたかの記録）を置くフォルダ"],["  datasource: { url: process.env.DATABASE_URL ?? \"\" },","つなぐ DB。.env の DATABASE_URL を使う。無ければ空にして、DB が要る操作のときに Prisma がエラーを出す"],["});",""]],"desc":"Prisma（DB の表の形を書いて、表を作ったり読み書きしたりする道具）の設定 `pnpm db:migrate` などで Prisma を動かすと、Prisma が最初にここを読む","when":"","uses":["packages/db/prisma/schema.prisma",".env.example"],"usedBy":["packages/db/package.json"]},"packages/db/prisma/migrations/20261215083752_init/migration.sql":{"rows":[["","CreateTable"],["CREATE TABLE \"debug_jobs\" (",""],["    \"id\" UUID NOT NULL DEFAULT uuidv7(),",""],["    \"message\" TEXT NOT NULL,",""],["    \"created_at\" TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,",""],["",""],["    CONSTRAINT \"debug_jobs_pkey\" PRIMARY KEY (\"id\")",""],[");",""]],"desc":"表を作る SQL。schema.prisma から Prisma が自動で作った。自分では書かないが、Git には入れる","when":"","uses":[],"usedBy":["packages/db/prisma/schema.prisma"]},"packages/db/prisma/schema.prisma":{"rows":[["","DB の表の形を書くファイル。atlas の表の形は、ここにだけ書く"],["","書き換えたら `pnpm db:migrate` を打つ。Prisma が前との違いを見て、DB を変える SQL（マイグレーション）を作って流す"],["",""],["generator client {","ここから読み書き用のコード（クライアント）を作る、という指定"],["  provider = \"prisma-client\"","Prisma の新しい作り方。作ったコードを、下のフォルダに TypeScript で書き出す"],["  output   = \"../src/generated/prisma\"","書き出す場所。自動で作られるので、Git には入れない"],["}",""],["",""],["datasource db {","どの種類の DB を使うか。つなぎ先は prisma.config.ts に書いた"],["  provider = \"postgresql\"",""],["}",""],["",""],["model DebugJob {","動作確認用の表。#8 で、worker が受け取った文字をここに書く"],["  id        String   @id @default(dbgenerated(\"uuidv7()\")) @db.Uuid","行の番号。@id＝行を見分ける列。UUID（重ならない長い番号）を DB に作らせる。v7 は作った順に並ぶ形"],["  message   String","受け取った文字"],["  createdAt DateTime @default(now()) @map(\"created_at\") @db.Timestamptz(3)","作った日時。書かなければ DB が今の時刻を入れる。DB の中の列の名前は created_at"],["",""],["  @@map(\"debug_jobs\")","DB の中の表の名前。コードでは DebugJob、DB では debug_jobs と呼ぶ"],["}",""]],"desc":"DB の表の形を書くファイル。atlas の表の形は、ここにだけ書く 書き換えたら `pnpm db:migrate` を打つ。Prisma が前との違いを見て、DB を変える SQL（マイグレーション）を作って流す","when":"表・列を足す・変えるとき。書き換えたら pnpm db:migrate","uses":["packages/db/prisma/migrations/20261215083752_init/migration.sql"],"usedBy":["apps/worker/src/atlas_worker/debug/service.py","packages/db/prisma.config.ts"]},"packages/db/src/index.ts":{"rows":[["","packages/db の入口。api や worker が `import { createPrisma } from \"@atlas/db\"` と書くと、ここが読まれる"],["import { PrismaPg } from \"@prisma/adapter-pg\";","Prisma と PostgreSQL をつなぐ部品"],["import { PrismaClient } from \"./generated/prisma/client.ts\";","schema.prisma から自動で作られた、読み書き用のコード"],["",""],["","DB の読み書き係を作る。つなぎ先は、使う側（api など）が渡す。設定の読み方を使う側に任せるため"],["export function createPrisma(databaseUrl: string) {",""],["  const adapter = new PrismaPg({ connectionString: databaseUrl });","つなぎ先を教えて、つなぐ部品を作る"],["  return new PrismaClient({ adapter });","例：createPrisma(url).debugJob.create({ data: { message: \"hello\" } }) で1行書ける"],["}",""],["",""],["export type * from \"./generated/prisma/client.ts\";","表の形の型（例：DebugJob）も、使う側から読めるようにする"]],"desc":"packages/db の入口。api や worker が `import { createPrisma } from \"@atlas/db\"` と書くと、ここが読まれる","when":"","uses":[],"usedBy":["apps/api/src/index.ts"]},"packages/db/tsconfig.json":{"rows":[["","packages/db の TypeScript の設定。`pnpm typecheck` で型を検査するときに読まれる"],["{",""],["  \"extends\": \"@atlas/typescript-config/tsconfig.base.json\",","共通の設定（#3 で作ったもの）を読み込み、足りない分だけ下に書く"],["  \"compilerOptions\": {",""],["    \"module\": \"nodenext\",","import の書き方を、Node.js が実際に読む決まりに合わせる"],["    \"target\": \"es2024\",","どの年の JavaScript の書き方まで使ってよいか"],["    \"allowImportingTsExtensions\": true,","import で「.ts」まで書いてよい。Node.js は .ts のファイルをそのまま動かせるので、変換せずに使う"],["    \"noEmit\": true","検査だけして、JavaScript のファイルは書き出さない"],["  },",""],["  \"include\": [\"src\", \"prisma.config.ts\"]","検査するファイル"],["}",""]],"desc":"packages/db の TypeScript の設定。`pnpm typecheck` で型を検査するときに読まれる","when":"","uses":[],"usedBy":[]},"packages/typescript-config/package.json":{"rows":[["{",""],["  \"name\": \"@atlas/typescript-config\",","ほかのフォルダが、この名前で設定を読み込む"],["  \"private\": true",""],["}",""]],"desc":"共通の TypeScript 設定を、ほかのフォルダから読み込めるようにするための名札","when":"","uses":[],"usedBy":[]},"packages/typescript-config/tsconfig.base.json":{"rows":[["","TypeScript（JavaScript に「型」を足した言葉）の共通の設定。api や web が、自分の tsconfig.json から読み込んで使う"],["","型は「ここには数字」「ここには文字」という約束のこと。破ると `pnpm typecheck` が教えてくれる"],["{",""],["  \"$schema\": \"https://json.schemastore.org/tsconfig\",","エディタ用。書ける項目の候補が出る"],["  \"compilerOptions\": {",""],["    \"strict\": true,","厳しい検査をまとめて有効にする。例：値が無い（null）かもしれないのに使うとエラー"],["    \"noUncheckedIndexedAccess\": true,","配列から取り出した値は「無いかも」と扱う。例：3件の一覧の10件目を、確かめずに使うとエラー"],["    \"noImplicitOverride\": true,","親のクラス（ひな形）の処理を書き換えるとき、override と書くのを必須にする。うっかり同じ名前を付ける間違いを防ぐ"],["    \"isolatedModules\": true,","1ファイルずつ JavaScript に変換できる書き方だけを許す。Next.js などがそう変換するため"],["    \"skipLibCheck\": true","外から入れた部品の型は検査しない。自分では直せず、検査が遅くなるため"],["  }",""],["}",""]],"desc":"TypeScript（JavaScript に「型」を足した言葉）の共通の設定。api や web が、自分の tsconfig.json から読み込んで使う 型は「ここには数字」「ここには文字」という約束のこと。破ると `pnpm typecheck` が教えてくれる","when":"","uses":[],"usedBy":[]},"pnpm-workspace.yaml":{"rows":[["","pnpm（部品や道具を入れる係）に「1つのリポとしてまとめて扱うフォルダ」を教える。直下で `pnpm install` を1回打つと、全部の部品がそろう"],["packages:",""],["  - apps/*","単体で動かすもの（api・web など）。\"*\" は「その中のフォルダ全部」"],["  - packages/*","2つ以上の app が使う部品（TypeScript の設定・DB の形など）"],["allowBuilds:","入れるときに中のプログラムを動かしてよい部品。勝手に動くと危ないので、pnpm は書いた物だけ許す"],["  \"@prisma/engines\": true","Prisma が DB を変えるときに使う本体を用意する"],["  prisma: true","Prisma が、使っている Node.js の版などを確かめる"]],"desc":"pnpm（部品や道具を入れる係）に「1つのリポとしてまとめて扱うフォルダ」を教える。直下で `pnpm install` を1回打つと、全部の部品がそろう","when":"","uses":[],"usedBy":[]}},"tree":[[0,"apps/","","単体で動かすもの"],[1,"web/","","フロントエンド＝画面（Next.js）。Mac で直接動かす"],[2,"src/","",""],[3,"app/","","画面。フォルダの形が URL になる"],[4,"globals.css","apps/web/src/app/globals.css","全体の見た目"],[4,"layout.tsx","apps/web/src/app/layout.tsx","全部の画面を包む枠"],[4,"page.tsx","apps/web/src/app/page.tsx","トップの画面"],[3,"lib/","","画面から使う共通の道具"],[4,"api.ts","apps/web/src/lib/api.ts","api を呼ぶ口"],[4,"query-provider.tsx","apps/web/src/lib/query-provider.tsx","React Queryを、画面の全体で使えるようにする"],[4,"utils.ts","apps/web/src/lib/utils.ts","class の名前をつなぐ小道具 cn を、shadcn/ui の部品が探す場所"],[2,"next.config.ts","apps/web/next.config.ts","Next.js の設定"],[2,"package.json","apps/web/package.json","webが使う部品の一覧と、web のコマンド"],[2,"tsconfig.json","apps/web/tsconfig.json","apps/web の TypeScript の設定"],[1,"api/","","バックエンド＝窓口（Hono）。Docker で動かす"],[2,"src/","",""],[3,"features/","","機能ごとのフォルダ"],[4,"debug/","","機能1つぶん（動作確認）"],[5,"debug.routes.test.ts","apps/api/src/features/debug/debug.routes.test.ts","動作確認の URL のテスト"],[5,"debug.routes.ts","apps/api/src/features/debug/debug.routes.ts","動作確認の機能の URL"],[5,"debug.schemas.ts","apps/api/src/features/debug/debug.schemas.ts","動作確認の機能で受け取るデータの形"],[5,"debug.service.ts","apps/api/src/features/debug/debug.service.ts","動作確認の機能の処理"],[3,"lib/","","どの機能でも使う共通の道具"],[4,"config.test.ts","apps/api/src/lib/config.test.ts","config.ts のテスト"],[4,"config.ts","apps/api/src/lib/config.ts","api の設定を読んで検査する"],[4,"errors.ts","apps/api/src/lib/errors.ts","エラーを、どの API も同じ形で返す仕組み 返す形：{ \"error\": { "],[4,"worker.ts","apps/api/src/lib/worker.ts","worker の受付を呼ぶ口"],[3,"middleware/","","全部の URL の前後に通る処理"],[4,"logger.ts","apps/api/src/middleware/logger.ts","リクエストごとに、ログを JSON で1行出す 例：{\"time\":\"2027-"],[3,"app.test.ts","apps/api/src/app.test.ts","app.ts のテスト"],[3,"app.ts","apps/api/src/app.ts","api の組み立て"],[3,"index.ts","apps/api/src/index.ts","api の起動"],[2,"Dockerfile","apps/api/Dockerfile","api の箱の作り方"],[2,"package.json","apps/api/package.json","api が使う部品の一覧と、api のコマンド"],[2,"tsconfig.json","apps/api/tsconfig.json","apps/api の TypeScript の設定"],[1,"worker/","","後ろの仕事（Python）。Docker で動かす"],[2,"src/","",""],[3,"atlas_worker/","",""],[4,"debug/","","機能1つぶん（動作確認）"],[5,"schemas.py","apps/worker/src/atlas_worker/debug/schemas.py","動作確認の機能でやり取りするデータの形"],[5,"service.py","apps/worker/src/atlas_worker/debug/service.py","動作確認の機能の処理"],[5,"tasks.py","apps/worker/src/atlas_worker/debug/tasks.py","動作確認の機能の仕事"],[4,"celery_app.py","apps/worker/src/atlas_worker/celery_app.py","Celeryの設定"],[4,"config.py","apps/worker/src/atlas_worker/config.py","worker の設定を読んで検査する"],[4,"intake.py","apps/worker/src/atlas_worker/intake.py","worker の受付"],[2,"tests/","","worker のテスト"],[3,"debug/","",""],[4,"test_intake.py","apps/worker/tests/debug/test_intake.py","受付のテスト"],[4,"test_tasks.py","apps/worker/tests/debug/test_tasks.py","仕事のテスト"],[3,"conftest.py","apps/worker/tests/conftest.py","テストの前に必ず読まれるファイル"],[2,"Dockerfile","apps/worker/Dockerfile","worker の箱の作り方"],[2,"pyproject.toml","apps/worker/pyproject.toml","worker が使う部品の一覧"],[0,"packages/","","2つ以上の app が使う部品"],[1,"db/","","表の形と、DB を読み書きするコード"],[2,"prisma/","",""],[3,"migrations/","","表をどう変えたかの記録"],[4,"20261215083752_init/","",""],[5,"migration.sql","packages/db/prisma/migrations/20261215083752_init/migration.sql","表を作る SQL"],[3,"schema.prisma","packages/db/prisma/schema.prisma","DB の表の形を書くファイル"],[2,"src/","",""],[3,"index.ts","packages/db/src/index.ts","packages/db の入口"],[2,"package.json","packages/db/package.json","packages/db の設定"],[2,"prisma.config.ts","packages/db/prisma.config.ts","Prismaの設定"],[2,"tsconfig.json","packages/db/tsconfig.json","packages/db の TypeScript の設定"],[1,"typescript-config/","","TypeScript の共通の設定"],[2,"package.json","packages/typescript-config/package.json","共通の TypeScript 設定を、ほかのフォルダから読み込めるようにするため"],[2,"tsconfig.base.json","packages/typescript-config/tsconfig.base.json","TypeScriptの共通の設定"],[0,".dockerignore",".dockerignore","Docker のイメージを作るときに、送らないファイル"],[0,".env.example",".env.example","環境変数の見本"],[0,".gitignore",".gitignore","Git に入れないファイルの一覧"],[0,"biome.jsonc","biome.jsonc","Biomeの設定"],[0,"compose.yaml","compose.yaml","Dockerへの注文書"],[0,"package.json","package.json","リポの直下の設定"],[0,"pnpm-workspace.yaml","pnpm-workspace.yaml","pnpmに「1つのリポとしてまとめて扱うフォルダ」を教える"]],"flows":[{"name":"① 画面が出るまで","edges":["page","call","sel"],"steps":[{"f":"apps/web/src/app/layout.tsx","lines":[20],"n":["br","web"],"e":["page"],"t":"ブラウザで開く。Next.js が最初に layout.tsx を動かす","x":"ブラウザで localhost:3100 を開くと、web（Next.js）は、どの URL でもまず RootLayout を動かします。{children} の所に、開いた URL の画面（次の page.tsx）がはめ込まれます。QueryProvider で包んであるので、中の画面で useQuery が使えます。"},{"f":"apps/web/src/app/page.tsx","lines":[1,13,15,17],"n":["br"],"e":[],"t":"URL が / なので、page.tsx の Home が動く","x":"app/page.tsx が「/」の画面です。Home の中の useQuery が、queryFn に書いた apiGet(\"/health\") を5秒おきに呼びます。\"use client\" があるので、この呼び出しはブラウザの中で起きます。apiGet の中身は lib/api.ts にあります。"},{"f":"apps/web/src/lib/api.ts","lines":[3,21],"n":["br","api"],"e":["call"],"t":"apiGet の fetch が、api に問い合わせる","x":"apiGet は、fetch で http://localhost:8787/health に問い合わせます。ここで初めて、ブラウザから api（別のプログラム）へ出ていきます。行き先の API_URL は、環境変数 NEXT_PUBLIC_API_URL から来ます。"},{"f":"apps/api/src/app.ts","lines":[20,21,26,28],"n":["api"],"e":[],"t":"api に届く。app.ts を上から通り、/health の関数が動く","x":"api に届いた問い合わせは、app.ts を上から通ります。まず logger（ログを出す）と cors（web の画面からの呼び出しだけ許す）。そのあと、URL が /health なので app.get(\"/health\") の関数が動き、deps.checkDb() を呼びます。checkDb の中身は、index.ts が起動のときに渡した物です。"},{"f":"apps/api/src/index.ts","lines":[9,13],"n":["api","db"],"e":["sel"],"t":"checkDb の中身は index.ts。DB に SELECT 1 を送る","x":"checkDb は、db.$queryRaw で DB に SELECT 1（一番簡単な SQL）を送ります。返事が来れば何も起こさず終わり、app.ts に戻って { status: \"ok\" } と 200 を返します。db は、packages/db の createPrisma で作った「DB とつなぐ道具」です。"},{"f":"packages/db/src/index.ts","lines":[5,7],"n":["api","db"],"e":[],"t":"createPrisma は packages/db にある","x":"api は DB のつなぎ方を自分では書かず、packages/db の createPrisma を借ります。つなぎ先の URL を渡すと、Prisma のクライアント（DB を読み書きする道具）が返ってきます。DB に関することを packages/db の1か所に集めるためです。"},{"f":"apps/web/src/lib/api.ts","lines":[24,28,30],"n":["br"],"e":["call"],"t":"返事がブラウザに戻る。apiGet が成功か失敗かを分ける","x":"返事が apiGet に戻ります。200 番台なら本文をそのまま返します。違えば、api が返した code と message を持たせた ApiError を投げます。"},{"f":"apps/web/src/app/page.tsx","lines":[20,51,52,53],"n":["br"],"e":[],"t":"toStatus が、画面に出す文を決める","x":"useQuery が結果を受け取り、toStatus が画面に出す文を決めます。成功なら「動いている」。ApiError（api は返事をした）なら「DB につながらない」。それ以外（返事そのものが無い）なら「api が止まっている」。Row がそれを札にして描きます。"}]},{"name":"② 仕事を頼んで DB に残るまで","edges":["call","job","push","pop","ins"],"steps":[{"f":"apps/api/src/app.ts","lines":[36,37],"n":["br","api"],"e":["call"],"t":"curl で api に送る。app.ts が debug の担当に回す","x":"ターミナルで curl -X POST localhost:8787/v1/debug/jobs -H 'Content-Type: application/json' -d '{\"message\":\"hello\"}' と打ちます。app.ts の app.route で、/v1/debug で始まる URL は createDebugRoutes が作った担当（debug.routes.ts）に回ります。本番ではこの行を通らないので、404 になります。"},{"f":"apps/api/src/features/debug/debug.routes.ts","lines":[10,11,12,17,18],"n":["api"],"e":[],"t":"debug.routes.ts の post(\"/jobs\") が動く","x":"/v1/debug に /jobs を足した URL なので、routes.post(\"/jobs\") の関数が動きます。本文を JSON として読み、debugJobRequest.safeParse で形を確かめます（決まりは debug.schemas.ts）。通れば service.enqueue を呼び（debug.service.ts）、返ってきた仕事の番号を 202 で返します。"},{"f":"apps/api/src/features/debug/debug.schemas.ts","lines":[4],"n":["api"],"e":[],"t":"形の決まりは debug.schemas.ts","x":"safeParse が見る決まりです。message は文字で、1字以上200字以下。合わなければ、routes が 400 を返して終わります（④ の流れ）。"},{"f":"apps/api/src/features/debug/debug.service.ts","lines":[5],"n":["api"],"e":[],"t":"enqueue は debug.service.ts。worker の口を呼ぶ","x":"enqueue は、worker.enqueueDebugJob を呼ぶだけです。この worker は lib/worker.ts の createWorkerClient で作った物で、index.ts が起動のときに渡しています。routes は HTTP の受け答え、service はやることの中身、と役目を分けています。"},{"f":"apps/api/src/lib/worker.ts","lines":[10,13,17],"n":["api","in"],"e":["job"],"t":"lib/worker.ts の fetch が、worker の受付を呼ぶ","x":"enqueueDebugJob は、fetch で http://worker-intake:8000/jobs/debug に POST します。ここで api（TypeScript）から worker の受付（Python）へ出ていきます。worker-intake は、compose.yaml で付けた箱の名前です。"},{"f":"apps/worker/src/atlas_worker/intake.py","lines":[16,17,18,19],"n":["in","rd"],"e":["push"],"t":"受付（intake.py）が、仕事を列に並べる","x":"受付では、@app.post(\"/jobs/debug\") の付いた enqueue_debug が動きます。引数の型 DebugJobIn で形を確かめ（debug/schemas.py）、save_message_task.delay(…) で仕事を Redis の列に並べます。delay は「今は実行しない」。すぐ 202 を返すので、api もターミナルも待たされません。"},{"f":"apps/worker/src/atlas_worker/debug/tasks.py","lines":[5,7],"n":["rd","wk"],"e":["pop"],"t":"worker が列から取り出し、tasks.py の関数を動かす","x":"worker（Celery）は、Redis の列をずっと見張っています。debug.save_message という名前の仕事が並ぶと取り出し、save_message_task を動かします。中身は service.save_message に任せます（debug/service.py）。"},{"f":"apps/worker/src/atlas_worker/debug/service.py","lines":[7,9,10],"n":["wk","db"],"e":["ins"],"t":"service.py が、DB に1行書く","x":"save_message は DB につなぎ、INSERT で debug_jobs の表に1行足します。値は SQL の文字に直接つなげず、%s の所に別で渡します（SQL を壊す文字が来ても安全）。これで hello が DB に残ります。"},{"f":"packages/db/prisma/schema.prisma","lines":[12,17],"n":["db"],"e":[],"t":"書き込み先の表の形は schema.prisma","x":"debug_jobs の表の形は、ここに書いてあります。id と作った日時は DB が自動で入れるので、worker は message だけを書きました。確かめるには docker compose exec db psql -U atlas -c 'select * from debug_jobs' と打ちます。"}]},{"name":"③ pnpm dev で起動するまで（Docker）","edges":[],"steps":[{"f":"package.json","lines":[5],"n":["br"],"e":[],"t":"pnpm dev の中身は package.json の scripts","x":"pnpm dev と打つと、scripts の dev に書いた3つのコマンドが順に動きます。①docker compose up（箱を作って起動する）②migrate:deploy（DB に表を作る）③web の dev（画面を起動する）。"},{"f":"compose.yaml","lines":[2,3,4,10,12,13],"n":["db"],"e":[],"t":"① docker compose が compose.yaml を読む。まず db","x":"Docker は、プログラムを1つずつ箱（コンテナ）に入れて動かす道具です。自分の Mac に PostgreSQL を入れなくても、箱ごと起動できます。compose.yaml は、その箱の一覧。db は、できあいの箱（image）をそのまま使います。ports は Mac から箱へ入る入口、volumes はデータを箱の外に残す場所、healthcheck は「使える状態か」を確かめる方法です。"},{"f":"compose.yaml","lines":[31,33,34,42],"n":["api"],"e":[],"t":"api は、自分たちのコードから箱を作る（build）","x":"api はできあいの箱が無いので、build で作ります。作り方は apps/api/Dockerfile。depends_on は起動の順番で、db と受付が「使える」（healthy）になってから api を起動します。"},{"f":"apps/api/Dockerfile","lines":[2,12,14,16,19,21],"n":["api"],"e":[],"t":"Dockerfile が、api の箱の作り方","x":"Dockerfile は上から順に実行されます。FROM で Node.js 入りの箱から始め、部品を入れ（pnpm install）、Prisma のコードを作り、最後に自分たちのコードを写します。CMD は、箱を起動したときに動かすコマンド。ここで index.ts が動き出します。コードを変えたら、もう一度 pnpm dev を打つと箱が作り直されます。"},{"f":"apps/api/src/index.ts","lines":[8,9,11,21],"n":["api","db"],"e":[],"t":"箱の中で index.ts が動き、api が待ち受けを始める","x":"index.ts は、設定を読み（足りなければここで止まる）、DB の道具を作り、createApp で app を組み立て、serve で 8787 番の待ち受けを始めます。"},{"f":"compose.yaml","lines":[48,50,54,64,66],"n":["in","rd","wk"],"e":[],"t":"受付と worker は、同じ箱を別のコマンドで動かす","x":"worker-intake（受付）と worker は、どちらも apps/worker から同じ箱を作り、command だけが違います。受付は uvicorn で intake.py を、worker は celery で celery_app.py を動かします。受付には ports を書いていないので、Mac やインターネットからは呼べず、同じ Docker の中の api だけが呼べます。"},{"f":"apps/worker/Dockerfile","lines":[1,11,12,18],"n":["in","wk"],"e":[],"t":"worker の箱の作り方","x":"api の Dockerfile と同じ流れです。Python 入りの箱から始め、部品を入れ（uv sync）、コードを写します。CMD が無いのは、compose.yaml の command で動かす物を決めるからです。"},{"f":"apps/worker/src/atlas_worker/celery_app.py","lines":[8,9],"n":["rd","wk"],"e":[],"t":"worker は起動するとき celery_app.py を読む","x":"worker は起動すると、ここで「列は Redis に置く（broker）」「知っている仕事は debug/tasks.py（include）」を知ります。このあとは、列に仕事が並ぶのを待ち続けます。"},{"f":"packages/db/package.json","lines":[10],"n":["db"],"e":[],"t":"② DB に表を作る（migrate:deploy）","x":"5つの箱が使えるようになると、2つ目のコマンドが packages/db の migrate:deploy を動かします。prisma/migrations/ の SQL のうち、まだ流していない分だけを DB に流します。"},{"f":"packages/db/prisma/migrations/20261215083752_init/migration.sql","lines":[1],"n":["db"],"e":[],"t":"流れる SQL はこれ","x":"初めての起動なら、この SQL が流れて debug_jobs の表ができます。2回目からは「もう流した」と DB が覚えているので、何も起きません。"},{"f":"apps/web/package.json","lines":[5],"n":["web","br"],"e":[],"t":"③ 画面を起動する（next dev）","x":"3つ目のコマンドが web の dev を動かします。画面だけは Docker に入れず、Mac で直接動かします。コードを保存すると、すぐ画面に出るからです。これで localhost:3100 が開けます。止めるときは Ctrl+C（画面だけ止まる）のあと、pnpm stop で箱を止めます。"}]},{"name":"④ 失敗したとき","edges":["call","job","sel"],"steps":[{"f":"apps/api/src/features/debug/debug.routes.ts","lines":[14,15],"n":["api"],"e":[],"t":"入力の形が違う → routes が AppError を投げる","x":"message が空などで safeParse が通らないと、routes は throw new AppError(400, …) と書くだけです。返事を自分では作りません。投げたエラーは、lib/errors.ts の handleError に届きます。"},{"f":"apps/api/src/app.ts","lines":[22,23],"n":["api"],"e":[],"t":"投げたエラーが handleError に届くのは、app.ts のこの行があるから","x":"app.onError(handleError) で、「どこかで throw されたら handleError を呼ぶ」と決めています。無い URL のときは app.notFound が、同じ形で 404 を返します。"},{"f":"apps/api/src/lib/errors.ts","lines":[6,23,24,25],"n":["api"],"e":["call"],"t":"handleError が、決まった形で返す","x":"handleError は、AppError ならその番号と code でそのまま返します。返す形はいつも { \"error\": { \"code\", \"message\" } }。形が1つなので、画面の側（lib/api.ts）は同じ読み方で全部のエラーを扱えます。"},{"f":"apps/api/src/lib/errors.ts","lines":[28,36,37],"n":["api"],"e":[],"t":"思っていない失敗（バグなど）は 500","x":"AppError ではないエラー（書き間違い・思っていない失敗）は、中身をログにだけ出し、利用者には「サーバーでエラーが起きました」とだけ返します。仕組みを外に見せないためです。原因は docker compose logs api で読みます。"},{"f":"apps/api/src/app.ts","lines":[30,31],"n":["api","db"],"e":["sel"],"t":"DB が止まっている → /health が 503 を返す","x":"DB を止めると（docker compose stop db）、checkDb が失敗して catch に入り、503 と DB_UNAVAILABLE を返します。"},{"f":"apps/web/src/app/page.tsx","lines":[52,53],"n":["br"],"e":["call"],"t":"画面は、返事の種類で表示を変える","x":"503 は apiGet が ApiError にして投げるので、画面は「api は動いている・DB につながらない」と出します。api ごと止めると、返事そのものが無く fetch が失敗するので「api が止まっている」と出します。"},{"f":"apps/api/src/lib/worker.ts","lines":[14,15,25],"n":["api","in"],"e":["job"],"t":"受付が止まっている → api が 503 を返す","x":"受付が止まっていると fetch が失敗します。catch で null にして、次の行で WORKER_UNAVAILABLE の AppError を投げます。あとは同じく handleError が 503 で返します。"},{"f":"compose.yaml","lines":[24],"n":["rd","wk"],"e":[],"t":"worker だけ止まっている → 202 は返り、仕事は列で待つ","x":"worker だけを止めても、受付と Redis が動いていれば、仕事は列に並んで 202 が返ります。仕事は Redis に残り（volumes で止めても消えない）、worker が戻ると実行されます。「202 なのに DB に行が無い」ときは、docker compose logs worker を見ます。"},{"f":"apps/api/src/middleware/logger.ts","lines":[6,13],"n":["api"],"e":[],"t":"調べるときは、まずログを見る","x":"logger が、全部の問い合わせを1行ずつ記録しています（いつ・どの URL・結果の番号・かかった時間）。調べる順は、docker compose ps（どの箱が止まっているか）→ docker compose logs {箱の名前}（その箱のログ）です。"}]},{"name":"⑤ 設定が届くまで","edges":[],"steps":[{"f":".env.example","lines":[2,5],"n":["br"],"e":[],"t":"設定の見本は .env.example","x":"つなぎ先など、環境（手元・本番）で変わる値はコードに書かず、外から渡します（環境変数）。.env.example は見本で、cp .env.example .env で写して使います。"},{"f":".gitignore","lines":[1,3],"n":[],"e":[],"t":".env は Git に入れない","x":"本物の .env には秘密（パスワードやキー）が入るので、.gitignore で外しています。! の付いた行は「これは入れる」。見本だけがリポに入ります。"},{"f":"apps/web/next.config.ts","lines":[4,5],"n":["web"],"e":[],"t":"web は、next.config.ts で直下の .env を読む","x":"Mac で直接動く web は、起動するときに next.config.ts で直下の .env を読み込みます。"},{"f":"apps/web/src/lib/api.ts","lines":[3],"n":["br"],"e":[],"t":"読んだ値を、lib/api.ts が使う","x":"process.env.NEXT_PUBLIC_API_URL で値を取り出します。NEXT_PUBLIC_ で始まる名前だけが、ブラウザで動くコードに渡ります。秘密の値をうっかりブラウザに出さないための決まりです。"},{"f":"compose.yaml","lines":[36,37,38],"n":["api"],"e":[],"t":"箱の中の api には、compose.yaml の environment が渡す","x":"Docker の箱の中は .env を読みません（.dockerignore で箱に入れていない）。代わりに、compose.yaml の environment に書いた値が渡ります。同じ DB でも、箱の中からは db:5432（箱の名前と中の番号）、Mac からは 127.0.0.1:5433 と呼びます。"},{"f":"apps/api/src/lib/config.ts","lines":[4,5,16,19],"n":["api"],"e":[],"t":"api は、起動のとき config.ts で設定を確かめる","x":"index.ts が loadConfig(process.env) を呼び、configSchema の形に合うかを確かめます。足りない・形が違うときは、ここで止まって起動しません。コードのほかの場所は process.env を直接読まず、ここを通った config だけを使います。"},{"f":"compose.yaml","lines":[51,67],"n":["in","wk"],"e":[],"t":"受付と worker には、同じ設定を渡す","x":"&worker-env で設定に名前を付け、*worker-env で同じ物を使い回しています。2か所に同じ値を書かないためです。"},{"f":"apps/worker/src/atlas_worker/config.py","lines":[7,8,13],"n":["in","wk"],"e":[],"t":"worker は config.py で確かめる","x":"api の config.ts と同じ役目です。Settings が環境変数を読み、形が違えばエラーになります。設定を1つ足すときは、.env.example・compose.yaml・config.ts（か config.py）の3か所を直します。"}]},{"name":"⑥ 表の形を変えるとき","edges":[],"steps":[{"f":"packages/db/prisma/schema.prisma","lines":[12,14],"n":["db"],"e":[],"t":"まず schema.prisma を書き換える","x":"表や列を足すときは、ここに書きます。model 1つが表1つ、中の1行が列1つ（名前・型・決まり）。DB を直接いじらず、必ずこのファイルから始めます。"},{"f":"package.json","lines":[11],"n":["br"],"e":[],"t":"pnpm db:migrate と打つ","x":"直下の db:migrate は、packages/db の migrate を呼ぶだけです。"},{"f":"packages/db/package.json","lines":[9],"n":["db"],"e":[],"t":"中身は prisma migrate dev","x":"Prisma が、schema.prisma と今の DB の違いを見て、DB を変える SQL を作り、手元の DB に流します。名前を聞かれたら、何を変えたかを短く書きます。"},{"f":"packages/db/prisma.config.ts","lines":[9,10,11],"n":["db"],"e":[],"t":"Prisma は prisma.config.ts を見て動く","x":"どのファイルが表の形か、SQL をどこに置くか、どの DB につなぐかは、ここに書いてあります。"},{"f":"packages/db/prisma/migrations/20261215083752_init/migration.sql","lines":[1],"n":["db"],"e":[],"t":"prisma/migrations/ に、SQL のフォルダが1つ増える","x":"今あるのは最初の1つ（表を作る SQL）です。変えるたびに、日時の付いたフォルダが増えます。これを Git に入れるので、ほかの人の手元や本番でも、同じ順で同じ変更を流せます（pnpm dev や本番では migrate:deploy が流す）。"},{"f":"packages/db/src/index.ts","lines":[2,10],"n":["api"],"e":[],"t":"読み書き用のコードも作り直される","x":"migrate は、src/generated/ に TypeScript のコードも作り直します。足した列は、api のコードで db.debugJob.… の候補にすぐ出て、型の検査も効きます。"},{"f":"apps/worker/src/atlas_worker/debug/service.py","lines":[9],"n":["wk","db"],"e":[],"t":"注意：worker の SQL は手で直す","x":"worker は Python なので Prisma を使わず、SQL を直接書いています。列の名前を変える・必須の列を足すときは、ここの SQL も合わせて直します。直し忘れても型の検査には出ないので、worker のテストと動作確認で確かめます。"},{"f":"apps/api/Dockerfile","lines":[14],"n":["api"],"e":[],"t":"箱の中の api にも反映する","x":"api の箱は、作るときに generate でコードを作ります。表を変えたあとは、pnpm dev を打ち直して箱を作り直します。"}]},{"name":"⑦ テストと検査","edges":[],"steps":[{"f":"package.json","lines":[7,9,10],"n":["br"],"e":[],"t":"検査のコマンドは3つ","x":"pnpm lint（書き方）・pnpm typecheck（型）・pnpm test（テスト）。PR を出す前にこの3つを通します。#11 で、PR を出すと自動で動くようにする予定です。"},{"f":"apps/api/package.json","lines":[7],"n":["api"],"e":[],"t":"pnpm test は、各フォルダの test を動かす","x":"api では Vitest が動き、*.test.ts のファイルを探して実行します。"},{"f":"apps/api/src/app.test.ts","lines":[9,17,18,19],"n":["api"],"e":[],"t":"app.test.ts：偽物を渡して app を作り、直接たたく","x":"テストは、createApp に偽物の checkDb を渡して app を作ります。app.request(\"/health\") で、サーバーを起動せずに問い合わせを送り、expect で「こうなるはず」を確かめます。本物の DB は要りません。"},{"f":"apps/api/src/app.ts","lines":[10,17],"n":["api"],"e":[],"t":"偽物を渡せるのは、app.ts が部品を外から受け取る形だから","x":"createApp は、DB の確かめ方（checkDb）や処理（debug）を、引数で受け取ります。本番では index.ts が本物を、テストでは偽物を渡します。この形（依存性の注入）にしておくと、DB や worker が無くてもテストできます。"},{"f":"apps/api/src/features/debug/debug.routes.test.ts","lines":[7,27,36,44,61],"n":["api"],"e":[],"t":"debug.routes.test.ts：成功と失敗を1つずつ確かめる","x":"成功（202）だけでなく、空の文字（400）・worker が止まっている（503）・本番（404）も確かめています。テストは「壊れ方」も決めておくものです。"},{"f":"apps/api/src/lib/config.test.ts","lines":[7],"n":["api"],"e":[],"t":"config.test.ts：設定が足りないと止まるか","x":"設定が空のとき、loadConfig がエラーを投げることを確かめています。"},{"f":"apps/worker/tests/conftest.py","lines":[3],"n":["in","wk"],"e":[],"t":"worker のテストは pytest（apps/worker で uv run pytest）","x":"worker は Python なので、pnpm test ではなく apps/worker で uv run pytest を打ちます。conftest.py は、テストの前に必ず読まれ、設定に要る環境変数をテスト用の値で入れます。"},{"f":"apps/worker/tests/debug/test_intake.py","lines":[19,21,23],"n":["in"],"e":[],"t":"test_intake.py：列に入れる所を偽物に差し替える","x":"monkeypatch で、delay（列に入れる関数）をテストの間だけ偽物にします。本物の Redis が無くても、「202 が返る」「列に hello が入った」を確かめられます。"},{"f":"apps/worker/tests/debug/test_tasks.py","lines":[8,10],"n":["wk"],"e":[],"t":"test_tasks.py：DB に書く所を偽物に差し替える","x":"同じやり方で、DB に書く関数を偽物にして、仕事が「受け取った文字を書こうとした」ことだけを確かめます。"}]},{"name":"⑧ 機能を1つ足すとき（触る順）","edges":[],"steps":[{"f":"packages/db/prisma/schema.prisma","lines":[12],"n":["db"],"e":[],"t":"1. 表が要るなら、schema.prisma に model を足す","x":"今ある debug は動作確認用で、v0.3 でタスクの機能を足す予定です。足すときも、今の debug と同じ形をなぞります（ここからは「今の形から読み取れる順番」で、細かい所は設計で決めます）。まず、データを残すなら model を足して pnpm db:migrate（⑥）。"},{"f":"apps/api/src/features/debug/debug.schemas.ts","lines":[3],"n":["api"],"e":[],"t":"2. api に features/{機能}/ を作り、まず形（schemas）を書く","x":"features/debug/ を見本に、features/tasks/ のようなフォルダを作ります。最初に、受け取るデータの形を Zod で書きます。「何を受け取るか」が決まると、残りが書きやすくなります。"},{"f":"apps/api/src/features/debug/debug.service.ts","lines":[3],"n":["api"],"e":[],"t":"3. service に、やることの中身を書く","x":"create〜Service の形で、使う部品（DB の道具や worker の口）を引数で受け取り、処理の関数を返します。HTTP のこと（状態の番号など）はここに書きません。"},{"f":"apps/api/src/features/debug/debug.routes.ts","lines":[6,10],"n":["api"],"e":[],"t":"4. routes に、URL を書く","x":"URL ごとに、本文を読む → 形を確かめる → service を呼ぶ → 番号を付けて返す、を書きます。エラーは throw new AppError(…) だけ。"},{"f":"apps/api/src/app.ts","lines":[14,37],"n":["api"],"e":[],"t":"5. app.ts でつなぐ","x":"AppDeps に新しい service を足し、app.route(\"/v1/tasks\", …) を1行足します。これで URL が生きます。"},{"f":"apps/api/src/index.ts","lines":[17],"n":["api"],"e":[],"t":"6. index.ts で、本物の部品を作って渡す","x":"起動のとき、本物の DB の道具などを渡して service を作り、createApp に渡します。"},{"f":"apps/api/src/features/debug/debug.routes.test.ts","lines":[25],"n":["api"],"e":[],"t":"7. テストを書く","x":"routes のテストを、成功と失敗の両方で書きます（⑦）。"},{"f":"apps/web/src/lib/api.ts","lines":[20],"n":["br"],"e":[],"t":"8. web の lib/api.ts に、呼び方を足す","x":"今は GET 用の apiGet だけです。追加や更新をするなら、POST 用の関数をここに足します。画面から fetch を直接書かないのは、api の場所とエラーの扱いを1か所にするためです。"},{"f":"apps/web/src/app/page.tsx","lines":[12,13],"n":["br","web"],"e":[],"t":"9. 画面を作る（app/{名前}/page.tsx）","x":"app/tasks/page.tsx を作ると、/tasks の画面になります。useQuery でデータを取り、JSX で見た目を返します。"},{"f":"apps/worker/src/atlas_worker/celery_app.py","lines":[9],"n":["wk","rd"],"e":[],"t":"10. 時間のかかる処理があるなら、worker にも足す","x":"worker の {機能}/ に tasks.py・service.py・schemas.py を作り、celery_app.py の include に足し、intake.py に受け口の URL を足します。api からは lib/worker.ts に関数を足して呼びます（②）。"}]}]}</script>
 <script>
 (() => {
+const D = JSON.parse(document.getElementById("data").textContent);
 const $ = id => document.getElementById(id);
-const esc = s => s.replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;"}[c]));
-
-// フォルダの木：[深さ, 表示する名前, 場所（フォルダは ""）, 役目]
-const A = "apps/api/", AS = "apps/api/src/", W = "apps/web/", WS = "apps/web/src/", K = "apps/worker/", KS = "apps/worker/src/atlas_worker/", D = "packages/db/";
-const T = [
-[0, "apps/", "", "単体で動かすもの"],
-[1, "web/", "", "画面（Next.js）"],
-[2, "package.json", W + "package.json", "web のコマンドと部品の一覧"],
-[2, "next.config.ts", W + "next.config.ts", "Next.js の設定。直下の .env を読む"],
-[2, "src/app/", "", "画面。フォルダの形が URL になる"],
-[3, "layout.tsx", WS + "app/layout.tsx", "全部の画面を包む枠"],
-[3, "page.tsx", WS + "app/page.tsx", "トップの画面"],
-[3, "globals.css", WS + "app/globals.css", "全体の見た目"],
-[2, "src/lib/", "", "画面から使う共通の道具"],
-[3, "api.ts", WS + "lib/api.ts", "api を呼ぶ口"],
-[3, "query-provider.tsx", WS + "lib/query-provider.tsx", "データを取る道具（useQuery）を全部の画面で使えるようにする"],
-[3, "utils.ts", WS + "lib/utils.ts", "見た目の指定をつなぐ小道具"],
-[2, "src/components/ui/", "", "枠や札など、見た目の部品（借り物）"],
-[1, "api/", "", "窓口（Hono）"],
-[2, "Dockerfile", A + "Dockerfile", "api の箱の作り方"],
-[2, "package.json", A + "package.json", "api のコマンドと部品の一覧"],
-[2, "src/", "", ""],
-[3, "index.ts", AS + "index.ts", "最初に動く。部品を作って待ち受けを始める"],
-[3, "app.ts", AS + "app.ts", "URL の一覧。届いた URL を担当に回す"],
-[3, "app.test.ts", AS + "app.test.ts", "app.ts が決めたとおりに動くかのテスト"],
-[3, "features/debug/", "", "機能1つぶん（動作確認）"],
-[4, "debug.routes.ts", AS + "features/debug/debug.routes.ts", "受け取って、確かめて、頼んで、返す"],
-[4, "debug.schemas.ts", AS + "features/debug/debug.schemas.ts", "受け取るデータの形の決まり"],
-[4, "debug.service.ts", AS + "features/debug/debug.service.ts", "やることの中身。今は worker.ts に頼むだけ"],
-[4, "debug.routes.test.ts", AS + "features/debug/debug.routes.test.ts", "debug.routes.ts のテスト"],
-[3, "lib/", "", "どの機能でも使う共通の道具"],
-[4, "config.ts", AS + "lib/config.ts", "設定を読んで確かめる"],
-[4, "errors.ts", AS + "lib/errors.ts", "エラーを、どの URL でも同じ形で返す"],
-[4, "worker.ts", AS + "lib/worker.ts", "worker の受付を呼ぶ口"],
-[4, "config.test.ts", AS + "lib/config.test.ts", "config.ts のテスト"],
-[3, "middleware/logger.ts", AS + "middleware/logger.ts", "全部の問い合わせで、記録（ログ）を1行出す"],
-[1, "worker/", "", "後ろの仕事（Python）"],
-[2, "Dockerfile", K + "Dockerfile", "worker の箱の作り方。受付と worker で同じ箱を使う"],
-[2, "pyproject.toml", K + "pyproject.toml", "worker の部品の一覧"],
-[2, "src/atlas_worker/", "", ""],
-[3, "intake.py", KS + "intake.py", "受付。api から仕事を受けて列に並べる"],
-[3, "celery_app.py", KS + "celery_app.py", "列の場所と、知っている仕事の設定"],
-[3, "config.py", KS + "config.py", "設定を読んで確かめる"],
-[3, "debug/", "", "機能1つぶん（動作確認）"],
-[4, "tasks.py", KS + "debug/tasks.py", "列から取り出されて動く仕事"],
-[4, "service.py", KS + "debug/service.py", "DB に書く"],
-[4, "schemas.py", KS + "debug/schemas.py", "受け取るデータの形の決まり"],
-[2, "tests/", "", "受付と仕事のテスト"],
-[0, "packages/", "", "2つ以上の app が使う部品"],
-[1, "db/", "", "表の形と、DB を読み書きするコード"],
-[2, "package.json", D + "package.json", "表を作る・変えるコマンド"],
-[2, "prisma.config.ts", D + "prisma.config.ts", "Prisma（DB の道具）の設定"],
-[2, "prisma/schema.prisma", D + "prisma/schema.prisma", "表の形を書く所"],
-[2, "prisma/migrations/…/migration.sql", D + "prisma/migrations/20261215083752_init/migration.sql", "表を作る SQL（自動で作られる）"],
-[2, "src/index.ts", D + "src/index.ts", "DB とつなぐ道具を作る関数（createPrisma）"],
-[1, "typescript-config/", "", "TypeScript の共通の設定"],
-[0, "package.json", "package.json", "pnpm dev などのコマンド"],
-[0, "pnpm-workspace.yaml", "pnpm-workspace.yaml", "apps と packages を1つのリポとして扱う設定"],
-[0, "compose.yaml", "compose.yaml", "Docker で動かすものの一覧"],
-[0, ".env.example", ".env.example", "つなぎ先などの設定の見本。写して .env を作る"],
-[0, "biome.jsonc", "biome.jsonc", "コードの書き方を検査する道具の設定"],
-[0, "docs/", "", "企画・要件・設計"],
-];
-
-// 道のデータを読む
-const F = [...document.querySelectorAll("#flowdata > section")].map(s => ({
-  name: s.dataset.name, edges: s.dataset.edges.split(" ").filter(Boolean),
-  steps: [...s.querySelectorAll("article")].map(a => ({
-    n: a.dataset.n.split(" "), e: a.dataset.e.split(" ").filter(Boolean), f: a.dataset.f, term: a.dataset.term,
-    t: a.querySelector("h4").textContent, x: a.querySelector("p").textContent, c: a.querySelector("script").textContent.replace(/^\n|\n$/g, "")
-  }))
-}));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;"}[c]));
+const short = p => p.split("/").slice(-2).join("/");
+const overview = $("overview");
 
 // 図
 const B = {br: [16, 28], web: [16, 208], api: [214, 28], db: [500, 28], in: [214, 208], rd: [357, 208], wk: [500, 208]};
 const NAMES = {br: ["ブラウザ", "ターミナルも"], web: ["web", "画面・3100"], api: ["api", "窓口・8787"], db: ["DB", "PostgreSQL"], in: ["受付", "worker の入口"], rd: ["Redis", "仕事の列"], wk: ["worker", "後ろの仕事"]};
-const E = {page: ["M75 84V208", "画面をもらう", 83, 150, "start"], call: ["M134 56H214", "聞く", 174, 48, "middle"], sel: ["M332 50H500", "つながる？", 416, 42, "middle"],
+const E = {page: ["M75 84V208", "画面をもらう", 83, 150, "start"], call: ["M134 56H214", "聞く", 174, 48, "middle"], sel: ["M332 50H500", "読み書き", 416, 42, "middle"],
   ins: ["M559 208V84", "1行書く", 567, 150, "start"], job: ["M273 84V208", "仕事を頼む", 281, 150, "start"], push: ["M332 236H357", ""], pop: ["M475 236H500", ""]};
-const ns = "http://www.w3.org/2000/svg";
-const el = (t, a, p) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); p && p.appendChild(e); return e; };
-const eEl = {}, bEl = {};
-for (const k in E) { const d = E[k]; const g = el("g", {class: "edge"}, $("edges")); el("path", {d: d[0], "marker-end": "url(#ah)"}, g); if (d[1]) el("text", {x: d[2], y: d[3], "text-anchor": d[4]}, g).textContent = d[1]; eEl[k] = g; }
-for (const k in B) { const [x, y] = B[k]; const g = el("g", {class: "box"}, $("boxes")); el("rect", {x, y, width: 118, height: 56, rx: 8}, g);
-  el("text", {x: x + 59, y: y + 24, "text-anchor": "middle", "font-weight": "700"}, g).textContent = NAMES[k][0];
-  el("text", {x: x + 59, y: y + 43, "text-anchor": "middle", class: "sub"}, g).textContent = NAMES[k][1]; bEl[k] = g; }
+function mapSvg(flow, step) {
+  const pathN = new Set(flow ? flow.steps.flatMap(s => s.n) : []);
+  let h = '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>'
+    + '<rect class="zone" x="196" y="8" width="436" height="284" rx="14"/><text class="sub" x="210" y="282">Docker の中で動く</text><text class="sub" x="16" y="282">Mac で直接動く</text>';
+  for (const k in E) { const d = E[k]; const cls = !flow ? "" : flow.edges.includes(k) ? (step.e.includes(k) ? " on" : "") : " dim";
+    h += `<g class="edge${cls}"><path d="${d[0]}" marker-end="url(#ah)"/>${d[1] ? `<text x="${d[2]}" y="${d[3]}" text-anchor="${d[4]}">${d[1]}</text>` : ""}</g>`; }
+  for (const k in B) { const [x, y] = B[k]; const cls = !flow ? "" : step.n.includes(k) ? " cur" : pathN.has(k) ? " on" : "";
+    h += `<g class="box${cls}"><rect x="${x}" y="${y}" width="118" height="56" rx="8"/><text x="${x + 59}" y="${y + 24}" text-anchor="middle" font-weight="700">${NAMES[k][0]}</text><text x="${x + 59}" y="${y + 43}" text-anchor="middle" class="sub">${NAMES[k][1]}</text></g>`; }
+  return h;
+}
+$("ovmap").innerHTML = mapSvg(null, null);
 
-let fi = 0, si = 0, pick = null;  // pick：木で直接押した、道に出てこないファイル
-const code = src => src.split("\n").map(line => { const m = line.match(/^(.*?)\s*⟦\*⟧$/); return `<span class="ln${m ? " hl" : ""}">${esc(m ? m[1] : line) || " "}</span>`; }).join("");
-const short = p => p.split("/").slice(-2).join("/");
+// 今見ている物：{mode: "ov"} ／ {mode: "flow", fi, si, full} ／ {mode: "file", path}
+let S = {mode: "ov"};
+const fileBtn = p => `<button type="button" data-file="${esc(p)}">${esc(short(p))}</button>`;
 
-function drawTree() {
-  const f = F[fi], cur = pick || f.steps[si].f;
-  $("tree").innerHTML = '<div class="th">フォルダの構造（番号＝この道で通る順）</div>' + T.map(([d, nm, p, rl]) => {
-    const nos = p ? f.steps.map((s, i) => s.f === p ? i + 1 : 0).filter(Boolean) : [];
-    const cls = "tr" + (p ? "" : " dir") + (nos.length ? " in" : "") + (p && p === cur ? (pick ? " pick" : " cur") : "");
-    const inner = `<span class="nm">${esc(nm)}</span>${nos.map(n => `<span class="no">${n}</span>`).join("")}<span class="rl">${esc(rl)}</span>`;
-    return p ? `<button type="button" class="${cls}" data-p="${esc(p)}" data-d="${d}">${inner}</button>` : `<div class="${cls}" data-d="${d}">${inner}</div>`;
+function rowsHtml(f, hl, only) {
+  const set = new Set(hl || []); let out = "", last = -1;
+  f.rows.forEach(([code, note], i) => {
+    if (only && !only.has(i)) return;
+    if (only && last >= 0 && i > last + 1) out += '<div class="gap">⋯</div>';
+    last = i;
+    const cm = !code.trim() && note;
+    out += `<div class="row${set.has(i) ? " hl" : ""}${cm ? " cm" : ""}" data-i="${i}"><span class="no">${i + 1}</span>${cm ? "" : `<span class="cd">${esc(code) || " "}</span>`}<span class="nt">${esc(note)}</span></div>`;
+  });
+  return out;
+}
+function fileHtml(p, hl, excerpt) {
+  const f = D.files[p];
+  let only = null;
+  if (excerpt && hl && hl.length) { only = new Set(); hl.forEach(i => { for (let k = i - 2; k <= i + 2; k++) if (k >= 0 && k < f.rows.length) only.add(k); }); }
+  const inFlows = [];
+  D.flows.forEach((fl, a) => fl.steps.forEach((s, b) => { if (s.f === p) inFlows.push(`<button type="button" data-flow="${a}" data-step="${b}">${esc(fl.name.slice(0, 1))} の ${b + 1}手目</button>`); }));
+  return `<div class="file"><div class="fhead"><div class="fpath">${esc(p)}</div><p class="fdesc">${esc(f.desc)}</p>`
+    + (f.when ? `<div class="fmeta"><b>触るとき</b>${esc(f.when)}</div>` : "")
+    + (f.uses.length ? `<div class="fmeta"><b>ここから呼ぶ・使う</b>${f.uses.map(fileBtn).join("")}</div>` : "")
+    + (f.usedBy.length ? `<div class="fmeta"><b>ここを呼ぶ・使う</b>${f.usedBy.map(fileBtn).join("")}</div>` : "")
+    + (!excerpt && inFlows.length ? `<div class="fmeta"><b>出てくる流れ</b>${inFlows.join("")}</div>` : "")
+    + `</div><div class="rows"><div class="colh"><span></span><span>コード</span><span>その行の説明</span></div>${rowsHtml(f, hl, only)}</div>`
+    + (only ? `<button type="button" class="more" data-full="1">このファイルを全部見る（${f.rows.length}行）</button>` : "") + `</div>`;
+}
+function render(keepScroll) {
+  const cur = S.mode === "flow" ? D.flows[S.fi].steps[S.si].f : S.mode === "file" ? S.path : null;
+  const fl = S.mode === "flow" ? D.flows[S.fi] : null;
+  $("pills").innerHTML = D.flows.map((f, i) => `<button type="button" data-flow="${i}" aria-pressed="${S.mode === "flow" && S.fi === i}">${esc(f.name)}</button>`).join("");
+  $("home").setAttribute("aria-pressed", S.mode === "ov");
+  $("tree").innerHTML = D.tree.map(([d, nm, p, rl]) => {
+    const nos = p && fl ? fl.steps.map((s, i) => s.f === p ? i + 1 : 0).filter(Boolean) : [];
+    const cls = "tr" + (p ? "" : " dir") + (nos.length ? " in" : "") + (p && p === cur ? " cur" : "");
+    const inner = `<span class="nm">${esc(nm)}</span>${nos.map(n => `<span class="bn">${n}</span>`).join("")}<span class="rl">${esc(rl)}</span>`;
+    return p ? `<button type="button" class="${cls}" data-file="${esc(p)}" data-d="${d}">${inner}</button>` : `<div class="${cls}" data-d="${d}">${inner}</div>`;
   }).join("");
-  $("tree").querySelectorAll(".tr").forEach(r => { r.style.paddingLeft = 8 + 14 * r.dataset.d + "px"; });
-  const c = $("tree").querySelector(".cur, .pick"), box = $("tree");
-  if (c && box.scrollHeight > box.clientHeight) box.scrollTop = c.offsetTop - box.clientHeight / 2;
+  $("tree").querySelectorAll(".tr").forEach(r => { r.style.paddingLeft = 8 + 13 * r.dataset.d + "px"; });
+  overview.hidden = S.mode !== "ov";
+  let h = "";
+  if (S.mode === "flow") {
+    const s = fl.steps[S.si], nx = fl.steps[S.si + 1], hasMap = s.n.length > 0;
+    h = `<div class="step${hasMap ? "" : " nomap"}"><div><div class="nos">${fl.steps.map((x, i) => `<button type="button" data-step="${i}" aria-pressed="${i === S.si}" aria-label="${i + 1}手目">${i + 1}</button>`).join("")}</div>`
+      + `<h2>${esc(s.t)}</h2><p>${esc(s.x)}</p>`
+      + `<div class="go"><button type="button" data-go="-1" ${S.si === 0 ? "disabled" : ""}>前へ</button><button type="button" class="nx" data-go="1" ${nx ? "" : "disabled"}>次へ</button><span>${nx ? "次は " + esc(short(nx.f)) : "この流れはここまで"}</span></div></div>`
+      + (hasMap ? `<div class="mapcol"><svg class="map" viewBox="0 0 640 300" role="img" aria-label="今動いている所">${mapSvg(fl, s)}</svg></div>` : "") + `</div>`
+      + fileHtml(s.f, s.lines, !S.full);
+  } else if (S.mode === "file") h = fileHtml(S.path, null, false);
+  $("view").innerHTML = h;
+  const c = $("tree").querySelector(".cur"), side = $("side");
+  if (c && side.scrollHeight > side.clientHeight && (c.offsetTop < side.scrollTop + 60 || c.offsetTop > side.scrollTop + side.clientHeight - 60)) side.scrollTop = c.offsetTop - side.clientHeight / 2;
+  if (!keepScroll) { $("main").scrollTop = 0; if (matchMedia("(max-width:860px)").matches) { $("side").classList.remove("open"); $("main").scrollIntoView({block: "start"}); } }
+  try { history.replaceState(null, "", S.mode === "flow" ? `#f${S.fi + 1}-${S.si + 1}` : S.mode === "file" ? "#" + encodeURIComponent(S.path) : "#"); } catch (e) {}
 }
-function draw() {
-  const f = F[fi], s = f.steps[si];
-  const pathN = new Set(f.steps.flatMap(x => x.n));
-  for (const k in eEl) eEl[k].setAttribute("class", "edge" + (f.edges.includes(k) ? (!pick && s.e.includes(k) ? " on" : "") : " dim"));
-  for (const k in bEl) bEl[k].setAttribute("class", "box" + (!pick && s.n.includes(k) ? " cur" : pathN.has(k) ? " on" : ""));
-  $("seg").innerHTML = F.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === fi}">${esc(x.name)}</button>`).join("");
-  $("steps").innerHTML = f.steps.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${!pick && i === si}" aria-label="${i + 1}手目">${i + 1}</button>`).join("");
-  if (pick) {
-    const row = T.find(r => r[2] === pick);
-    $("sf").textContent = pick; $("st").textContent = row[3]; $("sx").textContent = "このファイルは、3本の道には出てきません。番号か「次へ」を押すと、道に戻ります。";
-    $("scw").hidden = true; $("sterm").textContent = ""; $("nx").textContent = "";
-  } else {
-    $("sf").textContent = s.f; $("st").textContent = `${si + 1}. ${s.t}`; $("sx").textContent = s.x;
-    $("scw").hidden = false; $("sc").innerHTML = code(s.c); $("sterm").textContent = s.term ? "言葉：" + s.term : "";
-    const nx = f.steps[si + 1]; $("nx").textContent = nx ? "次は " + short(nx.f) : "この道はここまで";
-  }
-  $("prev").disabled = !pick && si === 0; $("next").disabled = !pick && si === f.steps.length - 1;
-  drawTree();
-}
-$("seg").onclick = e => { const b = e.target.closest("button"); if (b) { fi = +b.dataset.i; si = 0; pick = null; draw(); } };
-$("steps").onclick = e => { const b = e.target.closest("button"); if (b) { si = +b.dataset.i; pick = null; draw(); } };
-$("prev").onclick = () => { if (pick) pick = null; else if (si > 0) si--; draw(); };
-$("next").onclick = () => { if (pick) pick = null; else if (si < F[fi].steps.length - 1) si++; draw(); };
-$("tree").onclick = e => {
+document.querySelector(".app").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  const p = b.dataset.p; let i = F[fi].steps.findIndex(s => s.f === p), g = fi;
-  if (i < 0) for (g = 0; g < F.length; g++) { i = F[g].steps.findIndex(s => s.f === p); if (i >= 0) break; }
-  if (i >= 0) { fi = g; si = i; pick = null; } else pick = p;
-  draw();
-  if (matchMedia("(max-width:860px)").matches) $("seg").scrollIntoView({block: "start"});
-};
-draw();
+  if (b.id === "home") S = {mode: "ov"};
+  else if (b.dataset.full) { S.full = true; render(true); return; }
+  else if (b.dataset.go) S = {mode: "flow", fi: S.fi, si: S.si + +b.dataset.go};
+  else if (b.dataset.flow !== undefined) S = {mode: "flow", fi: +b.dataset.flow, si: +(b.dataset.step || 0)};
+  else if (b.dataset.step !== undefined) S = {mode: "flow", fi: S.fi, si: +b.dataset.step};
+  else if (b.dataset.file) S = {mode: "file", path: b.dataset.file};
+  else return;
+  render();
+});
+$("sideToggle").onclick = () => $("side").classList.toggle("open");
+document.addEventListener("keydown", e => {
+  if (S.mode !== "flow" || e.target.closest("input,textarea")) return;
+  const n = D.flows[S.fi].steps.length;
+  if (e.key === "ArrowRight" && S.si < n - 1) { S = {mode: "flow", fi: S.fi, si: S.si + 1}; render(); }
+  if (e.key === "ArrowLeft" && S.si > 0) { S = {mode: "flow", fi: S.fi, si: S.si - 1}; render(); }
+});
+// URL の # から、開く場所を決める
+const h = decodeURIComponent(location.hash.slice(1)), m = h.match(/^f(\d+)-(\d+)$/);
+if (m && D.flows[m[1] - 1] && D.flows[m[1] - 1].steps[m[2] - 1]) S = {mode: "flow", fi: m[1] - 1, si: m[2] - 1};
+else if (D.files[h]) S = {mode: "file", path: h};
+render(true);
 })();
 </script>
