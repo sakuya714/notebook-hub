@@ -1,6 +1,6 @@
 # atlas v0.1.0 の探索型ページの中身（このノートだけの物）。ページは tools/explore.py が、これと元のリポから作る
 # 載せないファイル（正規表現。元のリポの git ls-files のパスに当てる）
-SKIP = r"^docs/|lock|\.png$|\.ico$|\.svg$|components/ui/|^README|^CLAUDE|^\.github/|^\.nvmrc$|\.python-version$|__init__\.py$|components\.json$|postcss\.config"
+SKIP = r"^docs/|lock|\.png$|\.ico$|\.svg$|components/ui/|^README|^CLAUDE|^\.github/(?!workflows/)|^\.nvmrc$|\.python-version$|__init__\.py$|components\.json$|postcss\.config"
 # フォルダの木の並び：先に出す一番上のフォルダと、同じ階層での順番
 TOP = ["apps", "packages"]
 RANK = {"web": "0", "api": "1", "worker": "2"}
@@ -121,6 +121,7 @@ WHEN = {
 "package.json": "リポ全体のコマンドを足すとき",
 }
 DIRS = {
+".github": "GitHub が読む設定", ".github/workflows": "GitHub Actions（自動で動く作業）の設定",
 "apps": "単体で動かすもの", "apps/web": "フロントエンド＝画面（Next.js）。Mac で直接動かす", "apps/web/src": "", "apps/web/src/app": "画面。フォルダの形が URL になる",
 "apps/web/src/lib": "画面から使う共通の道具", "apps/api": "バックエンド＝窓口（Hono）。Docker で動かす", "apps/api/src": "",
 "apps/api/src/features": "機能ごとのフォルダ", "apps/api/src/features/debug": "機能1つぶん（動作確認）", "apps/api/src/lib": "どの機能でも使う共通の道具",
@@ -147,7 +148,7 @@ ALIAS = {"layout": "apps/web/src/app/layout.tsx", "page": "apps/web/src/app/page
      "pyconfig": "apps/worker/src/atlas_worker/config.py", "tasks": "apps/worker/src/atlas_worker/debug/tasks.py", "pyservice": "apps/worker/src/atlas_worker/debug/service.py",
      "pyschemas": "apps/worker/src/atlas_worker/debug/schemas.py", "wdocker": "apps/worker/Dockerfile", "conftest": "apps/worker/tests/conftest.py", "testintake": "apps/worker/tests/debug/test_intake.py",
      "testtasks": "apps/worker/tests/debug/test_tasks.py", "prisma": "packages/db/prisma/schema.prisma", "sql": "packages/db/prisma/migrations/20261215083752_init/migration.sql",
-     "dbindex": "packages/db/src/index.ts", "dbpkg": "packages/db/package.json", "prismaconfig": "packages/db/prisma.config.ts", "pkg": "package.json", "depcruise": ".dependency-cruiser.cjs", "compose": "compose.yaml",
+     "dbindex": "packages/db/src/index.ts", "dbpkg": "packages/db/package.json", "prismaconfig": "packages/db/prisma.config.ts", "pkg": "package.json", "ci": ".github/workflows/ci.yml", "depcruise": ".dependency-cruiser.cjs", "compose": "compose.yaml",
      "env": ".env.example", "gitignore": ".gitignore", "dockerignore": ".dockerignore"}
 
 # 流れ：(名前, 図で通る線, [(ファイル, [色を付ける行に含まれる文字], 図で光る箱, 図で光る線, 見出し, 説明)])
@@ -272,7 +273,9 @@ FLOWS = [
 ]),
 ("⑦ テストと検査", "", [
  ("pkg", ['"lint"', '"typecheck"', '"test"'], "br", "", "検査のコマンドは3つ",
-  "pnpm lint（書き方と依存の向き）・pnpm typecheck（型）・pnpm test（テスト）。PR を出す前にこの3つを通します。#11 で、PR を出すと自動で動くようにする予定です。"),
+  "pnpm lint（書き方と依存の向き）・pnpm typecheck（型）・pnpm test（テスト）。PR を出す前にこの3つを通します。PR を出すと、GitHub でも同じ検査が自動で動きます（次の手）。"),
+ ("ci", ["pull_request: # PR を出したとき・PR に push したとき", "- run: pnpm --filter @atlas/db run migrate:deploy", "- run: pnpm lint", "- run: uv run pytest # worker のテスト"], "br", "", "ci.yml：PR を出すと、GitHub が同じ検査を全部動かす",
+  "GitHub Actions（GitHub のパソコンで決めた作業を自動で動かす仕組み）がこのファイルを読みます。typescript と python の2つの仕事が別々のパソコンで同時に動き、typescript の方は DB の箱を立てて表を作ってから、lint・型・テストを打ちます。1つでも落ちると PR に ✕ が付きます。main の保護（✕ だとマージできない設定）は、private のリポでは無料のプランだと使えないので入れていません。マージする人が結果を見て守ります。"),
  ("depcruise", ['from: { path: "^apps/([^/]+)/src/features/([^/]+)/" }', 'pathNot: "^apps/$1/src/features/$2/"', 'name: "db-outside-repository"'], "api web", "", ".dependency-cruiser.cjs：import の向きを破ったら落とす",
   "pnpm lint の後半で、apps と packages の全ファイルの import を集め、ここの禁止の規則と見比べます。from（使う側）が to（使われる側）を import していたら違反です。([^/]+) で取ったフォルダの名前を $1・$2 で使い回すので、「自分以外の機能を使ったら違反」を1つの規則で書けます。破ると error 規則の名前: 使う側 → 使われる側 と出て、lint が落ちます。道具を選んだ理由は docs/adr/0003。"),
  ("apkg", ['"test": "vitest run"'], "api", "", "pnpm test は、各フォルダの test を動かす",
