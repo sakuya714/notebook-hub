@@ -24,13 +24,15 @@ NOTES = {
  '"packageManager"': "部品を入れる道具（pnpm）の版。全員が同じ版を使う",
  '"dev"': "pnpm dev の中身。①Docker の箱を作って起動し、使えるまで待つ ②DB に表を作る ③画面を起動する。&& は「前が成功したら次へ」",
  '"stop"': "Docker の箱を全部止める。Ctrl+C で止まるのは画面だけなので、箱はこれで止める",
- '"lint"': "コードの書き方を検査する（Biome）",
+ '"lint"': "コードの検査。Biome（書き方）が通ったら、dependency-cruiser（import の向き）が動く",
  '"format"': "書き方を自動で直す",
  '"typecheck"': "型の間違いを検査する。-r は「全部のフォルダで」、--if-present は「そのコマンドがあるフォルダだけ」",
  '"test"': "全部のフォルダのテストを動かす（api の Vitest）。worker のテストは apps/worker で uv run pytest",
  '"db:migrate"': "表の形を変えたときに打つ。packages/db の migrate を動かす",
  '"@biomejs/biome"': "書き方の検査と整形の道具",
  '"typescript"': "TypeScript の本体。全フォルダで同じ版を使うので、直下に置く",
+ '"dependency-cruiser"': "import の向きを検査する道具。規則は .dependency-cruiser.cjs",
+ '"@swc/core"': "dependency-cruiser が TypeScript を読むための部品。TypeScript 7.0 はほかの道具から読めないため（ADR 0003）",
 },
 "apps/web/package.json": {
  '"name"': "このフォルダの名前。pnpm --filter @atlas/web … で、ここのコマンドを動かせる",
@@ -145,7 +147,7 @@ ALIAS = {"layout": "apps/web/src/app/layout.tsx", "page": "apps/web/src/app/page
      "pyconfig": "apps/worker/src/atlas_worker/config.py", "tasks": "apps/worker/src/atlas_worker/debug/tasks.py", "pyservice": "apps/worker/src/atlas_worker/debug/service.py",
      "pyschemas": "apps/worker/src/atlas_worker/debug/schemas.py", "wdocker": "apps/worker/Dockerfile", "conftest": "apps/worker/tests/conftest.py", "testintake": "apps/worker/tests/debug/test_intake.py",
      "testtasks": "apps/worker/tests/debug/test_tasks.py", "prisma": "packages/db/prisma/schema.prisma", "sql": "packages/db/prisma/migrations/20261215083752_init/migration.sql",
-     "dbindex": "packages/db/src/index.ts", "dbpkg": "packages/db/package.json", "prismaconfig": "packages/db/prisma.config.ts", "pkg": "package.json", "compose": "compose.yaml",
+     "dbindex": "packages/db/src/index.ts", "dbpkg": "packages/db/package.json", "prismaconfig": "packages/db/prisma.config.ts", "pkg": "package.json", "depcruise": ".dependency-cruiser.cjs", "compose": "compose.yaml",
      "env": ".env.example", "gitignore": ".gitignore", "dockerignore": ".dockerignore"}
 
 # 流れ：(名前, 図で通る線, [(ファイル, [色を付ける行に含まれる文字], 図で光る箱, 図で光る線, 見出し, 説明)])
@@ -270,7 +272,9 @@ FLOWS = [
 ]),
 ("⑦ テストと検査", "", [
  ("pkg", ['"lint"', '"typecheck"', '"test"'], "br", "", "検査のコマンドは3つ",
-  "pnpm lint（書き方）・pnpm typecheck（型）・pnpm test（テスト）。PR を出す前にこの3つを通します。#11 で、PR を出すと自動で動くようにする予定です。"),
+  "pnpm lint（書き方と依存の向き）・pnpm typecheck（型）・pnpm test（テスト）。PR を出す前にこの3つを通します。#11 で、PR を出すと自動で動くようにする予定です。"),
+ ("depcruise", ['from: { path: "^apps/([^/]+)/src/features/([^/]+)/" }', 'pathNot: "^apps/$1/src/features/$2/"', 'name: "db-outside-repository"'], "api web", "", ".dependency-cruiser.cjs：import の向きを破ったら落とす",
+  "pnpm lint の後半で、apps と packages の全ファイルの import を集め、ここの禁止の規則と見比べます。from（使う側）が to（使われる側）を import していたら違反です。([^/]+) で取ったフォルダの名前を $1・$2 で使い回すので、「自分以外の機能を使ったら違反」を1つの規則で書けます。破ると error 規則の名前: 使う側 → 使われる側 と出て、lint が落ちます。道具を選んだ理由は docs/adr/0003。"),
  ("apkg", ['"test": "vitest run"'], "api", "", "pnpm test は、各フォルダの test を動かす",
   "api では Vitest が動き、*.test.ts のファイルを探して実行します。"),
  ("apptest", ["const base = {", "const app = createApp({ ...base, checkDb: async () => {} })", 'const res = await app.request("/health")', "expect(res.status).toBe(200)"], "api", "", "app.test.ts：偽物を渡して app を作り、直接たたく",

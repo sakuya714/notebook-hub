@@ -35,7 +35,7 @@
 <div class="tbw"><table class="tb"><thead><tr><th>打つもの</th><th>起きること</th></tr></thead><tbody>
 <tr><td><code>pnpm dev</code></td><td>全部を起動する（Docker の5つの箱 → 表を作る → 画面）。api や worker のコードを変えたあとも、これを打ち直す</td></tr>
 <tr><td><code>pnpm stop</code></td><td>Docker の箱を止める</td></tr>
-<tr><td><code>pnpm lint</code>／<code>pnpm typecheck</code>／<code>pnpm test</code></td><td>書き方・型・テストの検査。PR の前に通す</td></tr>
+<tr><td><code>pnpm lint</code>／<code>pnpm typecheck</code>／<code>pnpm test</code></td><td>書き方と依存の向き・型・テストの検査。PR の前に通す</td></tr>
 <tr><td><code>pnpm db:migrate</code></td><td>schema.prisma を変えたあとに打つ。SQL を作って DB に流す</td></tr>
 <tr><td><code>docker compose ps</code></td><td>どの箱が動いているかを見る</td></tr>
 <tr><td><code>docker compose logs api</code></td><td>その箱のログを読む（api の所を db・worker・worker-intake・redis に替えられる）</td></tr>
@@ -64,6 +64,6 @@
 <div class="blk wide">
 <h2>版ごとに増えたもの</h2>
 <div class="tbw"><table class="tb"><thead><tr><th>版</th><th>増えたもの</th><th>読む所</th></tr></thead><tbody>
-<tr><td>v0.1.0</td><td>土台。画面・api・worker・DB が1本ずつつながり、<code>pnpm dev</code> で全部が起動する。機能は動作確認（debug）だけ</td><td>①〜⑧ 全部</td></tr>
+<tr><td>v0.1.0</td><td>土台。画面・api・worker・DB が1本ずつつながり、<code>pnpm dev</code> で全部が起動する。機能は動作確認（debug）だけ。import の向きを破ると <code>pnpm lint</code> が落ちる（#10）</td><td>①〜⑧ 全部（向きの検査は ⑦）</td></tr>
 </tbody></table></div>
 </div>

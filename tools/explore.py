@@ -19,7 +19,7 @@ def load_spec(path):
 def marker(p):
     """そのファイルで、行の説明（コメント）を始める記号。コメントを書けない形式なら None"""
     base = os.path.basename(p)
-    if p.endswith((".ts", ".tsx", ".js", ".jsx", ".mjs", ".prisma", ".jsonc", ".go", ".rs", ".java", ".kt", ".swift", ".php")) or re.match(r"tsconfig.*\.json$", base):
+    if p.endswith((".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".prisma", ".jsonc", ".go", ".rs", ".java", ".kt", ".swift", ".php")) or re.match(r"tsconfig.*\.json$", base):
         return "//"
     if p.endswith((".py", ".yaml", ".yml", ".toml", ".sh", ".rb", ".tf", ".conf")) or base in ("Dockerfile", "Makefile") or base.startswith("."):
         return "#"
