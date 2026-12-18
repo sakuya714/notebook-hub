@@ -243,6 +243,7 @@ svg text{font-family:var(--f-body)}
 .fk-grid.c4{grid-template-columns:repeat(4,minmax(0,1fr))} .fk-grid.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .fk-cols{display:flex; flex-wrap:wrap; gap:10px 14px}
 .fk-col{flex:1 1 100px; min-width:96px; display:flex; flex-direction:column; gap:4px}
+.fk-col:has(> svg){flex-basis:260px}  /* グラフの列は、スマホでは縦に積む（横に並べると文字が読めない大きさになる） */
 .fk-col > .h{font-size:12px; font-weight:700; color:var(--ink)}
 .fk-col > .n{font-size:11px; color:var(--ink-3); margin:-3px 0 2px}
 .fk-col > .s{font-size:11px; color:var(--ink-3)}

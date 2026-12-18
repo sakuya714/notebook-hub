@@ -56,7 +56,7 @@ def column(head="", items=(), note="", sub="", center=False):
     return f'<div class="fk-col{" c" if center else ""}">{h}{n}{"".join(items)}{b}</div>'
 
 def columns(*cols):
-    """縦の列を横に並べる（狭い画面では折り返す）"""
+    """縦の列を横に並べる（狭い画面では折り返す）。column(items=[svg(...)]) でグラフも並べられる"""
     return f'<div class="fk-cols">{"".join(cols)}</div>'
 
 def rows(items):
