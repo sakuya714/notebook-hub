@@ -2,7 +2,7 @@
 """Notebook Hub：notes/ のノートを、全ノート共通の見た目（theme/）で1つのサイト（docs/）にする。
 
   python3 hub.py build                     notes/ → docs/ を作り直す（docs/index.html を開けば見られる）
-  python3 hub.py new  university/統計-期末 整理型   ノートのひな形を作る（型は 整理型・理解型・探索型・図解型）
+  python3 hub.py new  university/統計-期末 理解型 1枚   ノートのひな形を作る（型は分類だけ：理解型・整理型・探索型。作り方：記法・1枚・コード。書かなければ記法）
   python3 hub.py mkdir university/2年後期    フォルダを作る
   python3 hub.py check                     書き間違い・公開してはいけない情報がないか調べる（build でも毎回やる）
   python3 hub.py serve                     作り直して http://127.0.0.1:8765 で開く
@@ -53,7 +53,7 @@ def sample():
     return svg(300, 80, text(150, 45, "図", "t-l f-ink", "middle"), "図の説明")
 '''
 
-SPEC_SAMPLE = '''# 探索型のページの中身（このノートだけの物）。書き方の見本は notes/development/atlas/spec.py
+SPEC_SAMPLE = '''# コードを押して回るページの中身（このノートだけの物）。書き方の見本は notes/development/atlas/spec.py
 # ページは python3 tools/explore.py <ノートの場所> <元のリポの場所> で作る
 
 # 載せないファイル（正規表現。元のリポの git ls-files のパスに当てる）
@@ -97,33 +97,23 @@ OVERVIEW_SAMPLE = '''<div class="blk wide lead">
 <div class="blk"><h2>まだ無いもの・この先</h2><ul></ul></div>
 '''
 
-def new_note(rel, kind):
-    if kind not in builder.TYPES:
-        raise SystemExit("型を 整理型・理解型・探索型・図解型 のどれかで指定してください（例：python3 hub.py new university/統計-期末 理解型）")
+FORMS = {  # 作り方（型とは関係なく選ぶ）→ 置くひな形。書き方は README
+    "記法": (("content/c1.txt", SAMPLE),),
+    "1枚": (("page.html", PAGE_SAMPLE), ("figs.py", FIGS_SAMPLE)),
+    "コード": (("spec.py", SPEC_SAMPLE), ("overview.html", OVERVIEW_SAMPLE)),
+}
+
+def new_note(rel, kind, form="記法"):
+    if kind not in builder.TYPES or form not in FORMS:
+        raise SystemExit("型（理解型・整理型・探索型）と作り方（記法・1枚・コード。書かなければ記法）を指定してください（例：python3 hub.py new university/統計-期末 理解型 1枚）")
     d = safe_rel(rel)
     if os.path.exists(d):
         raise SystemExit("もうあります: " + rel)
-    if kind == "探索型":  # 本文は書かない。中身の材料（spec.py・overview.html）のひな形を置く
-        os.makedirs(d)
-        with open(os.path.join(d, "note.json"), "w", encoding="utf-8") as fh:
-            json.dump({"title": os.path.basename(d), "type": kind}, fh, ensure_ascii=False)
-        for name, text in (("spec.py", SPEC_SAMPLE), ("overview.html", OVERVIEW_SAMPLE)):
-            with open(os.path.join(d, name), "w", encoding="utf-8") as fh:
-                fh.write(text)
-        return d
-    if kind == "図解型":  # 本文の記法は使わない。1枚のページ（page.html）と図（figs.py）のひな形を置く
-        os.makedirs(d)
-        with open(os.path.join(d, "note.json"), "w", encoding="utf-8") as fh:
-            json.dump({"title": os.path.basename(d), "type": kind}, fh, ensure_ascii=False)
-        for name, text in (("page.html", PAGE_SAMPLE), ("figs.py", FIGS_SAMPLE)):
-            with open(os.path.join(d, name), "w", encoding="utf-8") as fh:
-                fh.write(text)
-        return d
-    os.makedirs(os.path.join(d, "content"))
-    with open(os.path.join(d, "note.json"), "w", encoding="utf-8") as fh:
-        json.dump({"title": os.path.basename(d), "type": kind}, fh, ensure_ascii=False, indent=2)
-    with open(os.path.join(d, "content", "c1.txt"), "w", encoding="utf-8") as fh:
-        fh.write(SAMPLE)
+    for name, text in (("note.json", json.dumps({"title": os.path.basename(d), "type": kind}, ensure_ascii=False, indent=2) + "\n"), *FORMS[form]):
+        f = os.path.join(d, name)
+        os.makedirs(os.path.dirname(f), exist_ok=True)
+        with open(f, "w", encoding="utf-8") as fh:
+            fh.write(text)
     return d
 
 def new_folder(rel):
@@ -154,8 +144,8 @@ if __name__ == "__main__":
     elif cmd == "check":
         sys.exit(0 if builder.run_check() else 1)
     elif cmd == "new" and len(args) >= 2:
-        print("作成:", os.path.relpath(new_note(args[1], args[2] if len(args) > 2 else ""), ROOT))
-        if args[2:3] != ["探索型"]:  # 探索型は、tools/explore.py で page.html を作ってから build する
+        print("作成:", os.path.relpath(new_note(args[1], *(args[2:4] or [""])), ROOT))
+        if args[3:4] != ["コード"]:  # コードを載せるページは、tools/explore.py で page.html を作ってから build する
             builder.build()
     elif cmd == "mkdir" and len(args) >= 2:
         print("作成:", os.path.relpath(new_folder(args[1]), ROOT)); builder.build()

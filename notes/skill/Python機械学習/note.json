@@ -1,0 +1,13 @@
+{
+  "title": "Python機械学習",
+  "type": "理解型",
+  "macros": {
+    "vx": "{\\mathbf{x}}",
+    "vy": "{\\mathbf{y}}",
+    "vw": "{\\mathbf{w}}",
+    "vX": "{\\mathbf{X}}"
+  },
+  "moved_from": [
+    "learning/Python機械学習"
+  ]
+}

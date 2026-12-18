@@ -32,7 +32,7 @@ def sec_slug(text):
     return re.sub(r"\s+", "-", t)
 
 def split_note(spec):
-    """「learning/ノート名:03-3#節」→（"learning/ノート名", "03-3#節"）。ノート名が無ければ（"", spec）"""
+    """「license/ノート名:03-3#節」→（"license/ノート名", "03-3#節"）。ノート名が無ければ（"", spec）"""
     head = spec.split("#", 1)[0]
     if ":" in head:
         note, _, rest = spec.partition(":")
@@ -41,7 +41,7 @@ def split_note(spec):
 
 def link_href(spec, ctx=None):
     """「03-3」→ 章へ、「03-3#LANの送り方」→ その章の節へ。
-    「learning/ノート名:03-3#節」→ 別のノートのその節へ（ノートの場所は notes/ からの道のり）"""
+    「license/ノート名:03-3#節」→ 別のノートのその節へ（ノートの場所は notes/ からの道のり）"""
     note, spec = split_note(spec)
     cid, _, h = spec.partition("#")
     cid = cid.strip()

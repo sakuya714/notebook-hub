@@ -1,0 +1,15 @@
+{
+  "title": "科目A",
+  "type": "整理型",
+  "labels": {
+    "base": "基本情報でやったやつ",
+    "accent": "応用で増えたやつ",
+    "accentShort": "応用",
+    "star": "よく出る"
+  },
+  "moved_from": [
+    "learning/応用情報技術者",
+    "learning/応用情報-科目A",
+    "learning/応用情報技術者/科目A"
+  ]
+}

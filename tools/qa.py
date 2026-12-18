@@ -45,12 +45,13 @@ MEASURE = r"""
 }"""
 
 def broken_links(path):
-    s = open(path, encoding="utf-8").read()
+    s = re.sub(r"<script\b.*?</script>", "", open(path, encoding="utf-8").read(), flags=re.S)  # プログラムの中の文字は、リンクではない
     ids = {html.unescape(x) for x in re.findall(r'\sid="([^"]+)"', s)}
     return sorted({html.unescape(h) for h in re.findall(r'href="#([^"]+)"', s)} - ids - {"top"})
 
 async def main():
     pages = [p for p in glob.glob(os.path.join(DOCS, "**", "index.html"), recursive=True) if os.path.dirname(p) != DOCS]
+    pages = [p for p in pages if 'location.replace("' not in open(p, encoding="utf-8").read(400)]  # 前の URL から飛ばすだけのページは、飛び先と同じ物を2度見ることになるので除く
     bad = 0
     async with async_playwright() as pw:
         b = await pw.chromium.launch(channel="chrome")

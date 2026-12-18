@@ -102,14 +102,13 @@ def pairs_html(ctx):
     return out
 
 # ───────────── 1冊を組み立てる ─────────────
-TYPES = ("整理型", "理解型", "探索型", "図解型")  # どう書いたか（書く前に決めて note.json に入れる。整理型と理解型は見た目・部品が同じ。探索型はコードやリポを押して回って読む1画面。図解型は図が主役の自由な1枚）
-PAGE_TYPES = ("探索型", "図解型")  # 本文の記法（content/）を使わず、page.html をそのまま外枠に入れる型
+TYPES = ("理解型", "整理型", "探索型")  # 分類だけ（ホームのカードに出る）。作り方は型では決まらず、置いたファイルで決まる：page.html があれば自由な1枚、無ければ content/*.txt
 
 def build_note(node, tpl):
     cfg, src = node["cfg"], node["dir"]
     if cfg.get("type") not in TYPES:
-        raise SystemExit(f"{node['path']}/note.json: \"type\" に 整理型・理解型・探索型・図解型 のどれかを書いてください")
-    if cfg["type"] in PAGE_TYPES:
+        raise SystemExit(f"{node['path']}/note.json: \"type\" に 理解型・整理型・探索型 のどれかを書いてください")
+    if os.path.exists(os.path.join(src, "page.html")):
         return build_page(node, tpl)
     ctx = Ctx(load_figs(src))
     ctx.root = "../" * (node["path"].count("/") + 1)  # 別のノートへのリンク用
@@ -169,7 +168,7 @@ def math_head(cfg, rootp):
             f'<script src="{rootp}{ASSETS}/math.js"></script>\n<script src="{rootp}{ASSETS}/mathjax/tex-svg.js" defer></script>')
 
 def tab_title(node, cfg):
-    """ブラウザのタブに出す名前。フォルダの中のノート（learning/◯◯/科目A）は、上のフォルダの名前を前に付ける"""
+    """ブラウザのタブに出す名前。フォルダの中のノート（license/◯◯/科目A）は、上のフォルダの名前を前に付ける"""
     ups = node["path"].split("/")[1:-1]
     return " ".join(ups[-1:] + [cfg.get("title", node["name"])])
 
@@ -188,23 +187,22 @@ def crumb_html(node, cfg):
     return f'<a class="here" href="#top">{"".join(f"<span class=up>{esc(u)}</span><i>/</i>" for u in ups)}{esc(cfg.get("title") or node["name"])}</a>'
 
 def build_page(node, tpl):
-    """探索型・図解型：notes/…/page.html（本文の断片）を、ほかのノートと同じ外枠（上部バー・サイドバー・色・文字）に入れる。
-    図解型は <!--fig 名前--> の所に figs.py の図を入れ、\\( … \\) があれば数式（MathJax）も読み込む。
+    """自由に組んだ1枚：notes/…/page.html（本文の断片）を、ほかのノートと同じ外枠（上部バー・サイドバー・色・文字）に入れる。
+    <!--fig 名前--> の所に figs.py の図を入れ、<script> の外に \\( … \\) があれば数式（MathJax）も読み込む。
     章は <section class="sheet" id="c-…"> で書く。上部バーには章の番号が並ぶ。<style> は head に移す"""
     cfg = node["cfg"]
     with open(os.path.join(node["dir"], "page.html"), encoding="utf-8") as fh:
         src = fh.read()
     rootp = "../" * (node["path"].count("/") + 1)
-    if cfg["type"] == "図解型":
-        figs = load_figs(node["dir"]).REGISTRY
-        src = re.sub(r"<!--fig (\w+)-->", lambda m: figs[m.group(1)](), src)
+    figs = load_figs(node["dir"]).REGISTRY
+    src = re.sub(r"<!--fig (\w+)-->", lambda m: figs[m.group(1)](), src)
     styles = "\n".join(re.findall(r"<style>.*?</style>", src, re.S))
-    if cfg["type"] == "図解型" and "\\(" in src:
+    if "\\(" in re.sub(r"<script\b.*?</script>", "", src, flags=re.S):
         styles += "\n" + math_head(cfg, rootp)
     body = re.sub(r"<style>.*?</style>\s*", "", src, flags=re.S)
     sheets = [(c, re.sub(r"<[^>]+>", "", h)) for c, h in re.findall(r'<section class="sheet" id="c-([^"]+)">.*?<h3>(.*?)</h3>', body, re.S)]
     chips = "".join(f'<a href="#c-{attr(c)}">{esc(c)}</a>' for c, _ in sheets)
-    nav = re.search(r'<nav class="chips"[^>]*>.*?</nav>\s*', body, re.S)  # ページが自分で持つ目次（探索型の「全体像と流れ」）は、上部バーへ移す
+    nav = re.search(r'<nav class="chips"[^>]*>.*?</nav>\s*', body, re.S)  # ページが自分で持つ目次（章の番号でない名前を並べたいとき）は、上部バーへ移す
     if nav:
         body = body.replace(nav.group(0), "", 1)
     page = fill(tpl, S1=esc(SITE[0]), S2=esc(SITE[1]), TITLE=esc(tab_title(node, cfg)), A=f"{rootp}{ASSETS}/", ROOT=rootp, PATH=attr(node["path"]), MOVED=json.dumps(cfg.get("moved_from", [])),
@@ -221,7 +219,7 @@ def fill(tpl, **kw):
     return re.sub(r"\{\{(\w+)\}\}", lambda m: kw.get(m.group(1), ""), tpl)
 
 def meta(x):
-    """カードの2行目：整理型か理解型か（どう書いたノートか）"""
+    """カードの2行目：型（理解型・整理型・探索型）"""
     return x["type_"]
 
 def home_html(tree):

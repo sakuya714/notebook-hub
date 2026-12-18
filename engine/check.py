@@ -3,7 +3,7 @@
 
 1. 書き間違い：知らない @記法・@xxx と @end の数の食い違い・存在しない章へのリンク・note.json の不備
    ＋置き場所：ノート側（本文・figs.py）に見た目（style= ・<style>・var(--…)）を書いていないか
-   （探索型の page.html は、外枠の中に入る本文の断片。<style> はノート固有の動く部品のためだけで、色・文字は theme の変数を使う）
+   （自由に組む page.html とその図だけは、形を好きに書いてよい。色とフォントは theme の変数を使う）
 2. 公開してはいけない情報：メール・電話・学籍番号・APIキー・Mac のパス・.private-words に書いた言葉
    （このサイトは GitHub で公開する。.private-words は公開しない＝.gitignore 済み）
 """
@@ -17,7 +17,8 @@ BLOCKS = {"map", "stack", "mx", "lad", "html", "flows", "box", "card", "fold", "
 SINGLE = {"part", "ch", "board", "pair", "toc", "formulas", "pairs", "legend", "fig", "fig!", "flow", "end"}
 BOX_TONES = {"why", "exam", "warn", "goal"}
 NOTE_KEYS = {"title", "type", "labels", "macros", "moved_from"}
-TYPES = ("整理型", "理解型", "探索型", "図解型")
+TYPES = ("理解型", "整理型", "探索型")  # 分類だけ。作り方は、置いたファイル（page.html か content/*.txt）で決まる
+OWN_COLOR = re.compile(r"(?<!&)#[0-9a-fA-F]{3,8}\b|\b(rgba?|hsla?|light-dark)\(|font-family")  # 色の値・フォントの直書き
 
 SECRET_PATTERNS = [
     (r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}\b", "メールアドレス"),  # 最後が英字のドメインだけ（pnpm@12.29.0 のような版の指定は除く）
@@ -59,7 +60,16 @@ def rel(f):
     return os.path.relpath(f, ROOT)
 
 def scan_separation(note_dir, errors):
-    """ノート側（本文・figs.py）に見た目（CSS）を書かない。見た目は theme/、部品は engine/figkit.py に置く"""
+    """ノート側（本文・figs.py）に見た目（CSS）を書かない。見た目は theme/、部品は engine/figkit.py に置く。
+    自由に組む1枚（page.html）の図は、形は好きに書いてよく、色の値・フォントの直書きだけ止める"""
+    if os.path.exists(os.path.join(note_dir, "page.html")):
+        fp = os.path.join(note_dir, "figs.py")
+        if os.path.exists(fp):
+            with open(fp, encoding="utf-8") as fh:
+                for i, line in enumerate(fh, 1):
+                    if OWN_COLOR.search(line):
+                        errors.append(f"{rel(fp)}:{i}: 色の値・フォントを書かない（theme のクラスか var(--…) を使う）")
+        return
     targets = glob.glob(os.path.join(note_dir, "content", "*.txt")) + glob.glob(os.path.join(note_dir, "figs.py"))
     for f in targets:
         with open(f, encoding="utf-8") as fh:
@@ -94,6 +104,29 @@ def collect_secs(lines, errors):
             secs[cur].add(sl)
     return chapters, secs
 
+def check_page(note_dir, name, errors):
+    """自由に組む1枚（page.html）：形は自由。外枠とぶつかる物・色の直書き・図とリンクの切れだけ見る"""
+    for extra in ("content", "lab.js"):
+        if os.path.exists(os.path.join(note_dir, extra)):
+            errors.append(f"{name}: page.html があるので {extra} は使われない（どちらかにする）")
+    with open(os.path.join(note_dir, "page.html"), encoding="utf-8") as fh:
+        page = re.sub(r"<script\b.*?</script>", "", fh.read(), flags=re.S)  # script の中（載せるコードの見本）は見ない
+    if re.search(r"<!doctype|<(html|head|body|link)\b", page, re.I):
+        errors.append(f"{name}/page.html: 本文の断片だけを書く（html・head・body・link は外枠が持つ）")
+    if OWN_COLOR.search(" ".join(re.findall(r"<style>(.*?)</style>", page, re.S) + re.findall(r'\sstyle="([^"]*)"', page))):
+        errors.append(f"{name}/page.html: 色の値・フォントを書かない（theme の var(--…) を使う）")
+    fp, have = os.path.join(note_dir, "figs.py"), set()
+    if os.path.exists(fp):
+        with open(fp, encoding="utf-8") as fh:
+            have = set(re.findall(r"^def ([A-Za-z]\w*)\(", fh.read(), re.M))
+    for n in re.findall(r"<!--fig (\w+)-->", page):
+        if n not in have:
+            errors.append(f"{name}/page.html: 図 {n} が figs.py にない")
+    ids = set(re.findall(r'\sid="([^"]+)"', page))
+    for h in re.findall(r'href="#([^"]+)"', page):
+        if h not in ids:
+            errors.append(f"{name}/page.html: リンク先 #{h} がない")
+
 def check_note(note_dir, errors, warns):
     name = rel(note_dir)
     try:
@@ -104,7 +137,7 @@ def check_note(note_dir, errors, warns):
     if not cfg.get("title"):
         errors.append(f"{name}/note.json: title がない")
     if cfg.get("type") not in TYPES:
-        errors.append(f"{name}/note.json: type は 整理型・理解型・探索型・図解型 のどれか")
+        errors.append(f"{name}/note.json: type は 理解型・整理型・探索型 のどれか")
     want = re.sub(r"\s+", "-", str(cfg.get("title", "")).strip())
     if cfg.get("title") and os.path.basename(note_dir) != want:
         errors.append(f"{name}: フォルダ名は title の空白を - にしたもの（「{want}」）にする")
@@ -113,38 +146,18 @@ def check_note(note_dir, errors, warns):
             errors.append(f"{name}/note.json: moved_from の「{old}」に今もノートがある")
     for k in set(cfg) - NOTE_KEYS:
         warns.append(f"{name}/note.json: 知らない項目 \"{k}\"（使える項目：{', '.join(sorted(NOTE_KEYS))}）")
-    if cfg.get("type") in ("探索型", "図解型"):  # 自分で作った1枚のページ。本文の記法は使わないので、page.html の形だけ見る
-        kind = cfg["type"]
-        if not os.path.exists(os.path.join(note_dir, "page.html")):
-            errors.append(f"{name}: {kind}なのに page.html がない")
-        for extra in ("content", "lab.js") + (("figs.py",) if kind == "探索型" else ("spec.py", "overview.html")):
-            if os.path.exists(os.path.join(note_dir, extra)):
-                errors.append(f"{name}: {kind}に {extra} は使わない")
-        has = [x for x in ("spec.py", "overview.html") if os.path.exists(os.path.join(note_dir, x))]
-        if kind == "探索型" and len(has) == 1:
-            errors.append(f"{name}: spec.py と overview.html は両方置く（tools/explore.py が page.html を作る材料）")
-        if os.path.exists(os.path.join(note_dir, "page.html")):
-            with open(os.path.join(note_dir, "page.html"), encoding="utf-8") as fh:
-                page = fh.read()
-            if re.search(r"<!doctype|<(html|head|body|link)\b", re.sub(r"<script\b.*?</script>", "", page, flags=re.S), re.I):  # script の中（載せるコードの見本）は見ない
-                errors.append(f"{name}/page.html: 本文の断片だけを書く（html・head・body・link は外枠が持つ）")
-            css = " ".join(re.findall(r"<style>(.*?)</style>", page, re.S))
-            if re.search(r"#[0-9a-fA-F]{3,8}\b|\b(rgba?|hsla?|light-dark)\(|font-family", css):
-                errors.append(f"{name}/page.html: <style> に色の値・フォントを書かない（theme の var(--…) を使う）")
-            if kind == "図解型":
-                fp = os.path.join(note_dir, "figs.py")
-                have = set(re.findall(r"^def ([A-Za-z]\w*)\(", open(fp, encoding="utf-8").read(), re.M)) if os.path.exists(fp) else set()
-                for n in re.findall(r"<!--fig (\w+)-->", page):
-                    if n not in have:
-                        errors.append(f"{name}/page.html: 図 {n} が figs.py にない")
-                ids = set(re.findall(r'\sid="([^"]+)"', page))
-                for h in re.findall(r'href="#([^"]+)"', page):
-                    if h not in ids:
-                        errors.append(f"{name}/page.html: リンク先 #{h} がない")
+    has = [x for x in ("spec.py", "overview.html") if os.path.exists(os.path.join(note_dir, x))]
+    if len(has) == 1:
+        errors.append(f"{name}: spec.py と overview.html は両方置く（tools/explore.py が page.html を作る材料）")
+    if has and not os.path.exists(os.path.join(note_dir, "page.html")):
+        errors.append(f"{name}: page.html がまだない（tools/explore.py で作る）")
+        return
+    if os.path.exists(os.path.join(note_dir, "page.html")):
+        check_page(note_dir, name, errors)
         return
     files = sorted(glob.glob(os.path.join(note_dir, "content", "*.txt")))
     if not files:
-        errors.append(f"{name}: content/*.txt がない"); return
+        errors.append(f"{name}: 本文がない（content/*.txt か page.html のどちらかを置く）"); return
     lines = read_lines(note_dir)
     figs = set()
     chapters, secs = collect_secs(lines, errors)
