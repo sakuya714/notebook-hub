@@ -2,7 +2,7 @@
 """Notebook Hub：notes/ のノートを、全ノート共通の見た目（theme/）で1つのサイト（docs/）にする。
 
   python3 hub.py build                     notes/ → docs/ を作り直す（docs/index.html を開けば見られる）
-  python3 hub.py new  university/統計-期末 整理型   ノートのひな形を作る（型は 整理型・理解型・探索型）
+  python3 hub.py new  university/統計-期末 整理型   ノートのひな形を作る（型は 整理型・理解型・探索型・図解型）
   python3 hub.py mkdir university/2年後期    フォルダを作る
   python3 hub.py check                     書き間違い・公開してはいけない情報がないか調べる（build でも毎回やる）
   python3 hub.py serve                     作り直して http://127.0.0.1:8765 で開く
@@ -37,6 +37,21 @@ def safe_rel(rel):
     if not parts or any(p in (".", "..") or p.startswith((".", "_")) or re.search(r'[\\:*?"<>|]', p) for p in parts):
         raise SystemExit("パスが不正です: " + rel)
     return os.path.join(builder.NOTES, *parts)
+
+PAGE_SAMPLE = '''<style>
+/* このページだけの形。色と文字は theme の変数（var(--ink) など）だけを使う */
+</style>
+<nav class="chips" aria-label="目次"><a href="#c-1">1 短い名前</a></nav>
+<header class="cover"><h1><span class="t">タイトル</span></h1><p class="lead">何が分かるページか</p></header>
+<section class="sheet" id="c-1"><h3>問いの形の見出し</h3><p>答えを1行で。</p><!--fig sample--></section>
+'''
+
+FIGS_SAMPLE = '''from figkit import svg, text
+
+
+def sample():
+    return svg(300, 80, text(150, 45, "図", "t-l f-ink", "middle"), "図の説明")
+'''
 
 SPEC_SAMPLE = '''# 探索型のページの中身（このノートだけの物）。書き方の見本は notes/development/atlas/spec.py
 # ページは python3 tools/explore.py <ノートの場所> <元のリポの場所> で作る
@@ -84,7 +99,7 @@ OVERVIEW_SAMPLE = '''<div class="blk wide lead">
 
 def new_note(rel, kind):
     if kind not in builder.TYPES:
-        raise SystemExit("型を 整理型・理解型・探索型 のどれかで指定してください（例：python3 hub.py new university/統計-期末 理解型）")
+        raise SystemExit("型を 整理型・理解型・探索型・図解型 のどれかで指定してください（例：python3 hub.py new university/統計-期末 理解型）")
     d = safe_rel(rel)
     if os.path.exists(d):
         raise SystemExit("もうあります: " + rel)
@@ -93,6 +108,14 @@ def new_note(rel, kind):
         with open(os.path.join(d, "note.json"), "w", encoding="utf-8") as fh:
             json.dump({"title": os.path.basename(d), "type": kind}, fh, ensure_ascii=False)
         for name, text in (("spec.py", SPEC_SAMPLE), ("overview.html", OVERVIEW_SAMPLE)):
+            with open(os.path.join(d, name), "w", encoding="utf-8") as fh:
+                fh.write(text)
+        return d
+    if kind == "図解型":  # 本文の記法は使わない。1枚のページ（page.html）と図（figs.py）のひな形を置く
+        os.makedirs(d)
+        with open(os.path.join(d, "note.json"), "w", encoding="utf-8") as fh:
+            json.dump({"title": os.path.basename(d), "type": kind}, fh, ensure_ascii=False)
+        for name, text in (("page.html", PAGE_SAMPLE), ("figs.py", FIGS_SAMPLE)):
             with open(os.path.join(d, name), "w", encoding="utf-8") as fh:
                 fh.write(text)
         return d

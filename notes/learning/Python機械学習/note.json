@@ -1,6 +1,6 @@
 {
   "title": "Python機械学習",
-  "type": "理解型",
+  "type": "図解型",
   "macros": {
     "vx": "{\\mathbf{x}}",
     "vy": "{\\mathbf{y}}",

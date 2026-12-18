@@ -102,13 +102,14 @@ def pairs_html(ctx):
     return out
 
 # ───────────── 1冊を組み立てる ─────────────
-TYPES = ("整理型", "理解型", "探索型")  # どう書いたか（書く前に決めて note.json に入れる。整理型と理解型は見た目・部品が同じ。探索型はコードやリポを押して回って読む1画面）
+TYPES = ("整理型", "理解型", "探索型", "図解型")  # どう書いたか（書く前に決めて note.json に入れる。整理型と理解型は見た目・部品が同じ。探索型はコードやリポを押して回って読む1画面。図解型は図が主役の自由な1枚）
+PAGE_TYPES = ("探索型", "図解型")  # 本文の記法（content/）を使わず、page.html をそのまま外枠に入れる型
 
 def build_note(node, tpl):
     cfg, src = node["cfg"], node["dir"]
     if cfg.get("type") not in TYPES:
-        raise SystemExit(f"{node['path']}/note.json: \"type\" に 整理型・理解型・探索型 のどれかを書いてください")
-    if cfg["type"] == "探索型":
+        raise SystemExit(f"{node['path']}/note.json: \"type\" に 整理型・理解型・探索型・図解型 のどれかを書いてください")
+    if cfg["type"] in PAGE_TYPES:
         return build_page(node, tpl)
     ctx = Ctx(load_figs(src))
     ctx.root = "../" * (node["path"].count("/") + 1)  # 別のノートへのリンク用
@@ -145,8 +146,7 @@ def build_note(node, tpl):
     crumb = crumb_html(node, cfg)
     head = ""
     if "math" in ctx.uses:
-        head = (f'<script>window.NOTE_MACROS = {json.dumps(cfg.get("macros", {}), ensure_ascii=False)};</script>\n'
-                f'<script src="{rootp}{ASSETS}/math.js"></script>\n<script src="{rootp}{ASSETS}/mathjax/tex-svg.js" defer></script>')
+        head = math_head(cfg, rootp)
     tail = ""
     if os.path.exists(os.path.join(src, "lab.js")):  # 動かせるラボだけはノート側に置いてよい
         tail = '<script src="lab.js"></script>'
@@ -162,6 +162,11 @@ def build_note(node, tpl):
     write_redirects(node, cfg)
     outline = [(f"c-{c}", f"{c} {t}") for p in ctx.parts for c, t, _ in p[4]]
     return {"type": "note", "name": node["name"], "path": node["path"], "title": cfg.get("title", node["name"]), "type_": cfg["type"]}, text_index(page, outline)
+
+def math_head(cfg, rootp):
+    """数式（MathJax）を使うページの head に入れる物"""
+    return (f'<script>window.NOTE_MACROS = {json.dumps(cfg.get("macros", {}), ensure_ascii=False)};</script>\n'
+            f'<script src="{rootp}{ASSETS}/math.js"></script>\n<script src="{rootp}{ASSETS}/mathjax/tex-svg.js" defer></script>')
 
 def tab_title(node, cfg):
     """ブラウザのタブに出す名前。フォルダの中のノート（learning/◯◯/科目A）は、上のフォルダの名前を前に付ける"""
@@ -183,13 +188,19 @@ def crumb_html(node, cfg):
     return f'<a class="here" href="#top">{"".join(f"<span class=up>{esc(u)}</span><i>/</i>" for u in ups)}{esc(cfg.get("title") or node["name"])}</a>'
 
 def build_page(node, tpl):
-    """探索型：notes/…/page.html（tools/explore.py が作った本文の断片）を、ほかのノートと同じ外枠（上部バー・サイドバー・色・文字）に入れる。
+    """探索型・図解型：notes/…/page.html（本文の断片）を、ほかのノートと同じ外枠（上部バー・サイドバー・色・文字）に入れる。
+    図解型は <!--fig 名前--> の所に figs.py の図を入れ、\\( … \\) があれば数式（MathJax）も読み込む。
     章は <section class="sheet" id="c-…"> で書く。上部バーには章の番号が並ぶ。<style> は head に移す"""
     cfg = node["cfg"]
     with open(os.path.join(node["dir"], "page.html"), encoding="utf-8") as fh:
         src = fh.read()
     rootp = "../" * (node["path"].count("/") + 1)
+    if cfg["type"] == "図解型":
+        figs = load_figs(node["dir"]).REGISTRY
+        src = re.sub(r"<!--fig (\w+)-->", lambda m: figs[m.group(1)](), src)
     styles = "\n".join(re.findall(r"<style>.*?</style>", src, re.S))
+    if cfg["type"] == "図解型" and "\\(" in src:
+        styles += "\n" + math_head(cfg, rootp)
     body = re.sub(r"<style>.*?</style>\s*", "", src, flags=re.S)
     sheets = [(c, re.sub(r"<[^>]+>", "", h)) for c, h in re.findall(r'<section class="sheet" id="c-([^"]+)">.*?<h3>(.*?)</h3>', body, re.S)]
     chips = "".join(f'<a href="#c-{attr(c)}">{esc(c)}</a>' for c, _ in sheets)

@@ -17,7 +17,7 @@ BLOCKS = {"map", "stack", "mx", "lad", "html", "flows", "box", "card", "fold", "
 SINGLE = {"part", "ch", "board", "pair", "toc", "formulas", "pairs", "legend", "fig", "fig!", "flow", "end"}
 BOX_TONES = {"why", "exam", "warn", "goal"}
 NOTE_KEYS = {"title", "type", "labels", "macros", "moved_from"}
-TYPES = ("整理型", "理解型", "探索型")
+TYPES = ("整理型", "理解型", "探索型", "図解型")
 
 SECRET_PATTERNS = [
     (r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}\b", "メールアドレス"),  # 最後が英字のドメインだけ（pnpm@12.29.0 のような版の指定は除く）
@@ -104,7 +104,7 @@ def check_note(note_dir, errors, warns):
     if not cfg.get("title"):
         errors.append(f"{name}/note.json: title がない")
     if cfg.get("type") not in TYPES:
-        errors.append(f"{name}/note.json: type は 整理型・理解型・探索型 のどれか")
+        errors.append(f"{name}/note.json: type は 整理型・理解型・探索型・図解型 のどれか")
     want = re.sub(r"\s+", "-", str(cfg.get("title", "")).strip())
     if cfg.get("title") and os.path.basename(note_dir) != want:
         errors.append(f"{name}: フォルダ名は title の空白を - にしたもの（「{want}」）にする")
@@ -113,14 +113,15 @@ def check_note(note_dir, errors, warns):
             errors.append(f"{name}/note.json: moved_from の「{old}」に今もノートがある")
     for k in set(cfg) - NOTE_KEYS:
         warns.append(f"{name}/note.json: 知らない項目 \"{k}\"（使える項目：{', '.join(sorted(NOTE_KEYS))}）")
-    if cfg.get("type") == "探索型":  # 自分で作った1枚のページ。本文の記法は使わないので、page.html の形だけ見る
+    if cfg.get("type") in ("探索型", "図解型"):  # 自分で作った1枚のページ。本文の記法は使わないので、page.html の形だけ見る
+        kind = cfg["type"]
         if not os.path.exists(os.path.join(note_dir, "page.html")):
-            errors.append(f"{name}: 探索型なのに page.html がない")
-        for extra in ("content", "figs.py", "lab.js"):
+            errors.append(f"{name}: {kind}なのに page.html がない")
+        for extra in ("content", "lab.js") + (("figs.py",) if kind == "探索型" else ("spec.py", "overview.html")):
             if os.path.exists(os.path.join(note_dir, extra)):
-                errors.append(f"{name}: 探索型に {extra} は使わない（page.html 1つにまとめる）")
+                errors.append(f"{name}: {kind}に {extra} は使わない")
         has = [x for x in ("spec.py", "overview.html") if os.path.exists(os.path.join(note_dir, x))]
-        if len(has) == 1:
+        if kind == "探索型" and len(has) == 1:
             errors.append(f"{name}: spec.py と overview.html は両方置く（tools/explore.py が page.html を作る材料）")
         if os.path.exists(os.path.join(note_dir, "page.html")):
             with open(os.path.join(note_dir, "page.html"), encoding="utf-8") as fh:
@@ -130,6 +131,16 @@ def check_note(note_dir, errors, warns):
             css = " ".join(re.findall(r"<style>(.*?)</style>", page, re.S))
             if re.search(r"#[0-9a-fA-F]{3,8}\b|\b(rgba?|hsla?|light-dark)\(|font-family", css):
                 errors.append(f"{name}/page.html: <style> に色の値・フォントを書かない（theme の var(--…) を使う）")
+            if kind == "図解型":
+                fp = os.path.join(note_dir, "figs.py")
+                have = set(re.findall(r"^def ([A-Za-z]\w*)\(", open(fp, encoding="utf-8").read(), re.M)) if os.path.exists(fp) else set()
+                for n in re.findall(r"<!--fig (\w+)-->", page):
+                    if n not in have:
+                        errors.append(f"{name}/page.html: 図 {n} が figs.py にない")
+                ids = set(re.findall(r'\sid="([^"]+)"', page))
+                for h in re.findall(r'href="#([^"]+)"', page):
+                    if h not in ids:
+                        errors.append(f"{name}/page.html: リンク先 #{h} がない")
         return
     files = sorted(glob.glob(os.path.join(note_dir, "content", "*.txt")))
     if not files:

@@ -1,0 +1,475 @@
+<style>
+/* このページだけの形。色と文字は theme の変数だけを使う。緑＝探しているもの（線・w・b）、珊瑚＝外れ */
+.zk{max-width:980px; margin:0 auto}
+.zk .sheet{background:none; border:0; border-radius:0; overflow:visible; margin:0; padding:64px 0 8px; scroll-margin-top:-36px}
+.zk .no{display:flex; gap:12px; align-items:baseline; color:var(--ink-3); font-size:var(--fs-0); letter-spacing:.04em}
+.zk .no b{font:600 15px var(--f-mono); color:var(--ou)}
+.zk h3{margin:4px 0 14px; font:600 clamp(24px, 4vw, 34px)/1.4 var(--f-hand); letter-spacing:.02em; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere}
+.zk .ans{margin:0 0 24px; padding:14px 20px; border-left:4px solid var(--ou); border-radius:0 12px 12px 0; background:var(--sheet); font-size:clamp(16px, 2.2vw, 19px); line-height:1.75; font-weight:700; color:var(--ink)}
+.zk p{margin:0 0 16px; max-width:44em; font-size:16px; line-height:1.95; color:var(--ink-2)}
+.zk .ans em, .zk p em, .zk td em, .zk figcaption em, .zk dd em{font-style:normal; font-weight:700; color:var(--g)}
+.zk .miss{font-weight:700; color:var(--warn)}
+.zk .t1{font-weight:700; color:var(--ou-2)} .zk .t0{font-weight:700; color:var(--link)}
+
+.zk .cover .lead{max-width:44em}
+
+/* 章の区切り */
+.chd{margin-top:88px; padding:22px 26px; border-radius:16px; background:var(--sheet); border:1px solid var(--rule)}
+.chd h2{margin:0; font:600 clamp(22px, 3.4vw, 28px)/1.4 var(--f-hand)}
+.chd p{margin:6px 0 0; font-size:14.5px; line-height:1.8}
+
+/* 絵のコマ */
+.g{display:grid; gap:14px; margin:0 0 22px; align-items:stretch}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))} .g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.side{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:26px; align-items:center; margin:0 0 22px}
+.side p:last-child{margin-bottom:0}
+.k{margin:0; padding:14px 16px 16px; border-radius:14px; background:var(--sheet); border:1px solid var(--rule); min-width:0}
+.k .h{display:flex; gap:9px; align-items:baseline; margin:0 0 8px; font-weight:700; font-size:15px; color:var(--ink)}
+.k .h i{flex:none; width:1.65em; height:1.65em; border-radius:50%; background:var(--ou); color:var(--bg); font:600 12px/1.65em var(--f-mono); text-align:center}
+.k svg{display:block; width:100%; height:auto; max-width:460px; margin:0 auto; overflow:visible}
+.k figcaption{margin-top:10px; font-size:14px; line-height:1.8; color:var(--ink-2)}
+.kinds figure{margin:0; padding:12px 0 0; border-top:1px solid var(--rule)} .kinds figure + figure{margin-top:14px}
+.kinds .k .give{margin:0 0 12px; font-size:14.5px; line-height:1.8}
+@media (min-width:761px){ .kinds .give{min-height:5.4em} }
+.k .big{display:block; margin-top:4px; font-size:15px; font-weight:700; color:var(--ink)}
+
+/* 図の中の線と塗り */
+.gx{stroke:var(--g); stroke-width:2; fill:none; stroke-linejoin:round} .w3{stroke-width:3}
+.gold{stroke:var(--g); stroke-width:1.5; stroke-dasharray:4 4; opacity:.55; fill:none}
+.gdash{stroke:var(--g); stroke-width:1.5; stroke-dasharray:4 4; fill:none}
+.gf{fill:var(--g)} .gt{fill:var(--g); font-weight:700}
+.wx{stroke:var(--warn); stroke-width:2; fill:none}
+.bg1{fill:var(--ou-bg)} .bg0{fill:var(--link-bg)}
+.s-ink{stroke:var(--ink); stroke-width:1.5; fill:none}
+.ringl{stroke:var(--line); stroke-width:1.2; fill:none}
+.hollow{fill:var(--sheet); stroke:var(--ink); stroke-width:1.8}
+.sep{fill:var(--sheet-3); stroke:var(--line)} .pet{fill:var(--link-bg); stroke:var(--link); stroke-width:1.5}
+.bx{fill:var(--sheet-3); stroke:var(--line)} .cell{fill:var(--sheet-3)} .cellg{fill:var(--g-bg); stroke:var(--g)}
+
+/* 式：上から 言葉 → 数字 → 記号。縦にそろえて、どれがどれか見えるようにする */
+.fw{display:grid; grid-auto-flow:column; justify-content:center; align-items:center; column-gap:clamp(5px, 1.3vw, 16px); row-gap:0; margin:0 0 22px; padding:16px 12px; border-radius:14px; background:var(--sheet); border:1px solid var(--rule); text-align:center}
+.fw.r3{grid-template-rows:auto auto auto} .fw.r4{grid-template-rows:auto auto auto auto}
+.fw > span{padding:6px 0; min-width:0}
+.fw .w{font-size:clamp(11px, 1.7vw, 14px); line-height:1.5; color:var(--ink-2)}
+.fw .n{font:600 clamp(13px, 2.2vw, 19px)/1.5 var(--f-mono); color:var(--ink); white-space:nowrap}
+.fw .s{font-size:clamp(13px, 2vw, 18px); color:var(--ink)}
+.fw .gv{color:var(--g)} .fw .wv{color:var(--warn)} .fw .ov{color:var(--ou-2)} .fw .lv{color:var(--link)}
+.fw mjx-container{color:inherit; margin:0}
+.zk .cap{margin:-12px 0 22px; text-align:center; max-width:none; font-size:14px; color:var(--ink-3)}
+
+/* 表 */
+.zk .tt{width:100%; border-collapse:collapse; margin:0 0 22px; font-size:14.5px; line-height:1.7}
+.zk .tt th{padding:8px 10px; text-align:left; font-size:12.5px; font-weight:500; color:var(--ink-3); border-bottom:1px solid var(--line)}
+.zk .tt td{padding:9px 10px; color:var(--ink-2); border-bottom:1px solid var(--rule); vertical-align:top}
+.zk .tt td:first-child{font-weight:700; color:var(--ink)}
+.zk .tt .num{font:14px/1.7 var(--f-mono)}
+.zk .iris{text-align:center; font:14px/1.5 var(--f-mono)} .zk .iris th{text-align:center}
+.zk .iris td:first-child{font-weight:400; color:var(--ink-3)}
+.zk .iris .row td{background:var(--ou-bg); color:var(--ink)} .zk .iris .col{background:var(--link-bg); color:var(--ink)}
+.zk .iris td.hit{background:var(--ou); color:var(--bg); font-weight:700; border-radius:6px}
+.zk .iris .y{border-left:2px solid var(--line)}
+
+/* 迷いやすい所（問いと答え。最初から全部見せる） */
+.qa{margin:0 0 22px; padding:16px 20px 6px; border-radius:14px; border:1px dashed var(--line)}
+.qa > b{display:block; margin-bottom:8px; font-size:12.5px; letter-spacing:.08em; color:var(--ink-3)}
+.qa dl{margin:0} .qa dt{font-weight:700; color:var(--ink); font-size:15px; line-height:1.7}
+.qa dd{margin:2px 0 14px; font-size:15px; line-height:1.85; color:var(--ink-2); max-width:46em}
+.key{margin:0 0 22px; padding:16px 20px; border-radius:14px; background:var(--g-bg); border:1px solid color-mix(in srgb, var(--g) 45%, var(--rule))}
+.key p{margin:0; max-width:none; color:var(--ink)}
+.next{display:flex; gap:12px; align-items:baseline; margin:26px 0 0; padding-top:16px; border-top:1px solid var(--rule)}
+.next::before{content:"↓"; color:var(--ou); font-weight:700}
+.zk .next p{margin:0; font-weight:500; color:var(--ink)}
+
+/* 訓練とテストの帯 */
+.bar{display:grid; grid-template-columns:4fr minmax(112px, 1fr); gap:4px; margin:0 0 14px; text-align:center; font-size:14px; line-height:1.6}
+.bar > div{padding:12px 10px; border-radius:10px; background:var(--sheet-3); color:var(--ink-2)}
+.bar > div:last-child{background:var(--ou-bg); outline:1px solid var(--ou)}
+.bar b{display:block; font-size:15px}
+
+/* コード：左が1行、右がその意味 */
+.cd{margin:0 0 22px; padding:14px 0; border-radius:14px; background:var(--sheet); border:1px solid var(--rule); overflow:hidden}
+.cd > div{display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:0 18px; padding:2px 18px; align-items:baseline}
+.cd code{font:13px/1.75 var(--f-mono); font-variant-ligatures:none; font-feature-settings:"calt" 0; color:var(--ink-3); white-space:pre-wrap; overflow-wrap:anywhere}
+.cd span{font-size:13px; line-height:1.6; color:var(--ink-3)}
+.cd .i1{--n:4ch} .cd .i2{--n:8ch} .cd .i3{--n:12ch} .cd .i4{--n:16ch}
+.cd code{padding-left:var(--n, 0ch); text-indent:calc(0px - var(--n, 0ch))}
+.cd .on{background:var(--g-bg); box-shadow:inset 3px 0 0 var(--g); padding-block:5px}
+.cd .on code{color:var(--ink); font-weight:600} .cd .on span{color:var(--ink)}
+.cd .on mjx-container{color:var(--g)}
+
+/* 話のつながり */
+.chain{margin:0 0 24px; padding:0; list-style:none; counter-reset:c}
+.chain li{display:grid; grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr); gap:10px; align-items:center; padding:11px 0; border-bottom:1px solid var(--rule); font-size:15px; line-height:1.7; color:var(--ink-2)}
+.chain li::before{content:"→"; grid-column:2; grid-row:1; color:var(--ou); text-align:center}
+.chain span{grid-column:1; grid-row:1} .chain b{grid-column:3; grid-row:1}
+.zk .ox{max-width:none}
+.zk details{margin:0 0 22px; border-radius:14px; border:1px solid var(--rule); background:var(--sheet)}
+.zk summary{padding:13px 18px; cursor:pointer; font-weight:700; font-size:15px}
+.zk details ol{margin:0; padding:0 22px 14px 42px; font-size:15px; line-height:2.2; color:var(--ink-2)}
+
+@media (max-width:760px){
+  .zk .sheet{padding-top:48px}
+  .g3, .g2, .side{grid-template-columns:minmax(0,1fr)}
+  .zk .ans{padding:12px 16px}
+  .cd > div{grid-template-columns:minmax(0,1fr); padding:1px 14px} .cd code{font-size:11.5px} .cd span:not(:empty){font-size:12.5px; padding:0 0 3px calc(var(--n, 0ch) * .9)}
+  .side .t-s{font-size:15px} .side .t-m{font-size:15px} .side .t-l{font-size:17px}
+  .zk .tt .num{font-size:12.5px} .zk .tt .nw{white-space:nowrap}
+  .chain li{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr); gap:6px; font-size:14px}
+  .zk .iris{font-size:12.5px} .zk .iris th, .zk .iris td{padding:7px 3px}
+  .zk .tt:not(.iris) td, .zk .tt:not(.iris) th{padding-inline:6px}
+}
+</style>
+
+<nav class="chips" aria-label="目次">
+<a href="#c-はじめに">はじめに</a><a href="#c-1-1">1-1 種類</a><a href="#c-1-2">1-2 記号</a><a href="#c-1-3">1-3 確かめ方</a><a href="#c-2-1">2-1 点数</a><a href="#c-2-2">2-2 直し方</a><a href="#c-2-3">2-3 コード</a><a href="#c-2-4">2-4 弱点</a><a href="#c-2-5">2-5 坂を下る</a><a href="#c-2-6">2-6 標準化</a><a href="#c-2-7">2-7 SGD</a><a href="#c-まとめ">まとめ</a>
+</nav>
+
+<div class="zk">
+<header class="cover">
+<div class="eyebrow">『Python機械学習プログラミング PyTorch &amp; scikit-learn編』を読むための自分用ノート</div>
+<h1><span class="t">Python機械学習</span><span class="k">第1〜2章</span></h1>
+<p class="lead">上から読むだけで、2つの章が1本の話としてつながる。見出しの下の太い1行が、そこの答え。急ぐときは、答えと図だけ見ていけばいい。</p>
+</header>
+
+<section class="sheet" id="c-はじめに">
+<div class="no">この2章でやること</div>
+<h3>2種類の花を、機械に<wbr>見分けさせたい</h3>
+<div class="ans">花を点にして、間に線を引く。その線を、人ではなく<em>データに決めさせる</em>のが機械学習。</div>
+<div class="g g3">
+<figure class="k"><div class="h"><i>1</i>花を測る</div><!--fig flower--><figcaption>花1本を、2つの長さで表す。この花なら（5.1, 1.4）。「がく」は、花びらの外側にある葉のような部分。</figcaption></figure>
+<figure class="k"><div class="h"><i>2</i>点にする</div><!--fig iris_dots--><figcaption>花1本が、点1つになる。<span class="t0">丸</span>と<span class="t1">三角</span>は、アヤメの2つの品種。50本ずつ、全部で100本。</figcaption></figure>
+<figure class="k"><div class="h"><i>3</i>線を引く</div><!--fig iris_split--><figcaption>線より上なら三角、下なら丸。この線があれば、<b>新しく拾った花</b>も見分けられる。</figcaption></figure>
+</div>
+<p>3 の線は、人が目で見て引いたものではない。100本のデータから、プログラムが自分で見つけた線。<b>どうやって見つけたのか？</b> ── 第2章は、ほぼこの1問だけを解いている。第1章は、その前に言葉と流れをそろえる章。</p>
+</section>
+
+<div class="chd"><h2>第1章　言葉と流れ</h2><p>覚える章ではなく、地図を持つ章。「そういう言葉があるんだな」でどんどん進んでいい。</p></div>
+
+<section class="sheet" id="c-1-1">
+<div class="no"><b>1-1</b>本の 1.1〜1.2（p.2〜9）</div>
+<h3>機械学習は、何種類ある？</h3>
+<div class="ans">3種類。違いは「正解を、どうもらうか」。</div>
+
+<div class="g g3 kinds">
+<div class="k"><div class="h"><i>1</i>教師あり学習</div><p class="give"><b>正解つき</b>のデータをもらう。1件ごとに「この花は丸」「この人は60点」と答えが付いている</p>
+<figure><!--fig m_class--><figcaption><span class="big">分類：「どっち？」に答える</span>迷惑メールか、普通のメールか。<b>第2章でやるのはこれ</b></figcaption></figure>
+<figure><!--fig m_reg--><figcaption><span class="big">回帰：「いくつ？」に答える</span>4時間勉強したら何点か。この部屋の家賃は何万円か</figcaption></figure></div>
+<div class="k"><div class="h"><i>2</i>教師なし学習</div><p class="give"><b>正解なし</b>のデータだけをもらう。中にあるまとまりや要点を、自分で見つける</p>
+<figure><!--fig m_clu--><figcaption><span class="big">クラスタリング：似たもの同士を集める</span>買い方の似た客を、3グループに分ける</figcaption></figure>
+<figure><!--fig m_dim--><figcaption><span class="big">次元削減：項目（列）の数を減らす</span>5教科の点を、「文系の力」「理系の力」の2つにまとめる</figcaption></figure></div>
+<div class="k"><div class="h"><i>3</i>強化学習</div><p class="give">正解の代わりに、<b>動いたあとで点数</b>をもらう。点数が高くなる動き方を、試しながら覚える</p>
+<figure><!--fig m_rl--><figcaption><span class="big">掃除ロボットなら</span>ゴミを吸ったら ＋1、壁にぶつかったら −1。「この場面では右へ」とは、誰も教えてくれない。チェスのように、最後の勝ち負けでしか点数が付かないこともある</figcaption></figure></div>
+</div>
+
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>分類とクラスタリングは、どっちもグループ分けでは？</dt><dd>グループが先に決まっているかが違う。分類は「丸と三角に分けて」と、正解つきの例で教わる。クラスタリングは何も教わらず、近いもの同士を集めた結果、グループができる。</dd>
+<dt>回帰って、結局なに？</dt><dd>点の並びに線を引いて、その線で数値を読むこと。上の図なら、1時間40点・3時間60点・5時間80点に線を引くと、4時間は70点と読める。</dd>
+<dt>エージェントは、LLM のこと？</dt><dd>違う。「判断して動く側」という<b>役の名前</b>。中身は簡単な表でも、LLM でもいい。動いた結果が返ってくる世界の方は「環境」と呼ぶ。</dd>
+</dl></div>
+</section>
+
+<section class="sheet" id="c-1-2">
+<div class="no"><b>1-2</b>本の 1.3（p.9〜12）</div>
+<h3>本に出てくる<wbr>記号は、どう読む？</h3>
+<div class="ans">表の中の場所を指しているだけ。上の数字が行、下の数字が列。</div>
+<div class="side">
+<table class="tt iris"><thead><tr><th></th><th>がく<br>長さ</th><th>がく<br>幅</th><th>花びら<br>長さ</th><th>花びら<br>幅</th><th class="y">品種</th></tr></thead><tbody>
+<tr><td>1</td><td>5.1</td><td class="col">3.5</td><td>1.4</td><td>0.2</td><td class="y">Setosa</td></tr>
+<tr><td>2</td><td>4.9</td><td class="col">3.0</td><td>1.4</td><td>0.2</td><td class="y">Setosa</td></tr>
+<tr class="row"><td>3</td><td>4.7</td><td class="hit">3.2</td><td>1.3</td><td>0.2</td><td class="y">Setosa</td></tr>
+<tr><td>…</td><td>…</td><td class="col">…</td><td>…</td><td>…</td><td class="y">…</td></tr>
+<tr><td>150</td><td>5.9</td><td class="col">3.0</td><td>5.1</td><td>1.8</td><td class="y">Virginica</td></tr>
+</tbody></table>
+<div><div class="fw r3">
+<span class="s">\(x^{(3)}_{2}\)</span><span class="w">3行目の<br>2列目</span><span></span>
+<span class="s">＝</span><span></span><span></span>
+<span class="n ov">3.2</span><span class="w">オレンジの<br>マス</span><span></span>
+</div>
+<p>上の数字にかっこが付いていたら、3乗ではなく<b>3行目</b>という意味。この先の式も、ほとんどは「表のどこか」を指しているだけ。</p></div>
+</div>
+<table class="tt"><thead><tr><th class="nw">記号</th><th class="nw">指す場所</th><th>この表なら</th><th>本での別の呼び名</th></tr></thead><tbody>
+<tr><td>\(\vx^{(i)}\)</td><td>横1行</td><td>花1本の4つの値</td><td>サンプル・インスタンス・観測値</td></tr>
+<tr><td>\(\vx_j\)</td><td>縦1列</td><td>150本ぶんの「がくの幅」など</td><td>特徴量・入力・説明変数</td></tr>
+<tr><td>\(\vy\)</td><td>右端の列</td><td>当てたい答え（品種）</td><td>正解・ラベル・ターゲット・目的変数</td></tr>
+<tr><td>\(\hat y\)</td><td>表には無い</td><td>機械が出した答え（予測）</td><td>「ワイハット」と読む</td></tr>
+<tr><td>\(\vX\)</td><td>表全体</td><td>150行 × 4列（右端は除く）</td><td>行列</td></tr>
+</tbody></table>
+<p>「訓練する」「学習する」「適合（フィット）させる」は、全部同じ意味。「訓練データ」は、1行を指すことも、表全体を指すこともある。</p>
+</section>
+
+<section class="sheet" id="c-1-3">
+<div class="no"><b>1-3</b>本の 1.4〜1.5（p.12〜18）</div>
+<h3>いいモデルかどうかは、どう確かめる？</h3>
+<div class="ans">見せていないデータで測る。練習した問題で満点でも、実力とは限らないから。</div>
+<div class="g g2">
+<figure class="k"><div class="h">丸暗記した線</div><!--fig study_memo--><figcaption>練習の点（●）を全部通るので、練習での外れは <b>0</b>。でも新しい点（○）には大きく外れる。</figcaption></figure>
+<figure class="k"><div class="h">まっすぐな線</div><!--fig study_line--><figcaption>練習の点には少し外れる。でも新しい点（○）には、こちらの方がずっと近い。</figcaption></figure>
+</div>
+<p>練習の点数だけで選ぶと、左の丸暗記が勝ってしまう。だから、データを最初に2つに分けて、片方は隠しておく。</p>
+<div class="bar"><div><b>訓練データ（例：8割）</b>問題集。何度でも使っていい</div><div><b>テストデータ</b>本番の試験</div></div>
+<div class="g g3">
+<figure class="k"><div class="h"><i>1</i>候補をいくつも作る</div><!--fig cands--><figcaption>訓練データで学習する。<em>つまみ</em>（1回にどれだけ直すか、何周するか）を変えると、違うモデルができる。どのつまみが良いかは、やってみないと分からない。</figcaption></figure>
+<figure class="k"><div class="h"><i>2</i>模試で1つ選ぶ</div><!--fig kfold--><figcaption>訓練データの中で、模試の役を交代しながら5回測って、平均する（<b>交差検証</b>）。例：A 82点、B 90点、C 85点 → <b>B を選ぶ</b>。</figcaption></figure>
+<figure class="k"><div class="h"><i>3</i>本番で1回だけ測る</div><!--fig final--><figcaption>選んだモデルを、隠しておいたテストデータで測る。これが「初めて見るデータでの実力」になる。何度も測って選び直すと、本番が模試になってしまう。</figcaption></figure>
+</div>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>「パラメータ」と「ハイパーパラメータ」の違いは？</dt><dd>パラメータは、機械がデータから決める数字（線の傾きや位置）。ハイパーパラメータは、人が学習の前に決める数字で、上で「つまみ」と書いたもの。</dd>
+<dt>「予測モデルの候補」と「最終的な予測モデル」は？</dt><dd>1 で作った試作品が候補。2 で選ばれた1つが最終。</dd>
+<dt>1.5節（p.14〜18）の環境の話は？</dt><dd>道具の準備の話。「環境」は、ライブラリを入れておく棚のこと。作業ごとに棚を分けると、必要なバージョンがぶつからない。準備が済んでいるなら飛ばしていい。</dd>
+</dl></div>
+</section>
+
+<div class="chd"><h2>第2章　線の見つけ方</h2><p>最初の問いに戻る。100本の花から、あの線をどうやって見つけたのか。まず素朴な方法（パーセプトロン）、次にその弱点を直した方法（ADALINE）。</p></div>
+
+<section class="sheet" id="c-2-1">
+<div class="no"><b>2-1</b>本の 2.1（p.19〜22）</div>
+<h3>線の上か下かを、どう計算で<wbr>決める？</h3>
+<div class="ans">2つの長さに重みを掛けて、全部足す。合計が 0 以上なら<span class="t1">三角（1）</span>、0 より小さければ<span class="t0">丸（0）</span>。</div>
+<div class="fw r4">
+<span class="w"><b>合計点</b></span><span class="n ov">1.62</span><span class="n lv">−0.73</span><span class="s">\(z\)</span>
+<span class="w">＝</span><span class="n">=</span><span class="n">=</span><span class="s">＝</span>
+<span class="w">重み × <b>がく</b></span><span class="n"><span class="gv">−0.354</span>×7.0</span><span class="n"><span class="gv">−0.354</span>×5.1</span><span class="s"><span class="gv">\(w_1\)</span>\(x_1\)</span>
+<span class="w">＋</span><span class="n">+</span><span class="n">+</span><span class="s">＋</span>
+<span class="w">重み × <b>花びら</b></span><span class="n"><span class="gv">0.914</span>×4.7</span><span class="n"><span class="gv">0.914</span>×1.4</span><span class="s"><span class="gv">\(w_2\)</span>\(x_2\)</span>
+<span class="w">＋</span><span class="n">+</span><span class="n">+</span><span class="s">＋</span>
+<span class="w"><b>調整</b></span><span class="n gv">(−0.2)</span><span class="n gv">(−0.2)</span><span class="s gv">\(b\)</span>
+</div>
+<p class="cap">上から、言葉 → <span class="t1">三角の花（7.0, 4.7）</span> → <span class="t0">丸の花（5.1, 1.4）</span> → 本の記号（2.1.4）</p>
+<div class="side">
+<figure class="k"><!--fig iris_two--></figure>
+<div><p>この2本の花を図で見ると、計算の答えと、線の上か下かが一致している。</p>
+<p>合計点がちょうど 0 になる所を全部つなぐと、<em>緑の線</em>になるから。この線を<b>決定境界</b>と呼ぶ。</p>
+<p><em>重み w</em> を変えると線の<b>傾き</b>が変わる。<em>b</em> だけを変えると、傾きはそのままで<b>位置</b>がずれる。</p></div>
+</div>
+<div class="key"><p>つまり「いい線を探す」は、「<b>いい数字 w と b を探す</b>」と同じこと。線という絵の問題が、数字探しの問題に変わった。</p></div>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>本の言葉だと、どれのこと？</dt><dd>合計点 z は<b>総入力</b>、「0 以上なら1」と決める所は<b>決定関数</b>。0 で一段上がる形なので、単位ステップ関数とも呼ぶ。</dd>
+<dt>b（バイアスユニット）は何のため？</dt><dd>もとは「合計点が合格ライン θ 以上なら1」という決まりだった。θ を左に移して、−θ を b と呼び直しただけ。こうすると、合格ラインがいつも 0 で済む。</dd>
+<dt>\(\vw^T\vx\) という書き方は？</dt><dd>\(w_1x_1+w_2x_2+\cdots\) を短く書いたもの（<b>内積</b>）。T は、掛け算できる向きにそろえる印。</dd>
+<dt>MCP ニューロンの MCP は？</dt><dd>1943年にこの計算を考えた2人、McCulloch と Pitts の名前。AI のツール連携の MCP とは関係ない。</dd>
+</dl></div>
+<div class="next"><p>では、−0.354 や 0.914 は、どうやって見つけた？</p></div>
+</section>
+
+<section class="sheet" id="c-2-2">
+<div class="no"><b>2-2</b>本の 2.1（p.22〜25）</div>
+<h3>いい w と b を、どうやって<wbr>見つける？</h3>
+<div class="ans">適当な線から始めて、花を1本ずつ見る。当たったら何もしない。<span class="miss">外れたら、線を動かす</span>。これをくり返す。</div>
+<p>これが<b>パーセプトロン</b>。手で計算できるように、花を3本だけにしてやってみる。「あ」が三角、「い」「う」が丸。</p>
+<div class="g g3">
+<figure class="k"><div class="h"><i>1</i>適当な線から始める</div><!--fig toy0--><figcaption>「あ」を見る。合計点は −1 なので「丸」と答えた。<span class="miss">外れ</span>（正解は三角）。</figcaption></figure>
+<figure class="k"><div class="h"><i>2</i>線を動かした</div><!--fig toy1--><figcaption>「あ」は三角の側に入った（点線が、動かす前の線）。次に「い」を見る。合計点は 2 なので「三角」と答えた。<span class="miss">外れ</span>（正解は丸）。</figcaption></figure>
+<figure class="k"><div class="h"><i>3</i>もう1回動かした</div><!--fig toy2--><figcaption>「い」が丸の側に入った。「う」も当たり。もう1周しても全部当たるので、<b>完成</b>。</figcaption></figure>
+</div>
+<p>どれだけ動かすかは、次の式で決める。下の数字は、1 で「あ」（1, 5）を外したときのもの。</p>
+<div class="fw r3">
+<span class="w"><b>重みを<br>変える量</b></span><span class="n gv">+5</span><span class="s gv">\(\Delta w_2\)</span>
+<span class="w">＝</span><span class="n">=</span><span class="s">＝</span>
+<span class="w"><b>学習率</b><br>1回に直す大きさ</span><span class="n">1</span><span class="s">\(\eta\)</span>
+<span class="w">×</span><span class="n">×</span><span class="s"></span>
+<span class="w"><b>正解 − 予測</b><br>外れ方</span><span class="n wv">(1 − 0)</span><span class="s wv">\((y-\hat y)\)</span>
+<span class="w">×</span><span class="n">×</span><span class="s"></span>
+<span class="w"><b>その花の値</b><br>花びらの長さ</span><span class="n">5</span><span class="s">\(x_2\)</span>
+</div>
+<p class="cap">\(w_1\) も同じ式で +1（がくの長さが 1 なので）。b だけは、花の値を掛けずに +1。　本の式 2.1.6・2.1.7</p>
+<table class="tt"><thead><tr><th>正解 − 予測</th><th>起きたこと</th><th>直し方</th></tr></thead><tbody>
+<tr><td class="num">0</td><td>当たり</td><td>変える量も 0。何も動かない</td></tr>
+<tr><td class="num">+1</td><td>正解は三角なのに、合計点が低すぎた</td><td>花の値を<b>足す</b> → 合計点が上がる</td></tr>
+<tr><td class="num">−1</td><td>正解は丸なのに、合計点が高すぎた</td><td>花の値を<b>引く</b> → 合計点が下がる</td></tr>
+</tbody></table>
+<p>3本分の計算を、全部並べるとこうなる。</p>
+<table class="tt"><thead><tr><th class="nw">見た花</th><th>合計点 z</th><th class="nw">予測</th><th class="nw">正解</th><th>直したあとの (w₁, w₂) と b</th></tr></thead><tbody>
+<tr><td class="nw">はじめ</td><td></td><td></td><td></td><td class="num">(−3, 0)　2</td></tr>
+<tr><td class="nw">あ (1, 5)</td><td class="num">−3×1 + 0×5 + 2 = −1</td><td class="num">0</td><td class="num">1</td><td class="num"><em>(−2, 5)　3</em></td></tr>
+<tr><td class="nw">い (3, 1)</td><td class="num">−2×3 + 5×1 + 3 = 2</td><td class="num">1</td><td class="num">0</td><td class="num"><em>(−5, 4)　2</em></td></tr>
+<tr><td class="nw">う (4, 2)</td><td class="num">−5×4 + 4×2 + 2 = −10</td><td class="num">0</td><td class="num">0</td><td>そのまま</td></tr>
+</tbody></table>
+<div class="side">
+<figure class="k"><!--fig mixed--></figure>
+<div><p><b>注意：直線1本で分けられないデータだと、永遠に終わらない。</b>どこに引いても外れが残り、ずっと直し続けるから。</p>
+<p>だから「最大10周まで」のように上限を決めておく。全部の花を1周することを<b>エポック</b>、直線で分けられることを<b>線形分離可能</b>と呼ぶ。</p></div>
+</div>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>なぜ、花の値を掛ける？</dt><dd>値が大きい項目ほど、合計点への影響も大きいから。「あ」は花びらが 5 と大きいので、花びらの重みを大きく動かす。直した結果、「あ」の合計点は −1 から 26 に上がった。</dd>
+<dt>本の「重みとバイアスユニットを 2.5 増やす」とは？</dt><dd>x＝1.5 の例で、重みを 1.5、b を 1 増やす。その<b>合計</b>が 2.5。重みだけを 2.5 増やすのではない。</dd>
+</dl></div>
+</section>
+
+<section class="sheet" id="c-2-3">
+<div class="no"><b>2-3</b>本の 2.2（p.26〜35）</div>
+<h3>これをコードにすると？</h3>
+<div class="ans">大事なのは緑の5行だけ。さっきの式が、そのまま並んでいる。</div>
+<div class="cd">
+<div><code>class Perceptron:</code><span></span></div>
+<div class="i1"><code>    def __init__(self, eta=0.01, n_iter=50, random_state=1):</code><span>つまみを受け取る（学習率・何周するか）</span></div>
+<div class="i2"><code>        self.eta, self.n_iter = eta, n_iter</code><span></span></div>
+<div class="i2"><code>        self.random_state = random_state</code><span></span></div>
+<div><code> </code><span></span></div>
+<div class="i1"><code>    def fit(self, X, y):</code><span><b>学習</b>：データを見て w と b を決める</span></div>
+<div class="i2"><code>        rgen = np.random.RandomState(self.random_state)</code><span></span></div>
+<div class="i2"><code>        self.w_ = rgen.normal(0.0, 0.01, size=X.shape[1])</code><span>適当な線から始める（0に近い乱数）</span></div>
+<div class="i2"><code>        self.b_ = 0.0</code><span></span></div>
+<div class="i2"><code>        self.errors_ = []</code><span></span></div>
+<div class="i2"><code>        for _ in range(self.n_iter):</code><span>何周もくり返す</span></div>
+<div class="i3"><code>            errors = 0</code><span></span></div>
+<div class="i3"><code>            for xi, target in zip(X, y):</code><span>花を1本ずつ見る</span></div>
+<div class="on i4"><code>                update = self.eta * (target - self.predict(xi))</code><span>学習率 ×（正解 − 予測）</span></div>
+<div class="on i4"><code>                self.w_ += update * xi</code><span>重みを直す（花の値を掛ける）</span></div>
+<div class="on i4"><code>                self.b_ += update</code><span>b を直す</span></div>
+<div class="i4"><code>                errors += int(update != 0.0)</code><span>直した＝外れた。回数を数える</span></div>
+<div class="i3"><code>            self.errors_.append(errors)</code><span></span></div>
+<div class="i2"><code>        return self</code><span></span></div>
+<div><code> </code><span></span></div>
+<div class="i1"><code>    def net_input(self, X):</code><span></span></div>
+<div class="on i2"><code>        return np.dot(X, self.w_) + self.b_</code><span>合計点 z（掛けて、全部足す）</span></div>
+<div><code> </code><span></span></div>
+<div class="i1"><code>    def predict(self, X):</code><span><b>予測</b>：決まった線で答える</span></div>
+<div class="on i2"><code>        return np.where(self.net_input(X) &gt;= 0.0, 1, 0)</code><span>0 以上なら 1、違えば 0</span></div>
+</div>
+<p class="cap">公式コード（MIT ライセンス）を短くしたもの。<code>w_</code> のように後ろに <code>_</code> が付く名前は、学習で決まる値という約束</p>
+<div class="side">
+<figure class="k"><!--fig iris_errors--></figure>
+<div><p>最初の100本の花で動かした結果。5周目で最後の1本を直し、<b>6周目からは1本も外れない</b>。</p>
+<p>このとき見つかった w と b が、2-1 で使った −0.354、0.914、−0.2。<em>最初の図の緑の線</em>は、こうして見つかったもの。</p></div>
+</div>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>本のコードがエラーで止まる</dt><dd>今の NumPy（2以降）では <code>np.float_</code> が無くなったため。<code>ch02.ipynb</code> に3か所ある <code>np.float_(0.)</code> を <code>np.float64(0.)</code> に変えれば、最後まで動く。</dd>
+<dt>なぜ、重みを 0 から始めない？</dt><dd>0 から始めると、学習率を10倍にしても w と b がそろって10倍になるだけで、線は同じ場所のまま。学習率というつまみが、効かなくなる。</dd>
+<dt>花が3種類あったら？</dt><dd>「A か、それ以外か」「B か、それ以外か」…と、種類の数だけ機械を作り、合計点がいちばん高い種類を答えにする（<b>一対多</b>、OvR）。</dd>
+</dl></div>
+</section>
+
+<section class="sheet" id="c-2-4">
+<div class="no"><b>2-4</b>本の 2.3（p.35〜36）</div>
+<h3>パーセプトロンの弱点は？</h3>
+<div class="ans">当たりか外れかしか見ないこと。ギリギリの当たりも、余裕の当たりも、同じ扱いになる。</div>
+<p>正解が 1 の花が2本あって、合計点が 0.2 と 0.9 だったとする。</p>
+<div class="g g2">
+<figure class="k"><div class="h">パーセプトロン：丸めてから比べる</div><!--fig z_step--><figcaption>どちらも 1 と答えて、外れは <b>0 と 0</b>。0.2 の方がギリギリだったことは、どこにも残らない。</figcaption></figure>
+<figure class="k"><div class="h">ADALINE：丸める前に比べる</div><!--fig z_line--><figcaption>合計点 z を、そのまま正解の 1 と比べる。<span class="miss">0.2 の方は、まだ直せる</span>と分かる。</figcaption></figure>
+</div>
+<p>これが <b>ADALINE</b>（アダライン）。変えたのは、<b>正解と比べる場所</b>だけ。合計点を、正解の 1 や 0 にぴったり近づけることを目指す。最後に答えを出すときだけ、真ん中の 0.5 以上なら 1 とする。</p>
+<p>コードに出てくる <code>activation</code>（<b>活性化関数</b>）は、この章では合計点をそのまま返すだけ。第3章で、ここが「確率に変える関数」に入れ替わる。</p>
+<p>花が何本あっても外れ具合を比べられるように、全部の外れを<b>1つの数字</b>にまとめる。これを<b>損失</b>と呼ぶ。小さいほど良い。</p>
+<div class="fw r3">
+<span class="w"><b>損失</b></span><span class="n wv">0.325</span><span class="s wv">\(L\)</span>
+<span class="w">＝</span><span class="n">=</span><span class="s">＝</span>
+<span class="w"><b>外れ（正解 − 合計点）の2乗</b>を、平均する</span><span class="n">( 0.8² + 0.1² ) ÷ 2</span><span class="s">\(\frac1n\sum_i \bigl(y^{(i)}-z^{(i)}\bigr)^2\)</span>
+</div>
+<p class="cap">2乗するのは、プラスの外れとマイナスの外れが打ち消し合わないようにするため。名前は<b>平均二乗誤差</b>（MSE）</p>
+<div class="key"><p>探し物が、もう一度言い換わった。「いい w と b を探す」は、「<b>損失がいちばん小さくなる w と b を探す</b>」こと。</p></div>
+<div class="next"><p>では、損失がいちばん小さい所は、どうやって探す？</p></div>
+</section>
+
+<section class="sheet" id="c-2-5">
+<div class="no"><b>2-5</b>本の 2.3.1〜2.3.2（p.36〜43）</div>
+<h3>損失が<wbr>いちばん小さい所を、<wbr>どう探す？</h3>
+<div class="ans">坂を下る。足元の傾きを見て、下っている方へ1歩ずつ進む。</div>
+<div class="side">
+<figure class="k"><!--fig slope_main--></figure>
+<div><p>横が重み w、縦がそのときの損失。谷の形になるので、<b>底の w が正解</b>。</p>
+<p>霧の中で谷底へ向かうのと同じで、遠くは見えなくても、<b>足元の傾き</b>さえ分かれば下っていける。これが<b>勾配降下法</b>（勾配＝坂の傾き）。</p>
+<p>底に近づくと坂がゆるくなるので、歩幅は勝手に小さくなる。</p></div>
+</div>
+<div class="fw r3">
+<span class="w"><b>次の w</b></span><span class="n gv">1</span><span class="s gv">\(w\)</span>
+<span class="w">＝</span><span class="n">=</span><span class="s">\(:=\)</span>
+<span class="w"><b>今の w</b></span><span class="n gv">0</span><span class="s gv">\(w\)</span>
+<span class="w">−</span><span class="n">−</span><span class="s">\(-\)</span>
+<span class="w"><b>学習率</b><br>歩幅のつまみ</span><span class="n">0.1</span><span class="s">\(\eta\)</span>
+<span class="w">×</span><span class="n">×</span><span class="s"></span>
+<span class="w"><b>坂の傾き</b><br>w を増やすと損失がどう変わるか</span><span class="n">(−10)</span><span class="s">\(\dfrac{\partial L}{\partial w}\)</span>
+</div>
+<p class="cap">図の1歩目。<b>引く</b>のは、傾きがマイナス（右へ行くほど下がる）なら右へ、プラスなら左へ進みたいから</p>
+<p>うまくいくかどうかは、<b>学習率</b>で決まる。</p>
+<div class="g g3">
+<figure class="k"><div class="h">小さすぎる（0.02）</div><!--fig eta_small--><figcaption>5歩進んでも、底はまだ遠い。</figcaption></figure>
+<figure class="k"><div class="h">ちょうどいい（0.1）</div><!--fig eta_good--><figcaption>5歩で、ほとんど底に着く。</figcaption></figure>
+<figure class="k"><div class="h">大きすぎる（0.5）</div><!--fig eta_big--><figcaption>底を飛び越えて、前より高い所に出る。損失は 10 → 22.5 → 50.6 と<span class="miss">増えていく</span>。</figcaption></figure>
+</div>
+<div class="key"><p>学習が変だと思ったら、まず<b>損失のグラフ</b>を見る。周ごとに増えていたら、学習率が大きすぎる。なかなか減らなければ、小さすぎる。</p></div>
+<p>重みが2つ以上でも同じ。それぞれの重みごとに傾きを出して、同時に1歩進む。式は、パーセプトロンとそっくりになる。</p>
+<table class="tt"><thead><tr><th></th><th>重みを変える量</th><th>いつ直す</th></tr></thead><tbody>
+<tr><td>パーセプトロン</td><td>\(\eta\,(y-\hat y)\,x_j\)</td><td>1本見るごと</td></tr>
+<tr><td>ADALINE</td><td>\(\eta\cdot\frac{2}{n}\sum_i (y^{(i)}-z^{(i)})\,x^{(i)}_j\)</td><td>全部の花を見てから、まとめて1回</td></tr>
+</tbody></table>
+<div class="cd">
+<div><code>for _ in range(self.n_iter):</code><span>何周もくり返す</span></div>
+<div class="i1"><code>    output = self.net_input(X)</code><span>全部の花の合計点 z</span></div>
+<div class="on i1"><code>    errors = y - output</code><span>丸める前の値と、正解の差</span></div>
+<div class="on i1"><code>    self.w_ += self.eta * 2.0 * X.T.dot(errors) / X.shape[0]</code><span>全部の花の平均で、1回だけ直す</span></div>
+<div class="on i1"><code>    self.b_ += self.eta * 2.0 * errors.mean()</code><span>b も同じ</span></div>
+<div class="i1"><code>    self.losses_.append((errors ** 2).mean())</code><span>損失を記録（あとでグラフにする）</span></div>
+</div>
+<details><summary>ADALINE の式を、自分で出したいとき（微分の計算）</summary>
+<ol>
+<li>外れに名前を付ける：\(e_i=y^{(i)}-z^{(i)}\)。損失は \(L=\frac1n\sum_i e_i^2\)</li>
+<li>2乗を微分すると前に2が出て、中身の微分も掛かる：\(\frac{\partial L}{\partial w_j}=\frac1n\sum_i 2e_i\frac{\partial e_i}{\partial w_j}\)</li>
+<li>\(z\) の中で \(w_j\) が掛かっているのは \(x_j\) だけ：\(\frac{\partial e_i}{\partial w_j}=-x^{(i)}_j\)</li>
+<li>合わせると傾きは \(-\frac2n\sum_i e_i\,x^{(i)}_j\)。坂を下るので引いて、プラスになる</li>
+</ol></details>
+<div class="next"><p>でも、花のデータでやってみると、学習率 0.1 では爆発し、0.0001 では15周してもほとんど進まない。どうする？</p></div>
+</section>
+
+<section class="sheet" id="c-2-6">
+<div class="no"><b>2-6</b>本の 2.3.3（p.43〜45）</div>
+<h3>ちょうどいい学習率が<wbr>見つからないときは？</h3>
+<div class="ans">学習率ではなく、データの方を直す。平均を 0、ばらつきを 1 にそろえる（<b>標準化</b>）。</div>
+<div class="g g2">
+<figure class="k"><div class="h">そのままのデータ</div><!--fig valley_raw--><figcaption>谷が細長い。左右にぶつかりながら進むので、20歩でもまだ途中。歩幅を大きくすると、谷から飛び出す。</figcaption></figure>
+<figure class="k"><div class="h">標準化したデータ</div><!--fig valley_std--><figcaption>谷が丸い。<b>同じ学習率・同じ20歩</b>で、まっすぐ底に着く。歩幅をもっと大きくしても大丈夫。</figcaption></figure>
+</div>
+<p class="cap">損失の谷を、真上から見た図。線は同じ高さの所で、地図の等高線と同じ。「花びらの長さ」だけを使い、学習率 0.08 で実際に計算した</p>
+<p>やることは、列ごとに引いて割るだけ。値が 2, 4, 6 の列なら、平均は 4、ばらつき（標準偏差）は 1.63。</p>
+<div class="fw r3">
+<span class="w"><b>新しい値</b></span><span class="n gv">1.22</span><span class="s gv">\(x'\)</span>
+<span class="w">＝</span><span class="n">=</span><span class="s">＝</span>
+<span class="w"><b>（もとの値 − 平均）</b></span><span class="n">(6 − 4)</span><span class="s">\((x-\mu)\)</span>
+<span class="w">÷</span><span class="n">÷</span><span class="s">\(\div\)</span>
+<span class="w"><b>標準偏差</b></span><span class="n">1.63</span><span class="s">\(\sigma\)</span>
+</div>
+<p>本と同じ2つの長さで計算すると、爆発しない学習率の上限は、約 0.025 から約 0.55 に上がる。20倍以上の大股で進める。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>テストデータは、テストデータの平均で標準化する？</dt><dd>しない。<b>訓練データの平均と標準偏差</b>を、そのまま使う。上の例でテストに 8 が来たら、(8−4)÷1.63＝2.45。テストの平均を計算すると、隠しておいた本番の情報が混ざってしまう。新しい花が1本だけ来たときは、そもそも平均が取れない。</dd>
+<dt>第1章の図の「最終的な前処理パイプライン」は？</dt><dd>訓練データで決めたこの「4」と「1.63」ごと保存した、前処理の手順一式のこと。新しいデータが来たら、同じ手順に通す。</dd>
+</dl></div>
+<div class="next"><p>もう1つ問題がある。1歩進むたびに、全部のデータを見ている。データが100万件あったら？</p></div>
+</section>
+
+<section class="sheet" id="c-2-7">
+<div class="no"><b>2-7</b>本の 2.3.4（p.45〜50）</div>
+<h3>データが多すぎるときは？</h3>
+<div class="ans">全部を見てから1歩、では遅い。少し見るたびに、小さく1歩進む。</div>
+<p>下の3つは、どれも<b>同じ100本の花を1周しただけ</b>。学習率も同じ 0.05。違うのは、何本見るごとに1歩進むか。</p>
+<div class="g g3">
+<figure class="k"><div class="h">全部見てから1歩</div><!--fig sgd_full--><figcaption><span class="big">1周で1歩</span>フルバッチ勾配降下法。方向は正確だが、進みが遅い。損失 0.5 → 0.41</figcaption></figure>
+<figure class="k"><div class="h">20本ごとに1歩</div><!--fig sgd_mini--><figcaption><span class="big">1周で5歩</span>ミニバッチ勾配降下法。間を取った方法で、ニューラルネットではこれがふつう。損失 0.5 → 0.18</figcaption></figure>
+<figure class="k"><div class="h">1本ごとに1歩</div><!--fig sgd_one--><figcaption><span class="big">1周で100歩</span>確率的勾配降下法（<b>SGD</b>）。1本だけで決めるので少しふらつくが、もう底の近く。損失 0.5 → 0.016</figcaption></figure>
+</div>
+<p>使うときの決まりは2つ。<b>毎周、順番をシャッフルする</b>（同じ並びだと、直し方にクセがつく）。底の近くでふらつき続けるなら、<b>学習率を少しずつ下げる</b>。</p>
+<p>1件ずつ直せるので、新しいデータが届くたびに続きから学習することもできる（<b>オンライン学習</b>）。本のコードの <code>partial_fit</code> がこれ。</p>
+</section>
+
+<section class="sheet" id="c-まとめ">
+<div class="no">ふり返り</div>
+<h3>第1〜2章は、こう<wbr>つながっている</h3>
+<ul class="chain">
+<li><span>2種類の花を分ける線がほしい</span><b>合計点が 0 になる所を線にする（w と b を探す）</b></li>
+<li><span>w と b はどう見つける？</span><b>外れたら直す（パーセプトロン）</b></li>
+<li><span>当たり外れだけでは、ギリギリが見えない</span><b>丸める前に比べて、損失にする（ADALINE）</b></li>
+<li><span>損失がいちばん小さい所はどこ？</span><b>坂を下る（勾配降下法）</b></li>
+<li><span>爆発するか、進まないか</span><b>データの幅をそろえる（標準化）</b></li>
+<li><span>データが多いと1歩が重い</span><b>少し見るたびに進む（ミニバッチ・SGD）</b></li>
+<li><span>これで本当に使える？</span><b>隠しておいたテストデータで、1回だけ測る</b></li>
+</ul>
+<div class="ox"><div class="bh">分かったか確かめる（押すと答えが出る）</div><ol>
+<li class="oxq" data-a="o"><span class="oxt">合計点が −0.3 なら、パーセプトロンの答えは 0（丸）</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">○：0 以上なら 1、0 より小さければ 0</span></li>
+<li class="oxq" data-a="x"><span class="oxt">パーセプトロンは、当たったときも少しだけ重みを直す</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：正解 − 予測が 0 なので、変える量も 0</span></li>
+<li class="oxq" data-a="o"><span class="oxt">ADALINE は、答えが当たっていても重みを直すことがある</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">○：合計点が 1 や 0 からずれていれば、まだ直す</span></li>
+<li class="oxq" data-a="x"><span class="oxt">損失が周ごとに増えていたら、学習率を大きくする</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：底を飛び越えている。小さくする</span></li>
+<li class="oxq" data-a="x"><span class="oxt">テストデータは、テストデータの平均で標準化する</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：訓練データの平均と標準偏差を使う</span></li>
+<li class="oxq" data-a="o"><span class="oxt">1,000件を50件ずつのミニバッチにすると、1周で20回直す</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">○：1000 ÷ 50 ＝ 20回</span></li>
+</ol></div>
+<p>次の第3章では、この2つを自分で書かずに scikit-learn で使う。さらに、合計点を<b>確率</b>に変える関数を間に入れる（ロジスティック回帰）。「合計点を出す → 損失を測る → 坂を下る」という形は、第11章からのニューラルネットでも、そのまま使う。</p>
+</section>
+</div>
