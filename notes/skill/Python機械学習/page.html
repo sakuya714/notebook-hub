@@ -160,22 +160,34 @@
 .p0,.p1,.p2,.p3,.p4,.p5,.p6,.p7{stroke:none}
 .p0{fill:color-mix(in srgb, var(--link) 30%, var(--sheet))} .p1{fill:color-mix(in srgb, color-mix(in srgb, var(--link) 72%, var(--g)) 30%, var(--sheet))} .p2{fill:color-mix(in srgb, var(--g) 30%, var(--sheet))} .p3{fill:color-mix(in srgb, color-mix(in srgb, var(--g) 55%, var(--ink-2)) 30%, var(--sheet))}
 .p4{fill:color-mix(in srgb, color-mix(in srgb, var(--ou) 40%, var(--ink-2)) 30%, var(--sheet))} .p5{fill:color-mix(in srgb, color-mix(in srgb, var(--ou) 65%, var(--ink-2)) 30%, var(--sheet))} .p6{fill:color-mix(in srgb, var(--ou) 32%, var(--sheet))} .p7{fill:color-mix(in srgb, var(--ou-2) 42%, var(--sheet))}
+
+/* 第3章の図：3種類目の塗り・テストの花の輪・SVM の道 */
+.bg2{fill:color-mix(in srgb, var(--ink-2) 15%, transparent)}
+.tring{fill:none; stroke:var(--ink); stroke-width:1; opacity:.6}
+.orx{stroke:var(--ou); stroke-width:3; fill:none} .lkx{stroke:var(--link); stroke-width:3; fill:none}
+.road-in{fill:color-mix(in srgb, var(--g) 16%, transparent)} .plate{fill:color-mix(in srgb, var(--g) 34%, transparent); stroke:var(--g); stroke-width:1.5}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+.g4 .k{padding:12px 12px 14px} .g4 figcaption{margin-top:8px; font-size:13px}
+@media (max-width:760px){ .g4{grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px} .g4 .k{padding:10px} .g4 .k .h{font-size:13.5px} }
+/* 目次：節の多い章は、横いっぱいに2段で置く */
+.toc .w{grid-column:1 / -1; margin-top:14px} .toc .w > div{columns:2; column-gap:28px} .toc .w a{break-inside:avoid}
+@media (max-width:760px){ .toc .w > div{columns:1} }
 </style>
 
 <nav class="chips" aria-label="目次">
-<a href="#c-目次">目次</a><a href="#c-1-1">1.1 とは</a><a href="#c-1-2">1.2 種類</a><a href="#c-1-3">1.3 記号</a><a href="#c-1-4">1.4 順番</a><a href="#c-1-5">1.5 Python</a><a href="#c-1-まとめ">1章まとめ</a><a href="#c-2-1">2.1 計算</a><a href="#c-2-2-1">2.2 コード</a><a href="#c-2-3">2.3 ADALINE</a><a href="#c-2-まとめ">2章まとめ</a>
+<a href="#c-目次">目次</a><a href="#c-1-1">1章</a><a href="#c-1-4">1.4 順番</a><a href="#c-1-5">1.5 Python</a><a href="#c-2-1">2章</a><a href="#c-2-2-1">2.2 コード</a><a href="#c-2-3">2.3 ADALINE</a><a href="#c-3-1">3章</a><a href="#c-3-3">3.3 確率</a><a href="#c-3-4-1">3.4 SVM</a><a href="#c-3-5-1">3.5 カーネル</a><a href="#c-3-6">3.6 木</a><a href="#c-3-7">3.7 k-NN</a>
 </nav>
 
 <div class="zk">
 <header class="cover">
-<div class="eyebrow">『Python機械学習プログラミング PyTorch &amp; scikit-learn編』の第1〜2章を、自分の言葉で書き直したノート</div>
-<h1><span class="t">Python機械学習</span><span class="k">第1〜2章</span></h1>
+<div class="eyebrow">『Python機械学習プログラミング PyTorch &amp; scikit-learn編』の第1〜3章を、自分の言葉で書き直したノート</div>
+<h1><span class="t">Python機械学習</span><span class="k">第1〜3章</span></h1>
 <p class="lead">本を開かなくても、ここを上から読めば身につくように書いた。番号と順番は本の節と同じで、抜かした節は無い。見出しの下の太い1行が、その節の答え。</p>
-<div id="c-目次"><div class="toc"><div><b>第1章　言葉と流れと道具</b><a href="#c-1-1" class=""><i>1.1</i>機械学習は何をする技術か<u>p.2</u></a><a href="#c-1-2" class=""><i>1.2</i>3種類の機械学習<u>p.2〜3</u></a><a href="#c-1-2-1" class="sub"><i>1.2.1</i>教師あり学習：分類と回帰<u>p.3〜6</u></a><a href="#c-1-2-2" class="sub"><i>1.2.2</i>強化学習<u>p.6〜7</u></a><a href="#c-1-2-3" class="sub"><i>1.2.3</i>教師なし学習：クラスタリングと次元削減<u>p.7〜9</u></a><a href="#c-1-3" class=""><i>1.3</i>記号と言葉の読み方<u>p.9〜12</u></a><a href="#c-1-4" class=""><i>1.4</i>作る順番の地図<u>p.12〜14</u></a><a href="#c-1-4-1" class="sub"><i>1.4.1</i>前処理<u>p.12〜13</u></a><a href="#c-1-4-2" class="sub"><i>1.4.2</i>モデルを選ぶ<u>p.13〜14</u></a><a href="#c-1-4-3" class="sub"><i>1.4.3</i>実力を測る<u>p.14</u></a><a href="#c-1-5" class=""><i>1.5</i>Python・pip・conda・環境<u>p.14〜18</u></a><a href="#c-1-まとめ" class=""><i></i>ふり返り<u>p.18</u></a></div><div><b>第2章　線の見つけ方</b><a href="#c-2-1" class=""><i>2.1</i>神経細胞のまね<u>p.19〜20</u></a><a href="#c-2-1-1" class="sub"><i>2.1.1</i>答えの出し方<u>p.20〜22</u></a><a href="#c-2-1-2" class="sub"><i>2.1.2</i>直し方（学習規則）<u>p.22〜25</u></a><a href="#c-2-2-1" class="sub"><i>2.2.1</i>パーセプトロンのコード<u>p.26〜29</u></a><a href="#c-2-2-2" class="sub"><i>2.2.2</i>アヤメで動かす<u>p.29〜35</u></a><a href="#c-2-3" class=""><i>2.3</i>ADALINE<u>p.35〜36</u></a><a href="#c-2-3-1" class="sub"><i>2.3.1</i>坂を下る（勾配降下法）<u>p.36〜39</u></a><a href="#c-2-3-2" class="sub"><i>2.3.2</i>ADALINE のコードと学習率<u>p.39〜43</u></a><a href="#c-2-3-3" class="sub"><i>2.3.3</i>標準化<u>p.43〜45</u></a><a href="#c-2-3-4" class="sub"><i>2.3.4</i>確率的勾配降下法<u>p.45〜50</u></a><a href="#c-2-まとめ" class=""><i></i>ふり返り<u>p.50</u></a></div></div></div>
+<div id="c-目次"><div class="toc"><div><b>第1章　言葉と流れと道具</b><div><a href="#c-1-1" class=""><i>1.1</i>機械学習は何をする技術か<u>p.2</u></a><a href="#c-1-2" class=""><i>1.2</i>3種類の機械学習<u>p.2〜3</u></a><a href="#c-1-2-1" class="sub"><i>1.2.1</i>教師あり学習：分類と回帰<u>p.3〜6</u></a><a href="#c-1-2-2" class="sub"><i>1.2.2</i>強化学習<u>p.6〜7</u></a><a href="#c-1-2-3" class="sub"><i>1.2.3</i>教師なし学習：クラスタリングと次元削減<u>p.7〜9</u></a><a href="#c-1-3" class=""><i>1.3</i>記号と言葉の読み方<u>p.9〜12</u></a><a href="#c-1-4" class=""><i>1.4</i>作る順番の地図<u>p.12〜14</u></a><a href="#c-1-4-1" class="sub"><i>1.4.1</i>前処理<u>p.12〜13</u></a><a href="#c-1-4-2" class="sub"><i>1.4.2</i>モデルを選ぶ<u>p.13〜14</u></a><a href="#c-1-4-3" class="sub"><i>1.4.3</i>実力を測る<u>p.14</u></a><a href="#c-1-5" class=""><i>1.5</i>Python・pip・conda・環境<u>p.14〜18</u></a><a href="#c-1-まとめ" class=""><i></i>ふり返り<u>p.18</u></a></div></div><div><b>第2章　線の見つけ方</b><div><a href="#c-2-1" class=""><i>2.1</i>神経細胞のまね<u>p.19〜20</u></a><a href="#c-2-1-1" class="sub"><i>2.1.1</i>答えの出し方<u>p.20〜22</u></a><a href="#c-2-1-2" class="sub"><i>2.1.2</i>直し方（学習規則）<u>p.22〜25</u></a><a href="#c-2-2-1" class="sub"><i>2.2.1</i>パーセプトロンのコード<u>p.26〜29</u></a><a href="#c-2-2-2" class="sub"><i>2.2.2</i>アヤメで動かす<u>p.29〜35</u></a><a href="#c-2-3" class=""><i>2.3</i>ADALINE<u>p.35〜36</u></a><a href="#c-2-3-1" class="sub"><i>2.3.1</i>坂を下る（勾配降下法）<u>p.36〜39</u></a><a href="#c-2-3-2" class="sub"><i>2.3.2</i>ADALINE のコードと学習率<u>p.39〜43</u></a><a href="#c-2-3-3" class="sub"><i>2.3.3</i>標準化<u>p.43〜45</u></a><a href="#c-2-3-4" class="sub"><i>2.3.4</i>確率的勾配降下法<u>p.45〜50</u></a><a href="#c-2-まとめ" class=""><i></i>ふり返り<u>p.50</u></a></div></div><div class="w"><b>第3章　分類の方法を、使いくらべる</b><div><a href="#c-3-1" class=""><i>3.1</i>方法の選び方<u>p.52</u></a><a href="#c-3-2" class=""><i>3.2</i>scikit-learn の使い方<u>p.52〜58</u></a><a href="#c-3-3" class=""><i>3.3</i>ロジスティック回帰<u>p.58</u></a><a href="#c-3-3-1" class="sub"><i>3.3.1</i>合計点を確率に変える<u>p.58〜62</u></a><a href="#c-3-3-2" class="sub"><i>3.3.2</i>確率の損失<u>p.62〜65</u></a><a href="#c-3-3-3" class="sub"><i>3.3.3</i>自分で書くコード<u>p.65〜68</u></a><a href="#c-3-3-4" class="sub"><i>3.3.4</i>scikit-learn で3種類<u>p.68〜71</u></a><a href="#c-3-3-5" class="sub"><i>3.3.5</i>正則化<u>p.71〜75</u></a><a href="#c-3-4-1" class="sub"><i>3.4.1</i>SVM：いちばん広い道<u>p.75〜76</u></a><a href="#c-3-4-2" class="sub"><i>3.4.2</i>はみ出しを許す<u>p.76〜78</u></a><a href="#c-3-4-3" class="sub"><i>3.4.3</i>データが多すぎるとき<u>p.78</u></a><a href="#c-3-5-1" class="sub"><i>3.5.1</i>カーネル：持ち上げて分ける<u>p.78〜80</u></a><a href="#c-3-5-2" class="sub"><i>3.5.2</i>カーネルトリックと RBF<u>p.80〜84</u></a><a href="#c-3-6" class=""><i>3.6</i>決定木<u>p.84</u></a><a href="#c-3-6-1" class="sub"><i>3.6.1</i>良い質問の選び方<u>p.84〜90</u></a><a href="#c-3-6-2" class="sub"><i>3.6.2</i>花で木を育てる<u>p.90〜92</u></a><a href="#c-3-6-3" class="sub"><i>3.6.3</i>ランダムフォレスト<u>p.92〜95</u></a><a href="#c-3-7" class=""><i>3.7</i>k 最近傍法<u>p.95〜99</u></a><a href="#c-3-まとめ" class=""><i></i>ふり返り<u>p.99</u></a></div></div></div></div>
 </header>
 
 <section class="sheet" id="c-はじめに">
-<div class="no">この2章でやること</div>
+<div class="no">このノートでやること</div>
 <h3>2種類の花を、機械に<wbr>見分けさせたい</h3>
 <div class="ans">花を点にして、間に線を引く。その線を、人ではなく<em>データに決めさせる</em>のが機械学習。</div>
 <div class="g g3">
@@ -183,7 +195,7 @@
 <figure class="k"><div class="h"><i>2</i>点にする</div><!--fig iris_dots--><figcaption>花1本が、点1つになる。<span class="t0">丸</span>と<span class="t1">三角</span>は、アヤメの2つの品種。50本ずつ、全部で100本。</figcaption></figure>
 <figure class="k"><div class="h"><i>3</i>線を引く</div><!--fig iris_split--><figcaption>線より上なら三角、下なら丸。この線があれば、<b>新しく拾った花</b>も見分けられる。</figcaption></figure>
 </div>
-<p>3 の線は、人が目で見て引いたものではない。100本のデータから、プログラムが自分で見つけた線。<b>どうやって見つけたのか？</b> 第2章は、ほぼこの1問だけを解いている。第1章は、その前に、言葉と流れと道具をそろえる章。</p>
+<p>3 の線は、人が目で見て引いたものではない。100本のデータから、プログラムが自分で見つけた線。<b>どうやって見つけたのか？</b> 第2章は、ほぼこの1問だけを解いている。第1章は、その前に、言葉と流れと道具をそろえる章。第3章は、花を3種類に増やして、7つの方法で同じ問いを解く章。</p>
 </section>
 
 <div class="chd"><h2>第1章　言葉と流れと道具</h2><p>機械学習の全体を、地図のように見渡す章。言葉の意味、作る順番、使う道具がここでそろう。式はほとんど出てこない。</p></div>
@@ -1227,6 +1239,939 @@
 <li class="oxq" data-a="x"><span class="oxt">テストデータは、テストデータの平均で標準化する</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：訓練データの平均と標準偏差を使う</span></li>
 <li class="oxq" data-a="o"><span class="oxt">1,000件を50件ずつのミニバッチにすると、1周で20回直す</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">○：1000 ÷ 50 ＝ 20回</span></li>
 </ol></div>
-<p>次の第3章では、この2つを自分で書かずに scikit-learn で使う。さらに、合計点を<b>確率</b>に変える関数を間に入れる（ロジスティック回帰）。「合計点を出す → 損失を測る → 坂を下る」という形は、第11章からのニューラルネットでも、そのまま使う。</p>
+<p>次の第3章では、自分で書く代わりに、scikit-learn の道具を使う。そして、合計点を<b>確率</b>に変える関数を間に入れる（ロジスティック回帰）。「合計点を出す → 損失を測る → 坂を下る」という形は、第11章からのニューラルネットでも、そのまま使う。</p>
+</section>
+
+<div class="chd"><h2>第3章　分類の方法を、使いくらべる</h2><p>第2章で自分で書いた道具を、今度は scikit-learn から借りる。花は3種類に増える。この章でできるようになることは3つ。①7つの方法が、それぞれどうやって境目を決めているか分かる。②どの方法も、同じ3行の書き方で動かせる。③合わせすぎかどうかを見て、どのつまみを動かすか決められる。</p></div>
+
+<section class="sheet" id="c-3-1">
+<div class="no"><b>3.1</b>p.52</div>
+<h3>どの方法を使えば<wbr>いい？</h3>
+<div class="ans">先には決められない。いくつか試して、成績で選ぶ。だから、考え方の違う方法を何種類か持っておく。</div>
+<p>どんなデータでも一番になる方法は無い（1.4.2 のノーフリーランチ定理）。どれが合うかは、データの形で変わる。見る所は3つ。</p>
+<table class="tt"><thead><tr><th class="nw">見る所</th><th>方法選びに、どう効くか</th></tr></thead><tbody>
+<tr><td class="nw">件数と特徴の数</td><td>件数が増えると、学習が急に遅くなる方法や、予測が遅くなる方法がある。特徴が多すぎると、「近い・遠い」が当てにならなくなる方法もある</td></tr>
+<tr><td class="nw">ノイズの量</td><td><b>ノイズ</b>は、測り間違いやラベルの付け間違い。細かい所まで合わせる方法ほど、ノイズまで覚えてしまう</td></tr>
+<tr><td class="nw">データの形</td><td>直線で分けられないなら、曲がった境目を作れる方法が要る</td></tr>
+</tbody></table>
+<p>当たりやすさも、かかる時間も、学習に使うデータしだいで大きく変わる。</p>
+<h4>分類のモデルを作る、5つの手順</h4>
+<ol class="tejun">
+<li>特徴を選び、ラベルの付いた訓練データを集める</li>
+<li>ものさし（評価指標）を決める</li>
+<li><b>アルゴリズムを選んで、モデルを学習する</b></li>
+<li>モデルの性能を測る</li>
+<li>つまみ（設定）を変えて、調整する</li>
+</ol>
+<p>1.4 の地図を、分類に合わせて言い直したもの。この章は<b>3番だけ</b>に集中して、方法ごとの考え方を身につける。1番は第4〜5章、2・4・5番は第6章でやる。</p>
+<h4>この章に出てくる、7つの方法</h4>
+<table class="tt"><thead><tr><th class="nw">方法</th><th>どうやって分ける？</th><th class="nw">節</th></tr></thead><tbody>
+<tr><td class="nw">パーセプトロン</td><td>外れたら、線を直す</td><td class="num nw">3.2</td></tr>
+<tr><td class="nw">ロジスティック回帰</td><td>確率を出して、外れ具合をいちばん小さくする</td><td class="num nw">3.3</td></tr>
+<tr><td class="nw">SVM</td><td>2種類の間の道を、いちばん広く取る</td><td class="num nw">3.4</td></tr>
+<tr><td class="nw">カーネル SVM</td><td>SVM の境目を、曲げられるようにする</td><td class="num nw">3.5</td></tr>
+<tr><td class="nw">決定木</td><td>はい・いいえの質問を重ねる</td><td class="num nw">3.6</td></tr>
+<tr><td class="nw">ランダムフォレスト</td><td>決定木をたくさん育てて、多数決を取る</td><td class="num nw">3.6.3</td></tr>
+<tr><td class="nw">k 最近傍法</td><td>近くにある花のまねをする</td><td class="num nw">3.7</td></tr>
+</tbody></table>
+<div class="next"><p>まず、もう中身を知っているパーセプトロンで、scikit-learn の使い方を覚える。</p></div>
+</section>
+
+<section class="sheet" id="c-3-2">
+<div class="no"><b>3.2</b>p.52〜58</div>
+<h3>scikit-learn なら、<wbr>何行で書ける？</h3>
+<div class="ans">作る・学習する・答えを出す、の3行。どの方法に替えても、この形は変わらない。</div>
+<p>第2章では、動きを知るために、パーセプトロンを自分で書いた。実際に使うときは <b>scikit-learn</b>（サイキットラーン）を使う。速くて、確かめられていて、どの方法も同じ書き方で動く。</p>
+<h4>1　読み込む</h4>
+<div class="cd">
+<div><code>from sklearn import datasets</code><span><code>sklearn</code> が scikit-learn のこと</span></div>
+<div><code>import numpy as np</code><span></span></div>
+<div><code>iris = datasets.load_iris()</code><span>アヤメのデータは、最初から付いてくる</span></div>
+<div><code>X = iris.data[:, [2, 3]]</code><span>2列目（花びらの長さ）と、3列目（花びらの幅）</span></div>
+<div><code>y = iris.target</code><span>品種の番号</span></div>
+<div><code>print('Class labels:', np.unique(y))</code><span>どんな値があるか → <b>[0 1 2]</b></span></div>
+</div>
+<p>第2章と違う所が2つある。<b>種類が3つ</b>に増えた（150本全部を使う）。<b>特徴</b>は、花びらの長さと幅に変わった。図の印は、0 の Setosa が<span class="t0">丸</span>、1 の Versicolor が<span class="t1">三角</span>、2 の Virginica が<b>四角</b>。</p>
+<p>品種の名前は、はじめから整数になっている。名前の文字のままでも動く関数は多い。それでも整数にしておくのがふつうで、うっかりした不具合が減り、メモリも少なくて済む。</p>
+<h4>2　訓練用とテスト用に分ける</h4>
+<div class="cd">
+<div><code>from sklearn.model_selection import train_test_split</code><span></span></div>
+<div><code>X_train, X_test, y_train, y_test = train_test_split(</code><span>4つに分かれて返ってくる</span></div>
+<div class="i1"><code>    X, y, test_size=0.3, random_state=1, stratify=y)</code><span>3割をテストに回す</span></div>
+</div>
+<dl class="terms">
+<dt><code>test_size=0.3</code></dt><dd>150本の3割、45本がテスト用。残りの105本が訓練用</dd>
+<dt><code>random_state=1</code></dt><dd>分ける前に、順番を混ぜてくれる。もとのデータは品種の順に並んでいるので、混ぜないと、テストが Virginica だけになる。番号を決めておくと、毎回同じ混ざり方になる</dd>
+<dt><code>stratify=y</code></dt><dd><b>層化</b>。種類の割合を、もとのデータと同じにする</dd>
+</dl>
+<p>層化が効いているかは、種類ごとの本数を数えると分かる。数えるのは <code>np.bincount</code>（0 がいくつ、1 がいくつ、と順に返す）。</p>
+<div class="cd">
+<div><code>print('Labels counts in y:', np.bincount(y))</code><span>→ [50 50 50]</span></div>
+<div><code>print('Labels counts in y_train:', np.bincount(y_train))</code><span>→ [35 35 35]</span></div>
+<div><code>print('Labels counts in y_test:', np.bincount(y_test))</code><span>→ [15 15 15]</span></div>
+</div>
+<table class="tt"><thead><tr><th></th><th>訓練 105本</th><th>テスト 45本</th></tr></thead><tbody>
+<tr><td>層化する</td><td class="num">35・35・35</td><td class="num">15・15・15</td></tr>
+<tr><td>層化しない</td><td class="num">36・32・37</td><td class="num"><span class="miss">14・18・13</span></td></tr>
+</tbody></table>
+<p>層化しないと、テストの中身がたまたま片寄る。種類の数がもともと片寄っているデータでは、少ない種類がテストに1件も入らないこともある。</p>
+<h4>3　標準化する</h4>
+<div class="cd">
+<div><code>from sklearn.preprocessing import StandardScaler</code><span></span></div>
+<div><code>sc = StandardScaler()</code><span>標準化の道具を作る</span></div>
+<div><code>sc.fit(X_train)</code><span><b>訓練データだけ</b>を見て、列ごとの平均と標準偏差を覚える</span></div>
+<div><code>X_train_std = sc.transform(X_train)</code><span>覚えた数字で、引いて割る</span></div>
+<div><code>X_test_std = sc.transform(X_test)</code><span>テストデータにも、<b>同じ数字</b>を使う</span></div>
+</div>
+<p>覚えた数字は、平均が 3.79 と 1.20、標準偏差が 1.79 と 0.76。花（5.4, 2.3）なら、(5.4−3.79)÷1.79 と (2.3−1.20)÷0.76 で（0.90, 1.45）になる。テストデータで <code>fit</code> し直してはいけない理由は、1.4.3 で見たとおり。</p>
+<h4>4　学習して、答えを出す</h4>
+<div class="cd">
+<div><code>from sklearn.linear_model import Perceptron</code><span></span></div>
+<div class="on"><code>ppn = Perceptron(eta0=0.1, random_state=1)</code><span><b>作る</b>。<code>eta0</code> が学習率</span></div>
+<div class="on"><code>ppn.fit(X_train_std, y_train)</code><span><b>学習する</b></span></div>
+<div class="on"><code>y_pred = ppn.predict(X_test_std)</code><span><b>答えを出す</b></span></div>
+<div><code>print('Misclassified examples: %d' % (y_test != y_pred).sum())</code><span>正解と違う花を数える → <b>1</b></span></div>
+</div>
+<p>種類は3つあるのに、そのまま渡せた。中で一対多（2.2.1）をやってくれている。<code>random_state</code> は、毎周の順番を混ぜるための番号。学習率は、第2章と同じで、大きすぎると底を飛び越え、小さすぎるとなかなか着かない。</p>
+<h4>5　成績を付ける</h4>
+<p>45本のうち1本だけ外れた。誤分類率は 1÷45＝2.2%、<b>正解率</b>は 44÷45＝97.8%。</p>
+<div class="cd">
+<div><code>from sklearn.metrics import accuracy_score</code><span></span></div>
+<div><code>print('Accuracy: %.3f' % accuracy_score(y_test, y_pred))</code><span>正解と予測を渡す → 0.978</span></div>
+<div><code>print('Accuracy: %.3f' % ppn.score(X_test_std, y_test))</code><span><code>score</code> なら、予測と採点を1回でやる → 0.978</span></div>
+</div>
+<p>成績は、必ず<b>テストデータ</b>で付ける。訓練データは一度見た問題なので、良く出やすい。</p>
+<h4>6　境目を描く</h4>
+<p>2.2.2 で作った <code>plot_decision_regions</code> に、<b>テストの花を輪で囲む</b>機能を足す。足すのは、次の緑の所だけ。</p>
+<div class="cd">
+<div><code>import matplotlib.pyplot as plt</code><span>この2行は、2.2.2 と同じ</span></div>
+<div><code>from matplotlib.colors import ListedColormap</code><span></span></div>
+<div><code> </code><span></span></div>
+<div class="on"><code>def plot_decision_regions(X, y, classifier, test_idx=None,</code><span><code>test_idx</code> に、テストの花の行番号を渡す</span></div>
+<div class="i4"><code>                          resolution=0.02):</code><span></span></div>
+<div class="i1"><code>    # 中身は 2.2.2 と同じ</code><span></span></div>
+<div class="on i1"><code>    if test_idx:</code><span>渡されたときだけ、</span></div>
+<div class="on i2"><code>        X_test, y_test = X[test_idx, :], y[test_idx]</code><span>テストの花を取り出して、</span></div>
+<div class="on i2"><code>        plt.scatter(X_test[:, 0], X_test[:, 1],</code><span></span></div>
+<div class="on i4"><code>                    c='none', edgecolor='black', alpha=1.0,</code><span>中が空っぽの、黒い輪を重ねる</span></div>
+<div class="on i4"><code>                    linewidth=1, marker='o',</code><span></span></div>
+<div class="on i4"><code>                    s=100, label='Test set')</code><span><code>s</code> は大きさ</span></div>
+<div><code> </code><span></span></div>
+<div><code>X_combined_std = np.vstack((X_train_std, X_test_std))</code><span>縦に積む。0〜104行が訓練、105〜149行がテスト</span></div>
+<div><code>y_combined = np.hstack((y_train, y_test))</code><span>正解も、同じ順につなぐ</span></div>
+<div><code>plot_decision_regions(X=X_combined_std, y=y_combined,</code><span></span></div>
+<div class="i4"><code>                      classifier=ppn, test_idx=range(105, 150))</code><span></span></div>
+</div>
+<p class="cap">公式コード（MIT ライセンス）から。この章のコードは、断りが無ければ同じ。花の図は、どれもこの関数で描ける</p>
+<div class="side">
+<figure class="k"><!--fig ppn3--></figure>
+<div><p>細い輪が、テストの花。<span class="miss">赤い輪</span>は、外れた花（訓練の6本と、テストの1本）。</p>
+<p>3種類は入り組んでいて、<b>直線では完全には分けられない</b>。だからパーセプトロンは、いつまでも直し続ける。ここでは「良くならなくなったら止まる」という決まりで、途中で止めただけ。</p></div>
+</div>
+<div class="key"><p>直線で分けられないデータで止まらない。これがあるので、パーセプトロンは実際の仕事ではあまり使わない。次から出てくる方法は、分けられなくても「いちばんましな線」にちゃんと落ち着く。</p></div>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt><code>No module named 'distutils'</code> と出て止まる</dt><dd>Python 3.12 から無くなった部品を、公式のノートブックが読み込んでいるため。<code>from distutils.version import LooseVersion</code> の行は、どこでも使われていないので、消せば動く。</dd>
+<dt><code>Perceptron</code> には、ほかにも設定がある？</dt><dd>たくさんある。書かなければ、最初から入っている値が使われる。一覧は <code>help(Perceptron)</code> か、<a href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Perceptron.html">公式の説明</a>で見られる。</dd>
+</dl></div>
+</section>
+
+<section class="sheet" id="c-3-3">
+<div class="no"><b>3.3</b>p.58</div>
+<h3>パーセプトロンには、<wbr>何が足りない？</h3>
+<div class="ans">分けられないと止まらないことと、どれくらい自信があるのか分からないこと。<b>ロジスティック回帰</b>は、両方を直す。</div>
+<p><b>1つ目。</b>直線で分けられないデータでは、毎周どこかで必ず1本は外れる。外れるたびに直すので、重みがいつまでも動く。学習率を変えても、周を増やしても、これは止まらない。</p>
+<p><b>2つ目。</b>答えが 0 か 1 しか無い。合計点が違う3本の花で比べると、</p>
+<table class="tt"><thead><tr><th>合計点 z</th><th>パーセプトロンの答え</th><th>ロジスティック回帰の答え</th></tr></thead><tbody>
+<tr><td class="num">4.0</td><td>三角</td><td>98% の確率で三角</td></tr>
+<tr><td class="num">0.1</td><td>三角</td><td>52% の確率で三角</td></tr>
+<tr><td class="num">−0.1</td><td>丸</td><td>48% の確率で三角（だから、丸）</td></tr>
+</tbody></table>
+<p>98% と 52% は、同じ「三角」でも意味が違う。天気予報なら「雨か、晴れか」より<b>降水確率</b>がほしい。病気の診断なら、「病気である確率」が分かれば、詳しい検査に回すかどうかを決められる。</p>
+<p>名前に「回帰」と付いているが、<b>分類の方法</b>。作るのが簡単で、直線で分けやすい問題に強く、仕事で最もよく使われる分類の方法の1つ。まず2種類で説明して、3.3.4 で3種類に広げる。</p>
+<h4>ADALINE から変わるのは、2か所だけ</h4>
+<table class="tt"><thead><tr><th></th><th>ADALINE（2.3）</th><th>ロジスティック回帰</th></tr></thead><tbody>
+<tr><td>合計点</td><td>\(z=\vw^T\vx+b\)</td><td>同じ</td></tr>
+<tr><td><em>活性化関数</em></td><td>そのまま出す</td><td><em>シグモイド関数</em>で、確率に変える（3.3.1）</td></tr>
+<tr><td><em>損失</em></td><td>平均二乗誤差</td><td><em>ロジスティック損失</em>（3.3.2）</td></tr>
+<tr><td>直し方</td><td>坂を下る</td><td>同じ（3.3.3）</td></tr>
+</tbody></table>
+</section>
+
+<section class="sheet" id="c-3-3-1">
+<div class="no"><b>3.3.1</b>p.58〜62</div>
+<h3>合計点を、どうやって<wbr>確率に変える？</h3>
+<div class="ans">シグモイド関数に通す。どんな数を入れても 0〜1 に収まり、合計点 0 が、ちょうど 50% になる。</div>
+<p>合計点 z は、マイナス100 にも、プラス100 にもなる。確率は 0 から 1 までしか無い。この2つをつなぐ関数がほしい。<b>確率の方を、端の無い数に広げる</b>所から始めると、自然に出てくる。</p>
+<h4>確率を、端の無い数に広げる</h4>
+<p>当てたい方（ラベル 1）が起きる確率を p とする。起きる確率が、起きない確率の<b>何倍か</b>を<b>オッズ</b>と呼ぶ。p が 0.8 なら、0.8÷0.2＝4倍。当てたい方を「陽性」とも呼ぶが、「良い方」という意味ではない。病気を見つけたいなら、病気の方が 1。</p>
+<table class="tt"><thead><tr><th>確率 p</th><th>オッズ p÷(1−p)</th><th>その log</th></tr></thead><tbody>
+<tr><td class="num">0.1</td><td class="num">0.11</td><td class="num">−2.20</td></tr>
+<tr><td class="num">0.2</td><td class="num">0.25</td><td class="num">−1.39</td></tr>
+<tr><td class="num">0.5</td><td class="num">1</td><td class="num"><em>0</em></td></tr>
+<tr><td class="num">0.8</td><td class="num">4</td><td class="num">1.39</td></tr>
+<tr><td class="num">0.9</td><td class="num">9</td><td class="num">2.20</td></tr>
+<tr><td class="num">0.99</td><td class="num">99</td><td class="num">4.60</td></tr>
+</tbody></table>
+<p>オッズは 0 より大きい数なら、いくらでも大きくなる。でも、マイナスが無い。そこで <b>log を取る</b>と、マイナスの方にも広がる。50% がちょうど 0 になり、0.2 と 0.8 は −1.39 と 1.39 で、きれいに左右対称になる。これが<b>ロジット</b>（対数オッズ）。</p>
+<div class="eq">\[\mathrm{logit}(p)=\log\frac{p}{1-p}\]</div>
+<p>log は「e（2.718…）を何乗したら、その数になるか」（自然対数）。機械学習で log とだけ書いてあれば、ふつうこれを指す。</p>
+<p>ここで、<b>ロジットは合計点 z と等しい</b>、と決めてしまう。これがロジスティック回帰の置いている前提。</p>
+<div class="eq">\[\log\frac{p}{1-p}=w_1x_1+\cdots+w_mx_m+b=z\]</div>
+<p>この p は、正確に書くと \(p(y=1\mid\vx)\)。縦棒は「〜が分かっているとき」と読む。<b>花の長さが \(\vx\) だと分かっているとき、その花が三角である確率</b>、という意味（<b>条件付き確率</b>）。</p>
+<h4>逆にたどると、シグモイドになる</h4>
+<p>知りたいのは p の方。上の式を、p について解く。</p>
+<ol class="tejun">
+<li>log を外す：\(\frac{p}{1-p}=e^{z}\)</li>
+<li>両辺に \(1-p\) を掛ける：\(p=e^{z}-p\,e^{z}\)</li>
+<li>p を左に集める：\(p\,(1+e^{z})=e^{z}\)</li>
+<li>割って、分子と分母を \(e^{z}\) で割る：\(p=\frac{e^{z}}{1+e^{z}}=\frac{1}{1+e^{-z}}\)</li>
+</ol>
+<p class="big2">\(\sigma(z)=\dfrac{1}{1+e^{-z}}\)　これが<em>シグモイド関数</em></p>
+<div class="side">
+<figure class="k"><!--fig sigmoid--></figure>
+<div><p>S の字の形をしている。z＝2 なら、\(e^{-2}=0.135\) なので、1÷1.135＝<b>0.88</b>。</p>
+<p>z が大きいほど \(e^{-z}\) が 0 に近づくので、1 に近づく。z がマイナスに大きいと、0 に近づく。z＝0 なら 1÷2 で、ちょうど <b>0.5</b>。</p></div>
+</div>
+<div class="cd">
+<div class="on"><code>def sigmoid(z):</code><span></span></div>
+<div class="on i1"><code>    return 1.0 / (1.0 + np.exp(-z))</code><span><code>np.exp(-z)</code> が \(e^{-z}\)</span></div>
+<div><code> </code><span></span></div>
+<div><code>z = np.arange(-7, 7, 0.1)</code><span>−7 から 7 まで、0.1 おきの数</span></div>
+<div><code>sigma_z = sigmoid(z)</code><span>まとめて全部、S 字に通す</span></div>
+<div><code>plt.plot(z, sigma_z)</code><span></span></div>
+<div><code>plt.axvline(0.0, color='k')</code><span>z＝0 に、縦の線</span></div>
+<div><code>plt.ylim(-0.1, 1.1)</code><span></span></div>
+<div><code>plt.yticks([0.0, 0.5, 1.0])</code><span>縦の目盛りは3つだけ</span></div>
+<div><code>plt.show()</code><span></span></div>
+</div>
+<h4>ADALINE の図と並べると</h4>
+<figure class="k wide"><!--fig logi_flow--><figcaption>ADALINE の図（2.3）と違うのは、活性化関数が S 字になったことだけ。その出口の値が、そのまま<b>確率</b>として読める。</figcaption></figure>
+<p>ある花で \(\sigma(z)=0.8\) なら、「80% の確率で三角」。丸である確率は、残りの 1−0.8＝20%。0 か 1 の答えがほしければ、0.5 で丸める。</p>
+<div class="eq">\[\hat y=\begin{cases}1&amp;(\sigma(z)\ge0.5)\\0&amp;(\sigma(z)&lt;0.5)\end{cases}\]</div>
+<p>S 字は z＝0 でちょうど 0.5 になるので、これは「<b>z が 0 以上なら 1</b>」と同じこと。だから、境目は今までどおり<b>まっすぐな線</b>になる。曲がっているのは確率の変わり方で、境目ではない。</p>
+<div class="next"><p>確率は出せるようになった。では、良い w と b は、どうやって決める？</p></div>
+</section>
+
+<section class="sheet" id="c-3-3-2">
+<div class="no"><b>3.3.2</b>p.62〜65</div>
+<h3>確率の外れ具合を、<wbr>どう点数にする？</h3>
+<div class="ans">正解の方に付けた確率を見る。1 に近ければ損失はほぼ 0。0 に近いほど、いくらでも大きくなる（<b>ロジスティック損失</b>）。</div>
+<h4>正解が全部そのとおり起きる確率を、いちばん大きくする</h4>
+<p>良いモデルとは、どんなモデルか。<b>手元の正解が、全部そのとおり起きる確率</b>が高いモデル、と考える。これを<b>尤度</b>（ゆうど）と呼ぶ。花3本で、2つのモデルを比べる。</p>
+<table class="tt"><thead><tr><th class="nw">花</th><th class="nw">正解</th><th>モデル A の<br>三角の確率</th><th>A が正解に<br>付けた確率</th><th>B が正解に<br>付けた確率</th></tr></thead><tbody>
+<tr><td>あ</td><td>三角</td><td class="num">0.9</td><td class="num">0.9</td><td class="num">0.6</td></tr>
+<tr><td>い</td><td>三角</td><td class="num">0.8</td><td class="num">0.8</td><td class="num">0.5</td></tr>
+<tr><td>う</td><td>丸</td><td class="num">0.3</td><td class="num">1−0.3 = 0.7</td><td class="num">0.4</td></tr>
+<tr><td colspan="3">3つを掛けた尤度</td><td class="num"><em>0.504</em></td><td class="num">0.12</td></tr>
+</tbody></table>
+<p>A の方が、ずっと大きい。花どうしは影響し合わない（<b>独立</b>）と考えるので、全部が同時に起きる確率は掛け算になる。式にすると、</p>
+<div class="eq">\[\begin{aligned}\mathcal L(\vw,b\mid\vx)&amp;=\prod_{i=1}^{n}p\bigl(y^{(i)}\mid\vx^{(i)};\vw,b\bigr)\\&amp;=\prod_{i=1}^{n}\sigma(z^{(i)})^{y^{(i)}}\bigl(1-\sigma(z^{(i)})\bigr)^{1-y^{(i)}}\end{aligned}\]</div>
+<p>\(\prod\)（パイ）は「全部掛ける」。2行目は、2つの場合を1本の式にまとめたもの。正解が 1 なら、右側が0乗で 1 になって消え、\(\sigma(z)\) だけが残る。正解が 0 なら、左側が消えて \(1-\sigma(z)\) が残る。</p>
+<h4>log を取ると、扱いやすくなる</h4>
+<ul class="pt">
+<li><b>掛け算が足し算になる</b>。0.9 × 0.8 × 0.7 は、log にすると −0.11 − 0.22 − 0.36 ＝ −0.69。足し算の方が、微分がずっと楽</li>
+<li><b>0 につぶれない</b>。確率を何千個も掛けると、小さくなりすぎて、コンピュータの中で本当に 0 になってしまう（<b>アンダーフロー</b>）。0.5 を1,075回掛けると 0 になるが、log なら −745 という、ふつうの数で済む</li>
+</ul>
+<div class="eq">\[\log\mathcal L=\sum_{i=1}^{n}\Bigl[\begin{aligned}&amp;y^{(i)}\log\sigma(z^{(i)})\\&amp;+(1-y^{(i)})\log\bigl(1-\sigma(z^{(i)})\bigr)\end{aligned}\Bigr]\]</div>
+<p>log は、もとの数が大きいほど大きい。だから、いちばん良い w と b は変わらない。</p>
+<h4>符号を逆にすれば、損失になる</h4>
+<p>これを大きくするために、坂を<b>上る</b>やり方もある（勾配上昇法）。でも、マイナスを付けて「小さくしたい数」に変えれば、第2章の坂を<b>下る</b>方法がそのまま使える。件数で割って、1本あたりの平均にしておく。</p>
+<div class="eq">\[L(\vw,b)=\frac1n\sum_{i=1}^{n}\Bigl[\begin{aligned}&amp;-y^{(i)}\log\sigma(z^{(i)})\\&amp;-(1-y^{(i)})\log\bigl(1-\sigma(z^{(i)})\bigr)\end{aligned}\Bigr]\]</div>
+<p>さっきの3本なら、A は (0.11＋0.22＋0.36)÷3＝<b>0.23</b>。B は (0.51＋0.69＋0.92)÷3＝<b>0.71</b>。良いモデルの方が、小さくなった。</p>
+<h4>1本ぶんの損失を、グラフで見る</h4>
+<div class="side">
+<figure class="k"><!--fig nll--></figure>
+<div><p>正解が三角の花を見る（オレンジの線）。三角の確率を 0.9 と答えたら、損失は 0.11。0.1 と答えたら <span class="miss">2.30</span>。0.01 と答えたら 4.61 になる。</p>
+<p><b>自信たっぷりに間違えるほど、罰が急に大きくなる</b>。平均二乗誤差なら、どんなに外しても、いちばん大きくて 1 にしかならない。</p></div>
+</div>
+<div class="cd">
+<div><code>def loss_1(z):</code><span>正解が 1 のときの損失</span></div>
+<div class="i1"><code>    return - np.log(sigmoid(z))</code><span></span></div>
+<div><code>def loss_0(z):</code><span>正解が 0 のときの損失</span></div>
+<div class="i1"><code>    return - np.log(1 - sigmoid(z))</code><span></span></div>
+<div><code> </code><span></span></div>
+<div><code>z = np.arange(-10, 10, 0.1)</code><span></span></div>
+<div><code>sigma_z = sigmoid(z)</code><span></span></div>
+<div><code>c1 = [loss_1(x) for x in z]</code><span></span></div>
+<div><code>plt.plot(sigma_z, c1, label='L(w, b) if y=1')</code><span>横が確率、縦が損失</span></div>
+<div><code>c0 = [loss_0(x) for x in z]</code><span></span></div>
+<div><code>plt.plot(sigma_z, c0, linestyle='--', label='L(w, b) if y=0')</code><span>こちらは点線で</span></div>
+<div><code>plt.ylim(0.0, 5.1)</code><span></span></div>
+<div><code>plt.xlabel('$\sigma(z)$')</code><span></span></div>
+<div><code>plt.legend(loc='best')</code><span>名前の箱を、じゃまにならない所に置く</span></div>
+<div><code>plt.show()</code><span></span></div>
+</div>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>なぜ、平均二乗誤差のままではだめ？</dt><dd>シグモイドを通したあとに2乗すると、谷がいくつもできることがあり、途中のくぼみにはまる。ロジスティック損失なら、谷は1つだけ（凸関数）。坂を下れば、いちばん底に着く。</dd>
+<dt>「交差エントロピー」と同じもの？</dt><dd>同じ。「対数損失（log loss）」とも呼ぶ。第12章からのニューラルネットで、またこの式が出てくる。</dd>
+</dl></div>
+</section>
+
+<section class="sheet" id="c-3-3-3">
+<div class="no"><b>3.3.3</b>p.65〜68</div>
+<h3>ADALINE のコードの、<wbr>どこを変える？</h3>
+<div class="ans"><code>activation</code> をシグモイドに、<code>loss</code> をロジスティック損失に。重みを直す行は、ほとんどそのままでいい。</div>
+<div class="cd">
+<div><code>class LogisticRegressionGD:</code><span></span></div>
+<div class="i1"><code>    def __init__(self, eta=0.01, n_iter=50, random_state=1):</code><span>つまみは ADALINE と同じ</span></div>
+<div class="i2"><code>        self.eta = eta</code><span></span></div>
+<div class="i2"><code>        self.n_iter = n_iter</code><span></span></div>
+<div class="i2"><code>        self.random_state = random_state</code><span></span></div>
+<div><code> </code><span></span></div>
+<div class="i1"><code>    def fit(self, X, y):</code><span></span></div>
+<div class="i2"><code>        rgen = np.random.RandomState(self.random_state)</code><span></span></div>
+<div class="i2"><code>        self.w_ = rgen.normal(loc=0.0, scale=0.01, size=X.shape[1])</code><span></span></div>
+<div class="i2"><code>        self.b_ = 0.0</code><span></span></div>
+<div class="i2"><code>        self.losses_ = []</code><span></span></div>
+<div class="i2"><code>        for i in range(self.n_iter):</code><span></span></div>
+<div class="i3"><code>            net_input = self.net_input(X)</code><span>全部の花の合計点 z</span></div>
+<div class="i3"><code>            output = self.activation(net_input)</code><span>今度は、確率が返ってくる</span></div>
+<div class="i3"><code>            errors = (y - output)</code><span>正解 − 確率</span></div>
+<div class="i3"><code>            self.w_ += self.eta * X.T.dot(errors) / X.shape[0]</code><span><code>2.0 *</code> が無くなっただけ</span></div>
+<div class="i3"><code>            self.b_ += self.eta * errors.mean()</code><span></span></div>
+<div class="on i3"><code>            loss = (-y.dot(np.log(output))</code><span><b>変わった所①</b>　正解が 1 の花の損失を足す</span></div>
+<div class="on i4"><code>                    - (1 - y).dot(np.log(1 - output))) / X.shape[0]</code><span>正解が 0 の花の分も足して、平均にする</span></div>
+<div class="i3"><code>            self.losses_.append(loss)</code><span></span></div>
+<div class="i2"><code>        return self</code><span></span></div>
+<div><code> </code><span></span></div>
+<div class="i1"><code>    def net_input(self, X):</code><span></span></div>
+<div class="i2"><code>        return np.dot(X, self.w_) + self.b_</code><span></span></div>
+<div><code> </code><span></span></div>
+<div class="i1"><code>    def activation(self, z):</code><span></span></div>
+<div class="on i2"><code>        return 1. / (1. + np.exp(-np.clip(z, -250, 250)))</code><span><b>変わった所②</b>　シグモイド。<code>clip</code> は、計算があふれないように、z を −250〜250 に収める</span></div>
+<div><code> </code><span></span></div>
+<div class="i1"><code>    def predict(self, X):</code><span></span></div>
+<div class="i2"><code>        return np.where(self.activation(self.net_input(X)) &gt;= 0.5, 1, 0)</code><span>ADALINE と同じ</span></div>
+</div>
+<p class="cap">公式コード（MIT ライセンス）から、説明文を省き、<code>b_</code> の最初の値を 0.0 にしたもの</p>
+<h4>損失が違うのに、なぜ直す式は同じ形？</h4>
+<p>微分すると、ややこしい部分がちょうど打ち消し合うから。花1本ぶんで、自分で確かめられる。確率を \(a=\sigma(z)\) と書いて、<b>損失 → a → z → w</b> と、順に微分して掛ける（<b>連鎖律</b>）。</p>
+<div class="eq">\[\frac{\partial L}{\partial w_j}=\frac{\partial L}{\partial a}\cdot\frac{da}{dz}\cdot\frac{\partial z}{\partial w_j}\]</div>
+<ol class="tejun">
+<li>損失を a で微分する。log x の微分は 1/x：\(\frac{\partial L}{\partial a}=-\frac ya+\frac{1-y}{1-a}=\frac{a-y}{a(1-a)}\)</li>
+<li>シグモイドを z で微分する：\(\frac{da}{dz}=\frac{e^{-z}}{(1+e^{-z})^2}=a(1-a)\)</li>
+<li>1 と 2 を掛けると、<em>\(a(1-a)\) がきれいに消える</em>：\(\frac{\partial L}{\partial z}=a-y\)</li>
+<li>z の中で \(w_j\) に掛かっているのは \(x_j\) だけ：\(\frac{\partial L}{\partial w_j}=(a-y)\,x_j\)</li>
+</ol>
+<p>数字で確かめる。x＝2、正解が 1 の花で、w も b も 0 なら、a＝0.5。傾きは (0.5−1)×2＝<b>−1</b>。w をほんの少しだけ動かして、損失の変化から測った傾きも、−1.000 になった。</p>
+<p>坂の逆へ進むので、符号が入れ替わる。ADALINE と並べると、</p>
+<table class="tt"><thead><tr><th></th><th>重みを変える量</th></tr></thead><tbody>
+<tr><td>ADALINE</td><td>\(\eta\cdot\frac2n\sum_i\bigl(y^{(i)}-z^{(i)}\bigr)\,x_j^{(i)}\)</td></tr>
+<tr><td>ロジスティック回帰</td><td>\(\eta\cdot\frac1n\sum_i\bigl(y^{(i)}-\sigma(z^{(i)})\bigr)\,x_j^{(i)}\)</td></tr>
+</tbody></table>
+<p>前に付く 2 は、学習率の大きさを変えれば吸収できるので、本質的な違いではない。</p>
+<h4>花のデータで動かす</h4>
+<p>このクラスが分けられるのは2種類だけ。そこで、訓練データから Setosa と Versicolor の70本を取り出して使う。</p>
+<div class="cd">
+<div><code>X_train_01_subset = X_train_std[(y_train == 0) | (y_train == 1)]</code><span>0 か 1 の行だけ取り出す。<code>|</code> は「または」</span></div>
+<div><code>y_train_01_subset = y_train[(y_train == 0) | (y_train == 1)]</code><span></span></div>
+<div><code>lrgd = LogisticRegressionGD(eta=0.3, n_iter=1000, random_state=1)</code><span>学習率 0.3 で、1000周</span></div>
+<div><code>lrgd.fit(X_train_01_subset, y_train_01_subset)</code><span></span></div>
+<div><code>plot_decision_regions(X=X_train_01_subset, y=y_train_01_subset,</code><span></span></div>
+<div class="i4"><code>                      classifier=lrgd)</code><span></span></div>
+</div>
+<div class="g g2">
+<figure class="k"><div class="h">引けた線</div><!--fig lrgd_split--><figcaption>70本全部が、正しい側に入った。重みは 4.15 と 3.26、b は 4.07。</figcaption></figure>
+<figure class="k"><div class="h">損失の減り方</div><!--fig lrgd_loss--><figcaption>はじめの 0.69 は、どの花にも「50%」と答えたときの損失（−log 0.5）。何も知らない所から始まっている。</figcaption></figure>
+</div>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>本のコードがエラーで止まる</dt><dd>第2章と同じで、NumPy 2 以降では <code>np.float_</code> が無い。<code>ch03.ipynb</code> に1か所ある <code>np.float_(0.)</code> を、<code>np.float64(0.)</code> に変える。</dd>
+</dl></div>
+</section>
+
+<section class="sheet" id="c-3-3-4">
+<div class="no"><b>3.3.4</b>p.68〜71</div>
+<h3>3種類のときは、<wbr>確率をどう出す？</h3>
+<div class="ans">「この種類か、それ以外か」の機械を3つ作り、3つの確率を、合計が 1 になるようにそろえる。scikit-learn が中でやってくれる。</div>
+<div class="cd">
+<div><code>from sklearn.linear_model import LogisticRegression</code><span></span></div>
+<div><code>lr = LogisticRegression(C=100.0, solver='lbfgs', multi_class='ovr')</code><span>新しい版では、書き方が変わる（この節の最後）</span></div>
+<div><code>lr.fit(X_train_std, y_train)</code><span>今度は、3種類をそのまま渡す</span></div>
+<div><code>plot_decision_regions(X_combined_std, y_combined,</code><span></span></div>
+<div class="i4"><code>                      classifier=lr, test_idx=range(105, 150))</code><span></span></div>
+</div>
+<div class="side">
+<figure class="k"><!--fig lr3--></figure>
+<div><p>外れは、訓練で5本、テストで1本。テストの成績はパーセプトロンと同じでも、<b>外した花は違う</b>。3.2 で外した長さ 3.0cm の花は当たり、代わりに長さ 4.5cm の花を外した。</p>
+<p><code>multi_class='ovr'</code> が、一対多のこと。<code>C</code> は、次の 3.3.5 で説明する。</p></div>
+</div>
+<h4>solver は、坂の下り方</h4>
+<p>ロジスティック損失は谷が1つなので、どう下っても着く所は同じ。それなら、<b>速く着く下り方</b>を使えばいい。scikit-learn には <code>newton-cg</code>・<code>lbfgs</code>・<code>liblinear</code>・<code>sag</code>・<code>saga</code> がある。ふつうは <code>lbfgs</code> のままでいい。坂の傾きだけでなく、<b>曲がり具合</b>も見積もって進むので、少ない歩数で底に着く。</p>
+<h4>確率を見てみる</h4>
+<div class="cd">
+<div><code>lr.predict_proba(X_test_std[:3, :])</code><span>テストの最初の3本について、種類ごとの確率を出す</span></div>
+</div>
+<table class="tt"><thead><tr><th>花（長さ, 幅）</th><th>Setosa</th><th>Versicolor</th><th>Virginica</th><th>答え</th></tr></thead><tbody>
+<tr><td class="num nw">5.4, 2.3</td><td class="num">0.000</td><td class="num">0.145</td><td class="num"><em>0.855</em></td><td class="num">2</td></tr>
+<tr><td class="num nw">1.7, 0.4</td><td class="num"><em>0.834</em></td><td class="num">0.166</td><td class="num">0.000</td><td class="num">0</td></tr>
+<tr><td class="num nw">1.4, 0.3</td><td class="num"><em>0.849</em></td><td class="num">0.151</td><td class="num">0.000</td><td class="num">0</td></tr>
+</tbody></table>
+<p>横に足すと、どの行も 1 になる。いちばん大きい列の番号が、そのまま答え。</p>
+<div class="cd">
+<div><code>lr.predict_proba(X_test_std[:3, :]).sum(axis=1)</code><span>横に足す → [1. 1. 1.]</span></div>
+<div><code>lr.predict_proba(X_test_std[:3, :]).argmax(axis=1)</code><span>いちばん大きい列の番号 → [2 0 0]</span></div>
+<div><code>lr.predict(X_test_std[:3, :])</code><span>答えだけでいいなら、こちら → [2 0 0]</span></div>
+<div><code>lr.predict(X_test_std[0, :].reshape(1, -1))</code><span>花が1本だけのとき → [2]</span></div>
+</div>
+<p>最後の行の <code>reshape(1, -1)</code> は、1本の花を「<b>1行の表</b>」に直している。scikit-learn は、いつも「行が花、列が特徴」の表を待っているから。−1 は「列の数は、合うように決めて」という意味。</p>
+<h4>0.145 と 0.855 は、どこから来た？</h4>
+<p>1本目の花（5.4, 2.3）を、3つの機械に順に通す。それぞれの確率は別々に出るので、そのままでは合計が 1 にならない。最後に、合計で割ってそろえる。</p>
+<table class="tt"><thead><tr><th>機械</th><th>合計点 z</th><th>σ(z)</th><th>合計 1.169 で割る</th></tr></thead><tbody>
+<tr><td>Setosa か</td><td class="num">−19.23</td><td class="num">0.000</td><td class="num">0.000</td></tr>
+<tr><td>Versicolor か</td><td class="num">−1.59</td><td class="num">0.169</td><td class="num">0.145</td></tr>
+<tr><td>Virginica か</td><td class="num">7.73</td><td class="num">1.000</td><td class="num"><em>0.855</em></td></tr>
+</tbody></table>
+<h4>3つまとめて学習する方法もある</h4>
+<p><b>多項ロジスティック回帰</b>（ソフトマックス回帰）は、機械を3つに分けず、はじめから合計が 1 になる式で、まとめて学習する。1本の花が<b>必ずどれか1種類だけ</b>のとき（<b>互いに排他的</b>）に合う。同じ花で試すと、Virginica の確率は 0.9996 になった。「犬も猫も写っている写真」のように、1件に2つ以上のラベルが付くなら、一対多の方を使う。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt><code>unexpected keyword argument 'multi_class'</code> と出て止まる</dt><dd>scikit-learn 1.8 から、<code>multi_class</code> が無くなったため。次のように、一対多の道具で包めば同じことができる。境目も、外れる花も同じになるのを確かめた。公式のノートブックでは、ここと 3.3.5 の2か所。</dd>
+</dl></div>
+<div class="cd">
+<div><code>from sklearn.multiclass import OneVsRestClassifier</code><span>一対多にする道具</span></div>
+<div><code>lr = OneVsRestClassifier(LogisticRegression(C=100.0))</code><span>中に入れるだけ。<code>fit</code> から後は同じ</span></div>
+</div>
+<p class="cap">これは書き足した例。1.10 では「<code>C</code> の代わりに <code>alpha</code>（＝1÷C）を使って」という注意も出る。結果は同じなので、そのままでいい</p>
+</section>
+
+<section class="sheet" id="c-3-3-5">
+<div class="no"><b>3.3.5</b>p.71〜75</div>
+<h3>訓練データに<wbr>合わせすぎるのを、<wbr>どう防ぐ？</h3>
+<div class="ans">重みが大きくなることに、罰を付ける（<b>正則化</b>）。罰の強さは <code>C</code> で決める。C が小さいほど、罰が強い。</div>
+<h4>単純すぎても、複雑すぎてもだめ</h4>
+<div class="g g3">
+<figure class="k"><div class="h">単純すぎる</div><!--fig fit_low--><figcaption><b>学習不足</b>。大まかな形もつかめず、訓練データでも外す。</figcaption></figure>
+<figure class="k"><div class="h">ちょうどいい</div><!--fig fit_ok--><figcaption>少しは外すが、新しいデータにも通じる。</figcaption></figure>
+<figure class="k"><div class="h">複雑すぎる</div><!--fig fit_high--><figcaption><b>過学習</b>。1点ずつのまぐれまで覚え、新しいデータで外す。</figcaption></figure>
+</div>
+<p>同じことを、<b>バイアス</b>と<b>バリアンス</b>という言葉でも言う。訓練データを何度も集め直して、そのたびに学習し直したと想像する。</p>
+<table class="tt"><thead><tr><th></th><th>意味</th><th>高いと</th></tr></thead><tbody>
+<tr><td class="nw">バイアス</td><td>何度やり直しても、同じ向きに外れる度合い</td><td class="nw">学習不足</td></tr>
+<tr><td class="nw">バリアンス</td><td>やり直すたびに、答えがばらつく度合い</td><td class="nw">過学習</td></tr>
+</tbody></table>
+<p>モデルを複雑にすると、バイアスは下がり、バリアンスは上がる。片方を下げれば、もう片方が上がる（<b>トレードオフ</b>）。その間の、ちょうどいい所を探す。</p>
+<h4>重みが大きいほど、複雑になる</h4>
+<p>重みが大きいと、特徴がほんの少し違うだけで、答えが大きく動く。つまり、細かい違いに振り回される。そこで、損失に<b>重みの2乗の合計</b>を足しておく。これが <b>L2 正則化</b>。</p>
+<div class="eq">\[L_{\text{新}}=L(\vw,b)+\frac{\lambda}{2n}\lVert\vw\rVert^2,\qquad\lVert\vw\rVert^2=\sum_{j=1}^{m}w_j^2\]</div>
+<dl class="terms">
+<dt>\(\lambda\)（ラムダ）</dt><dd>罰の強さ。人が決めるつまみ（ハイパーパラメータ）</dd>
+<dt>\(\frac{1}{2n}\)</dt><dd>計算を楽にするための飾り。2 は、微分したときに2乗から出てくる 2 と打ち消し合う</dd>
+<dt>b は入っていない</dt><dd>b は線をずらすだけで、データへの敏感さとは関係ないので、ふつうは罰を付けない</dd>
+</dl>
+<div class="side">
+<figure class="k"><!--fig l2_min--></figure>
+<div><p>重みが1つだけのときの例。損失だけなら、底は w＝3。0 から離れるほど増える罰を足すと、合計の底は <b>w＝1.5</b> に動く。</p>
+<p>「よく当たること」と「重みが小さいこと」の、<b>折り合いのつく所</b>に落ち着く。</p></div>
+</div>
+<p>坂を下る式では、傾きに \(\frac{\lambda}{n}w_j\) が足されるだけ。毎回、重みを 0 の方へ少し引き戻すことになる。</p>
+<div class="eq">\[\frac{\partial L_{\text{新}}}{\partial w_j}=\frac1n\sum_{i=1}^{n}\bigl(\sigma(z^{(i)})-y^{(i)}\bigr)x_j^{(i)}+\frac{\lambda}{n}w_j\]</div>
+<p>正則化は、過学習のほかに、<b>似た特徴が重なっているとき</b>（<b>共線性</b>。例：長さを cm と inch の両方で入れた）や、ノイズの多いデータにも効く。</p>
+<p>ただし、<b>先に標準化しておく</b>こと。罰は、どの重みにも同じ基準で掛かる。特徴の大きさがばらばらだと、値の小さい特徴（重みが大きくなりやすい）ばかりが罰を受けてしまう。</p>
+<h4>scikit-learn の C は、λ の逆</h4>
+<p><code>LogisticRegression</code> のつまみは、λ ではなく <code>C</code>。次の SVM から来た習慣で、<b>C が小さいほど罰が強い</b>（C は 1/λ にあたる）。C を 0.00001 から 10,000 まで、10倍ずつ変えて、重みの動きを見る。</p>
+<div class="cd">
+<div><code>weights, params = [], []</code><span></span></div>
+<div><code>for c in np.arange(-5, 5):</code><span>c は −5 から 4 まで</span></div>
+<div class="on i1"><code>    lr = LogisticRegression(C=10.**c, multi_class='ovr')</code><span>C は \(10^{c}\)。新しい版では <code>OneVsRestClassifier(LogisticRegression(C=10.**c))</code></span></div>
+<div class="i1"><code>    lr.fit(X_train_std, y_train)</code><span></span></div>
+<div class="i1"><code>    weights.append(lr.coef_[1])</code><span>Versicolor を見分ける機械の重みを取っておく。新しい版では <code>lr.estimators_[1].coef_[0]</code></span></div>
+<div class="i1"><code>    params.append(10.**c)</code><span></span></div>
+<div><code> </code><span></span></div>
+<div><code>weights = np.array(weights)</code><span></span></div>
+<div><code>plt.plot(params, weights[:, 0], label='Petal length')</code><span>長さの重み</span></div>
+<div><code>plt.plot(params, weights[:, 1], linestyle='--', label='Petal width')</code><span>幅の重み</span></div>
+<div><code>plt.ylabel('Weight coefficient')</code><span></span></div>
+<div><code>plt.xlabel('C')</code><span></span></div>
+<div><code>plt.legend(loc='upper left')</code><span></span></div>
+<div><code>plt.xscale('log')</code><span>横の目盛りを、1つ進むごとに10倍にする</span></div>
+<div><code>plt.show()</code><span></span></div>
+</div>
+<div class="side">
+<figure class="k"><!--fig c_path--></figure>
+<div><p>左へ行く（罰を強くする）ほど、2つの重みが 0 に縮んでいく。右では罰がほとんど効かず、2.4 と −2.1 で落ち着く。</p></div>
+</div>
+<p>では、どこまで縮めればいいのか。同じ C で、当たり具合を測ると、</p>
+<table class="tt"><thead><tr><th>C</th><th>訓練の正解率</th><th>テストの正解率</th></tr></thead><tbody>
+<tr><td class="num">0.001</td><td class="num">66.7%</td><td class="num">66.7%</td></tr>
+<tr><td class="num">0.1</td><td class="num">88.6%</td><td class="num">82.2%</td></tr>
+<tr><td class="num">1</td><td class="num">94.3%</td><td class="num">97.8%</td></tr>
+<tr><td class="num">10</td><td class="num">94.3%</td><td class="num">100%</td></tr>
+<tr><td class="num">100</td><td class="num">95.2%</td><td class="num">97.8%</td></tr>
+</tbody></table>
+<p>C＝0.001 では、縮めすぎて、訓練データでも当たらない（学習不足）。1 から上の違いは、テスト45本のうちの1本だけなので、どれが良いとはまだ言えない。C をきちんと選ぶ方法は、第6章でやる。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>正則化と標準化は、どう違う？</dt><dd>名前は似ているが、別のもの。標準化は、<b>学習の前</b>に特徴の大きさをそろえること。正則化は、<b>学習の中</b>で重みが大きくなりすぎるのを抑えること。</dd>
+<dt>L2 があるなら、L1 もある？</dt><dd>ある。2乗の代わりに絶対値を足す。要らない特徴の重みが、ちょうど 0 になりやすい。第4章で出てくる。</dd>
+</dl></div>
+<div class="next"><p>C という名前のもとになった、SVM へ進む。</p></div>
+</section>
+
+<section class="sheet" id="c-3-4-1">
+<div class="no"><b>3.4</b><b>3.4.1</b>p.75〜76</div>
+<h3>分けられる線が<wbr>何本もあるとき、<wbr>どれを選ぶ？</h3>
+<div class="ans">両側の花から、いちばん離れた線。線の両側にできる道（<b>マージン</b>）が、いちばん広いもの。</div>
+<p><b>サポートベクトルマシン</b>（SVM）は、パーセプトロンを発展させた方法と見ることができる。パーセプトロンは、外れが無くなった所で止まるので、線が花のすぐ横を通っていても気にしない。SVM は、外さないだけでなく、<b>余裕</b>も最大にする。</p>
+<div class="g g2">
+<figure class="k"><div class="h">どの線も、外れは 0</div><!--fig svm_many--><figcaption>3本とも全部正しく分けている。パーセプトロンなら、どれで止まってもおかしくない。</figcaption></figure>
+<figure class="k"><div class="h">SVM が選ぶ線</div><!--fig svm_best--><figcaption>真ん中の実線が境目。点線から点線までの道が、いちばん広くなる。</figcaption></figure>
+</div>
+<dl class="terms">
+<dt>マージン</dt><dd>道の幅。境目と、いちばん近い花との間の余裕</dd>
+<dt>サポートベクトル</dt><dd>道のふちに乗っている花（輪で囲んだもの）。<b>線の位置は、この花だけで決まる</b>。ほかの花は、道に入らない限り、どこへ動いても線は変わらない</dd>
+</dl>
+<h4>なぜ、広い方がいい？</h4>
+<p>新しい花は、訓練の花と少しだけずれた所に来る。道が広ければ、少しずれても線を越えない。だから、道の広いモデルは新しいデータでの間違い（<b>汎化誤差</b>）が小さくなりやすい。狭いモデルは、過学習になりやすい。</p>
+<h4>道の幅を、式にする</h4>
+<p>道のふちで、合計点がちょうど 1 と −1 になるように、w と b の大きさをそろえておく。三角側のふちの点を \(\vx_+\)、丸側のふちの点を \(\vx_-\) とすると、</p>
+<ol class="tejun">
+<li>三角側のふち：\(\vw^T\vx_++b=1\)</li>
+<li>丸側のふち：\(\vw^T\vx_-+b=-1\)</li>
+<li>引くと b が消える：\(\vw^T(\vx_+-\vx_-)=2\)</li>
+<li>w の長さ \(\lVert\vw\rVert\) で割る。w は道をまっすぐ横切る向きなので、左側が<b>道の幅</b>になる：<em>\(\frac{2}{\lVert\vw\rVert}\)</em></li>
+</ol>
+<p>図の例では w＝(0.5, 0.5)。長さは \(\sqrt{0.25+0.25}=0.707\) なので、幅は 2÷0.707＝<b>2.83</b>。</p>
+<div class="key"><p>道を広くするには、w を短くすればいい。つまり SVM は「全部の花を正しい側に置いたまま、\(\frac12\lVert\vw\rVert^2\) をいちばん小さくする」問題になる。重みを小さくする L2 正則化と、同じ向きを目指している。</p></div>
+<p>この形の問題は<b>二次計画法</b>と呼ばれ、谷が1つなので、必ずいちばん広い道が見つかる。解くのは、専用のプログラムに任せればいい。</p>
+</section>
+
+<section class="sheet" id="c-3-4-2">
+<div class="no"><b>3.4.2</b>p.76〜78</div>
+<h3>きれいに<wbr>分けられないときは？</h3>
+<div class="ans">はみ出しを、少しだけ許す。どれくらい許すかを決めるのが <code>C</code>。</div>
+<p>「全部の花を正しい側に置く」という約束は、種類が入り組んでいると守れない。そこで、花ごとに「どれだけはみ出したか」を表す数 \(\xi\)（クサイ）を用意する。これが<b>スラック変数</b>（スラックは「ゆるみ」）。1995年に Vapnik たちが考えた、<b>ソフトマージン分類</b>という方法。</p>
+<div class="eq">\[\frac12\lVert\vw\rVert^2+C\sum_{i=1}^{n}\xi^{(i)}\quad\text{をいちばん小さくする}\]</div>
+<p>左は「道を広く」、右は「はみ出しを少なく」。C は、はみ出し1つの値段。<b>高ければはみ出しに厳しく、安ければ大目に見る</b>。</p>
+<div class="g g2">
+<figure class="k"><div class="h">C が大きい（1000）</div><!--fig svm_hard--><figcaption>1本も外さないように、道が狭くなる。幅は 1.07。</figcaption></figure>
+<figure class="k"><div class="h">C が小さい（0.2）</div><!--fig svm_soft--><figcaption>1本を見逃す代わりに、道が広くなる。幅は 3.08。<span class="miss">赤い線</span>が、はみ出した長さ。</figcaption></figure>
+</div>
+<p>C を小さくすると、バイアスが上がり、バリアンスが下がる。3.3.5 のロジスティック回帰の C と、まったく同じ向き。</p>
+<div class="cd">
+<div><code>from sklearn.svm import SVC</code><span>SVC は Support Vector Classifier（分類器）</span></div>
+<div><code>svm = SVC(kernel='linear', C=1.0, random_state=1)</code><span><code>linear</code> は、まっすぐな境目のこと</span></div>
+<div><code>svm.fit(X_train_std, y_train)</code><span></span></div>
+<div><code>plot_decision_regions(X_combined_std, y_combined,</code><span></span></div>
+<div class="i4"><code>                      classifier=svm, test_idx=range(105, 150))</code><span></span></div>
+</div>
+<div class="side">
+<figure class="k"><!--fig svm3--></figure>
+<div><p>正解率は、訓練が 95.2%、テストが 97.8%。ロジスティック回帰と、ほぼ同じ線になった。</p>
+<p>サポートベクトルは、105本のうち<b>26本</b>（<code>svm.n_support_</code> で見ると、種類ごとに 2・13・11）。道のふちだけでなく、<b>道の中に入った花</b>も数に入る。残りの79本は、境目に影響していない。</p></div>
+</div>
+<h4>ロジスティック回帰と、どっちがいい？</h4>
+<p>まっすぐ分ける問題なら、成績はよく似る。違いは、<b>どの花を気にするか</b>。</p>
+<div class="side">
+<figure class="k"><!--fig hinge--></figure>
+<div><p>横は、正解の側にどれだけ深く入っているか。</p>
+<p>1 を越えたら、SVM の損失は<b>ぴったり 0</b>。もう十分に離れているので、気にしない。ロジスティック回帰は、どれだけ離れても 0 に近づくだけで、0 にはならない。</p></div>
+</div>
+<table class="tt"><thead><tr><th></th><th>ロジスティック回帰</th><th>SVM</th></tr></thead><tbody>
+<tr><td class="nw">気にする花</td><td>全部。だから、遠くの変な値（外れ値）の影響を受けやすい</td><td>境目の近くの花だけ</td></tr>
+<tr><td class="nw">確率</td><td>そのまま出る</td><td>そのままでは出ない</td></tr>
+<tr><td class="nw">良い所</td><td>単純で作りやすい。新しいデータが来るたびに、少しずつ直せる</td><td>カーネル（3.5）で、曲がった境目にできる</td></tr>
+</tbody></table>
+</section>
+
+<section class="sheet" id="c-3-4-3">
+<div class="no"><b>3.4.3</b>p.78</div>
+<h3>データが多すぎて、<wbr>メモリに乗らないときは？</h3>
+<div class="ans"><code>SGDClassifier</code> を使う。花を少しずつ渡しながら学習できる。</div>
+<p><code>LogisticRegression</code> の <code>liblinear</code> や <code>SVC</code> は、中で LIBLINEAR・LIBSVM という、C／C++ で書かれたプログラムを動かしている。とても速い。ただし、データを<b>一度に全部</b>読み込む必要がある。</p>
+<p>データが大きすぎるときや、あとから次々に届くときは、2.3.4 の確率的勾配降下法（1本見るたびに直す）で学習する <code>SGDClassifier</code> を使う。損失を選ぶだけで、3つの方法を切り替えられる。</p>
+<div class="cd">
+<div><code>from sklearn.linear_model import SGDClassifier</code><span></span></div>
+<div><code>ppn = SGDClassifier(loss='perceptron')</code><span>パーセプトロン</span></div>
+<div><code>lr = SGDClassifier(loss='log')</code><span>ロジスティック回帰。新しい版では <code>loss='log_loss'</code></span></div>
+<div><code>svm = SGDClassifier(loss='hinge')</code><span>SVM（線形）。<code>hinge</code> は、3.4.2 の図の SVM の損失</span></div>
+</div>
+<p>少しずつ渡すときは、<code>fit</code> の代わりに <code>partial_fit</code> を使う。最初の1回だけ、全部で何種類あるかを <code>classes</code> で教える。</p>
+<div class="cd">
+<div><code>model = SGDClassifier(loss='log_loss', random_state=1)</code><span></span></div>
+<div><code>for i in range(0, 105, 35):</code><span>35本ずつ、3回に分けて渡す</span></div>
+<div class="on i1"><code>    model.partial_fit(X_train_std[i:i+35], y_train[i:i+35],</code><span>前の続きから学習する</span></div>
+<div class="i4"><code>                      classes=[0, 1, 2])</code><span>種類の一覧</span></div>
+</div>
+<p class="cap">上は公式コード（MIT ライセンス）から。下は、動きを見せるために足した例</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt><code>loss='log'</code> でエラーになる</dt><dd>scikit-learn 1.1 で <code>'log_loss'</code> に名前が変わり、1.3 で古い名前が使えなくなった。公式のノートブックでは1か所。</dd>
+<dt><code>partial_fit</code> を1回ずつ呼べば、<code>fit</code> と同じ？</dt><dd>同じではない。<code>fit</code> は、止まるまで何周もしてくれる。上の例のように1周だけだと、直す回数が足りず、テストの正解率は 67% だった。何周か回すか、データがもっと要る。</dd>
+</dl></div>
+<div class="next"><p>ここまでの境目は、どれもまっすぐ。まっすぐでは絶対に分けられないデータなら？</p></div>
+</section>
+
+<section class="sheet" id="c-3-5-1">
+<div class="no"><b>3.5</b><b>3.5.1</b>p.78〜80</div>
+<h3>直線で分けられないなら、<wbr>どうする？</h3>
+<div class="ans">特徴を増やして、高い次元へ持ち上げる。持ち上げた先なら、平らな板で分けられることがある。</div>
+<h4>分けられないデータを作る</h4>
+<div class="cd">
+<div><code>np.random.seed(1)</code><span>乱数の種</span></div>
+<div><code>X_xor = np.random.randn(200, 2)</code><span>0 のまわりに散らばった点を、200個</span></div>
+<div class="on"><code>y_xor = np.logical_xor(X_xor[:, 0] &gt; 0,</code><span>2つの特徴のうち、</span></div>
+<div class="on i4"><code>                       X_xor[:, 1] &gt; 0)</code><span><b>片方だけ</b>がプラスなら True</span></div>
+<div><code>y_xor = np.where(y_xor, 1, 0)</code><span>True と False を、1 と 0 に直す</span></div>
+</div>
+<div class="side">
+<figure class="k"><!--fig xor_dots--></figure>
+<div><p>右上と左下が<span class="t0">丸</span>、左上と右下が<span class="t1">三角</span>。<b>XOR</b>（エックスオア。片方だけが本当なら、本当）という形。</p>
+<p>どこに直線を引いても、うまく分けられない。試すと、ロジスティック回帰で 55.5%、線形の SVM で 63%。当てずっぽうの 50% と、あまり変わらない。</p></div>
+</div>
+<h4>持ち上げれば、分けられる</h4>
+<p>もう1つ、見やすい例で考える。丸を三角がぐるっと囲んでいるデータ。これも直線では分けられない。ここに3つ目の特徴として、<b>真ん中からの距離の2乗</b>を足す。</p>
+<div class="eq">\[\phi(x_1,x_2)=(z_1,z_2,z_3)=(x_1,\;x_2,\;x_1^2+x_2^2)\]</div>
+<div class="g g3">
+<figure class="k"><div class="h"><i>1</i>平らなまま</div><!--fig ring_a--><figcaption>直線では分けられない。</figcaption></figure>
+<figure class="k"><div class="h"><i>2</i>高さを足す</div><!--fig ring_b--><figcaption>真ん中の丸は低く、外側の三角は高くなる。間に<em>平らな板</em>を差し込める。</figcaption></figure>
+<figure class="k"><div class="h"><i>3</i>もとに戻す</div><!--fig ring_c--><figcaption>板で切った所は、もとの平面では<em>円</em>に見える。</figcaption></figure>
+</div>
+<p>\(\phi\)（ファイ）は「特徴を変換する関数」。<b>高い所でまっすぐ切った線が、もとの所では曲がった線になる</b>。これが<b>カーネル法</b>の考え方。</p>
+</section>
+
+<section class="sheet" id="c-3-5-2">
+<div class="no"><b>3.5.2</b>p.80〜84</div>
+<h3>持ち上げる計算は、<wbr>重くならない？</h3>
+<div class="ans">まともにやると重い。でも、実際には持ち上げずに、<b>2本の花がどれくらい似ているか</b>だけを計算すれば済む（<b>カーネルトリック</b>）。</div>
+<p>まともにやるなら、こうなる。</p>
+<ol class="tejun">
+<li>訓練データを、\(\phi\) で高い次元に変換する</li>
+<li>そこで、線形の SVM を学習する</li>
+<li>新しいデータも、同じ \(\phi\) で変換してから分ける</li>
+</ol>
+<p>特徴が多いと、変換したあとの数が一気に増える。特徴100個から、2つずつの掛け算を全部作るだけで、5,050個。3つずつなら 171,700個になる。</p>
+<h4>必要なのは、内積だけ</h4>
+<p>SVM の計算をよく見ると、花のデータは、いつも<b>2本の花の内積</b> \({\vx^{(i)}}^T\vx^{(j)}\) の形でしか出てこない。だから、変換したあとの内積さえ分かれば、変換そのものは要らない。その内積を直接出す関数を、<b>カーネル関数</b>と呼ぶ。</p>
+<div class="eq">\[\kappa(\vx^{(i)},\vx^{(j)})=\phi(\vx^{(i)})^T\phi(\vx^{(j)})\]</div>
+<p>本当に同じになるのか、数字で確かめる。2本の花を (1, 2) と (3, 1) とし、変換は \(\phi(\vx)=(x_1^2,\;\sqrt2\,x_1x_2,\;x_2^2)\) とする。</p>
+<table class="tt"><thead><tr><th>やり方</th><th>計算</th><th class="nw">答え</th></tr></thead><tbody>
+<tr><td>変換してから、内積</td><td>(1, 2.83, 4) と (9, 4.24, 1) → 9＋12＋4</td><td class="num"><em>25</em></td></tr>
+<tr><td>変換せずに、<b>内積を2乗</b></td><td>(1×3＋2×1)² ＝ 5²</td><td class="num"><em>25</em></td></tr>
+</tbody></table>
+<p>下のやり方は、3次元に持ち上げていない。それでも答えは同じ。</p>
+<h4>いちばんよく使う、RBF カーネル</h4>
+<div class="eq">\[\kappa(\vx^{(i)},\vx^{(j)})=\exp\left(-\gamma\,\lVert\vx^{(i)}-\vx^{(j)}\rVert^2\right)\]</div>
+<p><b>RBF</b> は動径基底関数の略で、ガウスカーネルとも呼ぶ。exp(●) は \(e^{●}\) のこと。中身は「<b>2本の花の距離</b>」だけなので、<b>似ている度合い</b>と読める。同じ場所なら 1、離れるほど 0 に近づく。\(\gamma\)（ガンマ）は、どれくらいの近さまでを「似ている」と見るかのつまみ（\(\gamma=\frac{1}{2\sigma^2}\) で、\(\sigma\) は山の幅）。</p>
+<div class="side">
+<figure class="k"><!--fig rbf_sim--></figure>
+<div><p>γ＝0.2 なら、距離 1 でもまだ 0.82。遠くの花まで、ゆるやかに効く。</p>
+<p>γ＝100 では、距離 0.1 で 0.37、0.5 で、もうほぼ 0。<b>すぐ隣しか見なくなる</b>。</p></div>
+</div>
+<h4>XOR を分けてみる</h4>
+<div class="cd">
+<div><code>svm = SVC(kernel='rbf', random_state=1, gamma=0.10, C=10.0)</code><span><code>linear</code> を <code>rbf</code> に変えて、<code>gamma</code> を足すだけ</span></div>
+<div><code>svm.fit(X_xor, y_xor)</code><span></span></div>
+<div><code>plot_decision_regions(X_xor, y_xor, classifier=svm)</code><span></span></div>
+</div>
+<div class="side">
+<figure class="k"><!--fig xor_rbf--></figure>
+<div><p>63% だった正解率が、<b>91%</b> になった。200個のうち、外れは18個。境目が、ちゃんと曲がっている。</p></div>
+</div>
+<h4>γ を大きくすると、どうなる？</h4>
+<p>アヤメのデータで、γ だけを変えて比べる。</p>
+<div class="cd">
+<div><code>svm = SVC(kernel='rbf', random_state=1, gamma=0.2, C=1.0)</code><span>左の図</span></div>
+<div><code>svm.fit(X_train_std, y_train)</code><span></span></div>
+<div><code>svm = SVC(kernel='rbf', random_state=1, gamma=100.0, C=1.0)</code><span>右の図</span></div>
+<div><code>svm.fit(X_train_std, y_train)</code><span></span></div>
+</div>
+<div class="g g2">
+<figure class="k"><div class="h">γ＝0.2</div><!--fig rbf_s--><figcaption>なめらかな境目。訓練 95.2%、テスト 97.8%。</figcaption></figure>
+<figure class="k"><div class="h">γ＝100</div><!--fig rbf_l--><figcaption>花のまわりに、島ができた。訓練は 99.0% に上がり、テストは <span class="miss">93.3%</span> に下がった。</figcaption></figure>
+</div>
+<p>γ が大きいと、どの花も「自分のすぐ近く」にしか効かない。境目が訓練の花にぴったり張り付き、<b>過学習</b>になる。γ も C も、過学習と学習不足のつり合いを取る、大事なつまみ。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>γ と C は、どう違う？</dt><dd>γ は、花1本の影響が<b>どこまで届くか</b>。C は、<b>はみ出しにどれだけ厳しいか</b>。どちらも、大きくすると境目が複雑になる。2つまとめて探す方法は、第6章でやる。</dd>
+<dt>γ を書かないと、どうなる？</dt><dd>データの特徴の数とばらつきから、自動で決まる（<code>gamma='scale'</code>）。最初に試すなら、それで十分。</dd>
+</dl></div>
+<div class="next"><p>境目は曲げられた。ただ、なぜその答えになったのかは、人には読み取りにくい。次は、<b>理由が読める</b>方法。</p></div>
+</section>
+
+<section class="sheet" id="c-3-6">
+<div class="no"><b>3.6</b>p.84</div>
+<h3>理由が読める<wbr>方法は、ない？</h3>
+<div class="ans">ある。<b>決定木</b>。「はい・いいえ」の質問を重ねて、答えにたどり着く。</div>
+<div class="side">
+<figure class="k"><!--fig lunch--></figure>
+<div><p>昼ごはんの決め方。上から順に質問に答えると、行き先が決まる。なぜそこなのかも、<b>通った道を読めば分かる</b>。</p>
+<dl class="terms">
+<dt>根</dt><dd>いちばん上の、最初の質問</dd>
+<dt>節</dt><dd>途中の質問</dd>
+<dt>枝</dt><dd>質問の答え（はい・いいえ）</dd>
+<dt>葉</dt><dd>行き止まり。ここが答え</dd>
+</dl></div>
+</div>
+<p>違うのは、<b>質問を人ではなくデータから決める</b>こと。数字の特徴なら、「花びらの幅は 0.75cm 以下か？」のような質問になる。</p>
+<ol class="tejun">
+<li>根に、訓練データを全部入れる</li>
+<li>いちばんきれいに分かれる質問（<b>情報利得</b>が最大のもの。次の 3.6.1）で、2つに分ける</li>
+<li>分かれた先で、また同じことをくり返す</li>
+<li>葉の中が1種類だけ（<b>純粋</b>）になったら、止める</li>
+</ol>
+<p>純粋になるまで続けると、質問が増えて木が深くなり、<b>過学習</b>になりやすい。そこで、深さの上限を決めて枝を減らす。これを<b>剪定</b>（せんてい）と言う。</p>
+</section>
+
+<section class="sheet" id="c-3-6-1">
+<div class="no"><b>3.6.1</b>p.84〜90</div>
+<h3>良い質問は、<wbr>どう選ぶ？</h3>
+<div class="ans">分けたあと、種類の混ざり具合（<b>不純度</b>）がいちばん減る質問を選ぶ。減った量を<b>情報利得</b>と呼ぶ。</div>
+<div class="eq">\[IG=I(D_p)-\frac{N_{\text{左}}}{N_p}I(D_{\text{左}})-\frac{N_{\text{右}}}{N_p}I(D_{\text{右}})\]</div>
+<dl class="terms">
+<dt>\(D_p\)</dt><dd>分ける前の花の集まり（<b>親</b>）。\(N_p\) は、その本数</dd>
+<dt>\(D_{\text{左}},\;D_{\text{右}}\)</dt><dd>分けたあとの集まり（<b>子</b>）。\(N_{\text{左}},\,N_{\text{右}}\) は、その本数</dd>
+<dt>\(I\)</dt><dd>不純度。1種類だけなら 0。混ざっているほど大きい</dd>
+</dl>
+<p>言葉にすると、<b>分ける前の混ざり具合 − 分けたあとの混ざり具合（本数で重みを付けた平均）</b>。一度に3つ以上に分けることもできるが、scikit-learn もほかの多くの道具も、調べる組み合わせを減らすために2つに分ける（<b>二分木</b>）。</p>
+<h4>不純度の測り方は、3つ</h4>
+<p>\(p_i\) は、その集まりの中の、種類 i の割合。</p>
+<table class="tt"><thead><tr><th class="nw">測り方</th><th>式</th><th>2種類が半々のとき</th></tr></thead><tbody>
+<tr><td><b>ジニ不純度</b></td><td>\(1-\sum_i p_i^2\)</td><td class="num">1−(0.25＋0.25)＝0.5</td></tr>
+<tr><td><b>エントロピー</b></td><td>\(-\sum_i p_i\log_2 p_i\)</td><td class="num">0.5＋0.5＝1</td></tr>
+<tr><td><b>分類誤差</b></td><td>\(1-\max_i p_i\)</td><td class="num">1−0.5＝0.5</td></tr>
+</tbody></table>
+<p>ジニは、「中から1本選び、その割合どおりに当てずっぽうで答えたときに、外れる確率」。分類誤差は、「いちばん多い種類だと答えたときに、外れる割合」。\(\log_2\) は「2を何乗したら、その数になるか」。</p>
+<div class="side">
+<figure class="k"><!--fig impurity--></figure>
+<div><p>2種類のときのグラフ。横は、片方の種類の割合。どれも、端（1種類だけ）で 0、真ん中（半々）でいちばん大きくなる。</p>
+<p>ジニは、エントロピーを半分にした線とよく似ている。</p></div>
+</div>
+<h4>2つの質問を、比べてみる</h4>
+<p>2種類が40本ずつ。質問 A と B の、どちらで分けるのが良い？</p>
+<div class="g g2">
+<figure class="k"><div class="h">質問 A</div><!--fig split_a--></figure>
+<figure class="k"><div class="h">質問 B</div><!--fig split_b--></figure>
+</div>
+<p>B は、片方が<b>完全に1種類だけ</b>になった。こちらを良いと言ってほしい。3つの測り方で、情報利得を計算すると、</p>
+<table class="tt"><thead><tr><th class="nw">測り方</th><th>A の情報利得</th><th>B の情報利得</th></tr></thead><tbody>
+<tr><td>分類誤差</td><td class="num">0.25</td><td class="num">0.25（<span class="miss">差が付かない</span>）</td></tr>
+<tr><td>ジニ不純度</td><td class="num">0.125</td><td class="num"><em>0.167</em></td></tr>
+<tr><td>エントロピー</td><td class="num">0.19</td><td class="num"><em>0.31</em></td></tr>
+</tbody></table>
+<p>ジニで確かめる。分ける前は、0.5。</p>
+<ul class="pt">
+<li><b>A</b>：子は (30, 10) と (10, 30)。どちらも 1−(0.75²＋0.25²)＝0.375。情報利得は 0.5−0.375＝<b>0.125</b></li>
+<li><b>B</b>：子は (20, 40) と (20, 0)。0.444 と 0。60本と20本なので、0.5−(60/80×0.444＋20/80×0)＝<b>0.167</b></li>
+</ul>
+<p>分類誤差は、きれいになったことに気づけない。だから、<b>木を育てるときには向かない</b>（あとで枝を切るときには使える）。ジニとエントロピーは、実際にはほとんど同じ木になる。どちらにするか悩むより、<b>どこまで深くするか</b>を試す方が、成績に効く。</p>
+<div class="cd">
+<div><code>def entropy(p):</code><span>2種類のときのエントロピー。<code>p</code> は片方の割合</span></div>
+<div class="i1"><code>    return - p * np.log2(p) - (1 - p) * np.log2((1 - p))</code><span></span></div>
+<div><code>def gini(p):</code><span></span></div>
+<div class="i1"><code>    return p * (1 - p) + (1 - p) * (1 - (1 - p))</code><span>整理すると \(1-p^2-(1-p)^2\) と同じ</span></div>
+<div><code>def error(p):</code><span></span></div>
+<div class="i1"><code>    return 1 - np.max([p, 1 - p])</code><span></span></div>
+<div><code> </code><span></span></div>
+<div><code>x = np.arange(0.0, 1.0, 0.01)</code><span></span></div>
+<div><code>ent = [entropy(p) if p != 0 else None for p in x]</code><span>p が 0 だと log が計算できないので、飛ばす</span></div>
+<div><code>sc_ent = [e * 0.5 if e else None for e in ent]</code><span>ジニと比べやすいように、半分にした線</span></div>
+<div><code>err = [error(i) for i in x]</code><span></span></div>
+</div>
+<p class="cap">公式コード（MIT ライセンス）から。この4つを <code>plt.plot</code> で重ねると、上のグラフになる</p>
+</section>
+
+<section class="sheet" id="c-3-6-2">
+<div class="no"><b>3.6.2</b>p.90〜92</div>
+<h3>花のデータで<wbr>木を育てると？</h3>
+<div class="ans">「花びらの幅は 0.75cm 以下か？」の1問だけで、Setosa が全部分かれる。質問は、そのまま図で読める。</div>
+<div class="cd">
+<div><code>from sklearn.tree import DecisionTreeClassifier</code><span></span></div>
+<div><code>tree_model = DecisionTreeClassifier(criterion='gini',</code><span>不純度はジニで測る</span></div>
+<div class="on i4"><code>                                    max_depth=4,</code><span>質問は4段まで</span></div>
+<div class="i4"><code>                                    random_state=1)</code><span></span></div>
+<div><code>tree_model.fit(X_train, y_train)</code><span><b>標準化していない</b>、cm のままのデータ</span></div>
+<div><code> </code><span></span></div>
+<div><code>X_combined = np.vstack((X_train, X_test))</code><span>こちらも cm のまま</span></div>
+<div><code>y_combined = np.hstack((y_train, y_test))</code><span></span></div>
+<div><code>plot_decision_regions(X_combined, y_combined,</code><span></span></div>
+<div class="i4"><code>                      classifier=tree_model, test_idx=range(105, 150))</code><span></span></div>
+</div>
+<div class="side">
+<figure class="k"><!--fig tree_zone--></figure>
+<div><p>境目が、<b>縦と横の線だけ</b>でできている。質問1つが「1つの特徴が、ある値より大きいか」なので、斜めの線は引けない。斜めに分かれるデータだと、階段のような境目になる。</p>
+<p>訓練 97.1%、テスト 97.8%。</p></div>
+</div>
+<p>決定木に<b>標準化は要らない</b>。特徴を1つずつ見て、大きいか小さいかを聞くだけなので、単位が違っても答えは変わらない。cm のままの方が、質問も読みやすい。</p>
+<h4>木を見る</h4>
+<div class="cd">
+<div><code>from sklearn import tree</code><span></span></div>
+<div><code>feature_names = ['Petal length', 'Petal width']</code><span>使った特徴の名前。<b>学習に使った列と同じ順番</b>で書く</span></div>
+<div><code>tree.plot_tree(tree_model, feature_names=feature_names, filled=True)</code><span><code>filled</code> で、種類ごとに色が付く</span></div>
+<div><code>plt.show()</code><span></span></div>
+</div>
+<div class="side">
+<figure class="k"><!--fig tree_iris--></figure>
+<div><p>いちばん上から読む。</p>
+<ol class="tejun">
+<li>幅 0.75 以下なら、35本全部が Setosa。ジニは 0.667 から 0 になり、ここで終わり</li>
+<li>残りの70本は、長さ 4.75 で分ける。以下の30本は、全部 Versicolor</li>
+<li>残りの40本は、幅 1.75 で分ける。大きい方は、32本中31本が Virginica</li>
+<li>4段目は、残った数本のための、細かい質問</li>
+</ol></div>
+</div>
+<p>0.75 という半端な値は、訓練データで隣り合っていた 0.5 と 1.0 の、ちょうど真ん中。決定木は、隣り合う値の真ん中を候補にして、全部試す。最初の質問では、60通りの中から選んでいる。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>公式のコードを動かすと、特徴の名前が違う</dt><dd>公式の <code>feature_names</code> には、がくも含めた4つの名前が入っている。学習に使ったのは花びらの2列だけなので、幅の質問に「Sepal width（がくの幅）」という名前が付いてしまう。上のように2つだけ渡すと、正しく出る。</dd>
+<dt>深さの上限を付けないと？</dt><dd>この花だと、6段まで伸びる。訓練は 99.0% に上がるが、テストは 97.8% のまま。深くした分だけ得をするとは限らない。育ててから枝を切る方法（<code>ccp_alpha</code>）もある。</dd>
+<dt><code>random_state</code> は、何に使う？</dt><dd>情報利得が同じ質問が2つあるとき、どちらを選ぶかを決める。この花だと、最初の質問は「長さ 2.6 以下か」でも同じ点数になる。</dd>
+</dl></div>
+</section>
+
+<section class="sheet" id="c-3-6-3">
+<div class="no"><b>3.6.3</b>p.92〜95</div>
+<h3>木を1本ではなく、<wbr>たくさん育てたら？</h3>
+<div class="ans">1本ずつは過学習していても、多数決を取ると、ぶれが打ち消し合って安定する（<b>ランダムフォレスト</b>）。</div>
+<p>何個ものモデルを組み合わせる方法を、<b>アンサンブル学習</b>と言う（第7章でくわしくやる）。深い木は、訓練データが少し変わるだけで形が大きく変わる。つまり、バリアンスが高い。そこで、<b>わざと少しずつ違う木</b>をたくさん作り、平均を取る。</p>
+<figure class="k wide"><!--fig forest_flow--></figure>
+<ol class="tejun">
+<li>訓練データから n 本を、<b>戻しながら</b>選ぶ（<b>ブートストラップ標本</b>）。同じ花が2回入ることも、1回も入らないこともある</li>
+<li>その花で、木を1本育てる。ただし質問を決めるたびに、特徴を d 個だけ<b>戻さずに</b>くじ引きし、その中でいちばん良い質問を使う</li>
+<li>1 と 2 を k 回くり返して、木を k 本にする</li>
+<li>新しい花は、全部の木に答えさせて、<b>多数決</b>で決める</li>
+</ol>
+<p>「戻しながら」（<b>復元抽出</b>）は、くじを引くたびに箱へ戻すこと。同じものが、また出る。「戻さずに」（<b>非復元抽出</b>）は、引いたら外に出しておくこと。105本の箱から戻しながら105回引くと、1回でも選ばれる花は、平均で約63%。だから、木ごとに見ているデータが違う。</p>
+<h4>多数決は、なぜ強い？</h4>
+<p>70% しか当たらない木でも、25本が<b>ばらばらに</b>間違えるなら、多数決は約98% 当たる。実際の木は似た間違いをするので、そこまでは上がらない。それでも、木どうしが似ていないほど、この計算に近づく。<b>特徴までくじ引きにする</b>のは、木を似させないため。</p>
+<h4>つまみは、何を変える？</h4>
+<table class="tt"><thead><tr><th class="nw">つまみ</th><th>変えると</th><th>ふだんの値</th></tr></thead><tbody>
+<tr><td class="nw">木の数 k</td><td>多いほど安定する。そのぶん時間がかかる</td><td>いちばん大事。成績と時間で決める</td></tr>
+<tr><td class="nw">標本の数 n</td><td>減らすと、木がばらばらになって過学習しにくい。でも、1本ずつが弱くなる</td><td>訓練データと同じ数</td></tr>
+<tr><td class="nw">特徴の数 d</td><td>減らすと、木がばらばらになる</td><td>\(\sqrt{m}\)（m は全部の特徴の数。この花は2つなので、毎回1つ）</td></tr>
+</tbody></table>
+<p>多数決がノイズに強いので、ふつうは1本ずつの剪定は要らない。その代わり、決定木の長所だった「理由の読みやすさ」は、ほとんど無くなる。</p>
+<div class="cd">
+<div><code>from sklearn.ensemble import RandomForestClassifier</code><span></span></div>
+<div><code>forest = RandomForestClassifier(n_estimators=25,</code><span>木は25本</span></div>
+<div class="i4"><code>                                random_state=1,</code><span></span></div>
+<div class="i4"><code>                                n_jobs=2)</code><span>コンピュータの頭脳（コア）を2つ使って、同時に育てる</span></div>
+<div><code>forest.fit(X_train, y_train)</code><span>cm のままでいい</span></div>
+<div><code>plot_decision_regions(X_combined, y_combined,</code><span></span></div>
+<div class="i4"><code>                      classifier=forest, test_idx=range(105, 150))</code><span></span></div>
+</div>
+<div class="side">
+<figure class="k"><!--fig forest_zone--></figure>
+<div><p>木を重ねた分だけ、境目が細かくなった。それでも、縦と横の線だけでできている。訓練 99.0%、テスト 97.8%。</p>
+<p>25本を1本ずつテストすると、正解率は 86.7% から 100% まで<b>ばらばら</b>だった。まとめると、良い方で安定する。</p></div>
+</div>
+</section>
+
+<section class="sheet" id="c-3-7">
+<div class="no"><b>3.7</b>p.95〜99</div>
+<h3>学習しないで、<wbr>答えを出せる？</h3>
+<div class="ans">出せる。訓練データを覚えておき、<b>近くにある k 本の多数決</b>で決める（<b>k 最近傍法</b>、k-NN）。</div>
+<div class="side">
+<figure class="k"><!--fig knn_idea--></figure>
+<div><ol class="tejun">
+<li>k の数と、距離の測り方を決める</li>
+<li>知りたい花から、近い順に k 本を見つける</li>
+<li>その k 本の多数決で決める</li>
+</ol>
+<p>図は k＝5。三角が3本、丸が2本なので、答えは<span class="t1">三角</span>。もし k＝1 なら、いちばん近い1本だけを見て、答えは<span class="t0">丸</span>に変わる。</p></div>
+</div>
+<p><code>fit</code> では、重みも境目も作らず、データを覚えるだけ。仕事を先延ばしにするので、<b>怠惰学習</b>と呼ばれる。</p>
+<table class="tt"><thead><tr><th></th><th>考え方</th><th>この章では</th></tr></thead><tbody>
+<tr><td class="nw"><b>パラメトリック</b></td><td>決まった数の重みを学習する。学習が終われば、訓練データは要らない</td><td>パーセプトロン、ロジスティック回帰、線形の SVM</td></tr>
+<tr><td class="nw"><b>ノンパラメトリック</b></td><td>決まった数の重みでは表せない。データが増えると、モデルも大きくなる</td><td>決定木、ランダムフォレスト、カーネル SVM、k 最近傍法</td></tr>
+</tbody></table>
+<p>k 最近傍法は、その中でも、訓練データをそのまま覚える<b>インスタンスに基づく学習</b>。学習にかかる手間が 0 なのは、怠惰学習ならでは。</p>
+<ul class="pt">
+<li><b>良い所</b>：新しいデータは、覚えに加えるだけで、すぐ使える</li>
+<li><b>困る所</b>：予測のたびに、全部の花との距離を測る。データが増えるほど、時間もメモリも増える。探し方を工夫した k-d 木やボール木を使うと、特徴が少なければ速くできる</li>
+</ul>
+<div class="cd">
+<div><code>from sklearn.neighbors import KNeighborsClassifier</code><span></span></div>
+<div><code>knn = KNeighborsClassifier(n_neighbors=5,</code><span>k＝5</span></div>
+<div class="i4"><code>                           p=2,</code><span>距離の測り方。2 なら、まっすぐの距離</span></div>
+<div class="i4"><code>                           metric='minkowski')</code><span></span></div>
+<div><code>knn.fit(X_train_std, y_train)</code><span>距離を使うので、<b>標準化が必要</b></span></div>
+<div><code>plot_decision_regions(X_combined_std, y_combined,</code><span></span></div>
+<div class="i4"><code>                      classifier=knn, test_idx=range(105, 150))</code><span></span></div>
+</div>
+<div class="side">
+<figure class="k"><!--fig knn3--></figure>
+<div><p>境目が、花の並びに沿ってなめらかに曲がった。訓練 96.2%、テスト 100%。</p></div>
+</div>
+<h4>k を変えると、どうなる？</h4>
+<div class="g g3">
+<figure class="k"><div class="h">k＝1</div><!--fig knn_1--><figcaption>1本ごとに振り回される。過学習の側。</figcaption></figure>
+<figure class="k"><div class="h">k＝15</div><!--fig knn_15--><figcaption>境目がなめらかになる。</figcaption></figure>
+<figure class="k"><div class="h">k＝70</div><!--fig knn_70--><figcaption>まとめすぎ。四角の場所が無くなった。学習不足の側。</figcaption></figure>
+</div>
+<table class="tt"><thead><tr><th>k</th><th>1</th><th>5</th><th>15</th><th>70</th></tr></thead><tbody>
+<tr><td class="nw">訓練</td><td class="num">99.0%</td><td class="num">96.2%</td><td class="num">95.2%</td><td class="num">66.7%</td></tr>
+<tr><td class="nw">テスト</td><td class="num">97.8%</td><td class="num">100%</td><td class="num">97.8%</td><td class="num">66.7%</td></tr>
+</tbody></table>
+<h4>距離の測り方</h4>
+<div class="side">
+<figure class="k"><!--fig knn_dist--></figure>
+<div><div class="eq">\[d(\vx^{(i)},\vx^{(j)})=\Bigl(\sum_{k}\bigl|x_k^{(i)}-x_k^{(j)}\bigr|^{p}\Bigr)^{1/p}\]</div>
+<p>これが<b>ミンコフスキー距離</b>。p＝2 なら、まっすぐ測る<b>ユークリッド距離</b>（図では5）。p＝1 なら、道に沿って測る<b>マンハッタン距離</b>（3＋4＝7）。</p></div>
+</div>
+<p>標準化していないと、値の大きい特徴だけで距離が決まってしまう。長さを mm、重さを kg で入れると、重さはほとんど無視される。</p>
+<h4>特徴が多いと、弱くなる</h4>
+<div class="side">
+<figure class="k"><!--fig curse--></figure>
+<div><p>データの1割を集めるには、それぞれの特徴で、どれくらいの幅を見る必要があるか。特徴が1つなら、幅の 10% でいい。10個になると <b>79%</b>、100個なら 98%。</p>
+<p>これでは、もう「近く」とは言えない。特徴が増えるほど、データがすかすかになる。これを<b>次元の呪い</b>と呼ぶ。</p></div>
+</div>
+<p>ロジスティック回帰なら、正則化で過学習を抑えられる。決定木や k 最近傍法には、罰を付ける重みが無いので、同じ手は使えない。代わりに、<b>特徴を選ぶ</b>（第4章）か、<b>少ない特徴にまとめる</b>（第5章）。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>票が同じ数になったら？</dt><dd>scikit-learn で2対2になるデータを作って試すと、番号の小さい種類が答えになった。近い花の票を重くしたいときは、<code>weights='distance'</code> を付ける。2種類のときは、k を奇数にすれば、同じ数にならない。</dd>
+<dt>データがとても多いときは？</dt><dd>GPU（画像処理用の、同時に計算するのが得意な部品）で動かす <a href="https://github.com/rapidsai/cuml">RAPIDS cuML</a> という道具がある。k 最近傍法もランダムフォレストも、scikit-learn とほぼ同じ書き方で動く。「だいたい近いもの」で良ければ、Faiss や Annoy のように、正確さを少しゆずって速く探す道具もある。</dd>
+</dl></div>
+</section>
+
+<section class="sheet" id="c-3-まとめ">
+<div class="no">第3章のふり返り</div>
+<h3>7つの方法を、<wbr>並べて見る</h3>
+<p>同じ花でも、方法が違うと境目の形がまったく違う。形を見れば、どうやって決めたのかが分かる。</p>
+<div class="g g4">
+<figure class="k"><div class="h">もとの花</div><!--fig cmp_raw--></figure>
+<figure class="k"><div class="h">パーセプトロン</div><!--fig cmp_ppn--></figure>
+<figure class="k"><div class="h">ロジスティック回帰</div><!--fig cmp_lr--></figure>
+<figure class="k"><div class="h">SVM</div><!--fig cmp_svm--></figure>
+<figure class="k"><div class="h">カーネル SVM</div><!--fig cmp_rbf--></figure>
+<figure class="k"><div class="h">決定木</div><!--fig cmp_tree--></figure>
+<figure class="k"><div class="h">ランダムフォレスト</div><!--fig cmp_forest--></figure>
+<figure class="k"><div class="h">k 最近傍法</div><!--fig cmp_knn--></figure>
+</div>
+<table class="tt"><thead><tr><th class="nw">方法</th><th>境目の形</th><th class="nw">標準化</th><th>過学習を抑えるには</th></tr></thead><tbody>
+<tr><td>パーセプトロン</td><td>まっすぐ</td><td>必要</td><td><code>penalty</code> で、重みに罰を付ける</td></tr>
+<tr><td>ロジスティック回帰</td><td>まっすぐ</td><td>必要</td><td><code>C</code> を小さく</td></tr>
+<tr><td>SVM</td><td>まっすぐ</td><td>必要</td><td><code>C</code> を小さく</td></tr>
+<tr><td>カーネル SVM</td><td>なめらかに曲がる</td><td>必要</td><td><code>C</code> と <code>gamma</code> を小さく</td></tr>
+<tr><td>決定木</td><td>縦と横の階段</td><td>不要</td><td><code>max_depth</code> を小さく</td></tr>
+<tr><td>ランダムフォレスト</td><td>細かい階段</td><td>不要</td><td><code>n_estimators</code>（木の数）を増やす</td></tr>
+<tr><td>k 最近傍法</td><td>花の並びに沿う</td><td>必要</td><td><code>n_neighbors</code>（k）を大きく</td></tr>
+</tbody></table>
+<h4>どれから試す？</h4>
+<table class="tt"><thead><tr><th>こんなとき</th><th>まず試す方法</th></tr></thead><tbody>
+<tr><td>確率がほしい。新しいデータで、少しずつ直したい</td><td>ロジスティック回帰</td></tr>
+<tr><td>理由を、人に説明したい</td><td>決定木</td></tr>
+<tr><td>調整に時間をかけずに、良い成績がほしい</td><td>ランダムフォレスト</td></tr>
+<tr><td>直線では分けられない。調整に手をかけられる</td><td>カーネル SVM</td></tr>
+<tr><td>特徴が少なく、学習の手間をかけたくない</td><td>k 最近傍法</td></tr>
+</tbody></table>
+<p>ただし、成績にいちばん効くのは、方法よりも<b>データと特徴</b>。見分ける手がかりになる特徴が無ければ、どの方法でも当たらない。</p>
+<h4>第3章は、こうつながっている</h4>
+<ul class="chain">
+<li><span>分けられないデータで、止まらない。確率も出ない</span><b>合計点を S 字に通して、確率にする（ロジスティック回帰）</b></li>
+<li><span>確率の外れ具合は、どう測る？</span><b>正解に付けた確率の log を取る（ロジスティック損失）</b></li>
+<li><span>訓練データに合わせすぎる</span><b>大きな重みに罰を付ける（正則化）</b></li>
+<li><span>分けられる線が、何本もある</span><b>道がいちばん広い線を選ぶ（SVM）</b></li>
+<li><span>直線では分けられない</span><b>持ち上げてから切る（カーネル）</b></li>
+<li><span>理由が読めない</span><b>質問を重ねる（決定木）</b></li>
+<li><span>1本の木は、すぐ過学習する</span><b>たくさん育てて多数決（ランダムフォレスト）</b></li>
+<li><span>境目を作らずに答えたい</span><b>近くの花のまねをする（k 最近傍法）</b></li>
+</ul>
+<div class="ox"><div class="bh">分かったか確かめる（押すと答えが出る）</div><ol>
+<li class="oxq" data-a="x"><span class="oxt">ロジスティック回帰は、数を当てる「回帰」の方法</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：名前は回帰でも、分類の方法</span></li>
+<li class="oxq" data-a="o"><span class="oxt">合計点 z が 0 なら、シグモイド関数の答えは 0.5</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">○：だから、境目は z＝0 のまっすぐな線</span></li>
+<li class="oxq" data-a="x"><span class="oxt">正解が三角の花に「三角の確率 0.01」と答えても、損失は 1 より小さい</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：−log 0.01 ＝ 4.61。自信のある間違いほど、罰が大きい</span></li>
+<li class="oxq" data-a="x"><span class="oxt"><code>C</code> を小さくすると、正則化は弱くなる</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：強くなる。C は、罰の強さ λ の逆</span></li>
+<li class="oxq" data-a="x"><span class="oxt">SVM の線の位置は、訓練データ全部の花で決まる</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：道のふちと、道の中にある花（サポートベクトル）だけで決まる</span></li>
+<li class="oxq" data-a="o"><span class="oxt">RBF カーネルの γ を大きくするほど、過学習しやすい</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">○：すぐ近くしか見なくなり、境目が花に張り付く</span></li>
+<li class="oxq" data-a="x"><span class="oxt">決定木を使う前には、標準化が必要</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：特徴を1つずつ「ある値以下か」と聞くだけなので、要らない</span></li>
+<li class="oxq" data-a="o"><span class="oxt">40本ずつ混ざった集まりを分けて、どちらも1種類だけになったら、情報利得は、分ける前の不純度と同じ</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">○：分けたあとの不純度が 0 なので、全部が減った分になる</span></li>
+<li class="oxq" data-a="x"><span class="oxt">ランダムフォレストの木は、どれも同じ花で育てる</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：戻しながらのくじ引きなので、木ごとに違う</span></li>
+<li class="oxq" data-a="o"><span class="oxt">k 最近傍法で k を 1 にすると、訓練データに合わせすぎる</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">○：1本ごとに振り回される。k を増やすと、なめらかになる</span></li>
+</ol></div>
+<p>この章のデータは、すぐ使えるきれいな表だった。実際のデータには、抜けている値や、数字ではない特徴が混ざっている。それを直すのが、次の第4章（データの前処理）。どの方法の、どのつまみが良いのかをきちんと比べる方法は、第6章でやる。</p>
 </section>
 </div>
