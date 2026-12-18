@@ -36,14 +36,14 @@
 
 迷ったら「2冊目のノートでもそのまま使うか？」で判断する。使うなら theme/ か engine/、そのノートだけなら notes/。
 
-`notes/` の一番上のフォルダ（サイドバーの一番上の並びになる）：
+`notes/` の一番上のフォルダ（サイドバーとホームも、上からこの順。順番は `engine/builder.py` の `TOP_ORDER`。その下のフォルダとノートは名前順）：
 
 | フォルダ | 入れるもの | 例 |
 |---|---|---|
-| `university/` | 大学の科目 | `university/機械学習1-中間` |
-| `license/` | 資格。資格ごとにフォルダ | `license/応用情報/科目A` |
-| `skill/` | 自分で学ぶ技術 | `skill/Python機械学習` |
 | `development/` | 開発しているリポの解説 | `development/atlas` |
+| `skill/` | 自分で学ぶ技術 | `skill/Python機械学習` |
+| `license/` | 資格。資格ごとにフォルダ | `license/応用情報/科目A` |
+| `university/` | 大学の科目 | `university/機械学習1-中間` |
 
 **記法で書くノートの図（figs.py）** は **図の中身（文字・数字・並び）だけ**を書き、`engine/figkit.py` の部品（SVG の `svg`・`text`・`path`、HTML の `tile`・`grid`・`column(s)`・`rows`・`stack`・`ends`・`mono`・`bits`・`cellcol`・`hrow`・`chain`・`vpairs`・`timing`・`tree`（家系図・分類の木））と theme のクラス（`f-ou`・`s-ax`・`st-line` など）だけを使う。`style=`・`<style>`・`var(--…)` を本文・figs.py に書くとチェックで止まる（`page.html` で組むノートの図は、色の値とフォント以外は自由）。新しい形の図が要るなら、部品を figkit に足して見た目を `theme/blocks.css` の `.fk-*` に足す。
 

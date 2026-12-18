@@ -18,10 +18,13 @@ def natural(s):
     return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", s)]
 
 # ───────────── notes/ を読む ─────────────
+TOP_ORDER = ("development", "skill", "license", "university")  # 一番上のフォルダの並び。ここに無い名前は、後ろに名前順
+
 def scan(dirpath, rel=""):
-    """notes/ のフォルダ構造＝サイドバーの並び。note.json があるフォルダが1冊"""
+    """notes/ のフォルダ構造＝サイドバーの並び（名前順。一番上だけ TOP_ORDER の順）。note.json があるフォルダが1冊"""
     kids = []
-    for name in sorted(os.listdir(dirpath), key=natural):
+    top = {} if rel else {n: i for i, n in enumerate(TOP_ORDER)}
+    for name in sorted(os.listdir(dirpath), key=lambda n: (top.get(n, len(top)), natural(n))):
         full = os.path.join(dirpath, name)
         if name.startswith((".", "_")) or not os.path.isdir(full):
             continue
