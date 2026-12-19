@@ -1225,32 +1225,46 @@
 </tbody></table>
 <p class="cap">本の式2.6.2 には 2 が無いが、本のコードには付いている。違うのは歩幅だけなので（2.3.1）、ここではコードに合わせた</p>
 <h4>1件だけで決めて、大丈夫？</h4>
-<p>1件だけの傾きは、全体の傾きの「おおまかな見積もり」でしかない。だから、道すじはふらつく。でも、<b>直す回数がずっと多い</b>ので、ふつうは早く底の近くに着く。ふらつきは、良い方にも働く。ニューラルネットの損失は谷がいくつもあり、浅いくぼみにはまることがある。ふらついているおかげで、そこから抜け出せることがある（第11章）。</p>
+<p>1件だけの傾きは、全体の傾きの「おおまかな見積もり」（近似）でしかない。だから、道すじはふらつく（<b>ノイズが多い</b>、と言う）。でも、<b>直す回数がずっと多い</b>ので、ふつうは早く底の近くに着く。</p>
+<p>ふらつきは、良い方にも働く。谷がいくつもある損失では、浅いくぼみ（局所的な極小値。<b>局所最適解</b>とも呼ぶ）にはまることがある。ふらついているおかげで、そこから抜け出しやすい。ただし、これはニューラルネットのような、曲がった関数を重ねたモデルの話（第11章）。ADALINE の谷は1つだけなので、はまる心配がそもそも無い。</p>
 <p>使うときの決まりは2つ。</p>
 <ul class="pt">
-<li><b>毎周、順番をシャッフルする</b>。同じ並びをくり返すと、直し方にクセがつき、同じ所をぐるぐる回ってしまうことがある</li>
-<li><b>学習率を、少しずつ下げる</b>（適応学習率）。底の近くまで来たら、小さく歩く方が落ち着く</li>
+<li><b>毎周、順番をシャッフルする</b>。いつも同じ並びだと、1周するたびに重みが同じ値に戻ってきて、先へ進まなくなることがある（<b>循環</b>）</li>
+<li><b>学習率を、少しずつ下げる</b>（<b>適応学習率</b>、adaptive learning rate）。底の近くまで来たら、小さく歩く方が落ち着く</li>
 </ul>
 <div class="eq">\[\eta=\frac{c_1}{(\text{直した回数})+c_2}\]</div>
-<p>\(c_1\) と \(c_2\) は、人が決める数。たとえば 10 と 100 なら、最初は 10÷100＝0.1、900回直したあとは 10÷1000＝0.01 になる。学習率を固定したままだと、底にぴったりは着かないが、すぐ近くまでは行ける。</p>
+<p>直した回数を、<b>イテレーション</b>の回数とも言う。\(c_1\) と \(c_2\) は、人が決める数。たとえば 10 と 100 なら、最初は 10÷100＝0.1、900回直したあとは 10÷1000＝0.01 になる。</p>
+<p>学習率を固定したままだと、底にぴったりは着かないが、すぐ近くまでは行ける。少しずつ下げれば、もっと近づける。標準化した100本で100周して、損失が底よりどれだけ大きいかを比べると、</p>
+<table class="tt"><thead><tr><th>学習率</th><th>底との差</th></tr></thead><tbody>
+<tr><td>ずっと 0.01</td><td>約 0.0001</td></tr>
+<tr><td>0.1 から少しずつ下げる</td><td>約 0.0000002</td></tr>
+</tbody></table>
+<p class="cap">下げる方は、上の式の 10 と 100。底の損失は 0.0122。シャッフルの順番を変えて、20回試した平均</p>
 <h4>届いたデータから、すぐ学ぶ</h4>
-<p>1件ずつ直せるので、データが後から次々届く場合にも使える（<b>オンライン学習</b>）。たとえばウェブサービスの客のデータ。新しい客の動きに、すぐ合わせていける。学習に使い終わったデータは捨ててもいいので、保存場所も要らない。</p>
+<p>1件ずつ直せるので、データが後から次々届く場合にも使える（<b>オンライン学習</b>）。たとえばウェブサービスの客のデータのように、<b>どんどんたまっていく</b>もの。客の動きが変わっても、すぐ合わせていける。学習に使い終わったデータは捨ててもいいので、保存場所も要らない。</p>
 <h4>ふつうは、間を取る</h4>
-<p>32件など、少しの束ごとに1歩進むのが<b>ミニバッチ勾配降下法</b>。全部見るより直す回数が多いので早く着き、1件ずつよりも<b>まとめて計算（ベクトル化）できる</b>ので、1周が速い。ディープラーニングでは、これがふつう。</p>
+<p>32件など、少しの束ごとに1歩進むのが<b>ミニバッチ勾配降下法</b>（ミニバッチ学習）。束の1つ1つに、フルバッチのやり方を使うのと同じこと。全部見るより直す回数が多いので、早く着く。しかも、1件ずつ <code>for</code> で回す所を、内積（<code>np.dot</code>）で<b>まとめて計算（ベクトル化）できる</b>ので、1周も速い。ディープラーニングでは、これがふつう。</p>
 <h4>コード</h4>
-<p><code>AdalineGD</code> との違いは、1件ずつ直すこと、毎周シャッフルすること、続きから学べる <code>partial_fit</code> があること。</p>
+<p><code>AdalineGD</code> で勾配降下法はもう書けているので、変えるのは次の所だけ。</p>
+<ul class="pt">
+<li><code>fit</code> の中で、<b>1件ずつ</b>重みを直す</li>
+<li>毎周、始める前にシャッフルする。<code>shuffle=False</code> にすれば、しない</li>
+<li>1周ごとに、損失の<b>平均</b>をしまう。もう下がらなくなったか（収束したか）を、あとで見るため</li>
+<li><code>partial_fit</code> を足す。重みを最初に戻さずに、<b>続きから</b>学べる。オンライン学習用</li>
+<li><code>random_state</code> で、乱数の種を決められる。何度動かしても、同じ結果になる</li>
+</ul>
 <div class="cd">
 <div><code>class AdalineSGD:</code><span></span></div>
 <div class="i1"><code>    def __init__(self, eta=0.01, n_iter=10, shuffle=True, random_state=None):</code><span></span></div>
-<div class="i2"><code>        self.eta = eta</code><span></span></div>
-<div class="i2"><code>        self.n_iter = n_iter</code><span></span></div>
+<div class="i2"><code>        self.eta = eta</code><span>学習率。0 より大きく、1 以下</span></div>
+<div class="i2"><code>        self.n_iter = n_iter</code><span>何周するか</span></div>
 <div class="i2"><code>        self.w_initialized = False</code><span>重みの最初の値を、もう決めたか（まだ）</span></div>
-<div class="i2"><code>        self.shuffle = shuffle</code><span>毎周シャッフルするか</span></div>
-<div class="i2"><code>        self.random_state = random_state</code><span></span></div>
+<div class="i2"><code>        self.shuffle = shuffle</code><span>毎周シャッフルするか（書かなければ、する）</span></div>
+<div class="i2"><code>        self.random_state = random_state</code><span>乱数の種</span></div>
 <div><code> </code><span></span></div>
 <div class="i1"><code>    def fit(self, X, y):</code><span><b>最初から</b>学習する</span></div>
 <div class="i2"><code>        self._initialize_weights(X.shape[1])</code><span>重みを、最初の値に戻す</span></div>
-<div class="i2"><code>        self.losses_ = []</code><span></span></div>
+<div class="i2"><code>        self.losses_ = []</code><span>1周ごとの損失を、しまう所</span></div>
 <div class="i2"><code>        for i in range(self.n_iter):</code><span>何周もくり返す</span></div>
 <div class="on i3"><code>            if self.shuffle:</code><span></span></div>
 <div class="on i4"><code>                X, y = self._shuffle(X, y)</code><span>毎周、順番を混ぜる</span></div>
