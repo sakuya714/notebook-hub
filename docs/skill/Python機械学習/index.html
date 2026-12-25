@@ -273,17 +273,17 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
     <button type="button" class="menu" id="btn-menu" aria-label="ノート一覧" aria-controls="drawer"><span></span><span></span><span></span></button>
     <a class="here" href="#top"><span class=up>skill</span><i>/</i>Python機械学習</a>
     <nav class="chips" aria-label="目次">
-<a href="#c-目次">目次</a><a href="#c-全体の地図">地図</a><a href="#c-1-1">1章</a><a href="#c-1-4">1.4 順番</a><a href="#c-1-5">1.5 Python</a><a href="#c-2-1">2章</a><a href="#c-2-2-1">2.2 コード</a><a href="#c-2-3">2.3 ADALINE</a><a href="#c-3-1">3章</a><a href="#c-3-3">3.3 確率</a><a href="#c-3-4-1">3.4 SVM</a><a href="#c-3-5-1">3.5 カーネル</a><a href="#c-3-6">3.6 木</a><a href="#c-3-7">3.7 k-NN</a><a href="#c-4-1-1">4章</a><a href="#c-4-2-1">4.2 文字</a><a href="#c-4-3">4.3 分ける</a><a href="#c-4-4">4.4 大きさ</a><a href="#c-4-5-1">4.5 選ぶ</a><a href="#c-4-6">4.6 重要度</a><a href="#c-5-1">5章</a><a href="#c-5-1-1">5.1 PCA</a><a href="#c-5-2-1">5.2 LDA</a><a href="#c-5-3-1">5.3 t-SNE</a>
+<a href="#c-目次">目次</a><a href="#c-全体の地図">地図</a><a href="#c-1-1">1章</a><a href="#c-1-4">1.4 順番</a><a href="#c-1-5">1.5 Python</a><a href="#c-2-1">2章</a><a href="#c-2-2-1">2.2 コード</a><a href="#c-2-3">2.3 ADALINE</a><a href="#c-3-1">3章</a><a href="#c-3-3">3.3 確率</a><a href="#c-3-4-1">3.4 SVM</a><a href="#c-3-5-1">3.5 カーネル</a><a href="#c-3-6">3.6 木</a><a href="#c-3-7">3.7 k-NN</a><a href="#c-4-1-1">4章</a><a href="#c-4-2-1">4.2 文字</a><a href="#c-4-3">4.3 分ける</a><a href="#c-4-4">4.4 大きさ</a><a href="#c-4-5-1">4.5 選ぶ</a><a href="#c-4-6">4.6 重要度</a><a href="#c-5-1">5章</a><a href="#c-5-1-1">5.1 PCA</a><a href="#c-5-2-1">5.2 LDA</a><a href="#c-5-3-1">5.3 t-SNE</a><a href="#c-6-1-1">6章</a><a href="#c-6-1-2">6.1 つなぐ</a><a href="#c-6-2-1">6.2 測る</a><a href="#c-6-3-1">6.3 見分ける</a><a href="#c-6-4-1">6.4 探す</a><a href="#c-6-5-1">6.5 ものさし</a><a href="#c-6-6">6.6 かたより</a>
 </nav>
     
   </div></header>
   <main class="wrap" id="top">
 <div class="zk">
 <header class="cover">
-<div class="eyebrow">『Python機械学習プログラミング PyTorch &amp; scikit-learn編』の第1〜5章を、自分の言葉で書き直したノート</div>
-<h1><span class="t">Python機械学習</span><span class="k">第1〜5章</span></h1>
+<div class="eyebrow">『Python機械学習プログラミング PyTorch &amp; scikit-learn編』の第1〜6章を、自分の言葉で書き直したノート</div>
+<h1><span class="t">Python機械学習</span><span class="k">第1〜6章</span></h1>
 <p class="lead">本を開かなくても、ここを上から読めば身につくように書いた。番号と順番は本の節と同じで、抜かした節は無い。見出しの下の太い1行が、その節の答え。節の頭の帯が、全体の中の今いる場所。</p>
-<div id="c-目次"><div class="toc"><div><b>第1章　言葉と流れと道具</b><div><a href="#c-1-1" class="" data-g="どんな技術"><i>1.1</i>機械学習は何をする技術か<u>p.2</u></a><a href="#c-1-2" class="" data-g="3つの種類" data-s="3つを比べる"><i>1.2</i>3種類の機械学習<u>p.2〜3</u></a><a href="#c-1-2-1" class="sub" data-s="教師あり"><i>1.2.1</i>教師あり学習：分類と回帰<u>p.3〜6</u></a><a href="#c-1-2-2" class="sub" data-s="強化"><i>1.2.2</i>強化学習<u>p.6〜7</u></a><a href="#c-1-2-3" class="sub" data-s="教師なし"><i>1.2.3</i>教師なし学習：クラスタリングと次元削減<u>p.7〜9</u></a><a href="#c-1-3" class="" data-g="記号と言葉"><i>1.3</i>記号と言葉の読み方<u>p.9〜12</u></a><a href="#c-1-4" class="" data-g="作る順番" data-s="地図"><i>1.4</i>作る順番の地図<u>p.12〜14</u></a><a href="#c-1-4-1" class="sub" data-s="前処理"><i>1.4.1</i>前処理<u>p.12〜13</u></a><a href="#c-1-4-2" class="sub" data-s="モデルを選ぶ"><i>1.4.2</i>モデルを選ぶ<u>p.13〜14</u></a><a href="#c-1-4-3" class="sub" data-s="実力を測る"><i>1.4.3</i>実力を測る<u>p.14</u></a><a href="#c-1-5" class="" data-g="道具"><i>1.5</i>Python・pip・conda・環境<u>p.14〜18</u></a><a href="#c-1-まとめ" class=""><i></i>ふり返り<u>p.18</u></a></div></div><div><b>第2章　線の見つけ方</b><div><a href="#c-2-1" class="" data-g="パーセプトロン" data-s="始まり"><i>2.1</i>神経細胞のまね<u>p.19〜20</u></a><a href="#c-2-1-1" class="sub" data-s="答えの出し方"><i>2.1.1</i>答えの出し方<u>p.20〜22</u></a><a href="#c-2-1-2" class="sub" data-s="直し方"><i>2.1.2</i>直し方（学習規則）<u>p.22〜25</u></a><a href="#c-2-2-1" class="sub" data-g="コード" data-s="自分で書く"><i>2.2.1</i>パーセプトロンのコード<u>p.26〜29</u></a><a href="#c-2-2-2" class="sub" data-s="花で動かす"><i>2.2.2</i>アヤメで動かす<u>p.29〜35</u></a><a href="#c-2-3" class="" data-g="ADALINE" data-s="考え方"><i>2.3</i>ADALINE<u>p.35〜36</u></a><a href="#c-2-3-1" class="sub" data-s="坂を下る"><i>2.3.1</i>坂を下る（勾配降下法）<u>p.36〜39</u></a><a href="#c-2-3-2" class="sub" data-s="コードと学習率"><i>2.3.2</i>ADALINE のコードと学習率<u>p.39〜43</u></a><a href="#c-2-3-3" class="sub" data-s="標準化"><i>2.3.3</i>標準化<u>p.43〜45</u></a><a href="#c-2-3-4" class="sub" data-s="少しずつ進む"><i>2.3.4</i>確率的勾配降下法<u>p.45〜50</u></a><a href="#c-2-まとめ" class=""><i></i>ふり返り<u>p.50</u></a></div></div><div class="w"><b>第3章　分類の方法を、使いくらべる</b><div><a href="#c-3-1" class="" data-g="選び方"><i>3.1</i>方法の選び方<u>p.52</u></a><a href="#c-3-2" class="" data-g="scikit-learn"><i>3.2</i>scikit-learn の使い方<u>p.52〜57</u></a><a href="#c-3-3" class="" data-g="ロジスティック回帰" data-s="何が足りない"><i>3.3</i>ロジスティック回帰<u>p.58</u></a><a href="#c-3-3-1" class="sub" data-s="確率に変える"><i>3.3.1</i>合計点を確率に変える<u>p.58〜62</u></a><a href="#c-3-3-2" class="sub" data-s="外れ具合を測る"><i>3.3.2</i>確率の損失<u>p.62〜65</u></a><a href="#c-3-3-3" class="sub" data-s="自分で書く"><i>3.3.3</i>自分で書くコード<u>p.65〜68</u></a><a href="#c-3-3-4" class="sub" data-s="3種類に広げる"><i>3.3.4</i>scikit-learn で3種類<u>p.68〜71</u></a><a href="#c-3-3-5" class="sub" data-s="合わせすぎを防ぐ"><i>3.3.5</i>正則化<u>p.71〜75</u></a><a href="#c-3-4-1" class="sub" data-g="SVM" data-s="いちばん広い道"><i>3.4.1</i>SVM：いちばん広い道<u>p.75〜76</u></a><a href="#c-3-4-2" class="sub" data-s="はみ出しを許す"><i>3.4.2</i>はみ出しを許す<u>p.76〜78</u></a><a href="#c-3-4-3" class="sub" data-s="データが多いとき"><i>3.4.3</i>データが多すぎるとき<u>p.78</u></a><a href="#c-3-5-1" class="sub" data-g="カーネル" data-s="持ち上げて分ける"><i>3.5.1</i>カーネル：持ち上げて分ける<u>p.78〜80</u></a><a href="#c-3-5-2" class="sub" data-s="計算の近道"><i>3.5.2</i>カーネルトリックと RBF<u>p.80〜84</u></a><a href="#c-3-6" class="" data-g="決定木" data-s="どんな方法"><i>3.6</i>決定木<u>p.84</u></a><a href="#c-3-6-1" class="sub" data-s="良い質問"><i>3.6.1</i>良い質問の選び方<u>p.84〜90</u></a><a href="#c-3-6-2" class="sub" data-s="花で育てる"><i>3.6.2</i>花で木を育てる<u>p.90〜92</u></a><a href="#c-3-6-3" class="sub" data-s="たくさん育てる"><i>3.6.3</i>ランダムフォレスト<u>p.92〜95</u></a><a href="#c-3-7" class="" data-g="k 最近傍法"><i>3.7</i>k 最近傍法<u>p.95〜99</u></a><a href="#c-3-まとめ" class=""><i></i>ふり返り<u>p.99</u></a></div></div><div class="w"><b>第4章　データを整える</b><div><a href="#c-4-1-1" class="" data-g="抜けた値" data-s="見つける"><i>4.1</i>抜けた値を見つける<u>p.101〜103</u></a><a href="#c-4-1-2" class="sub" data-s="捨てる"><i>4.1.2</i>行や列を捨てる<u>p.103〜104</u></a><a href="#c-4-1-3" class="sub" data-s="埋める"><i>4.1.3</i>平均などで埋める<u>p.104〜105</u></a><a href="#c-4-1-4" class="sub" data-s="fit と transform"><i>4.1.4</i>fit と transform の役目<u>p.105〜106</u></a><a href="#c-4-2-1" class="" data-g="文字の値" data-s="2つの種類"><i>4.2</i>順序と名義、2つの種類<u>p.106〜107</u></a><a href="#c-4-2-2" class="sub" data-s="練習用の表"><i>4.2.2</i>練習用の表を作る<u>p.107</u></a><a href="#c-4-2-3" class="sub" data-s="順番あり"><i>4.2.3</i>順番のある文字を数字に<u>p.107〜108</u></a><a href="#c-4-2-4" class="sub" data-s="ラベル"><i>4.2.4</i>ラベルを番号に<u>p.108〜109</u></a><a href="#c-4-2-5" class="sub" data-s="one-hot"><i>4.2.5</i>順番の無い文字：one-hot<u>p.109〜112</u></a><a href="#c-4-2-6" class="sub" data-s="境目で分ける"><i>4.2.6</i>差が分からない順序の値<u>p.112</u></a><a href="#c-4-3" class="" data-g="分ける"><i>4.3</i>ワインのデータを、訓練とテストに<u>p.113〜115</u></a><a href="#c-4-4" class="" data-g="大きさ"><i>4.4</i>特徴の大きさをそろえる<u>p.115〜117</u></a><a href="#c-4-5-1" class="" data-g="特徴を選ぶ" data-s="L1 と L2"><i>4.5</i>過学習を減らす手と、L1・L2<u>p.117〜118</u></a><a href="#c-4-5-2" class="sub" data-s="L2 の絵"><i>4.5.2</i>L2 を絵で見る<u>p.118〜120</u></a><a href="#c-4-5-3" class="sub" data-s="L1 で 0 にする"><i>4.5.3</i>L1 で、要らない重みを 0 に<u>p.120〜123</u></a><a href="#c-4-5-4" class="sub" data-s="1つずつ外す"><i>4.5.4</i>1つずつ外して選ぶ（SBS）<u>p.123〜129</u></a><a href="#c-4-6" class="" data-g="重要度"><i>4.6</i>ランダムフォレストの重要度<u>p.130〜132</u></a><a href="#c-4-まとめ" class=""><i></i>ふり返り<u>p.132</u></a></div></div><div class="w"><b>第5章　特徴を少なくまとめる</b><div><a href="#c-5-1" class="" data-g="PCA" data-s="混ぜて減らす"><i>5.1</i>捨てずに、混ぜて減らす<u>p.133</u></a><a href="#c-5-1-1" class="sub" data-s="広がる向き"><i>5.1.1</i>いちばん広がる向きと、7つの手順<u>p.134〜135</u></a><a href="#c-5-1-1b" class="sub" data-s="固有ベクトル"><i>5.1.1</i>固有ベクトルと固有値<u>p.135</u></a><a href="#c-5-1-2" class="sub" data-s="取り出す"><i>5.1.2</i>ワインの主成分を取り出す<u>p.135〜138</u></a><a href="#c-5-1-3" class="sub" data-s="何個残す"><i>5.1.3</i>何個残すか：分散説明率<u>p.138〜139</u></a><a href="#c-5-1-4" class="sub" data-s="2個に変える"><i>5.1.4</i>13個を2個に変える<u>p.139〜142</u></a><a href="#c-5-1-5" class="sub" data-s="道具で"><i>5.1.5</i>scikit-learn の PCA<u>p.142〜145</u></a><a href="#c-5-1-6" class="sub" data-s="中身を見る"><i>5.1.6</i>主成分の中身：負荷量<u>p.145〜146</u></a><a href="#c-5-2-1" class="" data-g="LDA" data-s="分かれる向き"><i>5.2</i>PCA と LDA の違い<u>p.147〜148</u></a><a href="#c-5-2-2" class="sub" data-s="間÷内"><i>5.2.2</i>「分かれている」の測り方と、手順<u>p.148</u></a><a href="#c-5-2-3" class="sub" data-s="2つの行列"><i>5.2.3</i>2つの変動行列<u>p.149〜151</u></a><a href="#c-5-2-4" class="sub" data-s="何個まで"><i>5.2.4</i>線形判別を選ぶ。クラスの数−1まで<u>p.151〜154</u></a><a href="#c-5-2-5" class="sub" data-s="試す"><i>5.2.5</i>データを変えて、分類する<u>p.154〜156</u></a><a href="#c-5-3-1" class="" data-g="t-SNE" data-s="曲がった形"><i>5.3</i>曲がった形と、多様体学習<u>p.157〜158</u></a><a href="#c-5-3-2" class="sub" data-s="ご近所を守る"><i>5.3.2</i>t-SNE で、手書き数字を眺める<u>p.158〜161</u></a><a href="#c-5-まとめ" class=""><i></i>ふり返り<u>p.162</u></a></div></div></div></div>
+<div id="c-目次"><div class="toc"><div><b>第1章　言葉と流れと道具</b><div><a href="#c-1-1" class="" data-g="どんな技術"><i>1.1</i>機械学習は何をする技術か<u>p.2</u></a><a href="#c-1-2" class="" data-g="3つの種類" data-s="3つを比べる"><i>1.2</i>3種類の機械学習<u>p.2〜3</u></a><a href="#c-1-2-1" class="sub" data-s="教師あり"><i>1.2.1</i>教師あり学習：分類と回帰<u>p.3〜6</u></a><a href="#c-1-2-2" class="sub" data-s="強化"><i>1.2.2</i>強化学習<u>p.6〜7</u></a><a href="#c-1-2-3" class="sub" data-s="教師なし"><i>1.2.3</i>教師なし学習：クラスタリングと次元削減<u>p.7〜9</u></a><a href="#c-1-3" class="" data-g="記号と言葉"><i>1.3</i>記号と言葉の読み方<u>p.9〜12</u></a><a href="#c-1-4" class="" data-g="作る順番" data-s="地図"><i>1.4</i>作る順番の地図<u>p.12〜14</u></a><a href="#c-1-4-1" class="sub" data-s="前処理"><i>1.4.1</i>前処理<u>p.12〜13</u></a><a href="#c-1-4-2" class="sub" data-s="モデルを選ぶ"><i>1.4.2</i>モデルを選ぶ<u>p.13〜14</u></a><a href="#c-1-4-3" class="sub" data-s="実力を測る"><i>1.4.3</i>実力を測る<u>p.14</u></a><a href="#c-1-5" class="" data-g="道具"><i>1.5</i>Python・pip・conda・環境<u>p.14〜18</u></a><a href="#c-1-まとめ" class=""><i></i>ふり返り<u>p.18</u></a></div></div><div><b>第2章　線の見つけ方</b><div><a href="#c-2-1" class="" data-g="パーセプトロン" data-s="始まり"><i>2.1</i>神経細胞のまね<u>p.19〜20</u></a><a href="#c-2-1-1" class="sub" data-s="答えの出し方"><i>2.1.1</i>答えの出し方<u>p.20〜22</u></a><a href="#c-2-1-2" class="sub" data-s="直し方"><i>2.1.2</i>直し方（学習規則）<u>p.22〜25</u></a><a href="#c-2-2-1" class="sub" data-g="コード" data-s="自分で書く"><i>2.2.1</i>パーセプトロンのコード<u>p.26〜29</u></a><a href="#c-2-2-2" class="sub" data-s="花で動かす"><i>2.2.2</i>アヤメで動かす<u>p.29〜35</u></a><a href="#c-2-3" class="" data-g="ADALINE" data-s="考え方"><i>2.3</i>ADALINE<u>p.35〜36</u></a><a href="#c-2-3-1" class="sub" data-s="坂を下る"><i>2.3.1</i>坂を下る（勾配降下法）<u>p.36〜39</u></a><a href="#c-2-3-2" class="sub" data-s="コードと学習率"><i>2.3.2</i>ADALINE のコードと学習率<u>p.39〜43</u></a><a href="#c-2-3-3" class="sub" data-s="標準化"><i>2.3.3</i>標準化<u>p.43〜45</u></a><a href="#c-2-3-4" class="sub" data-s="少しずつ進む"><i>2.3.4</i>確率的勾配降下法<u>p.45〜50</u></a><a href="#c-2-まとめ" class=""><i></i>ふり返り<u>p.50</u></a></div></div><div class="w"><b>第3章　分類の方法を、使いくらべる</b><div><a href="#c-3-1" class="" data-g="選び方"><i>3.1</i>方法の選び方<u>p.52</u></a><a href="#c-3-2" class="" data-g="scikit-learn"><i>3.2</i>scikit-learn の使い方<u>p.52〜57</u></a><a href="#c-3-3" class="" data-g="ロジスティック回帰" data-s="何が足りない"><i>3.3</i>ロジスティック回帰<u>p.58</u></a><a href="#c-3-3-1" class="sub" data-s="確率に変える"><i>3.3.1</i>合計点を確率に変える<u>p.58〜62</u></a><a href="#c-3-3-2" class="sub" data-s="外れ具合を測る"><i>3.3.2</i>確率の損失<u>p.62〜65</u></a><a href="#c-3-3-3" class="sub" data-s="自分で書く"><i>3.3.3</i>自分で書くコード<u>p.65〜68</u></a><a href="#c-3-3-4" class="sub" data-s="3種類に広げる"><i>3.3.4</i>scikit-learn で3種類<u>p.68〜71</u></a><a href="#c-3-3-5" class="sub" data-s="合わせすぎを防ぐ"><i>3.3.5</i>正則化<u>p.71〜75</u></a><a href="#c-3-4-1" class="sub" data-g="SVM" data-s="いちばん広い道"><i>3.4.1</i>SVM：いちばん広い道<u>p.75〜76</u></a><a href="#c-3-4-2" class="sub" data-s="はみ出しを許す"><i>3.4.2</i>はみ出しを許す<u>p.76〜78</u></a><a href="#c-3-4-3" class="sub" data-s="データが多いとき"><i>3.4.3</i>データが多すぎるとき<u>p.78</u></a><a href="#c-3-5-1" class="sub" data-g="カーネル" data-s="持ち上げて分ける"><i>3.5.1</i>カーネル：持ち上げて分ける<u>p.78〜80</u></a><a href="#c-3-5-2" class="sub" data-s="計算の近道"><i>3.5.2</i>カーネルトリックと RBF<u>p.80〜84</u></a><a href="#c-3-6" class="" data-g="決定木" data-s="どんな方法"><i>3.6</i>決定木<u>p.84</u></a><a href="#c-3-6-1" class="sub" data-s="良い質問"><i>3.6.1</i>良い質問の選び方<u>p.84〜90</u></a><a href="#c-3-6-2" class="sub" data-s="花で育てる"><i>3.6.2</i>花で木を育てる<u>p.90〜92</u></a><a href="#c-3-6-3" class="sub" data-s="たくさん育てる"><i>3.6.3</i>ランダムフォレスト<u>p.92〜95</u></a><a href="#c-3-7" class="" data-g="k 最近傍法"><i>3.7</i>k 最近傍法<u>p.95〜99</u></a><a href="#c-3-まとめ" class=""><i></i>ふり返り<u>p.99</u></a></div></div><div class="w"><b>第4章　データを整える</b><div><a href="#c-4-1-1" class="" data-g="抜けた値" data-s="見つける"><i>4.1</i>抜けた値を見つける<u>p.101〜103</u></a><a href="#c-4-1-2" class="sub" data-s="捨てる"><i>4.1.2</i>行や列を捨てる<u>p.103〜104</u></a><a href="#c-4-1-3" class="sub" data-s="埋める"><i>4.1.3</i>平均などで埋める<u>p.104〜105</u></a><a href="#c-4-1-4" class="sub" data-s="fit と transform"><i>4.1.4</i>fit と transform の役目<u>p.105〜106</u></a><a href="#c-4-2-1" class="" data-g="文字の値" data-s="2つの種類"><i>4.2</i>順序と名義、2つの種類<u>p.106〜107</u></a><a href="#c-4-2-2" class="sub" data-s="練習用の表"><i>4.2.2</i>練習用の表を作る<u>p.107</u></a><a href="#c-4-2-3" class="sub" data-s="順番あり"><i>4.2.3</i>順番のある文字を数字に<u>p.107〜108</u></a><a href="#c-4-2-4" class="sub" data-s="ラベル"><i>4.2.4</i>ラベルを番号に<u>p.108〜109</u></a><a href="#c-4-2-5" class="sub" data-s="one-hot"><i>4.2.5</i>順番の無い文字：one-hot<u>p.109〜112</u></a><a href="#c-4-2-6" class="sub" data-s="境目で分ける"><i>4.2.6</i>差が分からない順序の値<u>p.112</u></a><a href="#c-4-3" class="" data-g="分ける"><i>4.3</i>ワインのデータを、訓練とテストに<u>p.113〜115</u></a><a href="#c-4-4" class="" data-g="大きさ"><i>4.4</i>特徴の大きさをそろえる<u>p.115〜117</u></a><a href="#c-4-5-1" class="" data-g="特徴を選ぶ" data-s="L1 と L2"><i>4.5</i>過学習を減らす手と、L1・L2<u>p.117〜118</u></a><a href="#c-4-5-2" class="sub" data-s="L2 の絵"><i>4.5.2</i>L2 を絵で見る<u>p.118〜120</u></a><a href="#c-4-5-3" class="sub" data-s="L1 で 0 にする"><i>4.5.3</i>L1 で、要らない重みを 0 に<u>p.120〜123</u></a><a href="#c-4-5-4" class="sub" data-s="1つずつ外す"><i>4.5.4</i>1つずつ外して選ぶ（SBS）<u>p.123〜129</u></a><a href="#c-4-6" class="" data-g="重要度"><i>4.6</i>ランダムフォレストの重要度<u>p.130〜132</u></a><a href="#c-4-まとめ" class=""><i></i>ふり返り<u>p.132</u></a></div></div><div class="w"><b>第5章　特徴を少なくまとめる</b><div><a href="#c-5-1" class="" data-g="PCA" data-s="混ぜて減らす"><i>5.1</i>捨てずに、混ぜて減らす<u>p.133</u></a><a href="#c-5-1-1" class="sub" data-s="広がる向き"><i>5.1.1</i>いちばん広がる向きと、7つの手順<u>p.134〜135</u></a><a href="#c-5-1-1b" class="sub" data-s="固有ベクトル"><i>5.1.1</i>固有ベクトルと固有値<u>p.135</u></a><a href="#c-5-1-2" class="sub" data-s="取り出す"><i>5.1.2</i>ワインの主成分を取り出す<u>p.135〜138</u></a><a href="#c-5-1-3" class="sub" data-s="何個残す"><i>5.1.3</i>何個残すか：分散説明率<u>p.138〜139</u></a><a href="#c-5-1-4" class="sub" data-s="2個に変える"><i>5.1.4</i>13個を2個に変える<u>p.139〜142</u></a><a href="#c-5-1-5" class="sub" data-s="道具で"><i>5.1.5</i>scikit-learn の PCA<u>p.142〜145</u></a><a href="#c-5-1-6" class="sub" data-s="中身を見る"><i>5.1.6</i>主成分の中身：負荷量<u>p.145〜146</u></a><a href="#c-5-2-1" class="" data-g="LDA" data-s="分かれる向き"><i>5.2</i>PCA と LDA の違い<u>p.147〜148</u></a><a href="#c-5-2-2" class="sub" data-s="間÷内"><i>5.2.2</i>「分かれている」の測り方と、手順<u>p.148</u></a><a href="#c-5-2-3" class="sub" data-s="2つの行列"><i>5.2.3</i>2つの変動行列<u>p.149〜151</u></a><a href="#c-5-2-4" class="sub" data-s="何個まで"><i>5.2.4</i>線形判別を選ぶ。クラスの数−1まで<u>p.151〜154</u></a><a href="#c-5-2-5" class="sub" data-s="試す"><i>5.2.5</i>データを変えて、分類する<u>p.154〜156</u></a><a href="#c-5-3-1" class="" data-g="t-SNE" data-s="曲がった形"><i>5.3</i>曲がった形と、多様体学習<u>p.157〜158</u></a><a href="#c-5-3-2" class="sub" data-s="ご近所を守る"><i>5.3.2</i>t-SNE で、手書き数字を眺める<u>p.158〜161</u></a><a href="#c-5-まとめ" class=""><i></i>ふり返り<u>p.162</u></a></div></div><div class="w"><b>第6章　モデルを正しく測り、つまみを決める</b><div><a href="#c-6-1-1" class="" data-g="つなぐ" data-s="データ"><i>6.1</i>この章のデータ<u>p.163〜165</u></a><a href="#c-6-1-2" class="sub" data-s="1本につなぐ"><i>6.1.2</i>前処理と学習を1本につなぐ<u>p.165〜166</u></a><a href="#c-6-2-1" class="" data-g="測る" data-s="3つに分ける"><i>6.2.1</i>テストデータを何度も使わない<u>p.167〜168</u></a><a href="#c-6-2-2" class="sub" data-s="交差検証"><i>6.2.2</i>k分割交差検証<u>p.168〜172</u></a><a href="#c-6-3-1" class="" data-g="見分ける" data-s="学習曲線"><i>6.3.1</i>データを増やすべきか：学習曲線<u>p.172〜174</u></a><a href="#c-6-3-2" class="sub" data-s="検証曲線"><i>6.3.2</i>つまみの良い値：検証曲線<u>p.175〜176</u></a><a href="#c-6-4-1" class="" data-g="探す" data-s="全部試す"><i>6.4.1</i>グリッドサーチ<u>p.176〜178</u></a><a href="#c-6-4-2" class="sub" data-s="ランダム"><i>6.4.2</i>ランダムサーチ<u>p.178〜180</u></a><a href="#c-6-4-3" class="sub" data-s="早めに捨てる"><i>6.4.3</i>Successive Halving<u>p.180〜181</u></a><a href="#c-6-4-4" class="sub" data-s="入れ子"><i>6.4.4</i>モデルどうしを公平に比べる<u>p.182〜183</u></a><a href="#c-6-5-1" class="" data-g="ものさし" data-s="混同行列"><i>6.5.1</i>外し方は2種類：混同行列<u>p.183〜185</u></a><a href="#c-6-5-2" class="sub" data-s="再現率"><i>6.5.2</i>再現率・適合率・F1・MCC<u>p.185〜188</u></a><a href="#c-6-5-3" class="sub" data-s="ROC"><i>6.5.3</i>ROC曲線とAUC<u>p.188〜190</u></a><a href="#c-6-5-4" class="sub" data-s="3種類以上"><i>6.5.4</i>3種類以上のときの平均<u>p.190〜191</u></a><a href="#c-6-6" class="" data-g="かたより"><i>6.6</i>片方のクラスが少ないとき<u>p.191〜193</u></a><a href="#c-6-まとめ" class=""><i></i>ふり返り<u>p.194</u></a></div></div></div></div>
 </header>
 
 <section class="sheet" id="c-はじめに">
@@ -296,15 +296,15 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <figure class="k"><div class="h"><i>3</i>線を引く</div><svg viewBox="0 0 300 240" role="img" aria-label="2種類の間に線を引いた図" xmlns="http://www.w3.org/2000/svg"><path d="M290.0,106.2 L290.0,12.0 L34.0,12.0 L34.0,155.7 z" class="bg1"/><path d="M34.0,202.0 L290.0,202.0 L290.0,106.2 L34.0,155.7 z" class="bg0"/><line x1="34.0" y1="202.0" x2="290.0" y2="202.0" class="s-ax" /><line x1="34.0" y1="202.0" x2="34.0" y2="12.0" class="s-ax" /><text x="34.0" y="218.0" class="t-s f-ink3" text-anchor="middle" >4</text><text x="107.1" y="218.0" class="t-s f-ink3" text-anchor="middle" >5</text><text x="180.3" y="218.0" class="t-s f-ink3" text-anchor="middle" >6</text><text x="253.4" y="218.0" class="t-s f-ink3" text-anchor="middle" >7</text><text x="29.0" y="187.7" class="t-s f-ink3" text-anchor="end" >1</text><text x="29.0" y="151.2" class="t-s f-ink3" text-anchor="end" >2</text><text x="29.0" y="114.7" class="t-s f-ink3" text-anchor="end" >3</text><text x="29.0" y="78.1" class="t-s f-ink3" text-anchor="end" >4</text><text x="29.0" y="41.6" class="t-s f-ink3" text-anchor="end" >5</text><text x="290.0" y="236.0" class="t-s f-ink2" text-anchor="end" >がくの長さ</text><text x="40.0" y="20.0" class="t-s f-ink2" text-anchor="start" >花びらの長さ</text><circle cx="114.5" cy="169.1" r="3.4" class="f-link"/><circle cx="99.8" cy="169.1" r="3.4" class="f-link"/><circle cx="85.2" cy="172.8" r="3.4" class="f-link"/><circle cx="77.9" cy="165.5" r="3.4" class="f-link"/><circle cx="107.1" cy="169.1" r="3.4" class="f-link"/><circle cx="136.4" cy="158.2" r="3.4" class="f-link"/><circle cx="77.9" cy="169.1" r="3.4" class="f-link"/><circle cx="107.1" cy="165.5" r="3.4" class="f-link"/><circle cx="63.3" cy="169.1" r="3.4" class="f-link"/><circle cx="99.8" cy="165.5" r="3.4" class="f-link"/><circle cx="136.4" cy="165.5" r="3.4" class="f-link"/><circle cx="92.5" cy="161.8" r="3.4" class="f-link"/><circle cx="92.5" cy="169.1" r="3.4" class="f-link"/><circle cx="55.9" cy="180.1" r="3.4" class="f-link"/><circle cx="165.7" cy="176.4" r="3.4" class="f-link"/><circle cx="158.3" cy="165.5" r="3.4" class="f-link"/><circle cx="136.4" cy="172.8" r="3.4" class="f-link"/><circle cx="114.5" cy="169.1" r="3.4" class="f-link"/><circle cx="158.3" cy="158.2" r="3.4" class="f-link"/><circle cx="114.5" cy="165.5" r="3.4" class="f-link"/><circle cx="136.4" cy="158.2" r="3.4" class="f-link"/><circle cx="114.5" cy="165.5" r="3.4" class="f-link"/><circle cx="77.9" cy="183.7" r="3.4" class="f-link"/><circle cx="114.5" cy="158.2" r="3.4" class="f-link"/><circle cx="92.5" cy="150.8" r="3.4" class="f-link"/><circle cx="107.1" cy="161.8" r="3.4" class="f-link"/><circle cx="107.1" cy="161.8" r="3.4" class="f-link"/><circle cx="121.8" cy="165.5" r="3.4" class="f-link"/><circle cx="121.8" cy="169.1" r="3.4" class="f-link"/><circle cx="85.2" cy="161.8" r="3.4" class="f-link"/><circle cx="92.5" cy="161.8" r="3.4" class="f-link"/><circle cx="136.4" cy="165.5" r="3.4" class="f-link"/><circle cx="121.8" cy="165.5" r="3.4" class="f-link"/><circle cx="143.7" cy="169.1" r="3.4" class="f-link"/><circle cx="99.8" cy="165.5" r="3.4" class="f-link"/><circle cx="107.1" cy="176.4" r="3.4" class="f-link"/><circle cx="143.7" cy="172.8" r="3.4" class="f-link"/><circle cx="99.8" cy="165.5" r="3.4" class="f-link"/><circle cx="63.3" cy="172.8" r="3.4" class="f-link"/><circle cx="114.5" cy="165.5" r="3.4" class="f-link"/><circle cx="107.1" cy="172.8" r="3.4" class="f-link"/><circle cx="70.6" cy="172.8" r="3.4" class="f-link"/><circle cx="63.3" cy="172.8" r="3.4" class="f-link"/><circle cx="107.1" cy="161.8" r="3.4" class="f-link"/><circle cx="114.5" cy="150.8" r="3.4" class="f-link"/><circle cx="92.5" cy="169.1" r="3.4" class="f-link"/><circle cx="114.5" cy="161.8" r="3.4" class="f-link"/><circle cx="77.9" cy="169.1" r="3.4" class="f-link"/><circle cx="129.1" cy="165.5" r="3.4" class="f-link"/><circle cx="107.1" cy="169.1" r="3.4" class="f-link"/><path d="M253.4,44.1 L257.4,51.3 L249.4,51.3 z" class="f-ou"/><path d="M209.5,51.4 L213.5,58.6 L205.5,58.6 z" class="f-ou"/><path d="M246.1,36.8 L250.1,44.0 L242.1,44.0 z" class="f-ou"/><path d="M143.7,69.7 L147.7,76.9 L139.7,76.9 z" class="f-ou"/><path d="M216.9,47.8 L220.9,55.0 L212.9,55.0 z" class="f-ou"/><path d="M158.3,51.4 L162.3,58.6 L154.3,58.6 z" class="f-ou"/><path d="M202.2,44.1 L206.2,51.3 L198.2,51.3 z" class="f-ou"/><path d="M99.8,95.3 L103.8,102.5 L95.8,102.5 z" class="f-ou"/><path d="M224.2,47.8 L228.2,55.0 L220.2,55.0 z" class="f-ou"/><path d="M121.8,73.4 L125.8,80.6 L117.8,80.6 z" class="f-ou"/><path d="M107.1,88.0 L111.1,95.2 L103.1,95.2 z" class="f-ou"/><path d="M173.0,62.4 L177.0,69.6 L169.0,69.6 z" class="f-ou"/><path d="M180.3,69.7 L184.3,76.9 L176.3,76.9 z" class="f-ou"/><path d="M187.6,44.1 L191.6,51.3 L183.6,51.3 z" class="f-ou"/><path d="M151.0,84.3 L155.0,91.5 L147.0,91.5 z" class="f-ou"/><path d="M231.5,55.1 L235.5,62.3 L227.5,62.3 z" class="f-ou"/><path d="M151.0,51.4 L155.0,58.6 L147.0,58.6 z" class="f-ou"/><path d="M165.7,66.1 L169.7,73.3 L161.7,73.3 z" class="f-ou"/><path d="M194.9,51.4 L198.9,58.6 L190.9,58.6 z" class="f-ou"/><path d="M151.0,73.4 L155.0,80.6 L147.0,80.6 z" class="f-ou"/><path d="M173.0,40.5 L177.0,47.7 L169.0,47.7 z" class="f-ou"/><path d="M187.6,69.7 L191.6,76.9 L183.6,76.9 z" class="f-ou"/><path d="M202.2,36.8 L206.2,44.0 L198.2,44.0 z" class="f-ou"/><path d="M187.6,44.1 L191.6,51.3 L183.6,51.3 z" class="f-ou"/><path d="M209.5,58.8 L213.5,66.0 L205.5,66.0 z" class="f-ou"/><path d="M224.2,55.1 L228.2,62.3 L220.2,62.3 z" class="f-ou"/><path d="M238.8,40.5 L242.8,47.7 L234.8,47.7 z" class="f-ou"/><path d="M231.5,33.2 L235.5,40.4 L227.5,40.4 z" class="f-ou"/><path d="M180.3,51.4 L184.3,58.6 L176.3,58.6 z" class="f-ou"/><path d="M158.3,88.0 L162.3,95.2 L154.3,95.2 z" class="f-ou"/><path d="M143.7,77.0 L147.7,84.2 L139.7,84.2 z" class="f-ou"/><path d="M143.7,80.7 L147.7,87.9 L139.7,87.9 z" class="f-ou"/><path d="M165.7,73.4 L169.7,80.6 L161.7,80.6 z" class="f-ou"/><path d="M180.3,29.5 L184.3,36.7 L176.3,36.7 z" class="f-ou"/><path d="M136.4,51.4 L140.4,58.6 L132.4,58.6 z" class="f-ou"/><path d="M180.3,51.4 L184.3,58.6 L176.3,58.6 z" class="f-ou"/><path d="M231.5,44.1 L235.5,51.3 L227.5,51.3 z" class="f-ou"/><path d="M202.2,55.1 L206.2,62.3 L198.2,62.3 z" class="f-ou"/><path d="M151.0,66.1 L155.0,73.3 L147.0,73.3 z" class="f-ou"/><path d="M143.7,69.7 L147.7,76.9 L139.7,76.9 z" class="f-ou"/><path d="M143.7,55.1 L147.7,62.3 L139.7,62.3 z" class="f-ou"/><path d="M187.6,47.8 L191.6,55.0 L183.6,55.0 z" class="f-ou"/><path d="M165.7,69.7 L169.7,76.9 L161.7,76.9 z" class="f-ou"/><path d="M107.1,95.3 L111.1,102.5 L103.1,102.5 z" class="f-ou"/><path d="M151.0,62.4 L155.0,69.6 L147.0,69.6 z" class="f-ou"/><path d="M158.3,62.4 L162.3,69.6 L154.3,69.6 z" class="f-ou"/><path d="M158.3,62.4 L162.3,69.6 L154.3,69.6 z" class="f-ou"/><path d="M194.9,58.8 L198.9,66.0 L190.9,66.0 z" class="f-ou"/><path d="M114.5,106.3 L118.5,113.5 L110.5,113.5 z" class="f-ou"/><path d="M158.3,66.1 L162.3,73.3 L154.3,73.3 z" class="f-ou"/><line x1="34.0" y1="155.7" x2="290.0" y2="106.2" class="gx w3" /></svg><figcaption>線より上なら三角、下なら丸。この線があれば、<b>新しく拾った花</b>も見分けられる。</figcaption></figure>
 </div>
 <p>3 の線は、人が目で見て引いたものではない。100本のデータから、プログラムが自分で見つけた線。<b>どうやって見つけたのか？</b> 第2章は、ほぼこの1問だけを解いている。第1章は、その前に、言葉と流れと道具をそろえる章。第3章は、花を3種類に増やして、7つの方法で同じ問いを解く章。</p>
-<p>そのあとは、同じ流れをもっと確かにしていく。第4章は、学習の前に、データの抜けや文字を整える章。第5章は、たくさんの特徴を、少ない数にまとめる章。</p>
+<p>そのあとは、同じ流れをもっと確かにしていく。第4章は、学習の前に、データの抜けや文字を整える章。第5章は、たくさんの特徴を、少ない数にまとめる章。第6章は、できたモデルを正しく測り、つまみを決める章。</p>
 <h4>読み方</h4>
 <table class="tt"><thead><tr><th class="nw">周</th><th>読む所</th></tr></thead><tbody>
 <tr><td class="nw">1周目</td><td>太い1行、本文、図、表。コードは緑の行だけ眺める。7割分かれば先へ進む</td></tr>
 <tr><td class="nw">2周目</td><td>コードと「ここで迷いやすい」を読み、章の最後の問題を解く</td></tr>
 </tbody></table>
-<table class="tt tmin"><thead><tr><th>かかる分</th><th>1章</th><th>2章</th><th>3章</th><th>4章</th><th>5章</th></tr></thead><tbody>
-<tr><td>1周目</td><td>25</td><td>30</td><td>50</td><td>25</td><td>25</td></tr>
-<tr><td>2周目</td><td>5</td><td>20</td><td>30</td><td>30</td><td>30</td></tr>
+<table class="tt tmin"><thead><tr><th>かかる分</th><th>1章</th><th>2章</th><th>3章</th><th>4章</th><th>5章</th><th>6章</th></tr></thead><tbody>
+<tr><td>1周目</td><td>25</td><td>30</td><td>50</td><td>25</td><td>25</td><td>35</td></tr>
+<tr><td>2周目</td><td>5</td><td>20</td><td>30</td><td>30</td><td>30</td><td>35</td></tr>
 </tbody></table>
 <p class="cap">1分に500字で計算した目安。コードを動かす時間は別</p>
 <p>コードは、右上の「コピー」を押すと、右側の説明を除いて写せる。1.5 で用意する Jupyter に、章の頭から順に貼れば動く。</p>
@@ -317,7 +317,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="bmap" id="bmap">
 <div class="bg"><b>土台<u>言葉と道具</u></b><div><a class="bc" href="#c-1-1"><i>1</i><span>言葉・流れ・道具</span><small>機械学習の3種類、作る順番、Python</small></a></div></div>
 <div class="bg"><b>分類の基本<u>方法を覚える</u></b><div><a class="bc" href="#c-2-1"><i>2</i><span>自分で書く</span><small>パーセプトロン、ADALINE、勾配降下法</small></a><a class="bc" href="#c-3-1"><i>3</i><span>道具を借りて、使いくらべる</span><small>ロジスティック回帰、SVM、決定木、ランダムフォレスト、k 最近傍法</small></a></div></div>
-<div class="bg"><b>うまく作る技術<u>成績を上げる</u></b><div><a class="bc" href="#c-4-1-1"><i>4</i><span>データを整える</span><small>抜けた値、文字の特徴、特徴量選択</small></a><a class="bc" href="#c-5-1"><i>5</i><span>特徴を少なくまとめる</span><small>主成分分析（PCA）、LDA、t-SNE</small></a><div class="bc"><i>6</i><span>正しく測って、調整する</span><small>交差検証、グリッドサーチ、適合率と再現率</small></div><div class="bc"><i>7</i><span>モデルを組み合わせる</span><small>バギング、AdaBoost、勾配ブースティング</small></div></div></div>
+<div class="bg"><b>うまく作る技術<u>成績を上げる</u></b><div><a class="bc" href="#c-4-1-1"><i>4</i><span>データを整える</span><small>抜けた値、文字の特徴、特徴量選択</small></a><a class="bc" href="#c-5-1"><i>5</i><span>特徴を少なくまとめる</span><small>主成分分析（PCA）、LDA、t-SNE</small></a><a class="bc" href="#c-6-1-1"><i>6</i><span>正しく測って、調整する</span><small>交差検証、グリッドサーチ、適合率と再現率</small></a><div class="bc"><i>7</i><span>モデルを組み合わせる</span><small>バギング、AdaBoost、勾配ブースティング</small></div></div></div>
 <div class="bg"><b>いろいろな問題<u>分類の外へ</u></b><div><div class="bc"><i>8</i><span>文章を分類する</span><small>映画の感想が良いか悪いか、TF-IDF</small></div><div class="bc"><i>9</i><span>数を当てる（回帰）</span><small>線形回帰、RANSAC、多項式回帰</small></div><div class="bc"><i>10</i><span>まとまりを見つける</span><small>k-means、階層的クラスタリング、DBSCAN</small></div></div></div>
 <div class="bg"><b>ニューラルネット<u>ディープラーニングの土台</u></b><div><div class="bc"><i>11</i><span>自分で書く</span><small>多層パーセプトロン、誤差逆伝播法</small></div><div class="bc"><i>12</i><span>PyTorch に慣れる</span><small>テンソル、データの渡し方、活性化関数</small></div><div class="bc"><i>13</i><span>PyTorch を使いこなす</span><small>自動微分、PyTorch Lightning</small></div></div></div>
 <div class="bg"><b>ディープラーニング<u>データの形ごとに</u></b><div><div class="bc"><i>14</i><span>画像</span><small>畳み込みニューラルネット（CNN）</small></div><div class="bc"><i>15</i><span>順番のあるデータ</span><small>RNN、LSTM</small></div><div class="bc"><i>16</i><span>文章</span><small>Transformer、GPT、BERT</small></div><div class="bc"><i>17</i><span>新しいデータを作る</span><small>敵対的生成ネットワーク（GAN）</small></div><div class="bc"><i>18</i><span>つながりのあるデータ</span><small>グラフニューラルネット（GNN）</small></div></div></div>
@@ -4489,6 +4489,893 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div><b>多様体学習</b><span>manifold learning</span></div>
 </div>
 <p>標準化して、PCA でまとめて、学習する。手順が増えてきた。「何個にまとめるか」「正則化の強さ」と、決めるつまみも増えた。これを1本につないで、<b>テストデータを汚さずに</b>、いちばん良いつまみを選ぶ方法が、次の第6章。</p>
+</section>
+
+
+<div class="chd" data-c="6"><h2>第6章　モデルを正しく測り、つまみを決める</h2><p>第5章までで、データを整えて学習する道具がそろった。でも、「このモデルは良い」と言うには、<b>正しい測り方</b>が要る。この章でできるようになることは3つ。①前処理と学習を1本につなぎ、交差検証で実力を測れる。②過学習か学習不足かをグラフで見分けて、次の手を選べる。③正解率だけでは危ない場面で、別のものさしを選べる。</p>
+<dl class="wh"><dt>ここまで</dt><dd>特徴を整えて（第4章）、少なくまとめた（第5章）。</dd><dt class="on">この章</dt><dd class="on">1.4 の地図の「評価」と「モデル選び」。実務で、いちばん間違えやすい所。</dd><dt>このあと</dt><dd>第7章は、いくつものモデルを組み合わせて、1つのときより強くする方法。</dd></dl></div>
+
+<section class="sheet" id="c-6-1-1">
+<div class="no"><b>6.1</b>p.163〜165（6.1、6.1.1）</div>
+<h3>この章のデータは、<wbr>どんなもの？</h3>
+<div class="ans">569人の、しこりの検査結果。<em>悪性か良性か</em>を当てる。</div>
+<p>Breast Cancer Wisconsin という、有名なデータ。細胞を写した画像から計算した、<b>30個の特徴</b>が入っている（核の大きさ、形のゆがみなど）。</p>
+<table class="tt"><thead><tr><th>列</th><th>中身</th></tr></thead><tbody>
+<tr><td>1列目</td><td>その人の番号（ID）</td></tr>
+<tr><td>2列目</td><td>診断結果。<b>M</b>＝悪性（malignant）、<b>B</b>＝良性（benign）</td></tr>
+<tr><td class="nw">3〜32列目</td><td>30個の特徴（全部、小数）</td></tr>
+</tbody></table>
+<div class="cd">
+<div><code>import pandas as pd</code><span></span></div>
+<div><code>df = pd.read_csv('https://archive.ics.uci.edu/ml/'</code><span>つながらないときは、公式コードの ch06 にある</span></div>
+<div class="i4"><code>                 'machine-learning-databases'</code><span><code>wdbc.data</code> を、ファイル名で指定する</span></div>
+<div class="i4"><code>                 '/breast-cancer-wisconsin/wdbc.data',</code><span></span></div>
+<div class="i4"><code>                 header=None)</code><span></span></div>
+<div><code> </code><span></span></div>
+<div><code>from sklearn.preprocessing import LabelEncoder</code><span></span></div>
+<div><code>X = df.loc[:, 2:].values</code><span>30個の特徴</span></div>
+<div><code>y = df.loc[:, 1].values</code><span>'M' か 'B'</span></div>
+<div><code>le = LabelEncoder()</code><span>文字を数字に直す道具（4.2.3）</span></div>
+<div><code>y = le.fit_transform(y)</code><span></span></div>
+<div><code>le.classes_</code><span>→ ['B', 'M']。並んだ順に 0、1 になる</span></div>
+</div>
+<div class="cd">
+<div><code>le.transform(['M', 'B'])</code><span>→ [1, 0]。<b>悪性が 1、良性が 0</b></span></div>
+</div>
+<p>良性が357人、悪性が212人。8割を訓練、2割をテストに分ける。</p>
+<div class="cd">
+<div><code>from sklearn.model_selection import train_test_split</code><span></span></div>
+<div><code>X_train, X_test, y_train, y_test = \</code><span><code>\</code> は「次の行に続く」の印</span></div>
+<div class="i1"><code>    train_test_split(X, y,</code><span></span></div>
+<div class="i4"><code>                     test_size=0.20,</code><span>訓練455人、テスト114人</span></div>
+<div class="i4"><code>                     stratify=y,</code><span>悪性の割合をそろえる</span></div>
+<div class="i4"><code>                     random_state=1)</code><span></span></div>
+</div>
+<div class="next"><p>このデータに、標準化・PCA・分類を、順番にかける。</p></div>
+</section>
+
+<section class="sheet" id="c-6-1-2">
+<div class="no"><b>6.1.2</b>p.165〜166</div>
+<h3>前処理と学習を、<wbr>1本につなぐには？</h3>
+<div class="ans"><code>make_pipeline</code> に、<em>使う順に並べるだけ</em>。</div>
+<p>第4章と第5章では、前処理のたびに、こう書いてきた。「訓練は <code>fit_transform</code>、テストは <code>transform</code>」。道具が増えるほど行が増えて、<b>テストに <code>fit</code> してしまう間違い</b>も起きやすい。</p>
+<p><b>パイプライン</b>（pipeline、管をつないだもの）は、これを1つの道具にまとめる。</p>
+<div class="cd">
+<div><code>from sklearn.preprocessing import StandardScaler</code><span></span></div>
+<div><code>from sklearn.decomposition import PCA</code><span></span></div>
+<div><code>from sklearn.linear_model import LogisticRegression</code><span></span></div>
+<div><code>from sklearn.pipeline import make_pipeline</code><span></span></div>
+<div><code> </code><span></span></div>
+<div class="on"><code>pipe_lr = make_pipeline(StandardScaler(),</code><span>1. 標準化</span></div>
+<div class="on i4"><code>                        PCA(n_components=2),</code><span>2. 30個を2個にまとめる</span></div>
+<div class="on i4"><code>                        LogisticRegression())</code><span>3. 分類する</span></div>
+<div><code>pipe_lr.fit(X_train, y_train)</code><span><b>1回で、3つとも</b>学習する</span></div>
+<div><code>y_pred = pipe_lr.predict(X_test)</code><span>テストも、1回で済む</span></div>
+<div><code>test_acc = pipe_lr.score(X_test, y_test)</code><span></span></div>
+<div><code>print(f'Test accuracy: {test_acc:.3f}')</code><span>→ 0.956（114人のうち、外れは5人）</span></div>
+</div>
+<figure class="k wide"><svg viewBox="0 0 640 266" role="img" aria-label="パイプライン。訓練データでは順に覚えて変え、テストデータでは変えるだけで答えを出す" xmlns="http://www.w3.org/2000/svg"><defs><marker id="pp6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink3"/></marker><marker id="pp6o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink3"/></marker></defs><text x="8.0" y="60.0" class="t-m f-ink" text-anchor="start" >訓練データ</text><text x="8.0" y="78.0" class="t-s f-ink2" text-anchor="start" >＋正解</text><text x="8.0" y="196.0" class="t-m f-ink" text-anchor="start" >テストデータ</text><rect x="136" y="14" width="428" height="222" rx="14" class="ringl"/><text x="350.0" y="256.0" class="t-s f-ink2" text-anchor="middle" >パイプライン（1本につないだもの）</text><rect x="150" y="98" width="116" height="46" rx="8" class="bx"/><text x="208.0" y="126.0" class="t-l f-ink" text-anchor="middle" >標準化</text><text x="208.0" y="50.0" class="t-s gt" text-anchor="middle" >覚えて、変える</text><text x="208.0" y="68.0" class="t-s f-ink3" text-anchor="middle" >fit</text><text x="208.0" y="188.0" class="t-s f-ink" text-anchor="middle" >変えるだけ</text><text x="208.0" y="206.0" class="t-s f-ink3" text-anchor="middle" >predict</text><path d="M269.0,82.0 L289.0,82.0" class="s-ax" marker-end="url(#pp6o)"/><path d="M269.0,164.0 L289.0,164.0" class="s-ax" marker-end="url(#pp6o)"/><rect x="292" y="98" width="116" height="46" rx="8" class="bx"/><text x="350.0" y="126.0" class="t-l f-ink" text-anchor="middle" >PCA</text><text x="350.0" y="50.0" class="t-s gt" text-anchor="middle" >覚えて、変える</text><text x="350.0" y="68.0" class="t-s f-ink3" text-anchor="middle" >fit</text><text x="350.0" y="188.0" class="t-s f-ink" text-anchor="middle" >変えるだけ</text><text x="350.0" y="206.0" class="t-s f-ink3" text-anchor="middle" >predict</text><path d="M411.0,82.0 L431.0,82.0" class="s-ax" marker-end="url(#pp6o)"/><path d="M411.0,164.0 L431.0,164.0" class="s-ax" marker-end="url(#pp6o)"/><rect x="434" y="98" width="116" height="46" rx="8" class="bx"/><text x="492.0" y="126.0" class="t-l f-ink" text-anchor="middle" >分類</text><text x="492.0" y="50.0" class="t-s gt" text-anchor="middle" >覚える</text><text x="492.0" y="68.0" class="t-s f-ink3" text-anchor="middle" >fit</text><text x="492.0" y="188.0" class="t-s f-ink" text-anchor="middle" >答える</text><text x="492.0" y="206.0" class="t-s f-ink3" text-anchor="middle" >predict</text><path d="M92.0,56.0 L132.0,56.0" class="s-ax" marker-end="url(#pp6o)"/><path d="M104.0,191.0 L132.0,191.0" class="s-ax" marker-end="url(#pp6o)"/><path d="M566.0,191.0 L590.0,191.0" class="s-ax" marker-end="url(#pp6o)"/><text x="598.0" y="196.0" class="t-m f-ink" text-anchor="start" >答え</text></svg><figcaption><code>fit</code> のときは、前から順に「覚えて、変えて、次に渡す」。<code>predict</code> のときは、覚えた値で変えるだけ。だから、テストデータから何かを覚えてしまう間違いが起きない。</figcaption></figure>
+<table class="tt"><thead><tr><th>並べる場所</th><th>置けるもの</th><th>持っている機能</th></tr></thead><tbody>
+<tr><td>途中（何個でもいい）</td><td><b>変換器</b>（標準化、PCA など）</td><td><code>fit</code> と <code>transform</code></td></tr>
+<tr><td>最後</td><td><b>推定器</b>（分類器など）</td><td><code>fit</code> と <code>predict</code></td></tr>
+</tbody></table>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>パイプラインを使ういちばんの得は、短く書けること？</dt><dd>それより大きいのは、<b>間違えなくなる</b>こと。次の節の交差検証では、データを10通りに分け直す。そのたびに前処理も覚え直さないといけない。パイプラインなら、全部まとめて、自動でやり直してくれる。</dd>
+<dt>予測しないなら、最後も変換器でいい？</dt><dd>いい。標準化と PCA だけをつないで、<code>fit_transform</code> で使うこともできる。<code>predict</code> を使いたいときは、最後が推定器でないといけない。</dd>
+</dl></div>
+<div class="next"><p>テストの正解率は 95.6%。この数字は、どこまで信じていいのか。</p></div>
+</section>
+
+<section class="sheet" id="c-6-2-1">
+<div class="no"><b>6.2.1</b>p.167〜168（6.2、6.2.1）</div>
+<h3>テストデータを、<wbr>何度も使うとなぜだめ？</h3>
+<div class="ans">選ぶのに使った時点で、テストは<em>「見たことのある問題」</em>になるから。</div>
+<p>知りたいのは<b>汎化性能</b>、つまり、見たことのないデータへの実力。それを測るために、データを訓練とテストに分けるやり方を<b>ホールドアウト法</b>と言う。</p>
+<p>でも、実際には、つまみ（ハイパーパラメータ）をいろいろ変えて、いちばん良いものを選びたい（<b>モデル選択</b>）。このとき、テストの正解率を見ながら選ぶと、<span class="miss">たまたまこのテストに合うもの</span>が選ばれる。模試の答えを見ながら勉強して、同じ模試で点を測るのと同じ。</p>
+<p>そこで、3つに分ける。</p>
+<figure class="k wide"><svg viewBox="0 0 640 204" role="img" aria-label="データを、訓練・検証・テストの3つに分ける" xmlns="http://www.w3.org/2000/svg"><rect x="52" y="6" width="532.0" height="34" rx="6" class="bx"/><text x="318.0" y="28.0" class="t-m f-ink" text-anchor="middle" >全部 569人</text><rect x="52" y="62" width="424.6115992970123" height="34" rx="6" class="bx"/><text x="264.3" y="84.0" class="t-m f-ink" text-anchor="middle" >訓練 455人</text><rect x="480.6115992970123" y="62" width="103.3884007029877" height="34" rx="6" class="bx"/><text x="532.3" y="84.0" class="t-m f-ink" text-anchor="middle" >テスト 114人</text><rect x="52" y="118" width="338.88927943760984" height="34" rx="6" class="bx"/><text x="221.4" y="140.0" class="t-m f-ink" text-anchor="middle" >訓練 364人</text><rect x="394.88927943760984" y="118" width="81.72231985940246" height="34" rx="6" class="cellg"/><text x="435.8" y="140.0" class="t-m f-ink" text-anchor="middle" >検証 91人</text><rect x="480.6115992970123" y="118" width="103.3884007029877" height="34" rx="6" class="bx"/><text x="532.3" y="140.0" class="t-m f-ink" text-anchor="middle" >テスト</text><text x="221.4" y="176.0" class="t-s f-ink" text-anchor="middle" >ここで学習する</text><text x="221.4" y="194.0" class="t-s f-ink2" text-anchor="middle" >つまみごとに、何度も</text><text x="435.8" y="176.0" class="t-s gt" text-anchor="middle" >ここで選ぶ</text><text x="435.8" y="194.0" class="t-s f-ink2" text-anchor="middle" >何度も使う</text><text x="532.3" y="176.0" class="t-s f-ink" text-anchor="middle" >最後に1回だけ</text><text x="532.3" y="194.0" class="t-s f-ink2" text-anchor="middle" >本番の実力</text></svg><figcaption>選ぶための<b>検証データ</b>を、訓練データの中から取り分ける。テストは、全部決まってから1回だけ使う。</figcaption></figure>
+<ol class="tejun">
+<li><b>訓練データ</b>で、つまみを変えたモデルをいくつも学習する</li>
+<li><b>検証データ</b>で、いちばん良いつまみを選ぶ</li>
+<li>満足したら、<em>最後に1回だけ</em>、テストデータで実力を測る</li>
+</ol>
+<h4>このやり方の弱点</h4>
+<p>検証データは、たった91人。<b>だれがそこに入るか</b>で、正解率が変わってしまう。訓練455人の分け方だけを30通り変えて、同じモデルを測ってみた。</p>
+<figure class="k wide"><svg viewBox="0 0 600 236" role="img" aria-label="分け方を30通り変えたときの正解率。1回だけ分けると89%から99%までばらつき、10分割の平均は94%から96%に集まる" xmlns="http://www.w3.org/2000/svg"><line x1="136.0" y1="192.0" x2="136.0" y2="6.0" class="ringl" /><line x1="210.7" y1="192.0" x2="210.7" y2="6.0" class="ringl" /><line x1="285.3" y1="192.0" x2="285.3" y2="6.0" class="ringl" /><line x1="360.0" y1="192.0" x2="360.0" y2="6.0" class="ringl" /><line x1="434.7" y1="192.0" x2="434.7" y2="6.0" class="ringl" /><line x1="509.3" y1="192.0" x2="509.3" y2="6.0" class="ringl" /><line x1="584.0" y1="192.0" x2="584.0" y2="6.0" class="ringl" /><text x="136.0" y="210.0" class="t-s f-ink3" text-anchor="middle" >88%</text><text x="210.7" y="210.0" class="t-s f-ink3" text-anchor="middle" >90%</text><text x="285.3" y="210.0" class="t-s f-ink3" text-anchor="middle" >92%</text><text x="360.0" y="210.0" class="t-s f-ink3" text-anchor="middle" >94%</text><text x="434.7" y="210.0" class="t-s f-ink3" text-anchor="middle" >96%</text><text x="509.3" y="210.0" class="t-s f-ink3" text-anchor="middle" >98%</text><text x="584.0" y="210.0" class="t-s f-ink3" text-anchor="middle" >100%</text><text x="584.0" y="228.0" class="t-s f-ink2" text-anchor="end" >正解率</text><circle cx="173.3" cy="52.5" r="4" class="f-ou"/><circle cx="173.3" cy="61.5" r="4" class="f-ou"/><circle cx="214.4" cy="52.5" r="4" class="f-ou"/><circle cx="214.4" cy="61.5" r="4" class="f-ou"/><circle cx="255.5" cy="52.5" r="4" class="f-ou"/><circle cx="255.5" cy="61.5" r="4" class="f-ou"/><circle cx="296.5" cy="52.5" r="4" class="f-ou"/><circle cx="296.5" cy="61.5" r="4" class="f-ou"/><circle cx="296.5" cy="43.5" r="4" class="f-ou"/><circle cx="296.5" cy="70.5" r="4" class="f-ou"/><circle cx="296.5" cy="34.5" r="4" class="f-ou"/><circle cx="337.6" cy="52.5" r="4" class="f-ou"/><circle cx="337.6" cy="61.5" r="4" class="f-ou"/><circle cx="337.6" cy="43.5" r="4" class="f-ou"/><circle cx="378.7" cy="52.5" r="4" class="f-ou"/><circle cx="378.7" cy="61.5" r="4" class="f-ou"/><circle cx="378.7" cy="43.5" r="4" class="f-ou"/><circle cx="419.7" cy="52.5" r="4" class="f-ou"/><circle cx="419.7" cy="61.5" r="4" class="f-ou"/><circle cx="419.7" cy="43.5" r="4" class="f-ou"/><circle cx="419.7" cy="70.5" r="4" class="f-ou"/><circle cx="419.7" cy="34.5" r="4" class="f-ou"/><circle cx="419.7" cy="79.5" r="4" class="f-ou"/><circle cx="419.7" cy="25.5" r="4" class="f-ou"/><circle cx="419.7" cy="88.5" r="4" class="f-ou"/><circle cx="419.7" cy="16.5" r="4" class="f-ou"/><circle cx="419.7" cy="97.5" r="4" class="f-ou"/><circle cx="460.8" cy="52.5" r="4" class="f-ou"/><circle cx="460.8" cy="61.5" r="4" class="f-ou"/><circle cx="542.9" cy="52.5" r="4" class="f-ou"/><text x="126.0" y="57.5" class="t-m f-ink" text-anchor="end" >1回だけ分ける</text><circle cx="363.7" cy="145.5" r="4" class="gf"/><circle cx="371.2" cy="145.5" r="4" class="gf"/><circle cx="378.7" cy="145.5" r="4" class="gf"/><circle cx="378.7" cy="154.5" r="4" class="gf"/><circle cx="378.7" cy="136.5" r="4" class="gf"/><circle cx="378.7" cy="163.5" r="4" class="gf"/><circle cx="386.1" cy="145.5" r="4" class="gf"/><circle cx="386.1" cy="154.5" r="4" class="gf"/><circle cx="386.1" cy="136.5" r="4" class="gf"/><circle cx="386.1" cy="163.5" r="4" class="gf"/><circle cx="386.1" cy="127.5" r="4" class="gf"/><circle cx="386.1" cy="172.5" r="4" class="gf"/><circle cx="386.1" cy="118.5" r="4" class="gf"/><circle cx="386.1" cy="181.5" r="4" class="gf"/><circle cx="386.1" cy="109.5" r="4" class="gf"/><circle cx="386.1" cy="190.5" r="4" class="gf"/><circle cx="393.6" cy="145.5" r="4" class="gf"/><circle cx="393.6" cy="154.5" r="4" class="gf"/><circle cx="393.6" cy="136.5" r="4" class="gf"/><circle cx="393.6" cy="163.5" r="4" class="gf"/><circle cx="393.6" cy="127.5" r="4" class="gf"/><circle cx="393.6" cy="172.5" r="4" class="gf"/><circle cx="397.3" cy="145.5" r="4" class="gf"/><circle cx="397.3" cy="154.5" r="4" class="gf"/><circle cx="397.3" cy="136.5" r="4" class="gf"/><circle cx="404.8" cy="145.5" r="4" class="gf"/><circle cx="404.8" cy="154.5" r="4" class="gf"/><circle cx="404.8" cy="136.5" r="4" class="gf"/><circle cx="412.3" cy="145.5" r="4" class="gf"/><circle cx="419.7" cy="145.5" r="4" class="gf"/><text x="126.0" y="150.5" class="t-m f-ink" text-anchor="end" >10分割の平均</text></svg><figcaption>1回だけ分ける（上）と、89.0%から98.9%までばらつく。分け方の運だけで、10ポイント近く変わる。次の節の「10分割の平均」（下）なら、94.1%から95.6%に集まる。</figcaption></figure>
+<div class="next"><p>そこで、1回ではなく、10回測って平均する。</p></div>
+</section>
+
+<section class="sheet" id="c-6-2-2">
+<div class="no"><b>6.2.2</b>p.168〜172</div>
+<h3>運に左右されずに、<wbr>実力を測るには？</h3>
+<div class="ans"><em>k分割交差検証</em>。全員が1回ずつ試験に回るように、10回測って平均する。</div>
+<figure class="k wide"><svg viewBox="0 0 600 280" role="img" aria-label="10分割の交差検証。試験に使う組を1つずつずらして10回くり返し、正解率を平均する" xmlns="http://www.w3.org/2000/svg"><text x="236.0" y="14.0" class="t-s f-ink2" text-anchor="middle" >緑＝試験に使う組。残りの9組で学習する</text><text x="500.0" y="14.0" class="t-s f-ink2" text-anchor="middle" >正解率</text><text x="66.0" y="38.0" class="t-s f-ink2" text-anchor="end" >1回目</text><rect x="78" y="24" width="33" height="17" rx="3" class="gf"/><rect x="114" y="24" width="33" height="17" rx="3" class="bx"/><rect x="150" y="24" width="33" height="17" rx="3" class="bx"/><rect x="186" y="24" width="33" height="17" rx="3" class="bx"/><rect x="222" y="24" width="33" height="17" rx="3" class="bx"/><rect x="258" y="24" width="33" height="17" rx="3" class="bx"/><rect x="294" y="24" width="33" height="17" rx="3" class="bx"/><rect x="330" y="24" width="33" height="17" rx="3" class="bx"/><rect x="366" y="24" width="33" height="17" rx="3" class="bx"/><rect x="402" y="24" width="33" height="17" rx="3" class="bx"/><text x="500.0" y="38.0" class="t-s f-ink" text-anchor="middle" >93.5%</text><text x="66.0" y="60.0" class="t-s f-ink2" text-anchor="end" >2回目</text><rect x="78" y="46" width="33" height="17" rx="3" class="bx"/><rect x="114" y="46" width="33" height="17" rx="3" class="gf"/><rect x="150" y="46" width="33" height="17" rx="3" class="bx"/><rect x="186" y="46" width="33" height="17" rx="3" class="bx"/><rect x="222" y="46" width="33" height="17" rx="3" class="bx"/><rect x="258" y="46" width="33" height="17" rx="3" class="bx"/><rect x="294" y="46" width="33" height="17" rx="3" class="bx"/><rect x="330" y="46" width="33" height="17" rx="3" class="bx"/><rect x="366" y="46" width="33" height="17" rx="3" class="bx"/><rect x="402" y="46" width="33" height="17" rx="3" class="bx"/><text x="500.0" y="60.0" class="t-s f-ink" text-anchor="middle" >93.5%</text><text x="66.0" y="82.0" class="t-s f-ink2" text-anchor="end" >3回目</text><rect x="78" y="68" width="33" height="17" rx="3" class="bx"/><rect x="114" y="68" width="33" height="17" rx="3" class="bx"/><rect x="150" y="68" width="33" height="17" rx="3" class="gf"/><rect x="186" y="68" width="33" height="17" rx="3" class="bx"/><rect x="222" y="68" width="33" height="17" rx="3" class="bx"/><rect x="258" y="68" width="33" height="17" rx="3" class="bx"/><rect x="294" y="68" width="33" height="17" rx="3" class="bx"/><rect x="330" y="68" width="33" height="17" rx="3" class="bx"/><rect x="366" y="68" width="33" height="17" rx="3" class="bx"/><rect x="402" y="68" width="33" height="17" rx="3" class="bx"/><text x="500.0" y="82.0" class="t-s f-ink" text-anchor="middle" >95.7%</text><text x="66.0" y="104.0" class="t-s f-ink2" text-anchor="end" >4回目</text><rect x="78" y="90" width="33" height="17" rx="3" class="bx"/><rect x="114" y="90" width="33" height="17" rx="3" class="bx"/><rect x="150" y="90" width="33" height="17" rx="3" class="bx"/><rect x="186" y="90" width="33" height="17" rx="3" class="gf"/><rect x="222" y="90" width="33" height="17" rx="3" class="bx"/><rect x="258" y="90" width="33" height="17" rx="3" class="bx"/><rect x="294" y="90" width="33" height="17" rx="3" class="bx"/><rect x="330" y="90" width="33" height="17" rx="3" class="bx"/><rect x="366" y="90" width="33" height="17" rx="3" class="bx"/><rect x="402" y="90" width="33" height="17" rx="3" class="bx"/><text x="500.0" y="104.0" class="t-s f-ink" text-anchor="middle" >95.7%</text><text x="66.0" y="126.0" class="t-s f-ink2" text-anchor="end" >5回目</text><rect x="78" y="112" width="33" height="17" rx="3" class="bx"/><rect x="114" y="112" width="33" height="17" rx="3" class="bx"/><rect x="150" y="112" width="33" height="17" rx="3" class="bx"/><rect x="186" y="112" width="33" height="17" rx="3" class="bx"/><rect x="222" y="112" width="33" height="17" rx="3" class="gf"/><rect x="258" y="112" width="33" height="17" rx="3" class="bx"/><rect x="294" y="112" width="33" height="17" rx="3" class="bx"/><rect x="330" y="112" width="33" height="17" rx="3" class="bx"/><rect x="366" y="112" width="33" height="17" rx="3" class="bx"/><rect x="402" y="112" width="33" height="17" rx="3" class="bx"/><text x="500.0" y="126.0" class="t-s f-ink" text-anchor="middle" >93.5%</text><text x="66.0" y="148.0" class="t-s f-ink2" text-anchor="end" >6回目</text><rect x="78" y="134" width="33" height="17" rx="3" class="bx"/><rect x="114" y="134" width="33" height="17" rx="3" class="bx"/><rect x="150" y="134" width="33" height="17" rx="3" class="bx"/><rect x="186" y="134" width="33" height="17" rx="3" class="bx"/><rect x="222" y="134" width="33" height="17" rx="3" class="bx"/><rect x="258" y="134" width="33" height="17" rx="3" class="gf"/><rect x="294" y="134" width="33" height="17" rx="3" class="bx"/><rect x="330" y="134" width="33" height="17" rx="3" class="bx"/><rect x="366" y="134" width="33" height="17" rx="3" class="bx"/><rect x="402" y="134" width="33" height="17" rx="3" class="bx"/><text x="500.0" y="148.0" class="t-s f-ink" text-anchor="middle" >95.6%</text><text x="66.0" y="170.0" class="t-s f-ink2" text-anchor="end" >7回目</text><rect x="78" y="156" width="33" height="17" rx="3" class="bx"/><rect x="114" y="156" width="33" height="17" rx="3" class="bx"/><rect x="150" y="156" width="33" height="17" rx="3" class="bx"/><rect x="186" y="156" width="33" height="17" rx="3" class="bx"/><rect x="222" y="156" width="33" height="17" rx="3" class="bx"/><rect x="258" y="156" width="33" height="17" rx="3" class="bx"/><rect x="294" y="156" width="33" height="17" rx="3" class="gf"/><rect x="330" y="156" width="33" height="17" rx="3" class="bx"/><rect x="366" y="156" width="33" height="17" rx="3" class="bx"/><rect x="402" y="156" width="33" height="17" rx="3" class="bx"/><text x="500.0" y="170.0" class="t-s f-ink" text-anchor="middle" >97.8%</text><text x="66.0" y="192.0" class="t-s f-ink2" text-anchor="end" >8回目</text><rect x="78" y="178" width="33" height="17" rx="3" class="bx"/><rect x="114" y="178" width="33" height="17" rx="3" class="bx"/><rect x="150" y="178" width="33" height="17" rx="3" class="bx"/><rect x="186" y="178" width="33" height="17" rx="3" class="bx"/><rect x="222" y="178" width="33" height="17" rx="3" class="bx"/><rect x="258" y="178" width="33" height="17" rx="3" class="bx"/><rect x="294" y="178" width="33" height="17" rx="3" class="bx"/><rect x="330" y="178" width="33" height="17" rx="3" class="gf"/><rect x="366" y="178" width="33" height="17" rx="3" class="bx"/><rect x="402" y="178" width="33" height="17" rx="3" class="bx"/><text x="500.0" y="192.0" class="t-s f-ink" text-anchor="middle" >93.3%</text><text x="66.0" y="214.0" class="t-s f-ink2" text-anchor="end" >9回目</text><rect x="78" y="200" width="33" height="17" rx="3" class="bx"/><rect x="114" y="200" width="33" height="17" rx="3" class="bx"/><rect x="150" y="200" width="33" height="17" rx="3" class="bx"/><rect x="186" y="200" width="33" height="17" rx="3" class="bx"/><rect x="222" y="200" width="33" height="17" rx="3" class="bx"/><rect x="258" y="200" width="33" height="17" rx="3" class="bx"/><rect x="294" y="200" width="33" height="17" rx="3" class="bx"/><rect x="330" y="200" width="33" height="17" rx="3" class="bx"/><rect x="366" y="200" width="33" height="17" rx="3" class="gf"/><rect x="402" y="200" width="33" height="17" rx="3" class="bx"/><text x="500.0" y="214.0" class="t-s f-ink" text-anchor="middle" >95.6%</text><text x="66.0" y="236.0" class="t-s f-ink2" text-anchor="end" >10回目</text><rect x="78" y="222" width="33" height="17" rx="3" class="bx"/><rect x="114" y="222" width="33" height="17" rx="3" class="bx"/><rect x="150" y="222" width="33" height="17" rx="3" class="bx"/><rect x="186" y="222" width="33" height="17" rx="3" class="bx"/><rect x="222" y="222" width="33" height="17" rx="3" class="bx"/><rect x="258" y="222" width="33" height="17" rx="3" class="bx"/><rect x="294" y="222" width="33" height="17" rx="3" class="bx"/><rect x="330" y="222" width="33" height="17" rx="3" class="bx"/><rect x="366" y="222" width="33" height="17" rx="3" class="bx"/><rect x="402" y="222" width="33" height="17" rx="3" class="gf"/><text x="500.0" y="236.0" class="t-s f-ink" text-anchor="middle" >95.6%</text><line x1="470" y1="248" x2="530" y2="248" class="s-ax"/><text x="460.0" y="268.0" class="t-s f-ink2" text-anchor="end" >平均</text><text x="500.0" y="269.0" class="t-m gt" text-anchor="middle" >95.0%</text></svg><figcaption>訓練455人を10組に分ける。1組を試験に、残りの9組で学習。試験の組を1つずつずらして、10回くり返す。右は、この章のデータで本当に測った正解率。</figcaption></figure>
+<p>学習に使う組を<b>訓練フォールド</b>、試験に使う組を<b>テストフォールド</b>と言う。10回の正解率 \(E_i\) を平均したものが、このモデルの点数。</p>
+<div class="eq">\[E=\frac{1}{10}\sum_{i=1}^{10}E_i=95.0\%\]</div>
+<p>どの人も、試験に回るのは1回だけ。学習に使った人が、同じ回の試験に混ざることもない。<em>全員のデータを、学習にも試験にも使い切れる</em>のが強み。</p>
+<h4>使い方の順番</h4>
+<ol class="tejun">
+<li>つまみの候補ごとに、交差検証で点数を出す</li>
+<li>いちばん良いつまみを選ぶ</li>
+<li>そのつまみで、<b>訓練データ全部</b>を使って学習し直す</li>
+<li>最後に、テストデータで1回だけ測る</li>
+</ol>
+<p>3 で学習し直すのは、欲しいのは10個のモデルではなく1個だから。そして、データは多いほど良いモデルになるから。</p>
+<h4>自分で回してみる</h4>
+<p><b>層化k分割</b>（stratified）を使う。どの組でも、悪性の割合が全体と同じになるように分ける。割合がかたよったデータで、とくに効く。</p>
+<div class="cd">
+<div><code>import numpy as np</code><span></span></div>
+<div><code>from sklearn.model_selection import StratifiedKFold</code><span></span></div>
+<div class="on"><code>kfold = StratifiedKFold(n_splits=10).split(X_train, y_train)</code><span>10通りの分け方を作る</span></div>
+<div><code>scores = []</code><span></span></div>
+<div><code>for k, (train, test) in enumerate(kfold):</code><span><code>train</code> と <code>test</code> は、人の番号の一覧</span></div>
+<div class="on i1"><code>    pipe_lr.fit(X_train[train], y_train[train])</code><span>9組で学習。標準化と PCA も、毎回やり直す</span></div>
+<div class="on i1"><code>    score = pipe_lr.score(X_train[test], y_train[test])</code><span>残りの1組で測る</span></div>
+<div class="i1"><code>    scores.append(score)</code><span></span></div>
+<div class="i1"><code>    print(f'Fold: {k+1:02d}, '</code><span></span></div>
+<div class="i2"><code>          f'Class distr.: {np.bincount(y_train[train])}, '</code><span>良性と悪性の人数 → [256 153]。どの回もほぼ同じ</span></div>
+<div class="i2"><code>          f'Acc.: {score:.3f}')</code><span></span></div>
+<div><code>mean_acc = np.mean(scores)</code><span>平均</span></div>
+<div><code>std_acc = np.std(scores)</code><span>ばらつき（標準偏差）</span></div>
+<div><code>print(f'\nCV accuracy: {mean_acc:.3f} +/- {std_acc:.3f}')</code><span>→ <b>0.950 +/- 0.014</b></span></div>
+</div>
+<h4>道具なら、1行</h4>
+<div class="cd">
+<div><code>from sklearn.model_selection import cross_val_score</code><span></span></div>
+<div class="on"><code>scores = cross_val_score(estimator=pipe_lr,</code><span></span></div>
+<div class="on i4"><code>                         X=X_train, y=y_train,</code><span></span></div>
+<div class="on i4"><code>                         cv=10, n_jobs=1)</code><span><code>cv</code>＝何分割か。分類器なら、自動で層化になる</span></div>
+<div><code>print(f'CV accuracy scores: {scores}')</code><span>上と同じ10個の数</span></div>
+<div><code>print(f'CV accuracy: {np.mean(scores):.3f} '</code><span></span></div>
+<div class="i1"><code>      f'+/- {np.std(scores):.3f}')</code><span>→ 0.950 +/- 0.014</span></div>
+</div>
+<p><code>n_jobs</code> は、同時に使う CPU の数。2 にすれば2つで手分けし、<em><code>-1</code> なら全部使う</em>。</p>
+<h4>k は、いくつがいい？</h4>
+<p>迷ったら <b>10</b>。いろいろな本物のデータで試した研究（Kohavi、1995年）でも、10がいちばんつり合いが良かった。同じデータで k を変えると、こうなる。</p>
+<table class="tt"><thead><tr><th>k</th><th>1回の学習に使う人数</th><th>正解率の平均</th></tr></thead><tbody>
+<tr><td class="nw">2</td><td class="num">228</td><td class="num">93.0%</td></tr>
+<tr><td class="nw">5</td><td class="num">364</td><td class="num">94.9%</td></tr>
+<tr><td class="nw">10</td><td class="num">約410</td><td class="num">95.0%</td></tr>
+<tr><td class="nw">455（1人抜き）</td><td class="num">454</td><td class="num">94.7%</td></tr>
+</tbody></table>
+<ul class="pt">
+<li><b>k が小さすぎる</b>：学習に使う人数が減って、実力より低めに出る</li>
+<li><b>k が大きい</b>：実力に近い数が出る。でも、時間がかかる。毎回ほとんど同じ人で学習するので、結果のぶれ（バリアンス）も大きくなりやすい</li>
+<li><b>データがとても多い</b>：k＝5 でも十分。時間が半分になる</li>
+<li><b>データがとても少ない</b>：k を増やす。いちばん極端なのが<b>1個抜き交差検証</b>（LOO）で、1人だけを試験に回し、人数ぶんくり返す</li>
+</ul>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt><code>+/- 0.014</code> は、何の幅？</dt><dd>10回の正解率の、ばらつき（標準偏差）。「だいたい 93.6%〜96.4% の間に散らばっていた」という意味。平均だけでなく、これも一緒に見る。</dd>
+<dt><code>cv</code> を書かないと、10分割になる？</dt><dd>ならない。<code>cross_val_score</code> も <code>StratifiedKFold</code> も、はじめの設定は<b>5分割</b>。</dd>
+<dt>組に分けるとき、同じ人が2回選ばれることは？</dt><dd>無い。取り出した人を戻さない<b>非復元抽出</b>（3.6.3）で分けるから。</dd>
+<dt>もっと詳しく知りたい</dt><dd>英語の論文が3つある。<a href="https://www.ijcai.org/Proceedings/95-2/Papers/016.pdf">Kohavi の実験</a>、著者 Raschka による<a href="https://arxiv.org/abs/1811.12808">モデルの測り方のまとめ</a>（.632 ブートストラップという別のやり方も載っている）、Markatou たちによる<a href="https://www.jmlr.org/papers/volume6/markatou05a/markatou05a.pdf">ぶれの大きさの分析</a>。</dd>
+</dl></div>
+<div class="next"><p>実力を測れるようになった。では、点数が低いとき、何を直せばいいのか。</p></div>
+</section>
+
+<section class="sheet" id="c-6-3-1">
+<div class="no"><b>6.3.1</b>p.172〜174（6.3、6.3.1）</div>
+<h3>データを増やせば、<wbr>良くなる？</h3>
+<div class="ans"><b>学習曲線</b>で分かる。訓練と検証の間に<em>差があれば、増やす価値がある</em>。</div>
+<p><b>学習曲線</b>は、学習に使う人数を少しずつ増やしながら、訓練と検証の正解率を描いたグラフ。形を見ると、どちらの病気か分かる。同じデータで、わざと悪いモデルを2つ作って比べる。</p>
+<div class="g g2">
+<figure class="k"><div class="h">高バイアス（学習不足）</div><svg viewBox="0 0 300 230" role="img" aria-label="深さ1の決定木。訓練も検証も低いまま" xmlns="http://www.w3.org/2000/svg"><line x1="36.0" y1="190.0" x2="290.0" y2="190.0" class="s-ax" /><line x1="36.0" y1="190.0" x2="36.0" y2="14.0" class="s-ax" /><text x="54.6" y="206.0" class="t-s f-ink3" text-anchor="middle" >50</text><text x="116.5" y="206.0" class="t-s f-ink3" text-anchor="middle" >150</text><text x="178.5" y="206.0" class="t-s f-ink3" text-anchor="middle" >250</text><text x="240.4" y="206.0" class="t-s f-ink3" text-anchor="middle" >350</text><text x="31.0" y="194.0" class="t-s f-ink3" text-anchor="end" >0.8</text><text x="31.0" y="154.0" class="t-s f-ink3" text-anchor="end" >0.85</text><text x="31.0" y="114.0" class="t-s f-ink3" text-anchor="end" >0.9</text><text x="31.0" y="74.0" class="t-s f-ink3" text-anchor="end" >0.95</text><text x="31.0" y="34.0" class="t-s f-ink3" text-anchor="end" >1</text><text x="290.0" y="224.0" class="t-s f-ink2" text-anchor="end" >学習に使う人数</text><path d="M48.4,54.0 L73.8,58.0 L99.2,51.6 L124.6,56.4 L150.0,66.8 L175.4,70.0 L200.8,72.4 L226.2,78.0 L251.6,83.6 L277.0,89.2 L277.0,94.0 L251.6,90.0 L226.2,89.2 L200.8,80.4 L175.4,76.4 L150.0,74.8 L124.6,66.0 L99.2,67.6 L73.8,77.2 L48.4,78.0 z" class="f-ink" opacity=".16"/><path d="M48.4,91.6 L73.8,85.2 L99.2,86.0 L124.6,90.0 L150.0,98.0 L175.4,66.8 L200.8,80.4 L226.2,90.0 L251.6,97.2 L277.0,110.0 L277.0,150.0 L251.6,150.0 L226.2,146.0 L200.8,146.0 L175.4,137.2 L150.0,152.4 L124.6,134.8 L99.2,132.4 L73.8,136.4 L48.4,190.0 z" class="gf" opacity=".16"/><path d="M48.4,66.0 L73.8,67.6 L99.2,59.6 L124.6,61.2 L150.0,70.8 L175.4,73.2 L200.8,76.4 L226.2,83.6 L251.6,86.8 L277.0,91.6" class="s-ink" /><path d="M48.4,142.0 L73.8,110.8 L99.2,109.2 L124.6,112.4 L150.0,125.2 L175.4,102.0 L200.8,113.2 L226.2,118.0 L251.6,123.6 L277.0,130.0" class="gx" /><circle cx="48.4" cy="66.0" r="2.8" class="f-ink"/><circle cx="73.8" cy="67.6" r="2.8" class="f-ink"/><circle cx="99.2" cy="59.6" r="2.8" class="f-ink"/><circle cx="124.6" cy="61.2" r="2.8" class="f-ink"/><circle cx="150.0" cy="70.8" r="2.8" class="f-ink"/><circle cx="175.4" cy="73.2" r="2.8" class="f-ink"/><circle cx="200.8" cy="76.4" r="2.8" class="f-ink"/><circle cx="226.2" cy="83.6" r="2.8" class="f-ink"/><circle cx="251.6" cy="86.8" r="2.8" class="f-ink"/><circle cx="277.0" cy="91.6" r="2.8" class="f-ink"/><circle cx="48.4" cy="142.0" r="2.8" class="gf"/><circle cx="73.8" cy="110.8" r="2.8" class="gf"/><circle cx="99.2" cy="109.2" r="2.8" class="gf"/><circle cx="124.6" cy="112.4" r="2.8" class="gf"/><circle cx="150.0" cy="125.2" r="2.8" class="gf"/><circle cx="175.4" cy="102.0" r="2.8" class="gf"/><circle cx="200.8" cy="113.2" r="2.8" class="gf"/><circle cx="226.2" cy="118.0" r="2.8" class="gf"/><circle cx="251.6" cy="123.6" r="2.8" class="gf"/><circle cx="277.0" cy="130.0" r="2.8" class="gf"/><text x="209.5" y="58.0" class="t-s f-ink" text-anchor="start" >訓練</text><text x="209.5" y="154.0" class="t-s gt" text-anchor="start" >検証</text></svg><figcaption>深さ1の決定木。質問1つだけの、単純すぎるモデル。訓練も検証も低いまま。<span class="miss">人数を増やしても、上がらない</span>。</figcaption></figure>
+<figure class="k"><div class="h">高バリアンス（過学習）</div><svg viewBox="0 0 300 230" role="img" aria-label="深さを決めない決定木。訓練は100%、検証は93%前後で差が開いたまま" xmlns="http://www.w3.org/2000/svg"><line x1="36.0" y1="190.0" x2="290.0" y2="190.0" class="s-ax" /><line x1="36.0" y1="190.0" x2="36.0" y2="14.0" class="s-ax" /><text x="54.6" y="206.0" class="t-s f-ink3" text-anchor="middle" >50</text><text x="116.5" y="206.0" class="t-s f-ink3" text-anchor="middle" >150</text><text x="178.5" y="206.0" class="t-s f-ink3" text-anchor="middle" >250</text><text x="240.4" y="206.0" class="t-s f-ink3" text-anchor="middle" >350</text><text x="31.0" y="194.0" class="t-s f-ink3" text-anchor="end" >0.8</text><text x="31.0" y="154.0" class="t-s f-ink3" text-anchor="end" >0.85</text><text x="31.0" y="114.0" class="t-s f-ink3" text-anchor="end" >0.9</text><text x="31.0" y="74.0" class="t-s f-ink3" text-anchor="end" >0.95</text><text x="31.0" y="34.0" class="t-s f-ink3" text-anchor="end" >1</text><text x="290.0" y="224.0" class="t-s f-ink2" text-anchor="end" >学習に使う人数</text><path d="M48.4,30.0 L73.8,30.0 L99.2,30.0 L124.6,30.0 L150.0,30.0 L175.4,30.0 L200.8,30.0 L226.2,30.0 L251.6,30.0 L277.0,30.0 L277.0,30.0 L251.6,30.0 L226.2,30.0 L200.8,30.0 L175.4,30.0 L150.0,30.0 L124.6,30.0 L99.2,30.0 L73.8,30.0 L48.4,30.0 z" class="f-ink" opacity=".16"/><path d="M48.4,65.2 L73.8,66.0 L99.2,59.6 L124.6,49.2 L150.0,72.4 L175.4,67.6 L200.8,60.4 L226.2,49.2 L251.6,51.6 L277.0,47.6 L277.0,82.8 L251.6,102.8 L226.2,122.8 L200.8,108.4 L175.4,112.4 L150.0,110.8 L124.6,105.2 L99.2,109.2 L73.8,131.6 L48.4,170.8 z" class="gf" opacity=".16"/><path d="M48.4,30.0 L73.8,30.0 L99.2,30.0 L124.6,30.0 L150.0,30.0 L175.4,30.0 L200.8,30.0 L226.2,30.0 L251.6,30.0 L277.0,30.0" class="s-ink" /><path d="M48.4,118.0 L73.8,98.8 L99.2,84.4 L124.6,77.2 L150.0,91.6 L175.4,90.0 L200.8,84.4 L226.2,86.0 L251.6,77.2 L277.0,65.2" class="gx" /><circle cx="48.4" cy="30.0" r="2.8" class="f-ink"/><circle cx="73.8" cy="30.0" r="2.8" class="f-ink"/><circle cx="99.2" cy="30.0" r="2.8" class="f-ink"/><circle cx="124.6" cy="30.0" r="2.8" class="f-ink"/><circle cx="150.0" cy="30.0" r="2.8" class="f-ink"/><circle cx="175.4" cy="30.0" r="2.8" class="f-ink"/><circle cx="200.8" cy="30.0" r="2.8" class="f-ink"/><circle cx="226.2" cy="30.0" r="2.8" class="f-ink"/><circle cx="251.6" cy="30.0" r="2.8" class="f-ink"/><circle cx="277.0" cy="30.0" r="2.8" class="f-ink"/><circle cx="48.4" cy="118.0" r="2.8" class="gf"/><circle cx="73.8" cy="98.8" r="2.8" class="gf"/><circle cx="99.2" cy="84.4" r="2.8" class="gf"/><circle cx="124.6" cy="77.2" r="2.8" class="gf"/><circle cx="150.0" cy="91.6" r="2.8" class="gf"/><circle cx="175.4" cy="90.0" r="2.8" class="gf"/><circle cx="200.8" cy="84.4" r="2.8" class="gf"/><circle cx="226.2" cy="86.0" r="2.8" class="gf"/><circle cx="251.6" cy="77.2" r="2.8" class="gf"/><circle cx="277.0" cy="65.2" r="2.8" class="gf"/><text x="209.5" y="46.0" class="t-s f-ink" text-anchor="start" >訓練</text><text x="209.5" y="114.0" class="t-s gt" text-anchor="start" >検証</text></svg><figcaption>深さを決めない決定木。訓練は100%なのに、検証は90%台前半が多い。<em>差が開いている</em>。</figcaption></figure>
+</div>
+<table class="tt"><thead><tr><th>病気</th><th>グラフの形</th><th>効く薬</th></tr></thead><tbody>
+<tr><td class="nw"><b>高バイアス</b></td><td>2本とも低い。差は小さい</td><td>特徴を増やす。正則化を弱める（C を大きく）。もっと複雑なモデルにする</td></tr>
+<tr><td class="nw"><b>高バリアンス</b></td><td>訓練だけ高く、差が大きい</td><td>データを増やす。正則化を強める（C を小さく）。特徴を減らす（第4章、第5章）</td></tr>
+</tbody></table>
+<p>データを増やすのは、お金も時間もかかる。だから、<em>増やす前に、このグラフを見る</em>。なお、データがノイズだらけのときや、もう十分に良いモデルのときは、増やしても変わらないことがある。</p>
+<h4>ロジスティック回帰で描く</h4>
+<div class="cd">
+<div><code>import matplotlib.pyplot as plt</code><span></span></div>
+<div><code>from sklearn.model_selection import learning_curve</code><span></span></div>
+<div><code>pipe_lr = make_pipeline(</code><span>PCA は外して、30個の特徴を全部使う</span></div>
+<div class="i1"><code>    StandardScaler(),</code><span></span></div>
+<div class="i1"><code>    LogisticRegression(max_iter=10000))</code><span>本の <code>penalty='l2'</code> は、書かなくても同じなので省いた</span></div>
+<div class="on"><code>train_sizes, train_scores, test_scores = learning_curve(</code><span></span></div>
+<div class="on i1"><code>    estimator=pipe_lr, X=X_train, y=y_train,</code><span></span></div>
+<div class="on i1"><code>    train_sizes=np.linspace(0.1, 1.0, 10),</code><span>10%、20%、…、100% の10通りの人数で</span></div>
+<div class="on i1"><code>    cv=10, n_jobs=1)</code><span>それぞれ、10分割の交差検証をする</span></div>
+<div><code>train_mean = np.mean(train_scores, axis=1)</code><span>人数ごとの、10回の平均</span></div>
+<div><code>train_std = np.std(train_scores, axis=1)</code><span>10回のばらつき</span></div>
+<div><code>test_mean = np.mean(test_scores, axis=1)</code><span></span></div>
+<div><code>test_std = np.std(test_scores, axis=1)</code><span></span></div>
+<div><code> </code><span></span></div>
+<div><code>plt.plot(train_sizes, train_mean, color='blue',</code><span></span></div>
+<div class="i2"><code>         marker='o', markersize=5, label='Training accuracy')</code><span></span></div>
+<div><code>plt.fill_between(train_sizes,</code><span>平均±ばらつき を、帯で塗る</span></div>
+<div class="i4"><code>                 train_mean + train_std,</code><span></span></div>
+<div class="i4"><code>                 train_mean - train_std,</code><span></span></div>
+<div class="i4"><code>                 alpha=0.15, color='blue')</code><span></span></div>
+<div><code>plt.plot(train_sizes, test_mean, color='green',</code><span></span></div>
+<div class="i2"><code>         linestyle='--', marker='s', markersize=5,</code><span></span></div>
+<div class="i2"><code>         label='Validation accuracy')</code><span></span></div>
+<div><code>plt.fill_between(train_sizes,</code><span></span></div>
+<div class="i4"><code>                 test_mean + test_std,</code><span></span></div>
+<div class="i4"><code>                 test_mean - test_std,</code><span></span></div>
+<div class="i4"><code>                 alpha=0.15, color='green')</code><span></span></div>
+<div><code>plt.grid()</code><span></span></div>
+<div><code>plt.xlabel('Number of training examples')</code><span></span></div>
+<div><code>plt.ylabel('Accuracy')</code><span></span></div>
+<div><code>plt.legend(loc='lower right')</code><span></span></div>
+<div><code>plt.ylim([0.8, 1.03])</code><span></span></div>
+<div><code>plt.show()</code><span></span></div>
+</div>
+<figure class="k wide"><svg viewBox="0 0 600 300" role="img" aria-label="ロジスティック回帰の学習曲線。人数が増えると、訓練と検証の正解率が近づく" xmlns="http://www.w3.org/2000/svg"><line x1="44.0" y1="258.0" x2="586.0" y2="258.0" class="s-ax" /><line x1="44.0" y1="258.0" x2="44.0" y2="14.0" class="s-ax" /><text x="83.7" y="274.0" class="t-s f-ink3" text-anchor="middle" >50</text><text x="149.8" y="274.0" class="t-s f-ink3" text-anchor="middle" >100</text><text x="215.9" y="274.0" class="t-s f-ink3" text-anchor="middle" >150</text><text x="282.0" y="274.0" class="t-s f-ink3" text-anchor="middle" >200</text><text x="348.0" y="274.0" class="t-s f-ink3" text-anchor="middle" >250</text><text x="414.1" y="274.0" class="t-s f-ink3" text-anchor="middle" >300</text><text x="480.2" y="274.0" class="t-s f-ink3" text-anchor="middle" >350</text><text x="546.3" y="274.0" class="t-s f-ink3" text-anchor="middle" >400</text><text x="39.0" y="262.0" class="t-s f-ink3" text-anchor="end" >0.8</text><text x="39.0" y="206.5" class="t-s f-ink3" text-anchor="end" >0.85</text><text x="39.0" y="151.1" class="t-s f-ink3" text-anchor="end" >0.9</text><text x="39.0" y="95.6" class="t-s f-ink3" text-anchor="end" >0.95</text><text x="39.0" y="40.2" class="t-s f-ink3" text-anchor="end" >1</text><text x="586.0" y="292.0" class="t-s f-ink2" text-anchor="end" >学習に使う人数</text><path d="M70.4,36.2 L124.6,36.2 L178.8,40.6 L233.0,36.2 L287.2,40.6 L341.4,48.4 L395.6,48.4 L449.8,48.4 L504.0,47.3 L558.2,47.3 L558.2,49.5 L504.0,49.5 L449.8,52.8 L395.6,55.0 L341.4,55.0 L287.2,49.5 L233.0,41.7 L178.8,47.3 L124.6,36.2 L70.4,36.2 z" class="f-ink" opacity=".16"/><path d="M70.4,51.7 L124.6,61.7 L178.8,51.7 L233.0,52.8 L287.2,53.9 L341.4,57.3 L395.6,55.0 L449.8,45.1 L504.0,38.4 L558.2,36.2 L558.2,81.7 L504.0,73.9 L449.8,76.1 L395.6,75.0 L341.4,79.4 L287.2,87.2 L233.0,83.9 L178.8,109.4 L124.6,112.7 L70.4,142.7 z" class="gf" opacity=".16"/><path d="M70.4,36.2 L124.6,36.2 L178.8,43.9 L233.0,38.4 L287.2,45.1 L341.4,51.7 L395.6,51.7 L449.8,50.6 L504.0,48.4 L558.2,48.4" class="s-ink" /><path d="M70.4,97.2 L124.6,87.2 L178.8,80.5 L233.0,68.3 L287.2,70.6 L341.4,68.3 L395.6,65.0 L449.8,60.6 L504.0,56.1 L558.2,58.4" class="gx" /><circle cx="70.4" cy="36.2" r="3.4" class="f-ink"/><circle cx="124.6" cy="36.2" r="3.4" class="f-ink"/><circle cx="178.8" cy="43.9" r="3.4" class="f-ink"/><circle cx="233.0" cy="38.4" r="3.4" class="f-ink"/><circle cx="287.2" cy="45.1" r="3.4" class="f-ink"/><circle cx="341.4" cy="51.7" r="3.4" class="f-ink"/><circle cx="395.6" cy="51.7" r="3.4" class="f-ink"/><circle cx="449.8" cy="50.6" r="3.4" class="f-ink"/><circle cx="504.0" cy="48.4" r="3.4" class="f-ink"/><circle cx="558.2" cy="48.4" r="3.4" class="f-ink"/><circle cx="70.4" cy="97.2" r="3.4" class="gf"/><circle cx="124.6" cy="87.2" r="3.4" class="gf"/><circle cx="178.8" cy="80.5" r="3.4" class="gf"/><circle cx="233.0" cy="68.3" r="3.4" class="gf"/><circle cx="287.2" cy="70.6" r="3.4" class="gf"/><circle cx="341.4" cy="68.3" r="3.4" class="gf"/><circle cx="395.6" cy="65.0" r="3.4" class="gf"/><circle cx="449.8" cy="60.6" r="3.4" class="gf"/><circle cx="504.0" cy="56.1" r="3.4" class="gf"/><circle cx="558.2" cy="58.4" r="3.4" class="gf"/><text x="287.2" y="31.7" class="t-m f-ink" text-anchor="start" >訓練</text><text x="287.2" y="97.2" class="t-m gt" text-anchor="start" >検証</text></svg><figcaption>帯は、10回のばらつき。40人だと、訓練100%・検証94.5%で差がある（過学習ぎみ）。250人を超えると差はほとんど無くなり、409人で検証は98.0%。良いつり合い。</figcaption></figure>
+<p>このモデルは、データを今より増やしても、もう大きくは伸びなさそうだと読める。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt><code>max_iter=10000</code> は、何のため？</dt><dd>重みを直す回数の上限。人数がとても少ないときや、C が極端なときは、はじめの設定（100回）では計算が終わりきらず、警告が出るから。本には「はじめは1,000回」とあるが、scikit-learn 1.0〜1.10 では100回。</dd>
+<dt>バイアスとバリアンスの意味は？</dt><dd>3.3.5 で見た、矢の的の話。バイアスは「ねらいが、いつもずれている」。バリアンスは「データが変わるたびに、答えがばらつく」。</dd>
+</dl></div>
+<div class="next"><p>人数ではなく、つまみを動かしたら、どうなるか。</p></div>
+</section>
+
+<section class="sheet" id="c-6-3-2">
+<div class="no"><b>6.3.2</b>p.175〜176</div>
+<h3>つまみの良い値は、<wbr>どう見つける？</h3>
+<div class="ans"><b>検証曲線</b>。つまみを動かし、<em>検証の正解率がいちばん高い所</em>を探す。</div>
+<p>学習曲線は、横が「人数」だった。<b>検証曲線</b>は、横が「つまみの値」。ここでは、ロジスティック回帰の C（正則化の強さの逆数）を動かす。</p>
+<div class="cd">
+<div><code>from sklearn.model_selection import validation_curve</code><span></span></div>
+<div><code>param_range = [0.001, 0.01, 0.1, 1.0, 10.0, 100.0]</code><span>試す値。10倍ずつ</span></div>
+<div class="on"><code>train_scores, test_scores = validation_curve(</code><span></span></div>
+<div class="on i1"><code>    estimator=pipe_lr, X=X_train, y=y_train,</code><span></span></div>
+<div class="on i1"><code>    param_name='logisticregression__C',</code><span>パイプラインの中の、どのつまみか</span></div>
+<div class="on i1"><code>    param_range=param_range, cv=10)</code><span></span></div>
+<div><code>train_mean = np.mean(train_scores, axis=1)</code><span></span></div>
+<div><code>train_std = np.std(train_scores, axis=1)</code><span></span></div>
+<div><code>test_mean = np.mean(test_scores, axis=1)</code><span></span></div>
+<div><code>test_std = np.std(test_scores, axis=1)</code><span></span></div>
+<div><code> </code><span></span></div>
+<div><code>plt.plot(param_range, train_mean, color='blue',</code><span></span></div>
+<div class="i2"><code>         marker='o', markersize=5, label='Training accuracy')</code><span></span></div>
+<div><code>plt.fill_between(param_range,</code><span></span></div>
+<div class="i4"><code>                 train_mean + train_std,</code><span></span></div>
+<div class="i4"><code>                 train_mean - train_std,</code><span></span></div>
+<div class="i4"><code>                 alpha=0.15, color='blue')</code><span></span></div>
+<div><code>plt.plot(param_range, test_mean, color='green',</code><span></span></div>
+<div class="i2"><code>         linestyle='--', marker='s', markersize=5,</code><span></span></div>
+<div class="i2"><code>         label='Validation accuracy')</code><span></span></div>
+<div><code>plt.fill_between(param_range,</code><span></span></div>
+<div class="i4"><code>                 test_mean + test_std,</code><span></span></div>
+<div class="i4"><code>                 test_mean - test_std,</code><span></span></div>
+<div class="i4"><code>                 alpha=0.15, color='green')</code><span></span></div>
+<div><code>plt.grid()</code><span></span></div>
+<div><code>plt.xscale('log')</code><span>横の目盛りを、10倍ごとにする</span></div>
+<div><code>plt.legend(loc='lower right')</code><span></span></div>
+<div><code>plt.xlabel('Parameter C')</code><span></span></div>
+<div><code>plt.ylabel('Accuracy')</code><span></span></div>
+<div><code>plt.ylim([0.8, 1.0])</code><span></span></div>
+<div><code>plt.show()</code><span></span></div>
+</div>
+<figure class="k wide"><svg viewBox="0 0 600 300" role="img" aria-label="Cを変えたときの検証曲線。C＝1で検証の正解率がいちばん高い" xmlns="http://www.w3.org/2000/svg"><line x1="44.0" y1="258.0" x2="586.0" y2="258.0" class="s-ax" /><line x1="44.0" y1="258.0" x2="44.0" y2="14.0" class="s-ax" /><text x="39.0" y="223.5" class="t-s f-ink3" text-anchor="end" >0.85</text><text x="39.0" y="159.3" class="t-s f-ink3" text-anchor="end" >0.9</text><text x="39.0" y="95.1" class="t-s f-ink3" text-anchor="end" >0.95</text><text x="39.0" y="30.8" class="t-s f-ink3" text-anchor="end" >1</text><text x="73.0" y="274.0" class="t-s f-ink3" text-anchor="middle" >0.001</text><text x="169.8" y="274.0" class="t-s f-ink3" text-anchor="middle" >0.01</text><text x="266.6" y="274.0" class="t-s f-ink3" text-anchor="middle" >0.1</text><text x="363.4" y="274.0" class="t-s f-ink3" text-anchor="middle" >1</text><text x="460.2" y="274.0" class="t-s f-ink3" text-anchor="middle" >10</text><text x="557.0" y="274.0" class="t-s f-ink3" text-anchor="middle" >100</text><text x="586.0" y="292.0" class="t-s f-ink2" text-anchor="end" >C（大きいほど、正則化が弱い）</text><path d="M73.0,165.5 L169.8,85.9 L266.6,42.3 L363.4,39.7 L460.2,37.1 L557.0,33.3 L557.0,41.0 L460.2,44.8 L363.4,42.3 L266.6,50.0 L169.8,96.2 L73.0,173.2 z" class="f-ink" opacity=".16"/><path d="M73.0,107.7 L169.8,57.7 L266.6,34.5 L363.4,26.8 L460.2,35.8 L557.0,61.5 L557.0,105.2 L460.2,92.3 L363.4,79.5 L266.6,80.8 L169.8,142.4 L73.0,238.7 z" class="gf" opacity=".16"/><path d="M73.0,169.4 L169.8,91.1 L266.6,46.1 L363.4,41.0 L460.2,41.0 L557.0,37.1" class="s-ink" /><path d="M73.0,173.2 L169.8,100.0 L266.6,57.7 L363.4,52.5 L460.2,64.1 L557.0,83.3" class="gx" /><circle cx="73.0" cy="169.4" r="3.6" class="f-ink"/><circle cx="169.8" cy="91.1" r="3.6" class="f-ink"/><circle cx="266.6" cy="46.1" r="3.6" class="f-ink"/><circle cx="363.4" cy="41.0" r="3.6" class="f-ink"/><circle cx="460.2" cy="41.0" r="3.6" class="f-ink"/><circle cx="557.0" cy="37.1" r="3.6" class="f-ink"/><circle cx="73.0" cy="173.2" r="3.6" class="gf"/><circle cx="169.8" cy="100.0" r="3.6" class="gf"/><circle cx="266.6" cy="57.7" r="3.6" class="gf"/><circle cx="363.4" cy="52.5" r="3.6" class="gf"/><circle cx="460.2" cy="64.1" r="3.6" class="gf"/><circle cx="557.0" cy="83.3" r="3.6" class="gf"/><text x="155.3" y="193.8" class="t-m f-warn" text-anchor="start" >学習不足</text><text x="566.6" y="136.0" class="t-m f-warn" text-anchor="end" >過学習ぎみ</text><text x="363.4" y="103.9" class="t-m gt" text-anchor="middle" >ちょうどいい</text><text x="559.0" y="29.1" class="t-s f-ink" text-anchor="end" >訓練</text><text x="559.0" y="103.3" class="t-s gt" text-anchor="end" >検証</text></svg><figcaption>左は正則化が強すぎて、2本とも低い（学習不足）。右は弱すぎて、訓練だけ上がり、検証は下がる（過学習ぎみ）。真ん中の C＝1 で、検証がいちばん高い（98.0%）。</figcaption></figure>
+<h4><code>logisticregression__C</code> という名前</h4>
+<p>パイプラインの中のつまみは、<em>「道具の名前（小文字）＋ <code>_</code> を2つ＋つまみの名前」</em>で指す。<code>make_pipeline</code> は、クラスの名前を全部小文字にして、道具の名前にする。<code>StandardScaler</code> なら <code>standardscaler</code>、<code>SVC</code> なら <code>svc</code>。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>本には「C＝0.01〜0.1 のあたりが最適」とある</dt><dd>同じコードを動かすと、検証の正解率は 0.01 で 94.3%、0.1 で 97.6%、1 で 98.0%、10 で 97.1%。いちばん高いのは C＝1（本の図 6-6 でも、そうなっている）。0.1 から 1 のあたり、と読むのが正しい。</dd>
+</dl></div>
+<div class="next"><p>つまみが2つ以上あったら、曲線では描けない。</p></div>
+</section>
+
+<section class="sheet" id="c-6-4-1">
+<div class="no"><b>6.4.1</b>p.176〜178（6.4、6.4.1）</div>
+<h3>つまみが2つ以上なら、<wbr>どう選ぶ？</h3>
+<div class="ans">候補を<em>全部の組み合わせで試す</em>。それがグリッドサーチ。</div>
+<p>モデルには、2種類の数がある。</p>
+<table class="tt"><thead><tr><th></th><th>だれが決める</th><th>例</th></tr></thead><tbody>
+<tr><td><b>パラメータ</b></td><td>学習で、データから決まる</td><td>ロジスティック回帰の重み</td></tr>
+<tr><td><b>ハイパーパラメータ</b>（つまみ）</td><td>学習の前に、人が決める</td><td>正則化の C、決定木の深さ</td></tr>
+</tbody></table>
+<p><b>グリッドサーチ</b>（grid＝格子）は、試す値を表に書いておき、しらみつぶしに交差検証する。SVM（3.4、3.5）の2つのつまみ、C とガンマで試す。</p>
+<div class="cd">
+<div><code>from sklearn.model_selection import GridSearchCV</code><span></span></div>
+<div><code>from sklearn.svm import SVC</code><span></span></div>
+<div><code>pipe_svc = make_pipeline(StandardScaler(),</code><span></span></div>
+<div class="i4"><code>                         SVC(random_state=1))</code><span></span></div>
+<div><code>param_range = [0.0001, 0.001, 0.01, 0.1,</code><span>8通り</span></div>
+<div class="i3"><code>               1.0, 10.0, 100.0, 1000.0]</code><span></span></div>
+<div class="on"><code>param_grid = [{'svc__C': param_range,</code><span>直線の SVM は、C だけ（8通り）</span></div>
+<div class="on i3"><code>               'svc__kernel': ['linear']},</code><span></span></div>
+<div class="on i3"><code>              {'svc__C': param_range,</code><span>RBF は、C とガンマ（8×8＝64通り）</span></div>
+<div class="on i3"><code>               'svc__gamma': param_range,</code><span></span></div>
+<div class="on i3"><code>               'svc__kernel': ['rbf']}]</code><span></span></div>
+<div><code>gs = GridSearchCV(estimator=pipe_svc,</code><span></span></div>
+<div class="i4"><code>                  param_grid=param_grid,</code><span></span></div>
+<div class="i4"><code>                  scoring='accuracy',</code><span>ものさしは正解率（6.5 で変える）</span></div>
+<div class="i4"><code>                  cv=10,</code><span></span></div>
+<div class="i4"><code>                  refit=True,</code><span>選んだつまみで、訓練全部を使って学習し直す</span></div>
+<div class="i4"><code>                  n_jobs=-1)</code><span>全部の CPU で手分けする</span></div>
+<div class="on"><code>gs = gs.fit(X_train, y_train)</code><span>72通り×10回＝<b>720回</b>学習する</span></div>
+<div><code>print(gs.best_score_)</code><span>→ <b>0.9847</b>（交差検証の平均）</span></div>
+<div><code>print(gs.best_params_)</code><span>→ C＝100、ガンマ＝0.001、RBF</span></div>
+</div>
+<figure class="k wide"><svg viewBox="0 0 580 292" role="img" aria-label="RBFカーネルの、Cとガンマの64通りの正解率。C＝100、ガンマ＝0.001が98.5%でいちばん高い" xmlns="http://www.w3.org/2000/svg"><text x="326.0" y="14.0" class="t-s f-ink2" text-anchor="middle" >ガンマ</text><text x="20.0" y="170.0" class="t-m f-ink2" text-anchor="middle" >C</text><text x="109.0" y="42.0" class="t-s f-ink3" text-anchor="middle" >0.0001</text><text x="70.0" y="68.0" class="t-s f-ink3" text-anchor="end" >0.0001</text><text x="171.0" y="42.0" class="t-s f-ink3" text-anchor="middle" >0.001</text><text x="70.0" y="98.0" class="t-s f-ink3" text-anchor="end" >0.001</text><text x="233.0" y="42.0" class="t-s f-ink3" text-anchor="middle" >0.01</text><text x="70.0" y="128.0" class="t-s f-ink3" text-anchor="end" >0.01</text><text x="295.0" y="42.0" class="t-s f-ink3" text-anchor="middle" >0.1</text><text x="70.0" y="158.0" class="t-s f-ink3" text-anchor="end" >0.1</text><text x="357.0" y="42.0" class="t-s f-ink3" text-anchor="middle" >1</text><text x="70.0" y="188.0" class="t-s f-ink3" text-anchor="end" >1</text><text x="419.0" y="42.0" class="t-s f-ink3" text-anchor="middle" >10</text><text x="70.0" y="218.0" class="t-s f-ink3" text-anchor="end" >10</text><text x="481.0" y="42.0" class="t-s f-ink3" text-anchor="middle" >100</text><text x="70.0" y="248.0" class="t-s f-ink3" text-anchor="end" >100</text><text x="543.0" y="42.0" class="t-s f-ink3" text-anchor="middle" >1000</text><text x="70.0" y="278.0" class="t-s f-ink3" text-anchor="end" >1000</text><rect x="78" y="48" width="59" height="27" rx="4" class="bx"/><rect x="78" y="48" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="107.5" y="66.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="140" y="48" width="59" height="27" rx="4" class="bx"/><rect x="140" y="48" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="169.5" y="66.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="202" y="48" width="59" height="27" rx="4" class="bx"/><rect x="202" y="48" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="231.5" y="66.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="264" y="48" width="59" height="27" rx="4" class="bx"/><rect x="264" y="48" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="293.5" y="66.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="326" y="48" width="59" height="27" rx="4" class="bx"/><rect x="326" y="48" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="355.5" y="66.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="388" y="48" width="59" height="27" rx="4" class="bx"/><rect x="388" y="48" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="417.5" y="66.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="450" y="48" width="59" height="27" rx="4" class="bx"/><rect x="450" y="48" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="479.5" y="66.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="512" y="48" width="59" height="27" rx="4" class="bx"/><rect x="512" y="48" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="541.5" y="66.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="78" y="78" width="59" height="27" rx="4" class="bx"/><rect x="78" y="78" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="107.5" y="96.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="140" y="78" width="59" height="27" rx="4" class="bx"/><rect x="140" y="78" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="169.5" y="96.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="202" y="78" width="59" height="27" rx="4" class="bx"/><rect x="202" y="78" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="231.5" y="96.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="264" y="78" width="59" height="27" rx="4" class="bx"/><rect x="264" y="78" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="293.5" y="96.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="326" y="78" width="59" height="27" rx="4" class="bx"/><rect x="326" y="78" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="355.5" y="96.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="388" y="78" width="59" height="27" rx="4" class="bx"/><rect x="388" y="78" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="417.5" y="96.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="450" y="78" width="59" height="27" rx="4" class="bx"/><rect x="450" y="78" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="479.5" y="96.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="512" y="78" width="59" height="27" rx="4" class="bx"/><rect x="512" y="78" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="541.5" y="96.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="78" y="108" width="59" height="27" rx="4" class="bx"/><rect x="78" y="108" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="107.5" y="126.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="140" y="108" width="59" height="27" rx="4" class="bx"/><rect x="140" y="108" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="169.5" y="126.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="202" y="108" width="59" height="27" rx="4" class="bx"/><rect x="202" y="108" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="231.5" y="126.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="264" y="108" width="59" height="27" rx="4" class="bx"/><rect x="264" y="108" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="293.5" y="126.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="326" y="108" width="59" height="27" rx="4" class="bx"/><rect x="326" y="108" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="355.5" y="126.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="388" y="108" width="59" height="27" rx="4" class="bx"/><rect x="388" y="108" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="417.5" y="126.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="450" y="108" width="59" height="27" rx="4" class="bx"/><rect x="450" y="108" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="479.5" y="126.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="512" y="108" width="59" height="27" rx="4" class="bx"/><rect x="512" y="108" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="541.5" y="126.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="78" y="138" width="59" height="27" rx="4" class="bx"/><rect x="78" y="138" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="107.5" y="156.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="140" y="138" width="59" height="27" rx="4" class="bx"/><rect x="140" y="138" width="59" height="27" rx="4" class="gf" opacity="0.10"/><text x="169.5" y="156.0" class="t-s f-ink" text-anchor="middle" >77.8</text><rect x="202" y="138" width="59" height="27" rx="4" class="bx"/><rect x="202" y="138" width="59" height="27" rx="4" class="gf" opacity="0.42"/><text x="231.5" y="156.0" class="t-s f-ink" text-anchor="middle" >93.9</text><rect x="264" y="138" width="59" height="27" rx="4" class="bx"/><rect x="264" y="138" width="59" height="27" rx="4" class="gf" opacity="0.42"/><text x="293.5" y="156.0" class="t-s f-ink" text-anchor="middle" >94.1</text><rect x="326" y="138" width="59" height="27" rx="4" class="bx"/><rect x="326" y="138" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="355.5" y="156.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="388" y="138" width="59" height="27" rx="4" class="bx"/><rect x="388" y="138" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="417.5" y="156.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="450" y="138" width="59" height="27" rx="4" class="bx"/><rect x="450" y="138" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="479.5" y="156.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="512" y="138" width="59" height="27" rx="4" class="bx"/><rect x="512" y="138" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="541.5" y="156.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="78" y="168" width="59" height="27" rx="4" class="bx"/><rect x="78" y="168" width="59" height="27" rx="4" class="gf" opacity="0.10"/><text x="107.5" y="186.0" class="t-s f-ink" text-anchor="middle" >77.8</text><rect x="140" y="168" width="59" height="27" rx="4" class="bx"/><rect x="140" y="168" width="59" height="27" rx="4" class="gf" opacity="0.43"/><text x="169.5" y="186.0" class="t-s f-ink" text-anchor="middle" >94.5</text><rect x="202" y="168" width="59" height="27" rx="4" class="bx"/><rect x="202" y="168" width="59" height="27" rx="4" class="gf" opacity="0.52"/><text x="231.5" y="186.0" class="t-s f-ink" text-anchor="middle" >97.4</text><rect x="264" y="168" width="59" height="27" rx="4" class="bx"/><rect x="264" y="168" width="59" height="27" rx="4" class="gf" opacity="0.49"/><text x="293.5" y="186.0" class="t-s f-ink" text-anchor="middle" >96.5</text><rect x="326" y="168" width="59" height="27" rx="4" class="bx"/><rect x="326" y="168" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="355.5" y="186.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="388" y="168" width="59" height="27" rx="4" class="bx"/><rect x="388" y="168" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="417.5" y="186.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="450" y="168" width="59" height="27" rx="4" class="bx"/><rect x="450" y="168" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="479.5" y="186.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="512" y="168" width="59" height="27" rx="4" class="bx"/><rect x="512" y="168" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="541.5" y="186.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="78" y="198" width="59" height="27" rx="4" class="bx"/><rect x="78" y="198" width="59" height="27" rx="4" class="gf" opacity="0.43"/><text x="107.5" y="216.0" class="t-s f-ink" text-anchor="middle" >94.5</text><rect x="140" y="198" width="59" height="27" rx="4" class="bx"/><rect x="140" y="198" width="59" height="27" rx="4" class="gf" opacity="0.52"/><text x="169.5" y="216.0" class="t-s f-ink" text-anchor="middle" >97.4</text><rect x="202" y="198" width="59" height="27" rx="4" class="bx"/><rect x="202" y="198" width="59" height="27" rx="4" class="gf" opacity="0.54"/><text x="231.5" y="216.0" class="t-s f-ink" text-anchor="middle" >98.2</text><rect x="264" y="198" width="59" height="27" rx="4" class="bx"/><rect x="264" y="198" width="59" height="27" rx="4" class="gf" opacity="0.50"/><text x="293.5" y="216.0" class="t-s f-ink" text-anchor="middle" >96.7</text><rect x="326" y="198" width="59" height="27" rx="4" class="bx"/><rect x="326" y="198" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="355.5" y="216.0" class="t-s f-ink3" text-anchor="middle" >63.5</text><rect x="388" y="198" width="59" height="27" rx="4" class="bx"/><rect x="388" y="198" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="417.5" y="216.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="450" y="198" width="59" height="27" rx="4" class="bx"/><rect x="450" y="198" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="479.5" y="216.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="512" y="198" width="59" height="27" rx="4" class="bx"/><rect x="512" y="198" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="541.5" y="216.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="78" y="228" width="59" height="27" rx="4" class="bx"/><rect x="78" y="228" width="59" height="27" rx="4" class="gf" opacity="0.52"/><text x="107.5" y="246.0" class="t-s f-ink" text-anchor="middle" >97.4</text><rect x="140" y="228" width="59" height="27" rx="4" class="bx"/><rect x="140" y="228" width="59" height="27" rx="4" class="gf" opacity="0.55"/><rect x="140" y="228" width="59" height="27" rx="4" class="gx"/><text x="169.5" y="246.0" class="t-s f-ink" text-anchor="middle" >98.5</text><rect x="202" y="228" width="59" height="27" rx="4" class="bx"/><rect x="202" y="228" width="59" height="27" rx="4" class="gf" opacity="0.53"/><text x="231.5" y="246.0" class="t-s f-ink" text-anchor="middle" >98.0</text><rect x="264" y="228" width="59" height="27" rx="4" class="bx"/><rect x="264" y="228" width="59" height="27" rx="4" class="gf" opacity="0.50"/><text x="293.5" y="246.0" class="t-s f-ink" text-anchor="middle" >96.7</text><rect x="326" y="228" width="59" height="27" rx="4" class="bx"/><rect x="326" y="228" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="355.5" y="246.0" class="t-s f-ink3" text-anchor="middle" >63.5</text><rect x="388" y="228" width="59" height="27" rx="4" class="bx"/><rect x="388" y="228" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="417.5" y="246.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="450" y="228" width="59" height="27" rx="4" class="bx"/><rect x="450" y="228" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="479.5" y="246.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="512" y="228" width="59" height="27" rx="4" class="bx"/><rect x="512" y="228" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="541.5" y="246.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="78" y="258" width="59" height="27" rx="4" class="bx"/><rect x="78" y="258" width="59" height="27" rx="4" class="gf" opacity="0.55"/><text x="107.5" y="276.0" class="t-s f-ink" text-anchor="middle" >98.5</text><rect x="140" y="258" width="59" height="27" rx="4" class="bx"/><rect x="140" y="258" width="59" height="27" rx="4" class="gf" opacity="0.52"/><text x="169.5" y="276.0" class="t-s f-ink" text-anchor="middle" >97.6</text><rect x="202" y="258" width="59" height="27" rx="4" class="bx"/><rect x="202" y="258" width="59" height="27" rx="4" class="gf" opacity="0.52"/><text x="231.5" y="276.0" class="t-s f-ink" text-anchor="middle" >97.4</text><rect x="264" y="258" width="59" height="27" rx="4" class="bx"/><rect x="264" y="258" width="59" height="27" rx="4" class="gf" opacity="0.50"/><text x="293.5" y="276.0" class="t-s f-ink" text-anchor="middle" >96.7</text><rect x="326" y="258" width="59" height="27" rx="4" class="bx"/><rect x="326" y="258" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="355.5" y="276.0" class="t-s f-ink3" text-anchor="middle" >63.5</text><rect x="388" y="258" width="59" height="27" rx="4" class="bx"/><rect x="388" y="258" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="417.5" y="276.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="450" y="258" width="59" height="27" rx="4" class="bx"/><rect x="450" y="258" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="479.5" y="276.0" class="t-s f-ink3" text-anchor="middle" >62.6</text><rect x="512" y="258" width="59" height="27" rx="4" class="bx"/><rect x="512" y="258" width="59" height="27" rx="4" class="gf" opacity="0.00"/><text x="541.5" y="276.0" class="t-s f-ink3" text-anchor="middle" >62.6</text></svg><figcaption>RBF の64通りの正解率（%）。濃いほど高い。62.6% は「全員を良性」と答えただけの点数。C とガンマは、片方だけでは決まらない。良い所は、左下から斜めにのびている。</figcaption></figure>
+<p>選ばれたモデルで、最後にテストデータを測る。</p>
+<div class="cd">
+<div><code>clf = gs.best_estimator_</code><span>いちばん良かったモデル。学習も済んでいる</span></div>
+<div><code>print(f'Test accuracy: {clf.score(X_test, y_test):.3f}')</code><span>→ <b>0.974</b>（外れは3人）</span></div>
+</div>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>本には <code>clf.fit(X_train, y_train)</code> とあるが</dt><dd>要らない。<code>refit=True</code>（はじめからそうなっている）なら、いちばん良いつまみで、訓練データ全部を使った学習し直しまで終わっている。</dd>
+<dt>同じ点数の組み合わせがあったら？</dt><dd>先に試した方が選ばれる。実は、C＝1000・ガンマ＝0.0001 も、同じ 98.5%。</dd>
+<dt><code>n_jobs=-1</code> でエラーになる</dt><dd>パソコンによっては、手分けがうまくいかない。そのときは <code>n_jobs=None</code> にすると、1つずつ順に計算する。</dd>
+</dl></div>
+<div class="next"><p>確実だけれど、つまみが増えると、組み合わせが爆発する。</p></div>
+</section>
+
+<section class="sheet" id="c-6-4-2">
+<div class="no"><b>6.4.2</b>p.178〜180</div>
+<h3>全部試す時間がないときは？</h3>
+<div class="ans"><em>でたらめに選んで、決めた回数だけ試す</em>。ランダムサーチの方が、効率がいいことが多い。</div>
+<p>つまみが3つ、それぞれ8通りなら 8×8×8＝512通り。4つなら4,096通り。<b>ランダムサーチ</b>は、組み合わせを乱数で選び、「20回だけ」のように回数を決めて試す。</p>
+<div class="g g2">
+<figure class="k"><div class="h">グリッドサーチ：9回</div><svg viewBox="0 0 300 272" role="img" aria-label="グリッドサーチの9点。つまみ1は3通りしか試していない" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="14" width="240" height="220" rx="6" class="ringl"/><ellipse cx="183" cy="100" rx="20" ry="74" class="cellg"/><text x="183.0" y="104.0" class="t-s gt" text-anchor="middle" >当たり</text><line x1="70" y1="234" x2="70" y2="244" class="s-ink"/><circle cx="70.0" cy="50.0" r="5.5" class="f-ink"/><line x1="70" y1="234" x2="70" y2="244" class="s-ink"/><circle cx="70.0" cy="124.0" r="5.5" class="f-ink"/><line x1="70" y1="234" x2="70" y2="244" class="s-ink"/><circle cx="70.0" cy="198.0" r="5.5" class="f-ink"/><line x1="150" y1="234" x2="150" y2="244" class="s-ink"/><circle cx="150.0" cy="50.0" r="5.5" class="f-ink"/><line x1="150" y1="234" x2="150" y2="244" class="s-ink"/><circle cx="150.0" cy="124.0" r="5.5" class="f-ink"/><line x1="150" y1="234" x2="150" y2="244" class="s-ink"/><circle cx="150.0" cy="198.0" r="5.5" class="f-ink"/><line x1="230" y1="234" x2="230" y2="244" class="s-ink"/><circle cx="230.0" cy="50.0" r="5.5" class="f-ink"/><line x1="230" y1="234" x2="230" y2="244" class="s-ink"/><circle cx="230.0" cy="124.0" r="5.5" class="f-ink"/><line x1="230" y1="234" x2="230" y2="244" class="s-ink"/><circle cx="230.0" cy="198.0" r="5.5" class="f-ink"/><text x="270.0" y="262.0" class="t-s f-ink2" text-anchor="end" >つまみ1（よく効く）</text><text x="30.0" y="262.0" class="t-s f-ink" text-anchor="start" >試した値：3通り</text></svg><figcaption>つまみ1は3通りの値しか試せない。当たりの帯が、間に落ちている。</figcaption></figure>
+<figure class="k"><div class="h">ランダムサーチ：9回</div><svg viewBox="0 0 300 272" role="img" aria-label="ランダムサーチの9点。つまみ1を9通り試している" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="14" width="240" height="220" rx="6" class="ringl"/><ellipse cx="183" cy="100" rx="20" ry="74" class="cellg"/><text x="183.0" y="104.0" class="t-s gt" text-anchor="middle" >当たり</text><line x1="52" y1="234" x2="52" y2="244" class="s-ink"/><circle cx="52.0" cy="90.0" r="5.5" class="f-ink"/><line x1="80" y1="234" x2="80" y2="244" class="s-ink"/><circle cx="80.0" cy="190.0" r="5.5" class="f-ink"/><line x1="103" y1="234" x2="103" y2="244" class="s-ink"/><circle cx="103.0" cy="46.0" r="5.5" class="f-ink"/><line x1="126" y1="234" x2="126" y2="244" class="s-ink"/><circle cx="126.0" cy="150.0" r="5.5" class="f-ink"/><line x1="152" y1="234" x2="152" y2="244" class="s-ink"/><circle cx="152.0" cy="214.0" r="5.5" class="f-ink"/><line x1="176" y1="234" x2="176" y2="244" class="gx"/><circle cx="176.0" cy="62.0" r="5.5" class="gf"/><line x1="208" y1="234" x2="208" y2="244" class="s-ink"/><circle cx="208.0" cy="178.0" r="5.5" class="f-ink"/><line x1="232" y1="234" x2="232" y2="244" class="s-ink"/><circle cx="232.0" cy="100.0" r="5.5" class="f-ink"/><line x1="254" y1="234" x2="254" y2="244" class="s-ink"/><circle cx="254.0" cy="36.0" r="5.5" class="f-ink"/><text x="270.0" y="262.0" class="t-s f-ink2" text-anchor="end" >つまみ1（よく効く）</text><text x="30.0" y="262.0" class="t-s f-ink" text-anchor="start" >試した値：9通り</text></svg><figcaption>つまみ1を<em>9通り</em>試せる。同じ回数でも、当たりに触れやすい。</figcaption></figure>
+</div>
+<p>どのつまみも同じように効くことは少なく、よく効くのは1つか2つ。どれが効くかは、試す前には分からない。だから、値をたくさん試せる方が有利になる（<a href="https://www.jmlr.org/papers/volume13/bergstra12a/bergstra12a.pdf">Bergstra と Bengio の論文</a>（英語）の図1が、この話）。グリッドサーチは、<em>書いた値の間にある正解を、絶対に見つけられない</em>。</p>
+<h4>値の一覧ではなく、範囲を渡す</h4>
+<div class="cd">
+<div><code>import scipy.stats</code><span></span></div>
+<div class="on"><code>param_range = scipy.stats.loguniform(0.0001, 1000.0)</code><span>0.0001 から 1000 の間から選ぶ、という指定</span></div>
+<div><code>np.random.seed(1)</code><span></span></div>
+<div><code>param_range.rvs(10)</code><span>10個取り出す → 0.083、11.0、0.0001、0.013、…</span></div>
+</div>
+<p><code>loguniform</code>（対数一様分布）は、<b>桁を平等に</b>選ぶ。0.0001〜0.001 からも、10〜100 からも、同じくらい選ばれる。ふつうの乱数（一様分布）で 0〜1000 から選ぶと、9割が 100 以上になってしまい、小さい値をほとんど試せない。</p>
+<div class="cd">
+<div><code>from sklearn.model_selection import RandomizedSearchCV</code><span></span></div>
+<div><code>pipe_svc = make_pipeline(StandardScaler(),</code><span></span></div>
+<div class="i4"><code>                         SVC(random_state=1))</code><span></span></div>
+<div><code>param_grid = [{'svc__C': param_range,</code><span>さっきと同じ形。中身が、一覧から範囲になった</span></div>
+<div class="i3"><code>               'svc__kernel': ['linear']},</code><span></span></div>
+<div class="i3"><code>              {'svc__C': param_range,</code><span></span></div>
+<div class="i3"><code>               'svc__gamma': param_range,</code><span></span></div>
+<div class="i3"><code>               'svc__kernel': ['rbf']}]</code><span></span></div>
+<div class="on"><code>rs = RandomizedSearchCV(</code><span></span></div>
+<div class="on i1"><code>    estimator=pipe_svc,</code><span></span></div>
+<div class="on i1"><code>    param_distributions=param_grid,</code><span></span></div>
+<div class="i1"><code>    scoring='accuracy',</code><span></span></div>
+<div class="i1"><code>    refit=True,</code><span></span></div>
+<div class="on i1"><code>    n_iter=20,</code><span><b>20通りだけ</b>試す（学習は200回）</span></div>
+<div class="i1"><code>    cv=10,</code><span></span></div>
+<div class="i1"><code>    random_state=1,</code><span></span></div>
+<div class="i1"><code>    n_jobs=-1)</code><span></span></div>
+<div><code>rs = rs.fit(X_train, y_train)</code><span></span></div>
+<div><code>print(rs.best_score_)</code><span>→ <b>0.978</b></span></div>
+<div><code>print(rs.best_params_)</code><span>→ C＝0.0597、直線の SVM</span></div>
+</div>
+<p>720回の学習が、200回になった。点数は 98.5% から 97.8% に、少し下がっただけ。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt><code>loguniform</code> のほかには？</dt><dd><code>rvs</code>（乱数を取り出す機能）を持っていれば、何でも渡せる。使えるものは <a href="https://docs.scipy.org/doc/scipy/reference/stats.html#probability-distributions">SciPy の一覧</a>（英語）にある。文字の候補（<code>'linear'</code> など）は、今までどおり一覧で渡せばいい。</dd>
+</dl></div>
+<div class="next"><p>見込みのない候補に、最後まで付き合う必要はあるのか。</p></div>
+</section>
+
+<section class="sheet" id="c-6-4-3">
+<div class="no"><b>6.4.3</b>p.180〜181</div>
+<h3>見込みのない候補を、<wbr>早めに捨てるには？</h3>
+<div class="ans"><em>少ないデータで予選をして、勝ち残りだけに多くのデータを使う</em>。</div>
+<p><b>Successive Halving</b>（サクセシブ・ハービング。次々に半分にする）は、トーナメントのようなやり方。</p>
+<ol class="tejun">
+<li>候補を、乱数でたくさん選ぶ</li>
+<li>少ないデータで、全部を学習する</li>
+<li>成績の悪いものを捨てる（ふつうは半分）</li>
+<li>データを増やして、2 に戻る。最後の1つになるまで続ける</li>
+</ol>
+<div class="cd">
+<div><code>from sklearn.experimental import enable_halving_search_cv</code><span>まだ試験中の機能なので、この1行で使えるようにする</span></div>
+<div><code>from sklearn.model_selection import HalvingRandomSearchCV</code><span></span></div>
+<div class="on"><code>hs = HalvingRandomSearchCV(</code><span></span></div>
+<div class="on i1"><code>    pipe_svc,</code><span></span></div>
+<div class="on i1"><code>    param_distributions=param_grid,</code><span></span></div>
+<div class="i1"><code>    n_candidates='exhaust',</code><span>最後の回で、データを使い切る数だけ候補を選ぶ</span></div>
+<div class="i1"><code>    resource='n_samples',</code><span>回ごとに増やすもの＝人数</span></div>
+<div class="on i1"><code>    factor=1.5,</code><span>候補を 1/1.5（約66%）に減らし、人数を 1.5倍にする</span></div>
+<div class="i1"><code>    random_state=1,</code><span></span></div>
+<div class="i1"><code>    n_jobs=-1)</code><span></span></div>
+<div><code>hs = hs.fit(X_train, y_train)</code><span></span></div>
+<div><code>print(hs.best_score_)</code><span>→ 0.962</span></div>
+<div><code>print(hs.best_params_)</code><span>→ C＝4.93、直線の SVM</span></div>
+<div><code>clf = hs.best_estimator_</code><span></span></div>
+<div><code>print(f'Test accuracy: {hs.score(X_test, y_test):.3f}')</code><span>→ <b>0.982</b></span></div>
+</div>
+<figure class="k wide"><svg viewBox="0 0 600 234" role="img" aria-label="回が進むほど候補は22個から2個に減り、学習に使う人数は20人から341人に増える" xmlns="http://www.w3.org/2000/svg"><text x="290.0" y="16.0" class="t-s f-ink2" text-anchor="end" >残っている候補の数</text><text x="360.0" y="16.0" class="t-s f-ink2" text-anchor="start" >学習に使う人数</text><text x="325.0" y="42.0" class="t-s f-ink2" text-anchor="middle" >1回目</text><rect x="92" y="28" width="198" height="18" rx="3" class="bx"/><text x="85.0" y="42.0" class="t-s f-ink" text-anchor="end" >22</text><rect x="360" y="28" width="11.0" height="18" rx="3" class="gf"/><text x="378.0" y="42.0" class="t-s f-ink" text-anchor="start" >20人</text><text x="325.0" y="67.0" class="t-s f-ink2" text-anchor="middle" >2回目</text><rect x="155" y="53" width="135" height="18" rx="3" class="bx"/><text x="148.0" y="67.0" class="t-s f-ink" text-anchor="end" >15</text><rect x="360" y="53" width="16.5" height="18" rx="3" class="gf"/><text x="383.5" y="67.0" class="t-s f-ink" text-anchor="start" >30人</text><text x="325.0" y="92.0" class="t-s f-ink2" text-anchor="middle" >3回目</text><rect x="200" y="78" width="90" height="18" rx="3" class="bx"/><text x="193.0" y="92.0" class="t-s f-ink" text-anchor="end" >10</text><rect x="360" y="78" width="24.8" height="18" rx="3" class="gf"/><text x="391.8" y="92.0" class="t-s f-ink" text-anchor="start" >45人</text><text x="325.0" y="117.0" class="t-s f-ink2" text-anchor="middle" >4回目</text><rect x="227" y="103" width="63" height="18" rx="3" class="bx"/><text x="220.0" y="117.0" class="t-s f-ink" text-anchor="end" >7</text><rect x="360" y="103" width="36.9" height="18" rx="3" class="gf"/><text x="403.9" y="117.0" class="t-s f-ink" text-anchor="start" >67人</text><text x="325.0" y="142.0" class="t-s f-ink2" text-anchor="middle" >5回目</text><rect x="245" y="128" width="45" height="18" rx="3" class="bx"/><text x="238.0" y="142.0" class="t-s f-ink" text-anchor="end" >5</text><rect x="360" y="128" width="55.6" height="18" rx="3" class="gf"/><text x="422.6" y="142.0" class="t-s f-ink" text-anchor="start" >101人</text><text x="325.0" y="167.0" class="t-s f-ink2" text-anchor="middle" >6回目</text><rect x="254" y="153" width="36" height="18" rx="3" class="bx"/><text x="247.0" y="167.0" class="t-s f-ink" text-anchor="end" >4</text><rect x="360" y="153" width="83.1" height="18" rx="3" class="gf"/><text x="450.1" y="167.0" class="t-s f-ink" text-anchor="start" >151人</text><text x="325.0" y="192.0" class="t-s f-ink2" text-anchor="middle" >7回目</text><rect x="263" y="178" width="27" height="18" rx="3" class="bx"/><text x="256.0" y="192.0" class="t-s f-ink" text-anchor="end" >3</text><rect x="360" y="178" width="124.9" height="18" rx="3" class="gf"/><text x="491.9" y="192.0" class="t-s f-ink" text-anchor="start" >227人</text><text x="325.0" y="217.0" class="t-s f-ink2" text-anchor="middle" >8回目</text><rect x="272" y="203" width="18" height="18" rx="3" class="bx"/><text x="265.0" y="217.0" class="t-s f-ink" text-anchor="end" >2</text><rect x="360" y="203" width="187.6" height="18" rx="3" class="gf"/><text x="554.5" y="217.0" class="t-s f-ink" text-anchor="start" >341人</text></svg><figcaption>実際に動いた8回の中身。<code>factor=2</code> なら、候補が毎回半分になる。</figcaption></figure>
+<h4>3つの探し方を、同じものさしで比べる</h4>
+<table class="tt"><thead><tr><th>探し方</th><th>候補</th><th>学習に読む、のべ人数</th><th>交差検証</th><th>テスト</th></tr></thead><tbody>
+<tr><td>グリッド</td><td class="num">72</td><td class="num">約29万人</td><td class="num">98.5%</td><td class="num">97.4%</td></tr>
+<tr><td>ランダム</td><td class="num">20</td><td class="num">約8万人</td><td class="num">97.8%</td><td class="num">97.4%</td></tr>
+<tr><td>Halving</td><td class="num">22</td><td class="num">約1.7万人</td><td class="num">96.2%</td><td class="num">98.2%</td></tr>
+</tbody></table>
+<p>Halving は、グリッドの17分の1の手間で、同じくらいのモデルを見つけた。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>本には、Halving の方が少し良い、とある</dt><dd>本が比べているのは、テストの 98.2% と、ランダムサーチの<b>交差検証の</b> 97.8%。ものさしが違う。テストどうしなら 98.2% と 97.4% だが、114人のうちの<b>1人</b>の違い（1人で0.9ポイント）。「同じくらい」と読むのが正しい。</dd>
+<dt>グリッドサーチ版もある？</dt><dd><code>HalvingGridSearchCV</code>。1 で乱数を使わず、書いた組み合わせを全部、予選に出す。</dd>
+<dt>もっと賢い探し方は？</dt><dd><b>TPE</b> という方法は、前に試した結果から、次に試す値を決める（ベイズ最適化の1つ）。<a href="https://github.com/hyperopt/hyperopt">hyperopt</a> という道具で使える。scikit-learn と同じ書き方で使える <a href="https://github.com/hyperopt/hyperopt-sklearn">hyperopt-sklearn</a> もある（どちらも英語）。</dd>
+</dl></div>
+<div class="next"><p>つまみだけでなく、モデルの種類も選びたいときは？</p></div>
+</section>
+
+<section class="sheet" id="c-6-4-4">
+<div class="no"><b>6.4.4</b>p.182〜183</div>
+<h3>SVM と決定木、<wbr>公平に比べるには？</h3>
+<div class="ans"><b>入れ子の交差検証</b>。<em>つまみを選ぶ人と、実力を測る人を分ける</em>。</div>
+<p>グリッドサーチの <code>best_score_</code> は、72通りの<b>いちばん良かった点</b>。たまたま運が良かったぶんも入るので、実力より高めに出やすい。その点数どうしを比べると、候補の多いモデルほど得をしてしまう。</p>
+<p>そこで、交差検証を2重にする。</p>
+<figure class="k wide"><svg viewBox="0 0 600 266" role="img" aria-label="入れ子の交差検証。外側の5分割で実力を測り、内側の2分割でつまみを選ぶ" xmlns="http://www.w3.org/2000/svg"><defs><marker id="nst" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink3"/></marker><marker id="nsto" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink3"/></marker></defs><text x="20.0" y="18.0" class="t-m f-ink" text-anchor="start" >外側：5つに分ける（実力を測る）</text><rect x="20" y="30" width="59" height="19" rx="3" class="bx"/><rect x="82" y="30" width="59" height="19" rx="3" class="bx"/><rect x="144" y="30" width="59" height="19" rx="3" class="bx"/><rect x="206" y="30" width="59" height="19" rx="3" class="bx"/><rect x="268" y="30" width="59" height="19" rx="3" class="gf"/><rect x="20" y="55" width="59" height="19" rx="3" class="bx"/><rect x="82" y="55" width="59" height="19" rx="3" class="bx"/><rect x="144" y="55" width="59" height="19" rx="3" class="bx"/><rect x="206" y="55" width="59" height="19" rx="3" class="gf"/><rect x="268" y="55" width="59" height="19" rx="3" class="bx"/><rect x="20" y="80" width="59" height="19" rx="3" class="bx"/><rect x="82" y="80" width="59" height="19" rx="3" class="bx"/><rect x="144" y="80" width="59" height="19" rx="3" class="gf"/><rect x="206" y="80" width="59" height="19" rx="3" class="bx"/><rect x="268" y="80" width="59" height="19" rx="3" class="bx"/><rect x="20" y="105" width="59" height="19" rx="3" class="bx"/><rect x="82" y="105" width="59" height="19" rx="3" class="gf"/><rect x="144" y="105" width="59" height="19" rx="3" class="bx"/><rect x="206" y="105" width="59" height="19" rx="3" class="bx"/><rect x="268" y="105" width="59" height="19" rx="3" class="bx"/><rect x="20" y="130" width="59" height="19" rx="3" class="gf"/><rect x="82" y="130" width="59" height="19" rx="3" class="bx"/><rect x="144" y="130" width="59" height="19" rx="3" class="bx"/><rect x="206" y="130" width="59" height="19" rx="3" class="bx"/><rect x="268" y="130" width="59" height="19" rx="3" class="bx"/><rect x="79" y="127" width="251" height="25" rx="5" class="gold"/><path d="M204.0,156.0 L204.0,184.0" class="s-ax" marker-end="url(#nsto)"/><text x="20.0" y="206.0" class="t-m f-ink" text-anchor="start" >内側：残りを2つに分ける（つまみを選ぶ）</text><rect x="82" y="218" width="121" height="19" rx="3" class="bx"/><rect x="206" y="218" width="121" height="19" rx="3" class="f-ou"/><rect x="82" y="243" width="121" height="19" rx="3" class="f-ou"/><rect x="206" y="243" width="121" height="19" rx="3" class="bx"/><text x="352.0" y="62.0" class="t-s gt" text-anchor="start" >緑：試験の組</text><text x="352.0" y="82.0" class="t-s f-ink2" text-anchor="start" >つまみ選びには、使わない</text><text x="352.0" y="232.0" class="t-s f-ou" text-anchor="start" >珊瑚色：検証の組</text><text x="352.0" y="252.0" class="t-s f-ink2" text-anchor="start" >つまみの良し悪しを比べる</text></svg><figcaption>外側で5つに分け、1つを試験用に取っておく。残りの4つの中だけで、内側の交差検証をして、つまみを選ぶ。5×2 の形なので、<b>5×2 交差検証</b>とも言う。</figcaption></figure>
+<p>書き方は、<code>cross_val_score</code> に、モデルの代わりに <code>GridSearchCV</code> を渡すだけ。</p>
+<div class="cd">
+<div><code>param_range = [0.0001, 0.001, 0.01, 0.1,</code><span></span></div>
+<div class="i3"><code>               1.0, 10.0, 100.0, 1000.0]</code><span>範囲から、一覧に戻す</span></div>
+<div><code>param_grid = [{'svc__C': param_range,</code><span></span></div>
+<div class="i3"><code>               'svc__kernel': ['linear']},</code><span></span></div>
+<div class="i3"><code>              {'svc__C': param_range,</code><span></span></div>
+<div class="i3"><code>               'svc__gamma': param_range,</code><span></span></div>
+<div class="i3"><code>               'svc__kernel': ['rbf']}]</code><span></span></div>
+<div class="on"><code>gs = GridSearchCV(estimator=pipe_svc,</code><span></span></div>
+<div class="on i4"><code>                  param_grid=param_grid,</code><span></span></div>
+<div class="on i4"><code>                  scoring='accuracy', cv=2)</code><span>内側：2分割で、つまみを選ぶ</span></div>
+<div class="on"><code>scores = cross_val_score(</code><span></span></div>
+<div class="on i1"><code>    gs, X_train, y_train,</code><span></span></div>
+<div class="on i1"><code>    scoring='accuracy', cv=5)</code><span>外側：5分割で、実力を測る</span></div>
+<div><code>print(f'CV accuracy: {np.mean(scores):.3f} '</code><span></span></div>
+<div class="i1"><code>      f'+/- {np.std(scores):.3f}')</code><span>→ <b>0.974 +/- 0.015</b></span></div>
+</div>
+<p>同じことを、決定木でもやる。つまみは、深さだけにする。</p>
+<div class="cd">
+<div><code>from sklearn.tree import DecisionTreeClassifier</code><span></span></div>
+<div><code>gs = GridSearchCV(</code><span></span></div>
+<div class="i1"><code>    estimator=DecisionTreeClassifier(random_state=0),</code><span></span></div>
+<div class="i1"><code>    param_grid=[{'max_depth': [1, 2, 3, 4, 5, 6, 7, None]}],</code><span><code>None</code> は、深さを決めない</span></div>
+<div class="i1"><code>    scoring='accuracy', cv=2)</code><span></span></div>
+<div><code>scores = cross_val_score(</code><span></span></div>
+<div class="i1"><code>    gs, X_train, y_train,</code><span></span></div>
+<div class="i1"><code>    scoring='accuracy', cv=5)</code><span></span></div>
+<div><code>print(f'CV accuracy: {np.mean(scores):.3f} '</code><span></span></div>
+<div class="i1"><code>      f'+/- {np.std(scores):.3f}')</code><span>→ <b>0.934 +/- 0.016</b></span></div>
+</div>
+<p>SVM が 97.4%、決定木が 93.4%。差の4ポイントは、ばらつき（1.5ポイント前後）より大きい。このデータには、SVM を選ぶ。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>どれくらい正確に測れる？</dt><dd>入れ子にすると、測った値のずれ（かたより）がほとんど無くなる、という研究がある（<a href="https://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-7-91">Varma と Simon、2006年</a>、英語）。</dd>
+<dt>5回とも、違うつまみが選ばれるかもしれない</dt><dd>それでいい。ここで測っているのは「<b>SVM ＋つまみ選び</b>という手順の実力」。どちらのモデルにするか決まったら、改めて訓練データ全部でグリッドサーチをして、つまみを決める。</dd>
+</dl></div>
+<div class="next"><p>ここまで、点数はずっと正解率だった。でも、病気の診断で、本当に正解率でいいのか。</p></div>
+</section>
+
+<section class="sheet" id="c-6-5-1">
+<div class="no"><b>6.5.1</b>p.183〜185（6.5、6.5.1）</div>
+<h3>外し方には、<wbr>2種類ある？</h3>
+<div class="ans">ある。<em>悪性を見のがす</em>のと、<em>良性を悪性と言う</em>のは、重さが違う。</div>
+<p>予測と実際を表にしたものが、<b>混同行列</b>（confusion matrix）。</p>
+<div class="cd">
+<div><code>from sklearn.metrics import confusion_matrix</code><span></span></div>
+<div><code>pipe_svc.fit(X_train, y_train)</code><span>つまみは、はじめの設定のままの SVM</span></div>
+<div><code>y_pred = pipe_svc.predict(X_test)</code><span></span></div>
+<div class="on"><code>confmat = confusion_matrix(y_true=y_test, y_pred=y_pred)</code><span>行が実際、列が予測</span></div>
+<div><code>print(confmat)</code><span>→ [[71 1] [2 40]]</span></div>
+</div>
+<div class="side">
+<figure class="k"><svg viewBox="0 0 340 246" role="img" aria-label="混同行列。良性を良性が71人、良性を悪性が1人、悪性を良性が2人、悪性を悪性が40人" xmlns="http://www.w3.org/2000/svg"><text x="200.0" y="16.0" class="t-m f-ink2" text-anchor="middle" >予測</text><text x="136.0" y="38.0" class="t-s f-ink" text-anchor="middle" >良性</text><text x="264.0" y="38.0" class="t-s f-ink" text-anchor="middle" >悪性</text><text x="24.0" y="142.0" class="t-m f-ink2" text-anchor="middle" >実際</text><text x="64.0" y="96.0" class="t-s f-ink" text-anchor="end" >良性</text><text x="64.0" y="194.0" class="t-s f-ink" text-anchor="end" >悪性</text><rect x="74" y="46" width="124" height="94" rx="8" class="cellg"/><text x="136.0" y="96.0" class="t-l big gt" text-anchor="middle" >71</text><text x="136.0" y="122.0" class="t-s f-ink2" text-anchor="middle" >真陰性 TN</text><rect x="202" y="46" width="124" height="94" rx="8" class="bx"/><text x="264.0" y="96.0" class="t-l big f-warn" text-anchor="middle" >1</text><text x="264.0" y="122.0" class="t-s f-ink2" text-anchor="middle" >偽陽性 FP</text><rect x="74" y="144" width="124" height="94" rx="8" class="bx"/><text x="136.0" y="194.0" class="t-l big f-warn" text-anchor="middle" >2</text><text x="136.0" y="220.0" class="t-s f-ink2" text-anchor="middle" >偽陰性 FN</text><rect x="202" y="144" width="124" height="94" rx="8" class="cellg"/><text x="264.0" y="194.0" class="t-l big gt" text-anchor="middle" >40</text><text x="264.0" y="220.0" class="t-s f-ink2" text-anchor="middle" >真陽性 TP</text></svg></figure>
+<div><p>テストの114人の結果。緑が当たり。</p>
+<p><b>悪性を見のがした</b>人が2人（左下）。<b>良性なのに悪性と言われた</b>人が1人（右上）。</p>
+<p>正解率では、どちらも同じ「外れ1人」。でも、見のがしは命に関わる。</p></div>
+</div>
+<h4>4つの名前の読み方</h4>
+<p>後ろの字が、<b>予測</b>。前の字が、その予測が当たったか（真）、外れたか（偽）。見つけたい方（ここでは悪性）を<b>陽性</b>と呼ぶ。</p>
+<table class="tt"><thead><tr><th>名前</th><th>予測</th><th>当たったか</th><th>このデータでは</th></tr></thead><tbody>
+<tr><td><b>真陽性</b>（TP）</td><td class="nw">悪性</td><td class="nw">当たり</td><td>悪性を、悪性と言えた：40人</td></tr>
+<tr><td><b>真陰性</b>（TN）</td><td class="nw">良性</td><td class="nw">当たり</td><td>良性を、良性と言えた：71人</td></tr>
+<tr><td><b>偽陽性</b>（FP）</td><td class="nw">悪性</td><td><span class="miss">外れ</span></td><td>本当は良性：1人</td></tr>
+<tr><td><b>偽陰性</b>（FN）</td><td class="nw">良性</td><td><span class="miss">外れ</span></td><td>本当は悪性（見のがし）：2人</td></tr>
+</tbody></table>
+<div class="cd">
+<div><code>fig, ax = plt.subplots(figsize=(2.5, 2.5))</code><span></span></div>
+<div><code>ax.matshow(confmat, cmap=plt.cm.Blues, alpha=0.3)</code><span>数の大きさを、色の濃さで描く</span></div>
+<div><code>for i in range(confmat.shape[0]):</code><span></span></div>
+<div class="i1"><code>    for j in range(confmat.shape[1]):</code><span></span></div>
+<div class="i2"><code>        ax.text(x=j, y=i, s=confmat[i, j],</code><span>マスの真ん中に、人数を書く</span></div>
+<div class="i4"><code>                va='center', ha='center')</code><span></span></div>
+<div><code>ax.xaxis.set_ticks_position('bottom')</code><span></span></div>
+<div><code>plt.xlabel('Predicted label')</code><span>横＝予測</span></div>
+<div><code>plt.ylabel('True label')</code><span>縦＝実際</span></div>
+<div><code>plt.show()</code><span></span></div>
+</div>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>本の図 6-9 と、並び方が逆</dt><dd>図 6-9 は、陽性（P）が左上。<code>confusion_matrix</code> は、ラベルの小さい順（0、1）に並べるので、陰性（良性＝0）が左上に来る。図と同じ並びにしたければ、<code>confusion_matrix(y_test, y_pred, labels=[1, 0])</code> と順番を書く → [[40 2] [1 71]]。</dd>
+</dl></div>
+<div class="next"><p>この4つの数から、目的に合ったものさしを作る。</p></div>
+</section>
+
+<section class="sheet" id="c-6-5-2">
+<div class="no"><b>6.5.2</b>p.185〜188</div>
+<h3>見のがしを減らしたいとき、<wbr>何を見る？</h3>
+<div class="ans"><b>再現率</b>。逆に、まちがい警報を減らしたいなら<b>適合率</b>。</div>
+<p>まず、おなじみの正解率と、その反対の<b>誤分類率</b>。</p>
+<div class="eq">\[ERR=\frac{FP+FN}{FP+FN+TP+TN}=\frac{3}{114}=2.6\%\]</div>
+<div class="eq">\[ACC=1-ERR=97.4\%\]</div>
+<p>どちらの外れも、同じ1人として数える。そこで、分母を変える。</p>
+<h4>再現率と適合率：分母が違う</h4>
+<table class="tt"><thead><tr><th>ものさし</th><th>分母</th><th>答える質問</th><th>このデータ</th></tr></thead><tbody>
+<tr><td><b>再現率</b>（REC）</td><td><em>本当に悪性の人</em>（TP＋FN）</td><td>悪性の人のうち、何割を見つけた？</td><td>40÷42＝<b>95.2%</b></td></tr>
+<tr><td><b>適合率</b>（PRE）</td><td><em>悪性と言った人</em>（TP＋FP）</td><td>悪性と言ったうち、何割が本当？</td><td>40÷41＝<b>97.6%</b></td></tr>
+<tr><td><b>偽陽性率</b>（FPR）</td><td>本当に良性の人（FP＋TN）</td><td>良性の人のうち、何割をまちがえた？</td><td>1÷72＝<b>1.4%</b></td></tr>
+</tbody></table>
+<div class="eq">\[REC=\frac{TP}{TP+FN}\quad PRE=\frac{TP}{TP+FP}\]</div>
+<div class="eq">\[FPR=\frac{FP}{FP+TN}\]</div>
+<p>再現率は、<b>真陽性率</b>（TPR）とも言う。同じもの。</p>
+<h4>片方を上げると、片方が下がる</h4>
+<p>モデルは「悪性の確率」を出し、0.5 以上なら悪性と答えている。この<b>境目を動かす</b>と、2つは反対に動く。訓練455人で、交差検証しながら測ると、</p>
+<table class="tt"><thead><tr><th>悪性と答える境目</th><th>再現率</th><th>適合率</th><th>見のがし</th><th>まちがい警報</th></tr></thead><tbody>
+<tr><td>0.1 以上</td><td class="num"><em>98.8%</em></td><td class="num">80.4%</td><td class="num">2人</td><td class="num">41人</td></tr>
+<tr><td>0.5 以上</td><td class="num">92.4%</td><td class="num">94.0%</td><td class="num">13人</td><td class="num">10人</td></tr>
+<tr><td>0.9 以上</td><td class="num">77.6%</td><td class="num"><em>99.2%</em></td><td class="num">38人</td><td class="num">1人</td></tr>
+</tbody></table>
+<p>（PCA で2個にまとめた、6.1.2 の <code>pipe_lr</code> の結果）</p>
+<ul class="pt">
+<li><b>病気の検査</b>：見のがすと危ない。再現率を取る。代わりに、健康な人の再検査が増える</li>
+<li><b>迷惑メール</b>：大事なメールを捨てたら困る。適合率を取る。代わりに、すり抜ける迷惑メールが増える</li>
+</ul>
+<h4>1つの数にまとめる：F1スコア</h4>
+<p>両方ともほどほどに高いモデルが欲しいときは、<b>F1スコア</b>。2つの<b>調和平均</b>（逆数どうしの平均の、逆数）。</p>
+<div class="eq">\[F1=2\times\frac{PRE\times REC}{PRE+REC}=2\times\frac{0.976\times0.952}{0.976+0.952}=0.964\]</div>
+<p>ふつうの平均と違って、<em>低い方に引っぱられる</em>。適合率 100%、再現率 10% なら、ふつうの平均は 55% だが、F1 は <b>18%</b>。片方だけ高くしても、良い点にならない。</p>
+<h4>4つとも使う：マシューズ相関係数</h4>
+<p>F1 は、TN（良性を良性と言えた71人）を使っていない。4つの数を全部使うのが、<b>マシューズ相関係数</b>（MCC）。生物の研究でよく使われる。</p>
+<div class="eq">\[MCC=\frac{TP\times TN-FP\times FN}{\sqrt{\small (TP+FP)(TP+FN)(TN+FP)(TN+FN)}}\]</div>
+<div class="eq">\[\frac{40\times71-1\times2}{\sqrt{41\times42\times72\times73}}=0.943\]</div>
+<p>−1 から 1 の間の数。1 なら全部当たり、0 ならでたらめと同じ、−1 なら全部逆。</p>
+<div class="cd">
+<div><code>from sklearn.metrics import precision_score</code><span></span></div>
+<div><code>from sklearn.metrics import recall_score, f1_score</code><span></span></div>
+<div><code>from sklearn.metrics import matthews_corrcoef</code><span></span></div>
+<div><code>pre_val = precision_score(y_true=y_test, y_pred=y_pred)</code><span></span></div>
+<div><code>print(f'Precision: {pre_val:.3f}')</code><span>→ 0.976</span></div>
+<div><code>rec_val = recall_score(y_true=y_test, y_pred=y_pred)</code><span></span></div>
+<div><code>print(f'Recall: {rec_val:.3f}')</code><span>→ 0.952</span></div>
+<div><code>f1_val = f1_score(y_true=y_test, y_pred=y_pred)</code><span></span></div>
+<div><code>print(f'F1: {f1_val:.3f}')</code><span>→ 0.964</span></div>
+<div><code>mcc_val = matthews_corrcoef(y_true=y_test, y_pred=y_pred)</code><span></span></div>
+<div><code>print(f'MCC: {mcc_val:.3f}')</code><span>→ 0.943</span></div>
+</div>
+<h4>グリッドサーチのものさしも、変えられる</h4>
+<p><code>scoring='recall'</code> のように書けば、再現率がいちばん高いつまみを選んでくれる（<a href="https://scikit-learn.org/stable/modules/model_evaluation.html">使える名前の一覧</a>、英語）。</p>
+<p>scikit-learn は、クラス 1 を陽性とみなす。0 の方を陽性にしたいときは、<code>make_scorer</code> でものさしを自作する。</p>
+<div class="cd">
+<div><code>from sklearn.metrics import make_scorer</code><span></span></div>
+<div><code>c_gamma_range = [0.01, 0.1, 1.0, 10.0]</code><span></span></div>
+<div><code>param_grid = [{'svc__C': c_gamma_range,</code><span></span></div>
+<div class="i3"><code>               'svc__kernel': ['linear']},</code><span></span></div>
+<div class="i3"><code>              {'svc__C': c_gamma_range,</code><span></span></div>
+<div class="i3"><code>               'svc__gamma': c_gamma_range,</code><span></span></div>
+<div class="i3"><code>               'svc__kernel': ['rbf']}]</code><span></span></div>
+<div class="on"><code>scorer = make_scorer(f1_score, pos_label=0)</code><span>良性（0）を陽性とみなした F1</span></div>
+<div><code>gs = GridSearchCV(estimator=pipe_svc,</code><span></span></div>
+<div class="i4"><code>                  param_grid=param_grid,</code><span></span></div>
+<div class="on i4"><code>                  scoring=scorer,</code><span></span></div>
+<div class="i4"><code>                  cv=10)</code><span></span></div>
+<div><code>gs = gs.fit(X_train, y_train)</code><span></span></div>
+<div><code>print(gs.best_score_)</code><span>→ 0.986</span></div>
+<div><code>print(gs.best_params_)</code><span>→ C＝10、ガンマ＝0.01、RBF</span></div>
+</div>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>名前が覚えられない</dt><dd>分母で覚える。再現率は「<b>本当の陽性</b>が分母」、適合率は「<b>陽性と言ったもの</b>が分母」。分子は、どちらも TP。</dd>
+<dt>もっと詳しく知りたい</dt><dd>英語で2つ。適合率・再現率・ROC をまとめた <a href="https://arxiv.org/abs/2010.16061">Powers の報告</a>と、MCC は F1 や正解率より優れている、と論じた <a href="https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-019-6413-7">Chicco と Jurman の論文</a>。F1 は、日本語で「F値」「F尺度」とも呼ぶ。</dd>
+</dl></div>
+<div class="next"><p>境目を決める前に、モデルそのものの良さを1つの数で比べたい。</p></div>
+</section>
+
+<section class="sheet" id="c-6-5-3">
+<div class="no"><b>6.5.3</b>p.188〜190</div>
+<h3>境目を決めずに、<wbr>モデルを比べるには？</h3>
+<div class="ans">境目を端から端まで動かした跡が<b>ROC曲線</b>。その<em>下の面積（AUC）</em>で比べる。</div>
+<p>8人の小さい例で、手で描いてみる。丸が良性、三角が悪性。</p>
+<figure class="k wide"><svg viewBox="0 0 600 116" role="img" aria-label="8人を、悪性の確率の順に並べる。境目より右の4人を悪性と答える" xmlns="http://www.w3.org/2000/svg"><line x1="40" y1="70" x2="560" y2="70" class="s-ax"/><text x="40.0" y="90.0" class="t-s f-ink3" text-anchor="middle" >0</text><text x="144.0" y="90.0" class="t-s f-ink3" text-anchor="middle" >0.2</text><text x="248.0" y="90.0" class="t-s f-ink3" text-anchor="middle" >0.4</text><text x="352.0" y="90.0" class="t-s f-ink3" text-anchor="middle" >0.6</text><text x="456.0" y="90.0" class="t-s f-ink3" text-anchor="middle" >0.8</text><text x="560.0" y="90.0" class="t-s f-ink3" text-anchor="middle" >1</text><text x="560.0" y="108.0" class="t-s f-ink2" text-anchor="end" >悪性の確率</text><rect x="326.0" y="30" width="234.0" height="40" class="gf" opacity=".12"/><line x1="326.0" y1="24" x2="326.0" y2="76" class="gx"/><text x="334.0" y="20.0" class="t-s gt" text-anchor="start" >ここから右を「悪性」と答える</text><path d="M508.0,45.0 L514.6,57.4 L501.4,57.4 z" class="f-ou"/><path d="M456.0,45.0 L462.6,57.4 L449.4,57.4 z" class="f-ou"/><circle cx="404.0" cy="52.0" r="6" class="f-link"/><path d="M352.0,45.0 L358.6,57.4 L345.4,57.4 z" class="f-ou"/><circle cx="300.0" cy="52.0" r="6" class="f-link"/><path d="M248.0,45.0 L254.6,57.4 L241.4,57.4 z" class="f-ou"/><circle cx="196.0" cy="52.0" r="6" class="f-link"/><circle cx="92.0" cy="52.0" r="6" class="f-link"/></svg><figcaption>境目が 0.55 のとき。悪性4人のうち3人を見つけ（真陽性率 75%）、良性4人のうち1人をまちがえた（偽陽性率 25%）。</figcaption></figure>
+<p>境目を右端から左へ動かすと、1人ずつ「悪性」と答える人が増えていく。その人が、</p>
+<ul class="pt">
+<li>三角（本当に悪性）なら、真陽性率が上がる → <b>上へ1歩</b></li>
+<li>丸（本当は良性）なら、偽陽性率が上がる → <b>右へ1歩</b></li>
+</ul>
+<div class="side">
+<figure class="k"><svg viewBox="0 0 340 314" role="img" aria-label="8人のROC曲線。下の面積は0.81" xmlns="http://www.w3.org/2000/svg"><path d="M40.0,272.0 L40.0,211.5 L40.0,151.0 L111.5,151.0 L111.5,90.5 L183.0,90.5 L183.0,30.0 L254.5,30.0 L326.0,30.0 L326.0,272.0 z" class="gf" opacity=".14"/><line x1="40.0" y1="272.0" x2="326.0" y2="272.0" class="s-ax" /><line x1="40.0" y1="272.0" x2="40.0" y2="30.0" class="s-ax" /><text x="40.0" y="288.0" class="t-s f-ink3" text-anchor="middle" >0</text><text x="111.5" y="288.0" class="t-s f-ink3" text-anchor="middle" >0.25</text><text x="183.0" y="288.0" class="t-s f-ink3" text-anchor="middle" >0.5</text><text x="254.5" y="288.0" class="t-s f-ink3" text-anchor="middle" >0.75</text><text x="326.0" y="288.0" class="t-s f-ink3" text-anchor="middle" >1</text><text x="35.0" y="215.5" class="t-s f-ink3" text-anchor="end" >0.25</text><text x="35.0" y="155.0" class="t-s f-ink3" text-anchor="end" >0.5</text><text x="35.0" y="94.5" class="t-s f-ink3" text-anchor="end" >0.75</text><text x="35.0" y="34.0" class="t-s f-ink3" text-anchor="end" >1</text><text x="326.0" y="310.0" class="t-s f-ink2" text-anchor="end" >偽陽性率</text><line x1="40.0" y1="272.0" x2="326.0" y2="30.0" class="s-2" stroke-dasharray="4 4"/><path d="M40.0,272.0 L40.0,211.5 L40.0,151.0 L111.5,151.0 L111.5,90.5 L183.0,90.5 L183.0,30.0 L254.5,30.0 L326.0,30.0" class="gx w3" /><circle cx="40.0" cy="272.0" r="4" class="gf"/><circle cx="40.0" cy="211.5" r="4" class="gf"/><circle cx="40.0" cy="151.0" r="4" class="gf"/><circle cx="111.5" cy="151.0" r="4" class="gf"/><circle cx="111.5" cy="90.5" r="4" class="gf"/><circle cx="183.0" cy="90.5" r="4" class="gf"/><circle cx="183.0" cy="30.0" r="4" class="gf"/><circle cx="254.5" cy="30.0" r="4" class="gf"/><circle cx="326.0" cy="30.0" r="4" class="gf"/><circle cx="111.5" cy="90.5" r="9" class="s-ink"/><text x="217.3" y="194.6" class="t-s f-ink2" text-anchor="middle" >緑の面積</text><text x="217.3" y="223.6" class="t-l gt" text-anchor="middle" >AUC 0.81</text><text x="6.0" y="12.0" class="t-s f-ink2" text-anchor="start" >真陽性率</text></svg></figure>
+<div><p>この階段が <b>ROC曲線</b>（受信者操作特性曲線）。輪で囲んだ点が、境目 0.55 の所。</p>
+<p>左上の角（まちがい警報0、見のがし0）に近いほど、良いモデル。</p>
+<p>斜めの点線は、でたらめに答えたときの線。これより下なら、でたらめより悪い。</p>
+<p>緑の面積が <b>AUC</b>（曲線の下の面積）。この例は <b>0.81</b>。</p></div>
+</div>
+<h4>AUC の意味は、ひとことで言える</h4>
+<p><em>悪性の人と良性の人を、1人ずつ適当に選んだとき、悪性の人の方に高い確率が付いている割合</em>。</p>
+<p>8人の例なら、組は 4×4＝16組。逆になっているのは3組（0.6 と 0.7、0.4 と 0.7、0.4 と 0.5）。だから、13÷16＝<b>0.81</b>。面積とぴったり合う。</p>
+<table class="tt"><thead><tr><th>AUC</th><th>意味</th></tr></thead><tbody>
+<tr><td class="nw">1.0</td><td>完ぺき。悪性の人が、必ず上に並ぶ</td></tr>
+<tr><td class="nw">0.5</td><td>でたらめと同じ</td></tr>
+<tr><td class="nw">0.5 より小さい</td><td>逆に並べている。答えを反対にした方がまし</td></tr>
+</tbody></table>
+<h4>本物のデータで描く</h4>
+<p>特徴を全部使うと、ほとんど完ぺきになって、面白い図にならない。そこで、わざと特徴を2つだけにして、難しくする。</p>
+<div class="cd">
+<div><code>from sklearn.metrics import roc_curve, auc</code><span></span></div>
+<div><code>from numpy import interp</code><span>点と点の間を、まっすぐ埋める道具</span></div>
+<div><code>pipe_lr = make_pipeline(</code><span></span></div>
+<div class="i1"><code>    StandardScaler(), PCA(n_components=2),</code><span></span></div>
+<div class="i1"><code>    LogisticRegression(random_state=1, C=100.0))</code><span></span></div>
+<div><code>X_train2 = X_train[:, [4, 14]]</code><span>30個のうち、2つだけ</span></div>
+<div><code>cv = list(StratifiedKFold(n_splits=3).split(X_train, y_train))</code><span>3分割</span></div>
+<div><code>fig = plt.figure(figsize=(7, 5))</code><span></span></div>
+<div><code>mean_tpr = 0.0</code><span></span></div>
+<div><code>mean_fpr = np.linspace(0, 1, 100)</code><span>横軸を、100個に区切る</span></div>
+<div><code> </code><span></span></div>
+<div><code>for i, (train, test) in enumerate(cv):</code><span></span></div>
+<div class="i1"><code>    pipe_lr.fit(X_train2[train], y_train[train])</code><span></span></div>
+<div class="i1"><code>    probas = pipe_lr.predict_proba(X_train2[test])</code><span>悪性の確率を出す</span></div>
+<div class="on i1"><code>    fpr, tpr, thresholds = roc_curve(</code><span>境目を全部動かして、</span></div>
+<div class="on i2"><code>        y_train[test], probas[:, 1],</code><span>偽陽性率と真陽性率を並べる</span></div>
+<div class="on i2"><code>        pos_label=1)</code><span></span></div>
+<div class="i1"><code>    mean_tpr += interp(mean_fpr, fpr, tpr)</code><span>同じ横の位置で足して、あとで平均する</span></div>
+<div class="i1"><code>    mean_tpr[0] = 0.0</code><span></span></div>
+<div class="on i1"><code>    roc_auc = auc(fpr, tpr)</code><span>面積</span></div>
+<div class="i1"><code>    plt.plot(fpr, tpr,</code><span></span></div>
+<div class="i3"><code>             label=f'ROC fold {i+1} (area = {roc_auc:.2f})')</code><span>→ 0.73、0.76、0.79</span></div>
+<div><code> </code><span></span></div>
+<div><code>plt.plot([0, 1], [0, 1], linestyle='--', color=(0.6, 0.6, 0.6),</code><span>でたらめの線</span></div>
+<div class="i2"><code>         label='Random guessing (area = 0.5)')</code><span></span></div>
+<div><code>mean_tpr /= len(cv)</code><span>3回の平均</span></div>
+<div><code>mean_tpr[-1] = 1.0</code><span></span></div>
+<div><code>mean_auc = auc(mean_fpr, mean_tpr)</code><span></span></div>
+<div><code>plt.plot(mean_fpr, mean_tpr, 'k--',</code><span></span></div>
+<div class="i2"><code>         label=f'Mean ROC (area = {mean_auc:.2f})', lw=2)</code><span>→ <b>0.76</b></span></div>
+<div><code>plt.plot([0, 0, 1], [0, 1, 1], linestyle=':', color='black',</code><span>完ぺきな線</span></div>
+<div class="i2"><code>         label='Perfect performance (area = 1.0)')</code><span></span></div>
+<div><code>plt.xlim([-0.05, 1.05])</code><span></span></div>
+<div><code>plt.ylim([-0.05, 1.05])</code><span></span></div>
+<div><code>plt.xlabel('False positive rate')</code><span></span></div>
+<div><code>plt.ylabel('True positive rate')</code><span></span></div>
+<div><code>plt.legend(loc='lower right')</code><span></span></div>
+<div><code>plt.show()</code><span></span></div>
+</div>
+<figure class="k wide"><svg viewBox="0 0 520 370" role="img" aria-label="2つの特徴だけで学習したときのROC曲線。3回の平均の面積は0.76" xmlns="http://www.w3.org/2000/svg"><line x1="44.0" y1="328.0" x2="506.0" y2="328.0" class="s-ax" /><line x1="44.0" y1="328.0" x2="44.0" y2="30.0" class="s-ax" /><text x="44.0" y="344.0" class="t-s f-ink3" text-anchor="middle" >0</text><text x="136.4" y="344.0" class="t-s f-ink3" text-anchor="middle" >0.2</text><text x="228.8" y="344.0" class="t-s f-ink3" text-anchor="middle" >0.4</text><text x="321.2" y="344.0" class="t-s f-ink3" text-anchor="middle" >0.6</text><text x="413.6" y="344.0" class="t-s f-ink3" text-anchor="middle" >0.8</text><text x="506.0" y="344.0" class="t-s f-ink3" text-anchor="middle" >1</text><text x="39.0" y="272.4" class="t-s f-ink3" text-anchor="end" >0.2</text><text x="39.0" y="212.8" class="t-s f-ink3" text-anchor="end" >0.4</text><text x="39.0" y="153.2" class="t-s f-ink3" text-anchor="end" >0.6</text><text x="39.0" y="93.6" class="t-s f-ink3" text-anchor="end" >0.8</text><text x="39.0" y="34.0" class="t-s f-ink3" text-anchor="end" >1</text><text x="506.0" y="362.0" class="t-s f-ink2" text-anchor="end" >偽陽性率</text><text x="6.0" y="12.0" class="t-s f-ink2" text-anchor="start" >真陽性率</text><line x1="44.0" y1="328.0" x2="506.0" y2="30.0" class="s-2" stroke-dasharray="4 4"/><path d="M44.0,328.0 L44.0,30.0 L506.0,30.0" class="s-ink" stroke-dasharray="2 4"/><path d="M44.0,328.0 L49.1,328.0 L49.1,270.5 L58.8,270.5 L58.8,265.1 L63.4,265.1 L63.4,260.1 L92.5,260.1 L92.5,254.7 L97.6,254.7 L97.6,244.3 L102.2,244.3 L102.2,233.8 L107.3,233.8 L107.3,213.0 L111.9,213.0 L111.9,202.5 L117.0,202.5 L117.0,197.2 L126.7,197.2 L126.7,192.1 L131.3,192.1 L131.3,150.4 L151.2,150.4 L151.2,145.0 L175.2,145.0 L175.2,139.7 L190.0,139.7 L190.0,134.6 L199.7,134.6 L199.7,113.7 L233.9,113.7 L233.9,108.4 L243.6,108.4 L243.6,103.3 L253.3,103.3 L253.3,97.9 L257.9,97.9 L257.9,92.9 L272.7,92.9 L272.7,77.1 L301.8,77.1 L301.8,71.7 L316.1,71.7 L316.1,61.3 L330.9,61.3 L330.9,56.2 L336.0,56.2 L336.0,50.9 L384.5,50.9 L384.5,45.8 L423.3,45.8 L423.3,35.4 L471.8,35.4 L471.8,30.0 L506.0,30.0" class="ringl" /><path d="M44.0,328.0 L44.0,270.5 L49.1,270.5 L49.1,265.1 L53.7,265.1 L53.7,254.7 L58.8,254.7 L58.8,244.3 L68.5,244.3 L68.5,223.4 L82.8,223.4 L82.8,218.3 L87.9,218.3 L87.9,181.7 L111.9,181.7 L111.9,176.3 L131.3,176.3 L131.3,171.3 L141.5,171.3 L141.5,165.9 L146.1,165.9 L146.1,160.8 L151.2,160.8 L151.2,155.5 L165.5,155.5 L165.5,150.4 L184.9,150.4 L184.9,134.6 L223.7,134.6 L223.7,113.7 L233.9,113.7 L233.9,97.9 L238.5,97.9 L238.5,92.9 L248.2,92.9 L248.2,87.5 L277.3,87.5 L277.3,82.2 L287.0,82.2 L287.0,66.7 L301.8,66.7 L301.8,56.2 L316.1,56.2 L316.1,50.9 L326.3,50.9 L326.3,45.8 L336.0,45.8 L336.0,40.4 L423.3,40.4 L423.3,35.4 L506.0,35.4 L506.0,30.0" class="ringl" /><path d="M44.0,328.0 L49.1,328.0 L49.1,301.5 L53.7,301.5 L53.7,296.1 L58.8,296.1 L58.8,264.2 L63.4,264.2 L63.4,258.9 L73.1,258.9 L73.1,237.4 L78.2,237.4 L78.2,232.3 L82.8,232.3 L82.8,210.9 L92.5,210.9 L92.5,200.2 L97.6,200.2 L97.6,147.1 L121.6,147.1 L121.6,141.8 L160.9,141.8 L160.9,136.4 L165.5,136.4 L165.5,131.0 L170.6,131.0 L170.6,109.9 L175.2,109.9 L175.2,104.5 L184.9,104.5 L184.9,99.1 L223.7,99.1 L223.7,93.8 L228.8,93.8 L228.8,88.4 L272.7,88.4 L272.7,83.3 L277.3,83.3 L277.3,78.0 L282.4,78.0 L282.4,72.6 L292.1,72.6 L292.1,67.2 L296.7,67.2 L296.7,61.9 L311.5,61.9 L311.5,51.2 L336.0,51.2 L336.0,46.1 L340.6,46.1 L340.6,40.7 L360.0,40.7 L360.0,35.4 L413.6,35.4 L413.6,30.0 L506.0,30.0" class="ringl" /><path d="M44.0,328.0 L57.9,273.8 L72.2,247.5 L86.0,229.7 L99.9,190.9 L114.2,175.4 L128.1,170.1 L141.9,152.8 L155.8,147.4 L170.1,142.0 L184.0,131.6 L197.8,122.7 L212.2,115.8 L226.0,107.2 L239.9,96.5 L254.2,91.4 L268.1,89.6 L281.9,79.2 L295.8,70.2 L310.1,63.4 L324.0,54.4 L337.8,45.8 L352.2,44.0 L366.0,42.2 L379.9,42.2 L394.2,40.4 L408.1,40.4 L421.9,38.6 L435.8,33.6 L450.1,33.6 L464.0,33.6 L477.8,31.8 L492.1,31.8 L506.0,30.0 L506.0,30.0" class="gx w3" /><text x="62.5" y="47.9" class="t-s f-ink" text-anchor="start" >完ぺき（1.0）</text><text x="247.3" y="125.4" class="t-m gt" text-anchor="start" >3回の平均（0.76）</text><text x="321.2" y="179.0" class="t-s f-ink2" text-anchor="start" >でたらめ（0.5）</text></svg><figcaption>灰色が3回ぶん。回によって、少しずつ違う。緑の平均は 0.76 で、でたらめ（0.5）と完ぺき（1.0）の、ちょうど中間くらい。</figcaption></figure>
+<p>面積だけ知りたいなら、<code>roc_auc_score(y_true, 確率)</code> の1行で出る。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>正解率と、どう違う？</dt><dd>正解率は、境目を1つに決めたときの点数。AUC は、境目を全部動かしたときの、並べ方の良さ。だから、割合がかたよったデータでも、モデルの力を比べやすい。Bradley の研究（1997年）では、AUC と正解率は、だいたい同じ順位になる、とされている。</dd>
+<dt>似た曲線は、ほかにもある？</dt><dd><b>適合率−再現率曲線</b>。横が再現率、縦が適合率。陽性がとても少ないときに、違いが見えやすい。scikit-learn の <a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_recall_curve.html"><code>precision_recall_curve</code></a>（英語）で描ける。</dd>
+</dl></div>
+<div class="next"><p>悪性か良性か、の2つではなく、3つ以上に分けるときは？</p></div>
+</section>
+
+<section class="sheet" id="c-6-5-4">
+<div class="no"><b>6.5.4</b>p.190〜191</div>
+<h3>3種類以上あるときは、<wbr>どう平均する？</h3>
+<div class="ans"><b>マイクロ平均</b>は1件を平等に、<b>マクロ平均</b>は<em>クラスを平等に</em>扱う。</div>
+<p>適合率も再現率も、「陽性か陰性か」の2クラス用。3クラス以上では、「A か、それ以外か」「B か、それ以外か」と、1つずつ2クラスの問題に直して計算し（<b>一対全</b>、OvA）、最後に平均する。その平均のしかたが2つある。</p>
+<table class="tt"><thead><tr><th>クラス</th><th>そう答えた数</th><th>当たり（TP）</th><th>外れ（FP）</th><th>適合率</th></tr></thead><tbody>
+<tr><td>A（多い）</td><td class="num">100</td><td class="num">90</td><td class="num">10</td><td class="num">90%</td></tr>
+<tr><td class="nw">B（少ない）</td><td class="num">10</td><td class="num">5</td><td class="num">5</td><td class="num">50%</td></tr>
+<tr><td class="nw">C（少ない）</td><td class="num">10</td><td class="num">8</td><td class="num">2</td><td class="num">80%</td></tr>
+</tbody></table>
+<table class="tt"><thead><tr><th>平均</th><th>計算</th><th>結果</th></tr></thead><tbody>
+<tr><td class="nw"><b>マイクロ</b></td><td>(90＋5＋8)÷(100＋10＋10)＝103÷120</td><td><b>85.8%</b></td></tr>
+<tr><td><b>マクロ</b></td><td>(90%＋50%＋80%)÷3</td><td><b>73.3%</b></td></tr>
+</tbody></table>
+<div class="eq">\[PRE_{micro}=\frac{TP_1+\cdots+TP_k}{TP_1+\cdots+TP_k+FP_1+\cdots+FP_k}\]</div>
+<div class="eq">\[PRE_{macro}=\frac{PRE_1+\cdots+PRE_k}{k}\]</div>
+<p>マイクロは、数の多い A に引っぱられて高い。マクロは、少ない B の悪さが、そのまま点に出る。<em>少ないクラスも大事なら、マクロ</em>を見る。</p>
+<p>もう1つ、<b>重み付きマクロ平均</b>（weighted）もある。クラスごとの点を、実際の人数の割合で重み付けして平均する。</p>
+<div class="cd">
+<div class="on"><code>pre_scorer = make_scorer(</code><span></span></div>
+<div class="on i1"><code>    score_func=precision_score,</code><span></span></div>
+<div class="i1"><code>    pos_label=1,</code><span></span></div>
+<div class="i1"><code>    greater_is_better=True,</code><span>大きいほど良い、という印</span></div>
+<div class="on i1"><code>    average='micro')</code><span><code>'macro'</code>、<code>'weighted'</code> も選べる</span></div>
+</div>
+<p><code>average=None</code> にすると、平均せずに、クラスごとの点が全部出る。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt><code>average</code> を書かないと、どうなる？</dt><dd>本には「多クラスでは、重み付きマクロ平均がはじめの設定」とある。でも、<code>precision_score</code> や <code>f1_score</code> を3クラスのデータにそのまま使うと、<b>エラー</b>になる（はじめの設定が、2クラス用の <code>'binary'</code> だから。1.2 と 1.10 で確かめた）。自分で選んで書く。</dd>
+</dl></div>
+<div class="next"><p>最後に、片方のクラスが極端に少ないときの話。</p></div>
+</section>
+
+<section class="sheet" id="c-6-6">
+<div class="no"><b>6.6</b>p.191〜193</div>
+<h3>9割が良性のデータで、<wbr>正解率90%は良い？</h3>
+<div class="ans"><span class="miss">何も学んでいなくても取れる点数</span>。全員に「良性」と答えるだけで、90%になる。</div>
+<p>片方のクラスが多すぎることを、<b>クラスの不均衡</b>と言う。迷惑メール、カードの不正利用、病気の検査。現実のデータでは、当たり前に起きる。</p>
+<p>わざと、かたよったデータを作る。良性357人と、悪性は40人だけ。</p>
+<div class="cd">
+<div><code>X_imb = np.vstack((X[y == 0], X[y == 1][:40]))</code><span><code>vstack</code> は縦に、<code>hstack</code> は横につなぐ</span></div>
+<div><code>y_imb = np.hstack((y[y == 0], y[y == 1][:40]))</code><span></span></div>
+<div><code> </code><span></span></div>
+<div><code>y_pred = np.zeros(y_imb.shape[0])</code><span>全員に 0（良性）と答える</span></div>
+<div><code>np.mean(y_pred == y_imb) * 100</code><span>→ <b>89.9</b>。何も学ばずに、この点数</span></div>
+</div>
+<p>このとき、悪性の再現率は 0%。1人も見つけていない。だから、<em>正解率ではなく、再現率・適合率・ROC を見る</em>。</p>
+<p>困るのは、測るときだけではない。学習も、「全部の外れの合計」を小さくしようとする。数の多い良性に合わせた方が得なので、モデルが多い方にかたよる。</p>
+<h4>直し方は、3つ</h4>
+<div class="g g3">
+<figure class="k"><div class="h">もとのデータ</div><svg viewBox="0 0 300 214" role="img" aria-label="良性357人、悪性40人" xmlns="http://www.w3.org/2000/svg"><rect x="62" y="21.8" width="64" height="164.2" rx="4" class="f-link"/><rect x="174" y="167.6" width="64" height="18.4" rx="4" class="f-ou"/><line x1="40" y1="186" x2="260" y2="186" class="s-ax"/><text x="94.0" y="204.0" class="t-s f-ink2" text-anchor="middle" >良性</text><text x="206.0" y="204.0" class="t-s f-ink2" text-anchor="middle" >悪性</text><text x="94.0" y="13.8" class="t-m f-ink" text-anchor="middle" >357</text><text x="206.0" y="159.6" class="t-m f-ink" text-anchor="middle" >40</text></svg><figcaption>357対40。このまま学習すると、良性にかたよる。</figcaption></figure>
+<figure class="k"><div class="h">増やす（アップサンプリング）</div><svg viewBox="0 0 300 214" role="img" aria-label="少ない悪性を、くり返し取り出して357人に増やす" xmlns="http://www.w3.org/2000/svg"><rect x="62" y="21.8" width="64" height="164.2" rx="4" class="f-link"/><rect x="174" y="21.8" width="64" height="164.2" rx="4" class="f-ou"/><rect x="174" y="21.8" width="64" height="145.8" rx="4" class="bx"/><text x="206.0" y="99.7" class="t-s f-ink2" text-anchor="middle" >くり返し</text><line x1="40" y1="186" x2="260" y2="186" class="s-ax"/><text x="94.0" y="204.0" class="t-s f-ink2" text-anchor="middle" >良性</text><text x="206.0" y="204.0" class="t-s f-ink2" text-anchor="middle" >悪性</text><text x="94.0" y="13.8" class="t-m f-ink" text-anchor="middle" >357</text><text x="206.0" y="13.8" class="t-m f-ink" text-anchor="middle" >357</text></svg><figcaption>少ない方を、くり返し取り出して増やす。</figcaption></figure>
+<figure class="k"><div class="h">減らす（ダウンサンプリング）</div><svg viewBox="0 0 300 214" role="img" aria-label="多い良性を、40人に減らす" xmlns="http://www.w3.org/2000/svg"><rect x="62" y="167.6" width="64" height="18.4" rx="4" class="f-link"/><rect x="174" y="167.6" width="64" height="18.4" rx="4" class="f-ou"/><line x1="40" y1="186" x2="260" y2="186" class="s-ax"/><text x="94.0" y="204.0" class="t-s f-ink2" text-anchor="middle" >良性</text><text x="206.0" y="204.0" class="t-s f-ink2" text-anchor="middle" >悪性</text><text x="94.0" y="159.6" class="t-m f-ink" text-anchor="middle" >40</text><text x="206.0" y="159.6" class="t-m f-ink" text-anchor="middle" >40</text></svg><figcaption>多い方を捨てて、少ない方に合わせる。</figcaption></figure>
+</div>
+<p><b>1つ目は、罰を重くする</b>。少ないクラスを外したときの損失を、大きく数える。データは変えない。<code>class_weight='balanced'</code> と書くだけ。</p>
+<div class="eq">\[\text{重み}=\frac{\text{全体の人数}}{\text{クラスの数}\times\text{そのクラスの人数}}\]</div>
+<div class="eq">\[\text{悪性}:\frac{397}{2\times40}=4.96\quad\text{良性}:\frac{397}{2\times357}=0.56\]</div>
+<p>悪性1人の外れが、良性の約9人ぶんになる。このデータで、付けないときと比べると（PCA 2個＋ロジスティック回帰、5分割の交差検証）、</p>
+<table class="tt"><thead><tr><th></th><th>正解率</th><th>悪性の再現率</th><th>見つけた悪性</th><th>まちがい警報</th></tr></thead><tbody>
+<tr><td>そのまま</td><td class="num">95.7%</td><td class="num">70%</td><td class="num">40人中28人</td><td class="num">5人</td></tr>
+<tr><td class="nw"><code>balanced</code></td><td class="num">92.7%</td><td class="num"><em>95%</em></td><td class="num">40人中<em>38人</em></td><td class="num">27人</td></tr>
+</tbody></table>
+<p>正解率は下がったのに、見つけた悪性は10人増えた。</p>
+<p><b>2つ目は、少ない方を増やす</b>。<code>resample</code> で、同じ人が何度選ばれてもいい取り方（<b>復元抽出</b>）をして、357人まで増やす。</p>
+<div class="cd">
+<div><code>from sklearn.utils import resample</code><span></span></div>
+<div><code>print('Number of class 1 examples before:',</code><span></span></div>
+<div class="i1"><code>      X_imb[y_imb == 1].shape[0])</code><span>→ 40</span></div>
+<div><code> </code><span></span></div>
+<div class="on"><code>X_upsampled, y_upsampled = resample(</code><span></span></div>
+<div class="on i1"><code>    X_imb[y_imb == 1], y_imb[y_imb == 1],</code><span>悪性の40人から、</span></div>
+<div class="on i1"><code>    replace=True,</code><span>戻しながら（復元抽出）</span></div>
+<div class="on i1"><code>    n_samples=X_imb[y_imb == 0].shape[0],</code><span>良性と同じ357人ぶん取り出す</span></div>
+<div class="i1"><code>    random_state=123)</code><span></span></div>
+<div><code>print('Number of class 1 examples after:',</code><span></span></div>
+<div class="i1"><code>      X_upsampled.shape[0])</code><span>→ 357</span></div>
+</div>
+<p>もとの良性とつなげば、357対357 になる。</p>
+<div class="cd">
+<div><code>X_bal = np.vstack((X[y == 0], X_upsampled))</code><span></span></div>
+<div><code>y_bal = np.hstack((y[y == 0], y_upsampled))</code><span></span></div>
+<div><code> </code><span></span></div>
+<div><code>y_pred = np.zeros(y_bal.shape[0])</code><span>さっきと同じく、全員に「良性」と答えると、</span></div>
+<div><code>np.mean(y_pred == y_bal) * 100</code><span>→ <b>50.0</b>。もう、ごまかせない</span></div>
+</div>
+<p><b>3つ目は、多い方を減らす</b>。上のコードの 0 と 1 を入れかえれば、良性を減らせる。ただし、データを捨てることになる。</p>
+<p>どれがいちばん良いかは、データによる。万能の方法は無いので、<em>いくつか試して、結果で選ぶ</em>。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>増やすのは、いつやる？</dt><dd>訓練とテストに分けた<b>後</b>に、訓練データだけ。先に増やすと、同じ人のコピーが訓練とテストの両方に入り、答えを見たことのある人で試験をすることになる。上のコードは仕組みを見せるための例なので、分ける前の全員で増やしている。</dd>
+<dt>コピーではなく、新しい人を作れない？</dt><dd><b>SMOTE</b>（スモート）という方法がある。近くにいる少ないクラスの2人の間に、新しい点を作る（<a href="https://www.jair.org/index.php/jair/article/view/10302">Chawla たちの論文</a>、英語）。<a href="https://github.com/scikit-learn-contrib/imbalanced-learn">imbalanced-learn</a> という道具に入っている。</dd>
+</dl></div>
+</section>
+
+<section class="sheet" id="c-6-まとめ">
+<div class="no">第6章のふり返り</div>
+<h3>測り方と選び方を、<wbr>1枚にまとめる</h3>
+<h4>良いモデルを選ぶ、いつもの順番</h4>
+<ol class="tejun">
+<li>テストデータを取り分けて、<em>最後まで触らない</em>（6.2.1）</li>
+<li>前処理と学習を、パイプラインでつなぐ（6.1.2）</li>
+<li>目的に合うものさしを決める（6.5）</li>
+<li>学習曲線で、過学習か学習不足かを見る（6.3.1）</li>
+<li>交差検証しながら、つまみを探す（6.4）</li>
+<li>選んだつまみで、訓練データ全部を使って学習し直す</li>
+<li>テストデータで、1回だけ測る</li>
+</ol>
+<h4>測り方をくらべる</h4>
+<table class="tt"><thead><tr><th>測り方</th><th>いつ使う</th><th>弱点</th></tr></thead><tbody>
+<tr><td>ホールドアウト</td><td>データがとても多いとき。最後のテスト</td><td>分け方の運で、点が変わる</td></tr>
+<tr><td>k分割交差検証</td><td>ふだん。つまみを選ぶとき</td><td>k 倍の時間がかかる</td></tr>
+<tr><td>1個抜き（LOO）</td><td>データがとても少ないとき</td><td>人数ぶんの学習が要る</td></tr>
+<tr><td>入れ子の交差検証</td><td>モデルの種類どうしを比べるとき</td><td>さらに時間がかかる</td></tr>
+</tbody></table>
+<h4>ものさしをくらべる</h4>
+<table class="tt"><thead><tr><th>ものさし</th><th>見ているもの</th><th>向く場面</th></tr></thead><tbody>
+<tr><td class="nw">正解率</td><td>全体で当たった割合</td><td>クラスの数が、だいたい同じとき</td></tr>
+<tr><td class="nw">再現率</td><td>本当の陽性のうち、見つけた割合</td><td>見のがしが危ない（病気、不正利用）</td></tr>
+<tr><td class="nw">適合率</td><td>陽性と言ったうち、本当だった割合</td><td>まちがい警報が困る（迷惑メール）</td></tr>
+<tr><td>F1</td><td>再現率と適合率の、低い方に寄せた平均</td><td>両方ほしいとき</td></tr>
+<tr><td>MCC</td><td>4つの数を全部使った、−1〜1 の点</td><td>かたよったデータを、1つの数で見る</td></tr>
+<tr><td>AUC</td><td>陽性を、上に並べられているか</td><td>境目を決める前に、モデルを比べる</td></tr>
+</tbody></table>
+<h4>第6章は、こうつながっている</h4>
+<ul class="chain">
+<li><span>前処理が増えて、間違えやすい</span><b>パイプラインで、1本につなぐ</b></li>
+<li><span>1回の試験では、運に左右される</span><b>10回測って平均する（交差検証）</b></li>
+<li><span>点が低い理由が分からない</span><b>学習曲線で、どちらの病気か見分ける</b></li>
+<li><span>つまみが何個もある</span><b>グリッド・ランダム・Halving で探す</b></li>
+<li><span>モデルの種類も比べたい</span><b>入れ子の交差検証</b></li>
+<li><span>正解率では、見のがしが見えない</span><b>再現率・適合率・ROC で見る</b></li>
+<li><span>片方のクラスが少なすぎる</span><b>罰を重くする、増やす、減らす</b></li>
+</ul>
+<div class="ox"><div class="bh">分かったか確かめる（押すと答えが出る）</div><ol>
+<li class="oxq" data-a="x"><span class="oxt">つまみは、テストデータの正解率を見ながら決めるのがいちばん正確</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：テストに合わせてしまう。検証データか、交差検証で決める</span></li>
+<li class="oxq" data-a="o"><span class="oxt">パイプラインに <code>predict</code> すると、標準化は訓練データで覚えた平均で行われる</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">○：テストデータでは、覚え直さない</span></li>
+<li class="oxq" data-a="o"><span class="oxt">10分割の交差検証では、どのデータも1回ずつ試験に回る</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">○：学習と試験の両方に使い切れるのが強み</span></li>
+<li class="oxq" data-a="x"><span class="oxt">訓練も検証も正解率が低いとき、まずデータを増やす</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：それは学習不足。増やしても上がらない。モデルを複雑にするか、特徴を増やす</span></li>
+<li class="oxq" data-a="x"><span class="oxt">C を大きくすると、正則化が強くなる</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：C は強さの逆。大きいほど弱くなり、過学習しやすい</span></li>
+<li class="oxq" data-a="o"><span class="oxt">同じ回数なら、ランダムサーチの方が、1つのつまみを多くの値で試せる</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">○：グリッドは、同じ値を何度も使う</span></li>
+<li class="oxq" data-a="x"><span class="oxt">がんを見つける検査では、適合率をいちばん大事にする</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：見のがしを減らしたいので、再現率</span></li>
+<li class="oxq" data-a="o"><span class="oxt">偽陰性とは、「陰性と予測したが、本当は陽性だった」こと</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">○：後ろの字が予測、前の字が当たり外れ</span></li>
+<li class="oxq" data-a="x"><span class="oxt">AUC が 0.5 なら、まあまあ良いモデル</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：でたらめと同じ</span></li>
+<li class="oxq" data-a="x"><span class="oxt">少ないクラスのデータを増やしてから、訓練とテストに分ける</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：コピーが両方に入ってしまう。分けた後に、訓練だけ増やす</span></li>
+</ol></div>
+<h4>手を動かして確かめる</h4>
+<p>これが、この章のまとめの型。<b>前処理からつまみ選びまで、これ1つ</b>で済む。自分のデータでも、<code>X_train</code> などを入れかえれば動く。</p>
+<div class="cd">
+<div><code>from sklearn.model_selection import GridSearchCV</code><span></span></div>
+<div><code>model = make_pipeline(</code><span></span></div>
+<div class="i1"><code>    StandardScaler(), PCA(),</code><span></span></div>
+<div class="i1"><code>    LogisticRegression(max_iter=5000))</code><span></span></div>
+<div><code>grid = {'pca__n_components': [2, 5, 10, 20, 30],</code><span>PCA の個数も、一緒に選べる</span></div>
+<div class="i2"><code>        'logisticregression__C': [0.01, 0.1, 1, 10, 100]}</code><span></span></div>
+<div><code>gs = GridSearchCV(model, grid, cv=10, n_jobs=-1)</code><span>5×5＝25通り</span></div>
+<div><code>gs.fit(X_train, y_train)</code><span></span></div>
+<div><code>print(gs.best_params_)</code><span>→ C＝1、PCA は10個</span></div>
+<div><code>print(round(gs.best_score_, 3),</code><span>→ 0.982（交差検証）</span></div>
+<div class="i1"><code>      round(gs.score(X_test, y_test), 3))</code><span>→ 0.982（テスト）</span></div>
+</div>
+<ol class="task">
+<li><h5>1　前処理を先に全部にかけると、どれくらいだまされる？</h5>
+<p>特徴も正解も、<b>全部でたらめ</b>なデータを作る。当てられるはずがないので、正しく測れば 50% くらいになる。5,000個の特徴から、正解と関係がありそうな20個を選んで（<code>SelectKBest</code>）、学習する。</p>
+<div class="cd">
+<div><code>from sklearn.feature_selection import SelectKBest</code><span></span></div>
+<div><code>rng = np.random.RandomState(0)</code><span></span></div>
+<div><code>N = rng.randn(100, 5000)</code><span>100人、特徴5,000個。全部でたらめ</span></div>
+<div><code>ny = np.repeat([0, 1], 50)</code><span>正解も、適当に半分ずつ</span></div>
+<div><code> </code><span></span></div>
+<div><code>W = SelectKBest(k=20).fit_transform(N, ny)</code><span><span class="miss">先に、全員のデータで選ぶ</span></span></div>
+<div><code>bad = cross_val_score(LogisticRegression(), W, ny, cv=5)</code><span></span></div>
+<div><code> </code><span></span></div>
+<div><code>pipe = make_pipeline(SelectKBest(k=20),</code><span>パイプラインに入れて、毎回選び直す</span></div>
+<div class="i4"><code>                     LogisticRegression())</code><span></span></div>
+<div><code>good = cross_val_score(pipe, N, ny, cv=5)</code><span></span></div>
+<div><code>print(round(bad.mean(), 2), round(good.mean(), 2))</code><span></span></div>
+</div>
+<details><summary>答え</summary>
+<p>先に選ぶと <b>90%</b>、パイプラインに入れると <b>49%</b>。でたらめなデータなのに、90% も当たるように見えてしまった。選ぶときに、試験に回る人の正解まで見ていたから（<b>データの漏れ</b>、リーク）。<em>正解を見る前処理は、必ずパイプラインの中に入れる</em>。</p>
+</details>
+</li>
+<li><h5>2　境目を 0.5 から動かすと？</h5>
+<p>悪性の確率を出して、境目を自分で決める。<code>cross_val_predict</code> は、交差検証しながら、全員ぶんの予測を集めてくれる。</p>
+<div class="cd">
+<div><code>from sklearn.model_selection import cross_val_predict</code><span></span></div>
+<div><code>m = make_pipeline(</code><span></span></div>
+<div class="i1"><code>    StandardScaler(), PCA(n_components=2),</code><span></span></div>
+<div class="i1"><code>    LogisticRegression())</code><span></span></div>
+<div><code>proba = cross_val_predict(</code><span></span></div>
+<div class="i1"><code>    m, X_train, y_train, cv=10,</code><span></span></div>
+<div class="i1"><code>    method='predict_proba')[:, 1]</code><span>悪性の確率</span></div>
+<div><code>for t in [0.1, 0.2, 0.3, 0.5, 0.7, 0.9]:</code><span></span></div>
+<div class="i1"><code>    p = (proba &gt;= t).astype(int)</code><span>t 以上なら、悪性と答える</span></div>
+<div class="i1"><code>    print(t, round(recall_score(y_train, p), 3),</code><span></span></div>
+<div class="i2"><code>          round(precision_score(y_train, p), 3))</code><span></span></div>
+</div>
+<details><summary>答え</summary>
+<p>0.5 では、再現率 92.4%・適合率 94.0%。0.2 まで下げると、再現率は <b>97.6%</b> に上がり、適合率は 84.3% に下がる。見のがしは13人から4人に減り、まちがい警報は10人から31人に増える。どこにするかは、「見のがし1人」と「再検査1人」の重さで、人が決める。</p>
+</details>
+</li>
+<li><h5>3　<code>class_weight='balanced'</code> を付けると、何人見つかる？</h5>
+<p>6.6 の、かたよったデータ（357対40）で比べる。</p>
+<div class="cd">
+<div><code>cv5 = StratifiedKFold(5, shuffle=True, random_state=0)</code><span></span></div>
+<div><code>for w in [None, 'balanced']:</code><span></span></div>
+<div class="i1"><code>    m = make_pipeline(</code><span></span></div>
+<div class="i2"><code>        StandardScaler(), PCA(n_components=2),</code><span></span></div>
+<div class="i2"><code>        LogisticRegression(class_weight=w))</code><span></span></div>
+<div class="i1"><code>    p = cross_val_predict(m, X_imb, y_imb, cv=cv5)</code><span></span></div>
+<div class="i1"><code>    print(w, confusion_matrix(y_imb, p).tolist(),</code><span></span></div>
+<div class="i2"><code>          round(np.mean(p == y_imb), 3))</code><span>最後が正解率</span></div>
+</div>
+<details><summary>答え</summary>
+<p>付けないと [[352, 5], [12, 28]] で、正解率 95.7%。付けると [[330, 27], [2, 38]] で、92.7%。正解率だけ見ると悪くなったのに、悪性の見のがしは <b>12人から2人</b>に減った。ものさしを間違えると、良くなったモデルを捨ててしまう。</p>
+</details>
+</li>
+</ol>
+<h4>英語では、こう書く</h4>
+<div class="en">
+<div><b>パイプライン</b><span>pipeline</span></div>
+<div><b>ホールドアウト法</b><span>holdout method</span></div>
+<div><b>k分割交差検証</b><span>k-fold cross-validation</span></div>
+<div><b>層化</b><span>stratified</span></div>
+<div><b>1個抜き交差検証</b><span>leave-one-out cross-validation (LOO)</span></div>
+<div><b>学習曲線</b><span>learning curve</span></div>
+<div><b>検証曲線</b><span>validation curve</span></div>
+<div><b>グリッドサーチ</b><span>grid search</span></div>
+<div><b>ランダムサーチ</b><span>randomized search</span></div>
+<div><b>入れ子の交差検証</b><span>nested cross-validation</span></div>
+<div><b>混同行列</b><span>confusion matrix</span></div>
+<div><b>適合率・再現率</b><span>precision / recall</span></div>
+<div><b>偽陽性・偽陰性</b><span>false positive / false negative</span></div>
+<div><b>曲線の下の面積</b><span>area under the curve (AUC)</span></div>
+<div><b>クラスの不均衡</b><span>class imbalance</span></div>
+<div><b>データの漏れ</b><span>data leakage</span></div>
+</div>
+<p>1つのモデルを、正しく測って、正しく選べるようになった。次は、<b>何個ものモデルに多数決をさせて</b>、1つのときより強くする。それが、第7章のアンサンブル学習。</p>
 </section>
 
 </div>
