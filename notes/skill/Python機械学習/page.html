@@ -220,18 +220,21 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 }
 .halo{paint-order:stroke; stroke:var(--sheet); stroke-width:6px; stroke-linejoin:round}
 .zk .tmin th,.zk .tmin td{text-align:center; padding-left:4px; padding-right:4px} .zk .tmin th:first-child,.zk .tmin td:first-child{text-align:left; white-space:nowrap}
+.zk .t-l.big{font-size:22px}
+.lkx.thin,.orx.thin{stroke-width:1.3; opacity:.75}
+@media (max-width:760px){.zk .cd.has > div:first-child span code{padding-right:5px}}
 </style>
 
 <nav class="chips" aria-label="目次">
-<a href="#c-目次">目次</a><a href="#c-全体の地図">地図</a><a href="#c-1-1">1章</a><a href="#c-1-4">1.4 順番</a><a href="#c-1-5">1.5 Python</a><a href="#c-2-1">2章</a><a href="#c-2-2-1">2.2 コード</a><a href="#c-2-3">2.3 ADALINE</a><a href="#c-3-1">3章</a><a href="#c-3-3">3.3 確率</a><a href="#c-3-4-1">3.4 SVM</a><a href="#c-3-5-1">3.5 カーネル</a><a href="#c-3-6">3.6 木</a><a href="#c-3-7">3.7 k-NN</a><a href="#c-4-1-1">4章</a><a href="#c-4-2-1">4.2 文字</a><a href="#c-4-3">4.3 分ける</a><a href="#c-4-4">4.4 大きさ</a><a href="#c-4-5-1">4.5 選ぶ</a><a href="#c-4-6">4.6 重要度</a>
+<a href="#c-目次">目次</a><a href="#c-全体の地図">地図</a><a href="#c-1-1">1章</a><a href="#c-1-4">1.4 順番</a><a href="#c-1-5">1.5 Python</a><a href="#c-2-1">2章</a><a href="#c-2-2-1">2.2 コード</a><a href="#c-2-3">2.3 ADALINE</a><a href="#c-3-1">3章</a><a href="#c-3-3">3.3 確率</a><a href="#c-3-4-1">3.4 SVM</a><a href="#c-3-5-1">3.5 カーネル</a><a href="#c-3-6">3.6 木</a><a href="#c-3-7">3.7 k-NN</a><a href="#c-4-1-1">4章</a><a href="#c-4-2-1">4.2 文字</a><a href="#c-4-3">4.3 分ける</a><a href="#c-4-4">4.4 大きさ</a><a href="#c-4-5-1">4.5 選ぶ</a><a href="#c-4-6">4.6 重要度</a><a href="#c-5-1">5章</a><a href="#c-5-1-1">5.1 PCA</a><a href="#c-5-2-1">5.2 LDA</a><a href="#c-5-3-1">5.3 t-SNE</a>
 </nav>
 
 <div class="zk">
 <header class="cover">
-<div class="eyebrow">『Python機械学習プログラミング PyTorch &amp; scikit-learn編』の第1〜4章を、自分の言葉で書き直したノート</div>
-<h1><span class="t">Python機械学習</span><span class="k">第1〜4章</span></h1>
+<div class="eyebrow">『Python機械学習プログラミング PyTorch &amp; scikit-learn編』の第1〜5章を、自分の言葉で書き直したノート</div>
+<h1><span class="t">Python機械学習</span><span class="k">第1〜5章</span></h1>
 <p class="lead">本を開かなくても、ここを上から読めば身につくように書いた。番号と順番は本の節と同じで、抜かした節は無い。見出しの下の太い1行が、その節の答え。節の頭の帯が、全体の中の今いる場所。</p>
-<div id="c-目次"><div class="toc"><div><b>第1章　言葉と流れと道具</b><div><a href="#c-1-1" class="" data-g="どんな技術"><i>1.1</i>機械学習は何をする技術か<u>p.2</u></a><a href="#c-1-2" class="" data-g="3つの種類" data-s="3つを比べる"><i>1.2</i>3種類の機械学習<u>p.2〜3</u></a><a href="#c-1-2-1" class="sub" data-s="教師あり"><i>1.2.1</i>教師あり学習：分類と回帰<u>p.3〜6</u></a><a href="#c-1-2-2" class="sub" data-s="強化"><i>1.2.2</i>強化学習<u>p.6〜7</u></a><a href="#c-1-2-3" class="sub" data-s="教師なし"><i>1.2.3</i>教師なし学習：クラスタリングと次元削減<u>p.7〜9</u></a><a href="#c-1-3" class="" data-g="記号と言葉"><i>1.3</i>記号と言葉の読み方<u>p.9〜12</u></a><a href="#c-1-4" class="" data-g="作る順番" data-s="地図"><i>1.4</i>作る順番の地図<u>p.12〜14</u></a><a href="#c-1-4-1" class="sub" data-s="前処理"><i>1.4.1</i>前処理<u>p.12〜13</u></a><a href="#c-1-4-2" class="sub" data-s="モデルを選ぶ"><i>1.4.2</i>モデルを選ぶ<u>p.13〜14</u></a><a href="#c-1-4-3" class="sub" data-s="実力を測る"><i>1.4.3</i>実力を測る<u>p.14</u></a><a href="#c-1-5" class="" data-g="道具"><i>1.5</i>Python・pip・conda・環境<u>p.14〜18</u></a><a href="#c-1-まとめ" class=""><i></i>ふり返り<u>p.18</u></a></div></div><div><b>第2章　線の見つけ方</b><div><a href="#c-2-1" class="" data-g="パーセプトロン" data-s="始まり"><i>2.1</i>神経細胞のまね<u>p.19〜20</u></a><a href="#c-2-1-1" class="sub" data-s="答えの出し方"><i>2.1.1</i>答えの出し方<u>p.20〜22</u></a><a href="#c-2-1-2" class="sub" data-s="直し方"><i>2.1.2</i>直し方（学習規則）<u>p.22〜25</u></a><a href="#c-2-2-1" class="sub" data-g="コード" data-s="自分で書く"><i>2.2.1</i>パーセプトロンのコード<u>p.26〜29</u></a><a href="#c-2-2-2" class="sub" data-s="花で動かす"><i>2.2.2</i>アヤメで動かす<u>p.29〜35</u></a><a href="#c-2-3" class="" data-g="ADALINE" data-s="考え方"><i>2.3</i>ADALINE<u>p.35〜36</u></a><a href="#c-2-3-1" class="sub" data-s="坂を下る"><i>2.3.1</i>坂を下る（勾配降下法）<u>p.36〜39</u></a><a href="#c-2-3-2" class="sub" data-s="コードと学習率"><i>2.3.2</i>ADALINE のコードと学習率<u>p.39〜43</u></a><a href="#c-2-3-3" class="sub" data-s="標準化"><i>2.3.3</i>標準化<u>p.43〜45</u></a><a href="#c-2-3-4" class="sub" data-s="少しずつ進む"><i>2.3.4</i>確率的勾配降下法<u>p.45〜50</u></a><a href="#c-2-まとめ" class=""><i></i>ふり返り<u>p.50</u></a></div></div><div class="w"><b>第3章　分類の方法を、使いくらべる</b><div><a href="#c-3-1" class="" data-g="選び方"><i>3.1</i>方法の選び方<u>p.52</u></a><a href="#c-3-2" class="" data-g="scikit-learn"><i>3.2</i>scikit-learn の使い方<u>p.52〜57</u></a><a href="#c-3-3" class="" data-g="ロジスティック回帰" data-s="何が足りない"><i>3.3</i>ロジスティック回帰<u>p.58</u></a><a href="#c-3-3-1" class="sub" data-s="確率に変える"><i>3.3.1</i>合計点を確率に変える<u>p.58〜62</u></a><a href="#c-3-3-2" class="sub" data-s="外れ具合を測る"><i>3.3.2</i>確率の損失<u>p.62〜65</u></a><a href="#c-3-3-3" class="sub" data-s="自分で書く"><i>3.3.3</i>自分で書くコード<u>p.65〜68</u></a><a href="#c-3-3-4" class="sub" data-s="3種類に広げる"><i>3.3.4</i>scikit-learn で3種類<u>p.68〜71</u></a><a href="#c-3-3-5" class="sub" data-s="合わせすぎを防ぐ"><i>3.3.5</i>正則化<u>p.71〜75</u></a><a href="#c-3-4-1" class="sub" data-g="SVM" data-s="いちばん広い道"><i>3.4.1</i>SVM：いちばん広い道<u>p.75〜76</u></a><a href="#c-3-4-2" class="sub" data-s="はみ出しを許す"><i>3.4.2</i>はみ出しを許す<u>p.76〜78</u></a><a href="#c-3-4-3" class="sub" data-s="データが多いとき"><i>3.4.3</i>データが多すぎるとき<u>p.78</u></a><a href="#c-3-5-1" class="sub" data-g="カーネル" data-s="持ち上げて分ける"><i>3.5.1</i>カーネル：持ち上げて分ける<u>p.78〜80</u></a><a href="#c-3-5-2" class="sub" data-s="計算の近道"><i>3.5.2</i>カーネルトリックと RBF<u>p.80〜84</u></a><a href="#c-3-6" class="" data-g="決定木" data-s="どんな方法"><i>3.6</i>決定木<u>p.84</u></a><a href="#c-3-6-1" class="sub" data-s="良い質問"><i>3.6.1</i>良い質問の選び方<u>p.84〜90</u></a><a href="#c-3-6-2" class="sub" data-s="花で育てる"><i>3.6.2</i>花で木を育てる<u>p.90〜92</u></a><a href="#c-3-6-3" class="sub" data-s="たくさん育てる"><i>3.6.3</i>ランダムフォレスト<u>p.92〜95</u></a><a href="#c-3-7" class="" data-g="k 最近傍法"><i>3.7</i>k 最近傍法<u>p.95〜99</u></a><a href="#c-3-まとめ" class=""><i></i>ふり返り<u>p.99</u></a></div></div><div class="w"><b>第4章　データを整える</b><div><a href="#c-4-1-1" class="" data-g="抜けた値" data-s="見つける"><i>4.1</i>抜けた値を見つける<u>p.101〜103</u></a><a href="#c-4-1-2" class="sub" data-s="捨てる"><i>4.1.2</i>行や列を捨てる<u>p.103〜104</u></a><a href="#c-4-1-3" class="sub" data-s="埋める"><i>4.1.3</i>平均などで埋める<u>p.104〜105</u></a><a href="#c-4-1-4" class="sub" data-s="fit と transform"><i>4.1.4</i>fit と transform の役目<u>p.105〜106</u></a><a href="#c-4-2-1" class="" data-g="文字の値" data-s="2つの種類"><i>4.2</i>順序と名義、2つの種類<u>p.106〜107</u></a><a href="#c-4-2-2" class="sub" data-s="練習用の表"><i>4.2.2</i>練習用の表を作る<u>p.107</u></a><a href="#c-4-2-3" class="sub" data-s="順番あり"><i>4.2.3</i>順番のある文字を数字に<u>p.107〜108</u></a><a href="#c-4-2-4" class="sub" data-s="ラベル"><i>4.2.4</i>ラベルを番号に<u>p.108〜109</u></a><a href="#c-4-2-5" class="sub" data-s="one-hot"><i>4.2.5</i>順番の無い文字：one-hot<u>p.109〜112</u></a><a href="#c-4-2-6" class="sub" data-s="境目で分ける"><i>4.2.6</i>差が分からない順序の値<u>p.112</u></a><a href="#c-4-3" class="" data-g="分ける"><i>4.3</i>ワインのデータを、訓練とテストに<u>p.113〜115</u></a><a href="#c-4-4" class="" data-g="大きさ"><i>4.4</i>特徴の大きさをそろえる<u>p.115〜117</u></a><a href="#c-4-5-1" class="" data-g="特徴を選ぶ" data-s="L1 と L2"><i>4.5</i>過学習を減らす手と、L1・L2<u>p.117〜118</u></a><a href="#c-4-5-2" class="sub" data-s="L2 の絵"><i>4.5.2</i>L2 を絵で見る<u>p.118〜120</u></a><a href="#c-4-5-3" class="sub" data-s="L1 で 0 にする"><i>4.5.3</i>L1 で、要らない重みを 0 に<u>p.120〜123</u></a><a href="#c-4-5-4" class="sub" data-s="1つずつ外す"><i>4.5.4</i>1つずつ外して選ぶ（SBS）<u>p.123〜129</u></a><a href="#c-4-6" class="" data-g="重要度"><i>4.6</i>ランダムフォレストの重要度<u>p.130〜132</u></a><a href="#c-4-まとめ" class=""><i></i>ふり返り<u>p.132</u></a></div></div></div></div>
+<div id="c-目次"><div class="toc"><div><b>第1章　言葉と流れと道具</b><div><a href="#c-1-1" class="" data-g="どんな技術"><i>1.1</i>機械学習は何をする技術か<u>p.2</u></a><a href="#c-1-2" class="" data-g="3つの種類" data-s="3つを比べる"><i>1.2</i>3種類の機械学習<u>p.2〜3</u></a><a href="#c-1-2-1" class="sub" data-s="教師あり"><i>1.2.1</i>教師あり学習：分類と回帰<u>p.3〜6</u></a><a href="#c-1-2-2" class="sub" data-s="強化"><i>1.2.2</i>強化学習<u>p.6〜7</u></a><a href="#c-1-2-3" class="sub" data-s="教師なし"><i>1.2.3</i>教師なし学習：クラスタリングと次元削減<u>p.7〜9</u></a><a href="#c-1-3" class="" data-g="記号と言葉"><i>1.3</i>記号と言葉の読み方<u>p.9〜12</u></a><a href="#c-1-4" class="" data-g="作る順番" data-s="地図"><i>1.4</i>作る順番の地図<u>p.12〜14</u></a><a href="#c-1-4-1" class="sub" data-s="前処理"><i>1.4.1</i>前処理<u>p.12〜13</u></a><a href="#c-1-4-2" class="sub" data-s="モデルを選ぶ"><i>1.4.2</i>モデルを選ぶ<u>p.13〜14</u></a><a href="#c-1-4-3" class="sub" data-s="実力を測る"><i>1.4.3</i>実力を測る<u>p.14</u></a><a href="#c-1-5" class="" data-g="道具"><i>1.5</i>Python・pip・conda・環境<u>p.14〜18</u></a><a href="#c-1-まとめ" class=""><i></i>ふり返り<u>p.18</u></a></div></div><div><b>第2章　線の見つけ方</b><div><a href="#c-2-1" class="" data-g="パーセプトロン" data-s="始まり"><i>2.1</i>神経細胞のまね<u>p.19〜20</u></a><a href="#c-2-1-1" class="sub" data-s="答えの出し方"><i>2.1.1</i>答えの出し方<u>p.20〜22</u></a><a href="#c-2-1-2" class="sub" data-s="直し方"><i>2.1.2</i>直し方（学習規則）<u>p.22〜25</u></a><a href="#c-2-2-1" class="sub" data-g="コード" data-s="自分で書く"><i>2.2.1</i>パーセプトロンのコード<u>p.26〜29</u></a><a href="#c-2-2-2" class="sub" data-s="花で動かす"><i>2.2.2</i>アヤメで動かす<u>p.29〜35</u></a><a href="#c-2-3" class="" data-g="ADALINE" data-s="考え方"><i>2.3</i>ADALINE<u>p.35〜36</u></a><a href="#c-2-3-1" class="sub" data-s="坂を下る"><i>2.3.1</i>坂を下る（勾配降下法）<u>p.36〜39</u></a><a href="#c-2-3-2" class="sub" data-s="コードと学習率"><i>2.3.2</i>ADALINE のコードと学習率<u>p.39〜43</u></a><a href="#c-2-3-3" class="sub" data-s="標準化"><i>2.3.3</i>標準化<u>p.43〜45</u></a><a href="#c-2-3-4" class="sub" data-s="少しずつ進む"><i>2.3.4</i>確率的勾配降下法<u>p.45〜50</u></a><a href="#c-2-まとめ" class=""><i></i>ふり返り<u>p.50</u></a></div></div><div class="w"><b>第3章　分類の方法を、使いくらべる</b><div><a href="#c-3-1" class="" data-g="選び方"><i>3.1</i>方法の選び方<u>p.52</u></a><a href="#c-3-2" class="" data-g="scikit-learn"><i>3.2</i>scikit-learn の使い方<u>p.52〜57</u></a><a href="#c-3-3" class="" data-g="ロジスティック回帰" data-s="何が足りない"><i>3.3</i>ロジスティック回帰<u>p.58</u></a><a href="#c-3-3-1" class="sub" data-s="確率に変える"><i>3.3.1</i>合計点を確率に変える<u>p.58〜62</u></a><a href="#c-3-3-2" class="sub" data-s="外れ具合を測る"><i>3.3.2</i>確率の損失<u>p.62〜65</u></a><a href="#c-3-3-3" class="sub" data-s="自分で書く"><i>3.3.3</i>自分で書くコード<u>p.65〜68</u></a><a href="#c-3-3-4" class="sub" data-s="3種類に広げる"><i>3.3.4</i>scikit-learn で3種類<u>p.68〜71</u></a><a href="#c-3-3-5" class="sub" data-s="合わせすぎを防ぐ"><i>3.3.5</i>正則化<u>p.71〜75</u></a><a href="#c-3-4-1" class="sub" data-g="SVM" data-s="いちばん広い道"><i>3.4.1</i>SVM：いちばん広い道<u>p.75〜76</u></a><a href="#c-3-4-2" class="sub" data-s="はみ出しを許す"><i>3.4.2</i>はみ出しを許す<u>p.76〜78</u></a><a href="#c-3-4-3" class="sub" data-s="データが多いとき"><i>3.4.3</i>データが多すぎるとき<u>p.78</u></a><a href="#c-3-5-1" class="sub" data-g="カーネル" data-s="持ち上げて分ける"><i>3.5.1</i>カーネル：持ち上げて分ける<u>p.78〜80</u></a><a href="#c-3-5-2" class="sub" data-s="計算の近道"><i>3.5.2</i>カーネルトリックと RBF<u>p.80〜84</u></a><a href="#c-3-6" class="" data-g="決定木" data-s="どんな方法"><i>3.6</i>決定木<u>p.84</u></a><a href="#c-3-6-1" class="sub" data-s="良い質問"><i>3.6.1</i>良い質問の選び方<u>p.84〜90</u></a><a href="#c-3-6-2" class="sub" data-s="花で育てる"><i>3.6.2</i>花で木を育てる<u>p.90〜92</u></a><a href="#c-3-6-3" class="sub" data-s="たくさん育てる"><i>3.6.3</i>ランダムフォレスト<u>p.92〜95</u></a><a href="#c-3-7" class="" data-g="k 最近傍法"><i>3.7</i>k 最近傍法<u>p.95〜99</u></a><a href="#c-3-まとめ" class=""><i></i>ふり返り<u>p.99</u></a></div></div><div class="w"><b>第4章　データを整える</b><div><a href="#c-4-1-1" class="" data-g="抜けた値" data-s="見つける"><i>4.1</i>抜けた値を見つける<u>p.101〜103</u></a><a href="#c-4-1-2" class="sub" data-s="捨てる"><i>4.1.2</i>行や列を捨てる<u>p.103〜104</u></a><a href="#c-4-1-3" class="sub" data-s="埋める"><i>4.1.3</i>平均などで埋める<u>p.104〜105</u></a><a href="#c-4-1-4" class="sub" data-s="fit と transform"><i>4.1.4</i>fit と transform の役目<u>p.105〜106</u></a><a href="#c-4-2-1" class="" data-g="文字の値" data-s="2つの種類"><i>4.2</i>順序と名義、2つの種類<u>p.106〜107</u></a><a href="#c-4-2-2" class="sub" data-s="練習用の表"><i>4.2.2</i>練習用の表を作る<u>p.107</u></a><a href="#c-4-2-3" class="sub" data-s="順番あり"><i>4.2.3</i>順番のある文字を数字に<u>p.107〜108</u></a><a href="#c-4-2-4" class="sub" data-s="ラベル"><i>4.2.4</i>ラベルを番号に<u>p.108〜109</u></a><a href="#c-4-2-5" class="sub" data-s="one-hot"><i>4.2.5</i>順番の無い文字：one-hot<u>p.109〜112</u></a><a href="#c-4-2-6" class="sub" data-s="境目で分ける"><i>4.2.6</i>差が分からない順序の値<u>p.112</u></a><a href="#c-4-3" class="" data-g="分ける"><i>4.3</i>ワインのデータを、訓練とテストに<u>p.113〜115</u></a><a href="#c-4-4" class="" data-g="大きさ"><i>4.4</i>特徴の大きさをそろえる<u>p.115〜117</u></a><a href="#c-4-5-1" class="" data-g="特徴を選ぶ" data-s="L1 と L2"><i>4.5</i>過学習を減らす手と、L1・L2<u>p.117〜118</u></a><a href="#c-4-5-2" class="sub" data-s="L2 の絵"><i>4.5.2</i>L2 を絵で見る<u>p.118〜120</u></a><a href="#c-4-5-3" class="sub" data-s="L1 で 0 にする"><i>4.5.3</i>L1 で、要らない重みを 0 に<u>p.120〜123</u></a><a href="#c-4-5-4" class="sub" data-s="1つずつ外す"><i>4.5.4</i>1つずつ外して選ぶ（SBS）<u>p.123〜129</u></a><a href="#c-4-6" class="" data-g="重要度"><i>4.6</i>ランダムフォレストの重要度<u>p.130〜132</u></a><a href="#c-4-まとめ" class=""><i></i>ふり返り<u>p.132</u></a></div></div><div class="w"><b>第5章　特徴を少なくまとめる</b><div><a href="#c-5-1" class="" data-g="PCA" data-s="混ぜて減らす"><i>5.1</i>捨てずに、混ぜて減らす<u>p.133</u></a><a href="#c-5-1-1" class="sub" data-s="広がる向き"><i>5.1.1</i>いちばん広がる向きと、7つの手順<u>p.134〜135</u></a><a href="#c-5-1-1b" class="sub" data-s="固有ベクトル"><i>5.1.1</i>固有ベクトルと固有値<u>p.135</u></a><a href="#c-5-1-2" class="sub" data-s="取り出す"><i>5.1.2</i>ワインの主成分を取り出す<u>p.135〜138</u></a><a href="#c-5-1-3" class="sub" data-s="何個残す"><i>5.1.3</i>何個残すか：分散説明率<u>p.138〜139</u></a><a href="#c-5-1-4" class="sub" data-s="2個に変える"><i>5.1.4</i>13個を2個に変える<u>p.139〜142</u></a><a href="#c-5-1-5" class="sub" data-s="道具で"><i>5.1.5</i>scikit-learn の PCA<u>p.142〜145</u></a><a href="#c-5-1-6" class="sub" data-s="中身を見る"><i>5.1.6</i>主成分の中身：負荷量<u>p.145〜146</u></a><a href="#c-5-2-1" class="" data-g="LDA" data-s="分かれる向き"><i>5.2</i>PCA と LDA の違い<u>p.147〜148</u></a><a href="#c-5-2-2" class="sub" data-s="間÷内"><i>5.2.2</i>「分かれている」の測り方と、手順<u>p.148</u></a><a href="#c-5-2-3" class="sub" data-s="2つの行列"><i>5.2.3</i>2つの変動行列<u>p.149〜151</u></a><a href="#c-5-2-4" class="sub" data-s="何個まで"><i>5.2.4</i>線形判別を選ぶ。クラスの数−1まで<u>p.151〜154</u></a><a href="#c-5-2-5" class="sub" data-s="試す"><i>5.2.5</i>データを変えて、分類する<u>p.154〜156</u></a><a href="#c-5-3-1" class="" data-g="t-SNE" data-s="曲がった形"><i>5.3</i>曲がった形と、多様体学習<u>p.157〜158</u></a><a href="#c-5-3-2" class="sub" data-s="ご近所を守る"><i>5.3.2</i>t-SNE で、手書き数字を眺める<u>p.158〜161</u></a><a href="#c-5-まとめ" class=""><i></i>ふり返り<u>p.162</u></a></div></div></div></div>
 </header>
 
 <section class="sheet" id="c-はじめに">
@@ -244,15 +247,15 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <figure class="k"><div class="h"><i>3</i>線を引く</div><!--fig iris_split--><figcaption>線より上なら三角、下なら丸。この線があれば、<b>新しく拾った花</b>も見分けられる。</figcaption></figure>
 </div>
 <p>3 の線は、人が目で見て引いたものではない。100本のデータから、プログラムが自分で見つけた線。<b>どうやって見つけたのか？</b> 第2章は、ほぼこの1問だけを解いている。第1章は、その前に、言葉と流れと道具をそろえる章。第3章は、花を3種類に増やして、7つの方法で同じ問いを解く章。</p>
-<p>そのあとは、同じ流れをもっと確かにしていく。第4章は、学習の前に、データの抜けや文字を整える章。</p>
+<p>そのあとは、同じ流れをもっと確かにしていく。第4章は、学習の前に、データの抜けや文字を整える章。第5章は、たくさんの特徴を、少ない数にまとめる章。</p>
 <h4>読み方</h4>
 <table class="tt"><thead><tr><th class="nw">周</th><th>読む所</th></tr></thead><tbody>
 <tr><td class="nw">1周目</td><td>太い1行、本文、図、表。コードは緑の行だけ眺める。7割分かれば先へ進む</td></tr>
 <tr><td class="nw">2周目</td><td>コードと「ここで迷いやすい」を読み、章の最後の問題を解く</td></tr>
 </tbody></table>
-<table class="tt tmin"><thead><tr><th>かかる分</th><th>1章</th><th>2章</th><th>3章</th><th>4章</th></tr></thead><tbody>
-<tr><td>1周目</td><td>25</td><td>30</td><td>50</td><td>25</td></tr>
-<tr><td>2周目</td><td>5</td><td>20</td><td>30</td><td>30</td></tr>
+<table class="tt tmin"><thead><tr><th>かかる分</th><th>1章</th><th>2章</th><th>3章</th><th>4章</th><th>5章</th></tr></thead><tbody>
+<tr><td>1周目</td><td>25</td><td>30</td><td>50</td><td>25</td><td>25</td></tr>
+<tr><td>2周目</td><td>5</td><td>20</td><td>30</td><td>30</td><td>30</td></tr>
 </tbody></table>
 <p class="cap">1分に500字で計算した目安。コードを動かす時間は別</p>
 <p>コードは、右上の「コピー」を押すと、右側の説明を除いて写せる。1.5 で用意する Jupyter に、章の頭から順に貼れば動く。</p>
@@ -265,7 +268,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="bmap" id="bmap">
 <div class="bg"><b>土台<u>言葉と道具</u></b><div><a class="bc" href="#c-1-1"><i>1</i><span>言葉・流れ・道具</span><small>機械学習の3種類、作る順番、Python</small></a></div></div>
 <div class="bg"><b>分類の基本<u>方法を覚える</u></b><div><a class="bc" href="#c-2-1"><i>2</i><span>自分で書く</span><small>パーセプトロン、ADALINE、勾配降下法</small></a><a class="bc" href="#c-3-1"><i>3</i><span>道具を借りて、使いくらべる</span><small>ロジスティック回帰、SVM、決定木、ランダムフォレスト、k 最近傍法</small></a></div></div>
-<div class="bg"><b>うまく作る技術<u>成績を上げる</u></b><div><a class="bc" href="#c-4-1-1"><i>4</i><span>データを整える</span><small>抜けた値、文字の特徴、特徴量選択</small></a><div class="bc"><i>5</i><span>特徴を少なくまとめる</span><small>主成分分析（PCA）、LDA、t-SNE</small></div><div class="bc"><i>6</i><span>正しく測って、調整する</span><small>交差検証、グリッドサーチ、適合率と再現率</small></div><div class="bc"><i>7</i><span>モデルを組み合わせる</span><small>バギング、AdaBoost、勾配ブースティング</small></div></div></div>
+<div class="bg"><b>うまく作る技術<u>成績を上げる</u></b><div><a class="bc" href="#c-4-1-1"><i>4</i><span>データを整える</span><small>抜けた値、文字の特徴、特徴量選択</small></a><a class="bc" href="#c-5-1"><i>5</i><span>特徴を少なくまとめる</span><small>主成分分析（PCA）、LDA、t-SNE</small></a><div class="bc"><i>6</i><span>正しく測って、調整する</span><small>交差検証、グリッドサーチ、適合率と再現率</small></div><div class="bc"><i>7</i><span>モデルを組み合わせる</span><small>バギング、AdaBoost、勾配ブースティング</small></div></div></div>
 <div class="bg"><b>いろいろな問題<u>分類の外へ</u></b><div><div class="bc"><i>8</i><span>文章を分類する</span><small>映画の感想が良いか悪いか、TF-IDF</small></div><div class="bc"><i>9</i><span>数を当てる（回帰）</span><small>線形回帰、RANSAC、多項式回帰</small></div><div class="bc"><i>10</i><span>まとまりを見つける</span><small>k-means、階層的クラスタリング、DBSCAN</small></div></div></div>
 <div class="bg"><b>ニューラルネット<u>ディープラーニングの土台</u></b><div><div class="bc"><i>11</i><span>自分で書く</span><small>多層パーセプトロン、誤差逆伝播法</small></div><div class="bc"><i>12</i><span>PyTorch に慣れる</span><small>テンソル、データの渡し方、活性化関数</small></div><div class="bc"><i>13</i><span>PyTorch を使いこなす</span><small>自動微分、PyTorch Lightning</small></div></div></div>
 <div class="bg"><b>ディープラーニング<u>データの形ごとに</u></b><div><div class="bc"><i>14</i><span>画像</span><small>畳み込みニューラルネット（CNN）</small></div><div class="bc"><i>15</i><span>順番のあるデータ</span><small>RNN、LSTM</small></div><div class="bc"><i>16</i><span>文章</span><small>Transformer、GPT、BERT</small></div><div class="bc"><i>17</i><span>新しいデータを作る</span><small>敵対的生成ネットワーク（GAN）</small></div><div class="bc"><i>18</i><span>つながりのあるデータ</span><small>グラフニューラルネット（GNN）</small></div></div></div>
@@ -3554,6 +3557,889 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div><b>閾値</b><span>threshold</span></div>
 </div>
 <p>この章では、要らない特徴を<b>捨てた</b>。けれど、捨てた10個にも、少しずつ手がかりは入っていたはず。捨てずに、13個を混ぜて2個にまとめる方法がある。それが、次の第5章。</p>
+</section>
+
+
+<div class="chd" data-c="5"><h2>第5章　特徴を少なくまとめる</h2><p>第4章では、13個の特徴から効くものを選び、残りは捨てた。この章では、捨てずに<b>混ぜて</b>、2個にまとめる。この章でできるようになることは3つ。①PCA が「どの向きに、データをまとめているか」を、絵と小さな数字で説明できる。②PCA と LDA の違いを、1文で言える。③特徴がたくさんあるデータを、紙の上の1枚の図にして眺められる。</p>
+<dl class="wh"><dt>ここまで</dt><dd>抜けた値・文字・大きさを整えて、要らない特徴を捨てた。</dd><dt class="on">この章</dt><dd class="on">1.4 の地図の「前処理」の続き。特徴を減らす、もう1つの道。</dd><dt>このあと</dt><dd>第6章は、標準化・PCA・学習を1本につなぎ、「何個にまとめるか」のようなつまみを正しく決める方法。</dd></dl></div>
+
+<section class="sheet" id="c-5-1">
+<div class="no"><b>5.1</b>p.133</div>
+<h3>特徴を捨てずに、<wbr>減らせる？</h3>
+<div class="ans">減らせる。全部を<em>混ぜて、新しい少ない特徴を作る</em>（特徴量抽出）。</div>
+<p>第4章の SBS は、13個から3個を<b>選んだ</b>。残りの10個は捨てた。でも、捨てた10個にも、少しは手がかりが入っている。</p>
+<div class="g g2">
+<figure class="k"><div class="h">特徴量選択（第4章）</div><!--fig fx_pick--><figcaption>一部を、そのままの形で残す。残りは捨てる。</figcaption></figure>
+<figure class="k"><div class="h">特徴量抽出（この章）</div><!--fig fx_mix--><figcaption>13個を全部混ぜて、新しい2個を作る。どの特徴も、少しずつ入っている。</figcaption></figure>
+</div>
+<p>テストの点数で例えると、選択は「13科目のうち、数学と国語だけ見る」。抽出は「13科目を混ぜて、<b>理系の力</b>と<b>文系の力</b>という2つの点数を作る」。</p>
+<p>目標は、<em>大事な情報をほとんど残したまま、数を減らす</em>こと。だから、特徴量抽出はデータの<b>圧縮</b>とも言える。うれしいことが3つある。</p>
+<ul class="pt">
+<li><b>置く場所が減る</b>：13列の表が、2列になる</li>
+<li><b>学習が速くなる</b>：計算する数が減る</li>
+<li><b>当たりやすくなることがある</b>：特徴が多すぎて「近い・遠い」が当てにならなくなる、次元の呪い（3.7）がやわらぐ。正則化を使わない方法で、とくに効く</li>
+</ul>
+<h4>この章に出てくる3つの方法</h4>
+<table class="tt"><thead><tr><th class="nw">方法</th><th>ひとことで</th><th>正解のラベル</th><th>本</th></tr></thead><tbody>
+<tr><td><b>PCA</b></td><td>いちばん<em>広がっている</em>向きにまとめる</td><td>使わない</td><td class="nw">5.1</td></tr>
+<tr><td><b>LDA</b></td><td>クラスがいちばん<em>分かれる</em>向きにまとめる</td><td>使う</td><td class="nw">5.2</td></tr>
+<tr><td><b>t-SNE</b></td><td>近い点どうしを、近いまま紙に置く</td><td>使わない</td><td class="nw">5.3</td></tr>
+</tbody></table>
+<p>特徴の数を<b>次元</b>と言うので、特徴を減らすことを<b>次元削減</b>と言う。</p>
+<div class="next"><p>まずは、いちばんよく使われる PCA から。</p></div>
+</section>
+
+<section class="sheet" id="c-5-1-1">
+<div class="no"><b>5.1.1</b>p.134〜135</div>
+<h3>どの向きに、<wbr>まとめればいい？</h3>
+<div class="ans">データが<em>いちばん広がっている向き</em>。広がっているほど、点どうしの違いが残る。</div>
+<p>2個の特徴を1個にまとめる、いちばん小さい例で考える。点は6つ。</p>
+<div class="side">
+<figure class="k"><!--fig pca_axes--></figure>
+<div><p>2つの特徴 \(x_1\) と \(x_2\) は、一緒に大きくなりやすい。だから、点の集まりは右上がりに細長い。</p>
+<p>いちばん広がっている向きを、<b>第1主成分（PC1）</b>と呼ぶ。次に、PC1 に<b>直角</b>な向きの中で、いちばん広がっている向きが<b>第2主成分（PC2）</b>。</p>
+<p>この向きを見つける方法が、<b>主成分分析</b>（principal component analysis）。略して <b>PCA</b>。</p></div>
+</div>
+<h4>なぜ「広がっている向き」がいい？</h4>
+<p>まとめるとは、点の<b>影</b>を1本の線に落とすこと（<b>射影</b>）。線の向きを変えて、影を比べる。</p>
+<div class="g g3">
+<figure class="k"><div class="h">横の向き</div><!--fig shadow_x--><figcaption>影の広がり（分散）は <b>2</b>。</figcaption></figure>
+<figure class="k"><div class="h">右上がり（PC1）</div><!--fig shadow_1--><figcaption>分散は <em>3</em>。影が、いちばん散らばる。</figcaption></figure>
+<figure class="k"><div class="h">右下がり（PC2）</div><!--fig shadow_2--><figcaption>分散は <b>1</b>。影が、真ん中に集まってしまう。</figcaption></figure>
+</div>
+<p><b>分散</b>は、ばらつきの大きさ。平均からの離れ具合を2乗して、平均した数（標準偏差の2乗）。</p>
+<p>影が重なると、もとは違う点だったのに、区別が付かなくなる。広がっているほど、<em>点どうしの違いが残る</em>。PCA は「広がり＝情報」と考えて、分散がいちばん大きい向きを選ぶ。</p>
+<h4>まとめるとは、掛けて足すこと</h4>
+<p>影の位置は、2つの特徴に決まった数を掛けて、足すだけで出る。右上がりの向きなら、掛ける数はどちらも 0.707（＝1/√2。向きの矢印の長さを 1 にそろえた数）。点（2, 2）なら、</p>
+<div class="eq">\[2\times0.707+2\times0.707=2.83\]</div>
+<p>これが、まとめた後の新しい特徴の値。特徴が d 個で、k 個にまとめるなら、掛ける数は d×k 個ある。それを表に並べたのが<b>変換行列（射影行列）</b> \(\mathbf W\)。</p>
+<div class="eq">\[\mathbf z=\mathbf x\mathbf W\qquad(1\times k)=(1\times d)(d\times k)\]</div>
+<dl class="terms">
+<dt>\(\mathbf x\)</dt><dd>もとの1本。d 個の数の並び（ワインなら 13個）</dd>
+<dt>\(\mathbf W\)</dt><dd>掛ける数の表。d 行 k 列（13行2列）</dd>
+<dt>\(\mathbf z\)</dt><dd>まとめた後。k 個の数の並び（2個）</dd>
+</dl>
+<p>ふつう k は、d よりずっと小さくする（本の \(k\ll d\)。≪ は「はるかに小さい」）。</p>
+<h4>PCA の7つの手順</h4>
+<ol class="tejun">
+<li>データを標準化する</li>
+<li><b>共分散行列</b>を作る（特徴どうしが、一緒に動く度合いの表）</li>
+<li>共分散行列を、<b>固有ベクトル</b>と<b>固有値</b>に分解する</li>
+<li>固有値の大きい順に、固有ベクトルを並べる</li>
+<li>上から k 個の固有ベクトルを選ぶ</li>
+<li>選んだ k 個を並べて、変換行列 W を作る</li>
+<li>W を掛けて、データを k 個の特徴に変える</li>
+</ol>
+<p>知らない言葉が3つ出た。次の2つの節で、上の6つの点を使って、手で計算しながら見る。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>標準化は、必ず要る？</dt><dd>要る。PCA は広がりの大きい向きを選ぶので、<b>目盛りの大きい特徴に引っぱられる</b>。ワインを標準化せずにかけると、PC1 はほぼ Proline（278〜1680）だけになり、分散の <b>99.8%</b> を1個で占める。ほかの12個は、無いのと同じになる。</dd>
+<dt>PC2 は、なぜ直角？</dt><dd>PC1 と同じ情報を、もう一度数えないため。直角にすると、PC1 と PC2 の間の相関が 0 になる。もとの特徴どうしに相関があっても、主成分どうしには無い。</dd>
+</dl></div>
+<p>分類の前だけでなく、データをざっと眺めるとき、株の値動きから雑音を除くとき、遺伝子のデータを調べるときにも使われている。</p>
+<div class="next"><p>「いちばん広がっている向き」を、どうやって計算で見つけるのか。</p></div>
+</section>
+
+<section class="sheet" id="c-5-1-1b">
+<div class="no"><b>5.1.1</b>p.135（囲み）</div>
+<h3>固有ベクトルって、<wbr>何のこと？</h3>
+<div class="ans">行列を掛けても、<em>向きが変わらない矢印</em>。伸びた倍率が、固有値。</div>
+<h4>先に、共分散行列を手で作る</h4>
+<p><b>共分散</b>は、2つの特徴が一緒に動く度合い。それぞれの平均からの離れを掛けて、平均する。</p>
+<table class="tt"><thead><tr><th class="nw">点</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_1\times x_1\)</th><th>\(x_2\times x_2\)</th><th>\(x_1\times x_2\)</th></tr></thead><tbody>
+<tr><td class="nw">1</td><td class="num">2</td><td class="num">2</td><td class="num">4</td><td class="num">4</td><td class="num">4</td></tr>
+<tr><td class="nw">2</td><td class="num">−2</td><td class="num">−1</td><td class="num">4</td><td class="num">1</td><td class="num">2</td></tr>
+<tr><td class="nw">3</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td class="nw">4</td><td class="num">−1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">−1</td></tr>
+<tr><td class="nw">5</td><td class="num">0</td><td class="num">−2</td><td class="num">0</td><td class="num">4</td><td class="num">0</td></tr>
+<tr><td class="nw">6</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td><b>合計</b></td><td class="num">0</td><td class="num">0</td><td class="num">10</td><td class="num">10</td><td class="num">5</td></tr>
+<tr><td><b>5 で割る</b></td><td></td><td></td><td class="num"><b>2</b></td><td class="num"><b>2</b></td><td class="num"><b>1</b></td></tr>
+</tbody></table>
+<p>（平均はどちらも 0 なので、離れ＝値そのもの。割る数は、点の数 6 ではなく 6−1＝5。理由は次の節）</p>
+<p>\(x_1\) の分散が 2、\(x_2\) の分散が 2、2つの共分散が 1。これを表に並べたのが<b>共分散行列</b> \(\Sigma\)（シグマの大文字。足し算の記号 ∑ とは別もの）。</p>
+<div class="eq">\[\Sigma=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\]</div>
+<h4>この行列を、矢印に掛けてみる</h4>
+<p>行列を矢印に掛けると、ふつうは向きが変わる。ところが、向きが変わらない矢印がある。</p>
+<div class="g g3">
+<figure class="k"><div class="h">（1, 0）に掛ける</div><!--fig eig_a--><figcaption>（2, 1）になる。向きが変わった。</figcaption></figure>
+<figure class="k"><div class="h">（1, 1）に掛ける</div><!--fig eig_b--><figcaption>（3, 3）になる。<em>向きは同じで、3倍</em>。</figcaption></figure>
+<figure class="k"><div class="h">（1, −1）に掛ける</div><!--fig eig_c--><figcaption>（1, −1）のまま。向きは同じで、1倍。</figcaption></figure>
+</div>
+<p>計算はこう。1行目は 2×1＋1×1＝3、2行目は 1×1＋2×1＝3。</p>
+<div class="eq">\[\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix}=\begin{bmatrix}3\\3\end{bmatrix}=3\begin{bmatrix}1\\1\end{bmatrix}\]</div>
+<p>この、向きの変わらない矢印を<b>固有ベクトル</b> \(\mathbf v\)、倍率を<b>固有値</b> \(\lambda\)（ラムダ）と言う。</p>
+<div class="eq">\[\Sigma\mathbf v=\lambda\mathbf v\]</div>
+<h4>これが、主成分だった</h4>
+<table class="tt"><thead><tr><th>固有ベクトル</th><th>固有値</th><th>前の節で見た、その向きの分散</th></tr></thead><tbody>
+<tr><td>（1, 1）の向き</td><td class="num"><em>3</em></td><td><em>3</em>（PC1）</td></tr>
+<tr><td>（1, −1）の向き</td><td class="num">1</td><td>1（PC2）</td></tr>
+</tbody></table>
+<div class="key"><p>共分散行列の固有ベクトルが、主成分の向き。固有値が、その向きの分散。だから「いちばん広がっている向き」は、固有値がいちばん大きい固有ベクトルを探せば見つかる。</p></div>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>なぜ、ぴったり一致する？</dt><dd>向き \(\mathbf v\)（長さ 1）に落とした影の分散は、\(\mathbf v^T\Sigma\mathbf v\) と計算できる。固有ベクトルなら \(\Sigma\mathbf v=\lambda\mathbf v\) なので、これは \(\lambda\) そのものになる。</dd>
+<dt>固有ベクトルどうしは、いつも直角？</dt><dd>共分散行列のように、左上から右下の線で折ると重なる行列（<b>対称行列</b>、\(A=A^T\)）なら、必ず直角になる。固有値も必ずふつうの数（実数）になる。</dd>
+<dt>この分解の名前は？</dt><dd><b>固有分解</b>（固有値分解とも言う）。もっと知りたいときは、<a href="https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors">Wikipedia の説明</a>（英語）から文献をたどれる。</dd>
+</dl></div>
+<div class="next"><p>ここからは、本物のワイン（13個の特徴）で、同じことをする。</p></div>
+</section>
+
+<section class="sheet" id="c-5-1-2">
+<div class="no"><b>5.1.2</b>p.135〜138</div>
+<h3>ワインの主成分を、<wbr>どう取り出す？</h3>
+<div class="ans">標準化 → 共分散行列 → <code>np.linalg.eig</code>。固有値が<em>13個</em>出てくる。</div>
+<p>7つの手順のうち、1〜4 をやる。</p>
+<h4>1. 読み込んで、標準化する</h4>
+<p>第4章（4.3、4.4）と同じ。</p>
+<div class="cd">
+<div><code>import pandas as pd</code><span></span></div>
+<div><code>df_wine = pd.read_csv('https://archive.ics.uci.edu/ml/'</code><span>つながらないときは、公式コードの ch05 にある</span></div>
+<div class="i4"><code>                      'machine-learning-databases/wine/wine.data',</code><span><code>wine.data</code> を、ファイル名で指定する</span></div>
+<div class="i4"><code>                      header=None)</code><span></span></div>
+<div><code>df_wine.columns = ['Class label', 'Alcohol', 'Malic acid', 'Ash',</code><span></span></div>
+<div class="i4"><code>                   'Alcalinity of ash', 'Magnesium',</code><span></span></div>
+<div class="i4"><code>                   'Total phenols', 'Flavanoids',</code><span></span></div>
+<div class="i4"><code>                   'Nonflavanoid phenols', 'Proanthocyanins',</code><span></span></div>
+<div class="i4"><code>                   'Color intensity', 'Hue',</code><span></span></div>
+<div class="i4"><code>                   'OD280/OD315 of diluted wines', 'Proline']</code><span></span></div>
+<div><code> </code><span></span></div>
+<div><code>from sklearn.model_selection import train_test_split</code><span></span></div>
+<div><code>from sklearn.preprocessing import StandardScaler</code><span></span></div>
+<div><code>X, y = df_wine.iloc[:, 1:].values, df_wine.iloc[:, 0].values</code><span></span></div>
+<div><code>X_train, X_test, y_train, y_test = train_test_split(</code><span>訓練124本、テスト54本</span></div>
+<div class="i1"><code>    X, y, test_size=0.3, stratify=y, random_state=0)</code><span></span></div>
+<div><code>sc = StandardScaler()</code><span></span></div>
+<div><code>X_train_std = sc.fit_transform(X_train)</code><span>平均と標準偏差は、訓練データで覚える</span></div>
+<div><code>X_test_std = sc.transform(X_test)</code><span></span></div>
+</div>
+<h4>2. 共分散行列を作る</h4>
+<p>特徴が13個なので、<b>13×13</b> の表になる。特徴 j と k の共分散は、</p>
+<div class="eq">\[\sigma_{jk}=\frac{1}{n-1}\sum_{i=1}^{n}\left(x^{(i)}_j-\mu_j\right)\left(x^{(i)}_k-\mu_k\right)\]</div>
+<dl class="terms">
+<dt>\(\mu_j\)</dt><dd>特徴 j の平均。標準化した後なら 0</dd>
+<dt>プラス</dt><dd>2つの特徴が、<b>一緒に</b>増えたり減ったりする</dd>
+<dt>マイナス</dt><dd>片方が増えると、もう片方が<b>減る</b></dd>
+<dt>0 に近い</dt><dd>関係が無い（直線の関係が見えない）</dd>
+</dl>
+<p>3つの特徴なら、こう並ぶ。</p>
+<div class="eq">\[\Sigma=\begin{bmatrix}\sigma_1^2&amp;\sigma_{12}&amp;\sigma_{13}\\\sigma_{21}&amp;\sigma_2^2&amp;\sigma_{23}\\\sigma_{31}&amp;\sigma_{32}&amp;\sigma_3^2\end{bmatrix}\]</div>
+<p>斜めの線の上には、その特徴だけの<b>分散</b>が並ぶ。だから<b>分散共分散行列</b>とも言う。\(\sigma_{12}\) と \(\sigma_{21}\) は同じ数なので、斜めの線で折ると重なる（対称行列）。</p>
+<p>ワインでは、Total phenols と Flavanoids が <b>0.87</b> で、いちばん一緒に動く。Nonflavanoid phenols と OD280/OD315 は <b>−0.58</b> で、いちばん逆に動く。</p>
+<h4>3. 固有値と固有ベクトルに分ける</h4>
+<div class="cd">
+<div><code>import numpy as np</code><span></span></div>
+<div><code>cov_mat = np.cov(X_train_std.T)</code><span><code>np.cov</code> は、1行が1つの特徴の表を受け取る。だから <code>.T</code> で縦と横を入れ替える</span></div>
+<div class="on"><code>eigen_vals, eigen_vecs = np.linalg.eig(cov_mat)</code><span>固有値13個と、固有ベクトル13本</span></div>
+<div><code>print('\nEigenvalues \n', eigen_vals)</code><span></span></div>
+</div>
+<p>固有値は、大きい順に <b>4.84、2.42、1.55、0.96、0.84</b>、…、0.11。<code>eigen_vecs</code> は 13×13 の表で、<em>1列が1本の固有ベクトル</em>。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt><code>eig</code> の答えは、大きい順？</dt><dd>順番は決まっていない。この例でも、10番目に 0.11、11番目に 0.21 が来る。だから、手順4で自分で並べ替える。</dd>
+<dt><code>eigh</code> という似た名前の道具もある</dt><dd>対称行列だけを受け取る版。共分散行列には、こちらの方が計算が安定していて、答えも必ず実数になる。<code>eig</code> は、対称でない行列も受け取れるかわりに、<b>複素数</b>（実数と虚数を合わせた数）を返すことがある。<code>eigh</code> は小さい順に並べて返す。正しくは、対称行列を複素数まで広げた<b>エルミート行列</b>のための道具。</dd>
+<dt>なぜ n ではなく n−1 で割る？</dt><dd>手元のデータから計算した平均を使うと、ばらつきが少し小さめに出る。1つ減らした数で割って、それを補う。<code>StandardScaler</code> の方は n で割るので、共分散行列の斜めの線は 1 ではなく 1.008（＝124÷123）になる。間違いではない。</dd>
+</dl></div>
+<div class="next"><p>13本の主成分が出た。このうち、何本残せばいいのか。</p></div>
+</section>
+
+<section class="sheet" id="c-5-1-3">
+<div class="no"><b>5.1.3</b>p.138〜139</div>
+<h3>主成分は、<wbr>何個残せばいい？</h3>
+<div class="ans">固有値の割合を足していって決める。ワインは<em>2個で55%、8個で93%</em>。</div>
+<p>固有値は、その向きの分散だった。だから、固有値を全部足すと、データ全体の分散になる。その中の割合を<b>分散説明率</b>と言う。</p>
+<div class="eq">\[\text{分散説明率}=\frac{\lambda_j}{\sum_{j=1}^{d}\lambda_j}\]</div>
+<p>さっきの6つの点なら、固有値は 3 と 1。PC1 の分散説明率は 3÷(3＋1)＝<b>75%</b>。1個にまとめても、広がりの4分の3が残る。</p>
+<p>ワインなら、PC1 は 4.84÷13.11＝<b>37.0%</b>。</p>
+<div class="cd">
+<div><code>tot = sum(eigen_vals)</code><span>固有値の合計（13.11）</span></div>
+<div><code>var_exp = [(i / tot) for i in</code><span>それぞれの割合を、</span></div>
+<div class="i2"><code>           sorted(eigen_vals, reverse=True)]</code><span>大きい順に並べる</span></div>
+<div><code>cum_var_exp = np.cumsum(var_exp)</code><span>前から順に足していった数</span></div>
+<div><code> </code><span></span></div>
+<div><code>import matplotlib.pyplot as plt</code><span></span></div>
+<div><code>plt.bar(range(1, 14), var_exp, align='center',</code><span>棒＝1個ずつの割合</span></div>
+<div class="i2"><code>        label='Individual explained variance')</code><span></span></div>
+<div><code>plt.step(range(1, 14), cum_var_exp, where='mid',</code><span>階段＝足していった合計</span></div>
+<div class="i2"><code>         label='Cumulative explained variance')</code><span></span></div>
+<div><code>plt.ylabel('Explained variance ratio')</code><span></span></div>
+<div><code>plt.xlabel('Principal component index')</code><span></span></div>
+<div><code>plt.legend(loc='best')</code><span></span></div>
+<div><code>plt.tight_layout()</code><span></span></div>
+<div><code>plt.show()</code><span></span></div>
+</div>
+<figure class="k wide"><!--fig evr_bar--><figcaption>PC1 と PC2（緑）だけで、全体の半分以上。後ろの主成分ほど、足しても少ししか増えない。</figcaption></figure>
+<p>決め方は、目的で変わる。</p>
+<table class="tt"><thead><tr><th>目的</th><th>個数</th></tr></thead><tbody>
+<tr><td>紙の上に描いて、眺めたい</td><td><b>2個</b>（多くて3個）</td></tr>
+<tr><td>分類の前に、軽くしたい</td><td>合計が 90% などになる所。ワインなら8個で 92.6%。または、いろいろ試して、当たる数を選ぶ（第6章）</td></tr>
+</tbody></table>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>ランダムフォレストの重要度（4.6）の図と似ている</dt><dd>形は似ているが、中身が違う。重要度は<b>正解のラベル</b>を使って計算した。分散説明率は、特徴の広がりだけを見ていて、<em>ラベルを1回も使っていない</em>。だから PCA は教師なし学習。</dd>
+<dt>割合が大きい主成分ほど、分類に効く？</dt><dd>そうとは限らない。PCA は、品種のことを知らない。広がりが大きくても、品種とは関係ないこともある。この弱点を直すのが、5.2 の LDA。</dd>
+</dl></div>
+<div class="next"><p>では、上から2個を選んで、13個を2個にまとめる。</p></div>
+</section>
+
+<section class="sheet" id="c-5-1-4">
+<div class="no"><b>5.1.4</b>p.139〜142</div>
+<h3>13個の特徴を、<wbr>2個に変えるには？</h3>
+<div class="ans">上位2本の固有ベクトルを並べた表 W を、<em>掛けるだけ</em>。</div>
+<p>残りの手順 5〜7。まず、固有値と固有ベクトルを組にして、大きい順に並べる。</p>
+<div class="cd">
+<div><code>eigen_pairs = [(np.abs(eigen_vals[i]), eigen_vecs[:, i])</code><span>（固有値, 固有ベクトル）の組。i 列目が1本</span></div>
+<div class="i3"><code>               for i in range(len(eigen_vals))]</code><span></span></div>
+<div><code>eigen_pairs.sort(key=lambda k: k[0], reverse=True)</code><span>固有値の大きい順に並べる</span></div>
+</div>
+<p>上から2本を横に並べて、変換行列 W（13行2列）を作る。</p>
+<div class="cd">
+<div class="on"><code>w = np.hstack((eigen_pairs[0][1][:, np.newaxis],</code><span><code>hstack</code> は、横に並べてつなぐ</span></div>
+<div class="on i3"><code>               eigen_pairs[1][1][:, np.newaxis]))</code><span><code>np.newaxis</code> で、13個の並びを「13行1列の表」の形にしてから</span></div>
+<div><code>print('Matrix W:\n', w)</code><span>1列目が PC1、2列目が PC2</span></div>
+</div>
+<p>W の中身は、こうなる。</p>
+<table class="tt"><thead><tr><th>特徴</th><th>PC1 に掛ける数</th><th>PC2 に掛ける数</th></tr></thead><tbody>
+<tr><td>Alcohol</td><td class="num">−0.137</td><td class="num">0.503</td></tr>
+<tr><td>Malic acid</td><td class="num">0.247</td><td class="num">0.165</td></tr>
+<tr><td>Ash</td><td class="num">−0.025</td><td class="num">0.245</td></tr>
+<tr><td>Alcalinity of ash</td><td class="num">0.207</td><td class="num">−0.114</td></tr>
+<tr><td>Magnesium</td><td class="num">−0.154</td><td class="num">0.290</td></tr>
+<tr><td>Total phenols</td><td class="num">−0.394</td><td class="num">0.051</td></tr>
+<tr><td>Flavanoids</td><td class="num">−0.417</td><td class="num">−0.023</td></tr>
+<tr><td>Nonflavanoid phenols</td><td class="num">0.306</td><td class="num">0.090</td></tr>
+<tr><td>Proanthocyanins</td><td class="num">−0.307</td><td class="num">0.008</td></tr>
+<tr><td>Color intensity</td><td class="num">0.076</td><td class="num">0.550</td></tr>
+<tr><td>Hue</td><td class="num">−0.326</td><td class="num">−0.207</td></tr>
+<tr><td>OD280/OD315</td><td class="num">−0.369</td><td class="num">−0.249</td></tr>
+<tr><td>Proline</td><td class="num">−0.297</td><td class="num">0.380</td></tr>
+</tbody></table>
+<p>これが「混ぜ方」。どの特徴も 0 ではない。全部が、少しずつ入っている。</p>
+<div class="cd">
+<div><code>X_train_std[0].dot(w)</code><span>1本だけ変える → [2.383, 0.455]</span></div>
+<div class="on"><code>X_train_pca = X_train_std.dot(w)</code><span>124本まとめて。(124×13)×(13×2)＝<b>124×2</b></span></div>
+</div>
+<div class="eq">\[\mathbf x'=\mathbf x\mathbf W\qquad \mathbf X'=\mathbf X\mathbf W\]</div>
+<p>数が2個になったので、紙に描ける。</p>
+<div class="cd">
+<div><code>colors = ['r', 'b', 'g']</code><span></span></div>
+<div><code>markers = ['o', 's', '^']</code><span></span></div>
+<div><code>for l, c, m in zip(np.unique(y_train), colors, markers):</code><span>品種ごとに、色と形を変えて打つ</span></div>
+<div class="i1"><code>    plt.scatter(X_train_pca[y_train == l, 0],</code><span>横＝PC1</span></div>
+<div class="i4"><code>                X_train_pca[y_train == l, 1],</code><span>縦＝PC2</span></div>
+<div class="i4"><code>                c=c, label=f'Class {l}', marker=m)</code><span></span></div>
+<div><code>plt.xlabel('PC 1')</code><span></span></div>
+<div><code>plt.ylabel('PC 2')</code><span></span></div>
+<div><code>plt.legend(loc='lower left')</code><span></span></div>
+<div><code>plt.tight_layout()</code><span></span></div>
+<div><code>plt.show()</code><span></span></div>
+</div>
+<div class="side">
+<figure class="k"><!--fig pca_tr--></figure>
+<div><p>13個の数だったワインが、1枚の図になった。横（PC1）の方が、縦（PC2）より広がっている。固有値が 4.84 と 2.42 だったのと合う。</p>
+<p>そして、<em>3つの品種が、だいたい分かれている</em>。直線でも分けられそう。</p>
+<p>PCA には、品種を一度も教えていない。色と形は、見る人のために後から付けただけ。</p></div>
+</div>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>自分の図が、本と左右逆になった</dt><dd>間違いではない。固有ベクトルは、<b>向きを逆にしても固有ベクトル</b>だから（\(\Sigma\mathbf v=\lambda\mathbf v\) の両側に −1 を掛けると、\(\Sigma(-\mathbf v)=\lambda(-\mathbf v)\)）。どちらが出るかは、NumPy や、その中の計算の道具（LAPACK）の版で変わる。直したければ、データに −1 を掛ければいい。</dd>
+<dt>2個で、本当に足りる？</dt><dd>ここでは、図に描くために2個にしている。実際には、計算の軽さと、当たりやすさを見くらべて決める。</dd>
+</dl></div>
+<div class="next"><p>仕組みが分かったので、ここからは道具に任せる。</p></div>
+</section>
+
+<section class="sheet" id="c-5-1-5">
+<div class="no"><b>5.1.5</b>p.142〜145</div>
+<h3>道具だと、<wbr>何行で済む？</h3>
+<div class="ans"><code>PCA(n_components=2)</code> の1行。訓練で <code>fit_transform</code>、テストは <code>transform</code>。</div>
+<p>scikit-learn の <code>PCA</code> は、4.1.4 で見た<b>変換器</b>の仲間。訓練データから向き（固有ベクトル）を覚えて、同じ向きで、訓練もテストも変える。</p>
+<p>まず、境目を描く関数。2.2.2 で作ったものと、ほぼ同じ。</p>
+<div class="cd">
+<div><code>from matplotlib.colors import ListedColormap</code><span></span></div>
+<div><code> </code><span></span></div>
+<div><code>def plot_decision_regions(X, y, classifier, test_idx=None,</code><span></span></div>
+<div class="i4"><code>                          resolution=0.02):</code><span></span></div>
+<div class="i1"><code>    markers = ('o', 's', '^', 'v', '&lt;')</code><span></span></div>
+<div class="i1"><code>    colors = ('red', 'blue', 'lightgreen', 'gray', 'cyan')</code><span></span></div>
+<div class="i1"><code>    cmap = ListedColormap(colors[:len(np.unique(y))])</code><span></span></div>
+<div class="i1"><code>    x1_min, x1_max = X[:, 0].min() - 1, X[:, 0].max() + 1</code><span>描く範囲</span></div>
+<div class="i1"><code>    x2_min, x2_max = X[:, 1].min() - 1, X[:, 1].max() + 1</code><span></span></div>
+<div class="i1"><code>    xx1, xx2 = np.meshgrid(np.arange(x1_min, x1_max, resolution),</code><span>細かいマス目を作り、</span></div>
+<div class="i4"><code>                           np.arange(x2_min, x2_max, resolution))</code><span></span></div>
+<div class="i1"><code>    lab = classifier.predict(np.array([xx1.ravel(), xx2.ravel()]).T)</code><span>全部のマスに答えを出させて、</span></div>
+<div class="i1"><code>    lab = lab.reshape(xx1.shape)</code><span></span></div>
+<div class="i1"><code>    plt.contourf(xx1, xx2, lab, alpha=0.3, cmap=cmap)</code><span>答えごとに塗る</span></div>
+<div class="i1"><code>    plt.xlim(xx1.min(), xx1.max())</code><span></span></div>
+<div class="i1"><code>    plt.ylim(xx2.min(), xx2.max())</code><span></span></div>
+<div class="i1"><code>    for idx, cl in enumerate(np.unique(y)):</code><span>その上に、点を打つ</span></div>
+<div class="i2"><code>        plt.scatter(x=X[y == cl, 0], y=X[y == cl, 1],</code><span></span></div>
+<div class="i4"><code>                    alpha=0.8, c=colors[idx],</code><span></span></div>
+<div class="i4"><code>                    marker=markers[idx], label=f'Class {cl}',</code><span></span></div>
+<div class="i4"><code>                    edgecolor='black')</code><span></span></div>
+</div>
+<p>何度も使うので、<code>plot_decision_regions_script.py</code> のような名前のファイルに入れておくと、次から <code>import</code> で呼び出せる。</p>
+<div class="cd">
+<div><code>from sklearn.linear_model import LogisticRegression</code><span></span></div>
+<div><code>from sklearn.decomposition import PCA</code><span></span></div>
+<div class="on"><code>pca = PCA(n_components=2)</code><span>2個にまとめる</span></div>
+<div><code>lr = LogisticRegression(multi_class='ovr', random_state=1,</code><span></span></div>
+<div class="i4"><code>                        solver='lbfgs')</code><span></span></div>
+<div class="on"><code>X_train_pca = pca.fit_transform(X_train_std)</code><span>向きを覚えて、変える</span></div>
+<div class="on"><code>X_test_pca = pca.transform(X_test_std)</code><span>同じ向きで、変えるだけ</span></div>
+<div><code>lr.fit(X_train_pca, y_train)</code><span>2個の特徴だけで学習する</span></div>
+<div><code>plot_decision_regions(X_train_pca, y_train, classifier=lr)</code><span></span></div>
+<div><code>plt.xlabel('PC 1')</code><span></span></div>
+<div><code>plt.ylabel('PC 2')</code><span></span></div>
+<div><code>plt.legend(loc='lower left')</code><span></span></div>
+<div><code>plt.tight_layout()</code><span></span></div>
+<div><code>plt.show()</code><span></span></div>
+</div>
+<p>テストデータでも、同じ境目で確かめる。</p>
+<div class="cd">
+<div><code>plot_decision_regions(X_test_pca, y_test, classifier=lr)</code><span></span></div>
+<div><code>plt.xlabel('PC 1')</code><span></span></div>
+<div><code>plt.ylabel('PC 2')</code><span></span></div>
+<div><code>plt.legend(loc='lower left')</code><span></span></div>
+<div><code>plt.tight_layout()</code><span></span></div>
+<div><code>plt.show()</code><span></span></div>
+</div>
+<div class="g g2">
+<figure class="k"><div class="h">訓練データ（124本）</div><!--fig pca_zone_tr--><figcaption>外れは<b>2本</b>（赤い輪）。正解率 98.4%。</figcaption></figure>
+<figure class="k"><div class="h">テストデータ（54本）</div><!--fig pca_zone_te--><figcaption>外れは<b>4本</b>。正解率 <b>92.6%</b>。</figcaption></figure>
+</div>
+<p>特徴を13個から2個に減らしても、54本のうち50本が当たる。ただし、13個のまま学習すると、このワインではテストも100%。<em>減らしたぶん、少し落ちた</em>。</p>
+<h4>全部の割合を見る</h4>
+<div class="cd">
+<div><code>pca = PCA(n_components=None)</code><span>減らさずに、13個とも残す</span></div>
+<div><code>X_train_pca = pca.fit_transform(X_train_std)</code><span></span></div>
+<div><code>pca.explained_variance_ratio_</code><span>分散説明率 → 0.370、0.184、0.118、…（5.1.3 で計算した数と同じ）</span></div>
+</div>
+<p><code>None</code> にすると、主成分が全部、割合の大きい順に並んで出てくる。何個にするかを決める前に、まずこれを見る。</p>
+<div class="next"><p>「PC1 が大きいワイン」とは、どんなワインなのか。中身を調べる。</p></div>
+</section>
+
+<section class="sheet" id="c-5-1-6">
+<div class="no"><b>5.1.6</b>p.145〜146</div>
+<h3>PC1 は、<wbr>何でできている？</h3>
+<div class="ans">もとの特徴との<em>相関</em>を見る（負荷量）。PC1 は、ほぼフェノール類の量。</div>
+<p>混ぜて作った特徴には、名前が無い。そこで、もとの13個とどれくらい一緒に動くかを調べる。これを<b>負荷量</b>（loading）と言う。</p>
+<p>計算は簡単で、固有ベクトルに、固有値の平方根を掛けるだけ。</p>
+<div class="cd">
+<div class="on"><code>loadings = eigen_vecs * np.sqrt(eigen_vals)</code><span>13×13 の表。1列目が PC1</span></div>
+<div><code> </code><span></span></div>
+<div><code>fig, ax = plt.subplots()</code><span></span></div>
+<div><code>ax.bar(range(13), loadings[:, 0], align='center')</code><span>PC1 の列だけ、棒グラフに</span></div>
+<div><code>ax.set_ylabel('Loadings for PC 1')</code><span></span></div>
+<div><code>ax.set_xticks(range(13))</code><span></span></div>
+<div><code>ax.set_xticklabels(df_wine.columns[1:], rotation=90)</code><span></span></div>
+<div><code>plt.ylim([-1, 1])</code><span></span></div>
+<div><code>plt.tight_layout()</code><span></span></div>
+<div><code>plt.show()</code><span></span></div>
+</div>
+<figure class="k wide"><!--fig load_bar--><figcaption>＋1 なら完全に一緒に動き、−1 なら完全に逆に動き、0 なら関係が無い。緑は、±0.8 を超えたもの。</figcaption></figure>
+<table class="tt"><thead><tr><th>特徴</th><th>PC1 との相関</th><th>意味</th></tr></thead><tbody>
+<tr><td>Flavanoids</td><td class="num">−0.92</td><td>PC1 が大きいワインほど、フラボノイドが少ない</td></tr>
+<tr><td>Total phenols</td><td class="num">−0.87</td><td>全フェノールも少ない</td></tr>
+<tr><td>Malic acid</td><td class="num">0.54</td><td>リンゴ酸は、多め</td></tr>
+<tr><td>Alcohol</td><td class="num">−0.30</td><td>アルコールは、少しだけ少なめ</td></tr>
+<tr><td>Ash</td><td class="num">−0.06</td><td>ほとんど関係が無い</td></tr>
+</tbody></table>
+<p>だから PC1 は、「渋みのもと（フェノール類）が少ない度合い」と読める。図の右側にいた品種3は、フェノール類の少ないワインだと分かる。</p>
+<p>道具で作った <code>pca</code> からも、同じ数が出る。</p>
+<div class="cd">
+<div><code>sklearn_loadings = (pca.components_.T *</code><span><code>components_</code> は、固有ベクトルが<b>横</b>に並んだ表。<code>.T</code> で縦に直す</span></div>
+<div class="i4"><code>                    np.sqrt(pca.explained_variance_))</code><span><code>explained_variance_</code> が、固有値</span></div>
+<div><code> </code><span></span></div>
+<div><code>fig, ax = plt.subplots()</code><span></span></div>
+<div><code>ax.bar(range(13), sklearn_loadings[:, 0], align='center')</code><span></span></div>
+<div><code>ax.set_ylabel('Loadings for PC 1')</code><span></span></div>
+<div><code>ax.set_xticks(range(13))</code><span></span></div>
+<div><code>ax.set_xticklabels(df_wine.columns[1:], rotation=90)</code><span></span></div>
+<div><code>plt.ylim([-1, 1])</code><span></span></div>
+<div><code>plt.tight_layout()</code><span></span></div>
+<div><code>plt.show()</code><span>上と同じ図（版によっては、上下が逆）</span></div>
+</div>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>なぜ、平方根を掛けると相関になる？</dt><dd>固有ベクトルは、長さが 1 にそろえてある。そこに、その向きの標準偏差（分散の平方根）を掛け戻すと、「もとの特徴が、主成分につられてどれだけ動くか」になる。特徴を標準化してあるので、それが相関と同じ数になる。</dd>
+</dl></div>
+<div class="next"><p>PCA は、品種を知らずに向きを選んでいた。品種を教えたら、もっと良い向きが選べるはず。</p></div>
+</section>
+
+<section class="sheet" id="c-5-2-1">
+<div class="no"><b>5.2</b>p.147〜148（5.2、5.2.1）</div>
+<h3>正解を知っていたら、<wbr>どの向きにまとめる？</h3>
+<div class="ans">広がる向きではなく、<em>クラスが分かれる向き</em>。それが LDA。</div>
+<p><b>線形判別分析</b>（linear discriminant analysis）、略して <b>LDA</b>。PCA と同じく「混ぜて、少なくまとめる」方法。違うのは、向きの選び方。</p>
+<p>縦に長い2つのグループで、比べてみる。丸が4つ、三角が4つ。</p>
+<div class="g g2">
+<figure class="k"><div class="h">PCA が選ぶ向き</div><!--fig lda_bad--><figcaption>縦の分散は 20.6、横は 5.1。PCA は広い方の<b>縦</b>を選ぶ。でも、丸と三角は完全に重なる。</figcaption></figure>
+<figure class="k"><div class="h">LDA が選ぶ向き</div><!--fig lda_good--><figcaption>広がりは小さくても、<em>クラスが分かれる横</em>を選ぶ。</figcaption></figure>
+</div>
+<table class="tt"><thead><tr><th></th><th>PCA</th><th>LDA</th></tr></thead><tbody>
+<tr><td>正解のラベル</td><td>使わない（教師なし）</td><td><em>使う</em>（教師あり）</td></tr>
+<tr><td>選ぶ向き</td><td>分散がいちばん大きい</td><td>クラスがいちばん分かれる</td></tr>
+<tr><td>まとめられる数</td><td>特徴の数まで</td><td>クラスの数−1 まで（5.2.4）</td></tr>
+<tr><td>向くとき</td><td>ラベルが無い、眺めたい</td><td>分類の前に減らしたい</td></tr>
+</tbody></table>
+<p>どちらも、掛けて足すだけの変え方なので<b>線形変換</b>と言う。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>分類の前なら、いつも LDA の方がいい？</dt><dd>良いことが多いが、必ずではない。1つのクラスのデータがとても少ないときは、PCA の方が当たりやすい、という画像認識の研究がある（Martinez と Kak、2001年）。少ないデータから計算した「クラスの平均」が、当てにならないから。</dd>
+<dt>LDA が考えている前提は？</dt><dd>3つある。①データは釣り鐘の形（正規分布）に散らばる。②どのクラスも、散らばり方（共分散行列）が同じ。③データどうしは、互いに関係なく集めたもの（独立）。ただし、少しくらい外れていても、まとめる道具としてはそれなりに働く。</dd>
+<dt>「Fisher の LDA」とは？</dt><dd>同じもの。1936年に Fisher が2クラス用に考え、1948年に Rao が、3クラス以上でも使えるように広げた。</dd>
+</dl></div>
+<div class="next"><p>「分かれる」を、どうやって数にするのか。</p></div>
+</section>
+
+<section class="sheet" id="c-5-2-2">
+<div class="no"><b>5.2.2</b>p.148</div>
+<h3>「分かれている」を、<wbr>どう数にする？</h3>
+<div class="ans"><em>クラスどうしは遠く、クラスの中は固まっている</em>。この2つの比が大きい向きを選ぶ。</div>
+<div class="g g2">
+<figure class="k"><div class="h">クラス内：小さいほどいい</div><!--fig scat_w--><figcaption>点から、自分のクラスの平均までの離れ具合。小さければ、中で固まっている。</figcaption></figure>
+<figure class="k"><div class="h">クラス間：大きいほどいい</div><!--fig scat_b--><figcaption>クラスの平均から、全体の平均までの離れ具合。大きければ、クラスどうしが遠い。</figcaption></figure>
+</div>
+<p>前の節の、縦長の例で計算してみる。丸の平均は（1, 6）、三角の平均は（5, 6）、全体の平均は（3, 6）。離れを2乗して、足していく。</p>
+<table class="tt"><thead><tr><th>向き</th><th>クラス間（離れ²×人数）</th><th>クラス内</th><th>比（間÷内）</th></tr></thead><tbody>
+<tr><td>横</td><td>(1−3)²×4＋(5−3)²×4＝<b>32</b></td><td><b>4</b></td><td><em>32÷4＝8</em></td></tr>
+<tr><td>縦</td><td>(6−6)²×4＋(6−6)²×4＝<b>0</b></td><td><b>144</b></td><td>0÷144＝0</td></tr>
+</tbody></table>
+<p>横は 8、縦は 0。だから LDA は、横を選ぶ。</p>
+<h4>LDA の7つの手順</h4>
+<ol class="tejun">
+<li>データを標準化する</li>
+<li>クラスごとに、<b>平均ベクトル</b>（特徴ごとの平均を並べたもの）を出す</li>
+<li><em>クラス間変動行列 \(\mathbf S_B\)</em> と、<em>クラス内変動行列 \(\mathbf S_W\)</em> を作る</li>
+<li>\(\mathbf S_W^{-1}\mathbf S_B\) の、固有ベクトルと固有値を出す</li>
+<li>固有値の大きい順に、固有ベクトルを並べる</li>
+<li>上から k 個を選んで、変換行列 W を作る</li>
+<li>W を掛けて、データを k 個の特徴に変える</li>
+</ol>
+<p>4 から後ろは、PCA とほとんど同じ。違うのは、共分散行列の代わりに \(\mathbf S_W^{-1}\mathbf S_B\) を使うことだけ。\(\mathbf S_W^{-1}\) は、割り算の行列版（<b>逆行列</b>）。つまり、上の「間÷内」を、13個の特徴でまとめてやっている。</p>
+<div class="next"><p>手順の2と3、つまり2つの行列を作る所から。</p></div>
+</section>
+
+<section class="sheet" id="c-5-2-3">
+<div class="no"><b>5.2.3</b>p.149〜151</div>
+<h3>2つの変動行列は、<wbr>どう計算する？</h3>
+<div class="ans">離れを2乗して足すだけ。13×13 の表にするために、<em>縦の並び×横の並び</em>で掛ける。</div>
+<p>標準化は 5.1.2 で済んでいるので、手順2から始める。</p>
+<h4>2. クラスごとの平均</h4>
+<div class="eq">\[\mathbf m_i=\frac{1}{n_i}\sum_{\mathbf x\in D_i}\mathbf x\]</div>
+<p>\(D_i\) はクラス i のデータの集まり、\(n_i\) はその本数。∈ は「〜に入っている」。13個の平均が並んだものが、品種ごとに1つ、全部で3つできる。</p>
+<div class="cd">
+<div><code>np.set_printoptions(precision=4)</code><span>小数を4けたまで出す</span></div>
+<div><code>mean_vecs = []</code><span></span></div>
+<div><code>for label in range(1, 4):</code><span>品種 1、2、3</span></div>
+<div class="i1"><code>    mean_vecs.append(np.mean(</code><span></span></div>
+<div class="i2"><code>        X_train_std[y_train == label], axis=0))</code><span>その品種だけ取り出して、列ごとに平均</span></div>
+<div class="i1"><code>    print(f'MV {label}: {mean_vecs[label - 1]}\n')</code><span></span></div>
+</div>
+<p>標準化してあるので、0 が「全体の平均くらい」。たとえば Flavanoids は、品種1が <b>0.96</b>、品種2が <b>0.06</b>、品種3が <b>−1.29</b>。品種で大きく違う。</p>
+<h4>3の1. クラス内変動行列 \(\mathbf S_W\)</h4>
+<div class="eq">\[\mathbf S_i=\sum_{\mathbf x\in D_i}(\mathbf x-\mathbf m_i)(\mathbf x-\mathbf m_i)^T\qquad \mathbf S_W=\sum_{i=1}^{c}\mathbf S_i\]</div>
+<p>\(\mathbf x-\mathbf m_i\) は、1本のワインが、自分の品種の平均からどれだけ離れているか（13個の並び）。それを縦と横に並べて掛けると、13×13 の表になる。離れが（1, 2）の2個だけなら、</p>
+<div class="eq">\[\begin{bmatrix}1\\2\end{bmatrix}\begin{bmatrix}1&amp;2\end{bmatrix}=\begin{bmatrix}1&amp;2\\2&amp;4\end{bmatrix}\]</div>
+<p>斜めの線の上（1 と 4）が、離れの2乗。これを全部のワインで足し、3つの品種でも足す（c はクラスの数）。</p>
+<div class="cd">
+<div><code>d = 13</code><span>特徴の数</span></div>
+<div><code>S_W = np.zeros((d, d))</code><span>0 で埋めた 13×13 の表</span></div>
+<div><code>for label, mv in zip(range(1, 4), mean_vecs):</code><span></span></div>
+<div class="i1"><code>    class_scatter = np.zeros((d, d))</code><span></span></div>
+<div class="i1"><code>    for row in X_train_std[y_train == label]:</code><span>その品種の、1本ずつ</span></div>
+<div class="i2"><code>        row, mv = row.reshape(d, 1), mv.reshape(d, 1)</code><span>縦の並びに直す</span></div>
+<div class="on i2"><code>        class_scatter += (row - mv).dot((row - mv).T)</code><span>離れを掛けて、足していく</span></div>
+<div class="i1"><code>    S_W += class_scatter</code><span>3つの品種を足す</span></div>
+<div><code>print('Within-class scatter matrix: '</code><span></span></div>
+<div class="i1"><code>      f'{S_W.shape[0]}x{S_W.shape[1]}')</code><span>→ 13x13</span></div>
+</div>
+<h4>本数が違うときの直し</h4>
+<p>このまま足すと、本数の多い品種ほど強く効いてしまう。ワインは、品種ごとの本数がそろっていない。</p>
+<div class="cd">
+<div><code>print('Class label distribution:', np.bincount(y_train)[1:])</code><span>→ [41 50 33]</span></div>
+</div>
+<p>そこで、足す前に、それぞれを本数で割る。</p>
+<div class="eq">\[\Sigma_i=\frac{1}{n_i}\mathbf S_i=\frac{1}{n_i}\sum_{\mathbf x\in D_i}(\mathbf x-\mathbf m_i)(\mathbf x-\mathbf m_i)^T\]</div>
+<p>これは、5.1.2 の<b>共分散行列</b>と同じ形。だから、<code>np.cov</code> で一気に計算できる（こちらを使って進む）。</p>
+<div class="cd">
+<div><code>d = 13</code><span></span></div>
+<div><code>S_W = np.zeros((d, d))</code><span>作り直す</span></div>
+<div><code>for label, mv in zip(range(1, 4), mean_vecs):</code><span></span></div>
+<div class="on i1"><code>    class_scatter = np.cov(X_train_std[y_train == label].T)</code><span>品種ごとの共分散行列</span></div>
+<div class="i1"><code>    S_W += class_scatter</code><span></span></div>
+<div><code>print('Scaled within-class scatter matrix: '</code><span></span></div>
+<div class="i1"><code>      f'{S_W.shape[0]}x{S_W.shape[1]}')</code><span>→ 13x13</span></div>
+</div>
+<h4>3の2. クラス間変動行列 \(\mathbf S_B\)</h4>
+<div class="eq">\[\mathbf S_B=\sum_{i=1}^{c}n_i(\mathbf m_i-\mathbf m)(\mathbf m_i-\mathbf m)^T\]</div>
+<p>\(\mathbf m\) は、全部の品種をまぜた全体の平均。品種の平均が、そこからどれだけ離れているかを、本数 \(n_i\) を掛けて足す。</p>
+<div class="cd">
+<div><code>mean_overall = np.mean(X_train_std, axis=0)</code><span>全体の平均（標準化したので、ほぼ 0）</span></div>
+<div><code>mean_overall = mean_overall.reshape(d, 1)</code><span></span></div>
+<div><code> </code><span></span></div>
+<div><code>d = 13</code><span></span></div>
+<div><code>S_B = np.zeros((d, d))</code><span></span></div>
+<div><code>for i, mean_vec in enumerate(mean_vecs):</code><span></span></div>
+<div class="i1"><code>    n = X_train_std[y_train == i + 1, :].shape[0]</code><span>その品種の本数</span></div>
+<div class="i1"><code>    mean_vec = mean_vec.reshape(d, 1)</code><span>縦の並びに直す</span></div>
+<div class="on i1"><code>    S_B += n * (mean_vec - mean_overall).dot(</code><span></span></div>
+<div class="on i2"><code>        (mean_vec - mean_overall).T)</code><span></span></div>
+<div><code>print('Between-class scatter matrix: '</code><span></span></div>
+<div class="i1"><code>      f'{S_B.shape[0]}x{S_B.shape[1]}')</code><span>→ 13x13</span></div>
+</div>
+<div class="next"><p>2つの行列がそろった。「間÷内」が大きい向きを探す。</p></div>
+</section>
+
+<section class="sheet" id="c-5-2-4">
+<div class="no"><b>5.2.4</b>p.151〜154</div>
+<h3>LDA は、<wbr>最大で何個にまとめられる？</h3>
+<div class="ans"><em>クラスの数−1</em> 個。ワインは3品種なので、2個まで。</div>
+<div class="cd">
+<div class="on"><code>eigen_vals, eigen_vecs = np.linalg.eig(</code><span></span></div>
+<div class="on i1"><code>    np.linalg.inv(S_W).dot(S_B))</code><span><code>inv</code> が逆行列。S_W の逆行列と S_B を掛ける</span></div>
+<div><code> </code><span></span></div>
+<div><code>eigen_pairs = [(np.abs(eigen_vals[i]), eigen_vecs[:, i])</code><span>PCA と同じく、組にして</span></div>
+<div class="i3"><code>               for i in range(len(eigen_vals))]</code><span></span></div>
+<div><code>eigen_pairs = sorted(eigen_pairs, key=lambda k: k[0],</code><span>大きい順に並べる</span></div>
+<div class="i4"><code>                     reverse=True)</code><span></span></div>
+<div><code>print('Eigenvalues in descending order:\n')</code><span></span></div>
+<div><code>for eigen_val in eigen_pairs:</code><span></span></div>
+<div class="i1"><code>    print(eigen_val[0])</code><span></span></div>
+</div>
+<p>固有値は <b>349.6、172.8</b>、そのあとは 0.00000000000004 のような数が11個。計算の端数が残っただけで、本当は全部 <b>0</b>。意味のある向きは、2本しかない。</p>
+<h4>なぜ、2本だけ？</h4>
+<p>\(\mathbf S_B\) は、3つの品種の「平均の離れ」だけから作った。その離れ1つから作れる向きは、1本だけ。</p>
+<p>前の節の小さい例で見る。</p>
+<div class="eq">\[\begin{bmatrix}1\\2\end{bmatrix}\begin{bmatrix}1&amp;2\end{bmatrix}=\begin{bmatrix}1&amp;2\\2&amp;4\end{bmatrix}\]</div>
+<p>2列目（2, 4）は、1列目（1, 2）の2倍。同じ向きのくり返しで、新しい向きは増えていない。このように、<b>本当に別々な列の数</b>を<b>階数</b>（ランク）と言う。この表の階数は 1。13×13 になっても同じで、どの列も、1列目の何倍かになる。</p>
+<p>だから3品種なら、階数1の表を3つ足して、最大3。さらに、3つの離れは「本数を掛けて足すと 0」になる（平均からの離れだから）。2つ決まれば、残りの1つは自動で決まる。結局、独立な向きは <b>3−1＝2</b> 本。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>データが全部、1本の直線の上に並んでいたら？</dt><dd>PCA でも、共分散行列の階数が1になり、0 でない固有値は1つだけになる。これが、完全な<b>共線性</b>。めったに無い。</dd>
+</dl></div>
+<h4>どれだけ判別できるか</h4>
+<p>PCA の分散説明率と同じように、固有値の割合を見る。本では<b>判別性</b>と呼んでいる。</p>
+<div class="cd">
+<div><code>tot = sum(eigen_vals.real)</code><span><code>.real</code> は、複素数の実数の部分だけを取り出す</span></div>
+<div><code>discr = [(i / tot) for i in sorted(eigen_vals.real, reverse=True)]</code><span></span></div>
+<div><code>cum_discr = np.cumsum(discr)</code><span></span></div>
+<div><code>plt.bar(range(1, 14), discr, align='center',</code><span></span></div>
+<div class="i2"><code>        label='Individual discriminability')</code><span></span></div>
+<div><code>plt.step(range(1, 14), cum_discr, where='mid',</code><span></span></div>
+<div class="i2"><code>         label='Cumulative discriminability')</code><span></span></div>
+<div><code>plt.ylabel('Discriminability ratio')</code><span></span></div>
+<div><code>plt.xlabel('Linear Discriminants')</code><span></span></div>
+<div><code>plt.ylim([-0.1, 1.1])</code><span></span></div>
+<div><code>plt.legend(loc='best')</code><span></span></div>
+<div><code>plt.tight_layout()</code><span></span></div>
+<div><code>plt.show()</code><span></span></div>
+</div>
+<figure class="k wide"><!--fig disc_bar--><figcaption>1個目が66.9%、2個目が33.1%。2個で、品種を見分ける情報の100%。</figcaption></figure>
+<p>新しい特徴は、主成分ではなく<b>線形判別</b>（LD1、LD2）と呼ぶ。上から2本を並べて、W を作る。</p>
+<div class="cd">
+<div class="on"><code>w = np.hstack((eigen_pairs[0][1][:, np.newaxis].real,</code><span>LD1</span></div>
+<div class="on i3"><code>               eigen_pairs[1][1][:, np.newaxis].real))</code><span>LD2</span></div>
+<div><code>print('Matrix W:\n', w)</code><span>13行2列</span></div>
+</div>
+<p>LD1 でいちばん大きいのは Flavanoids の <b>−0.73</b>。PCA でも PC1 の主役だった。</p>
+<div class="next"><p>あとは、掛けるだけ。</p></div>
+</section>
+
+<section class="sheet" id="c-5-2-5">
+<div class="no"><b>5.2.5</b>p.154〜156（5.2.5、5.2.6）</div>
+<h3>LDA でまとめると、<wbr>どれくらい分かれる？</h3>
+<div class="ans">2個の特徴だけで、テストの<em>54本が全部当たる</em>。</div>
+<div class="cd">
+<div class="on"><code>X_train_lda = X_train_std.dot(w)</code><span>PCA と同じ。W を掛けるだけ</span></div>
+<div><code>colors = ['r', 'b', 'g']</code><span></span></div>
+<div><code>markers = ['o', 's', '^']</code><span></span></div>
+<div><code>for l, c, m in zip(np.unique(y_train), colors, markers):</code><span></span></div>
+<div class="i1"><code>    plt.scatter(X_train_lda[y_train == l, 0],</code><span></span></div>
+<div class="i4"><code>                X_train_lda[y_train == l, 1] * (-1),</code><span>見やすいように、上下を返している</span></div>
+<div class="i4"><code>                c=c, label=f'Class {l}', marker=m)</code><span></span></div>
+<div><code>plt.xlabel('LD 1')</code><span></span></div>
+<div><code>plt.ylabel('LD 2')</code><span></span></div>
+<div><code>plt.legend(loc='lower right')</code><span></span></div>
+<div><code>plt.tight_layout()</code><span></span></div>
+<div><code>plt.show()</code><span></span></div>
+</div>
+<p>3つの品種が、直線できれいに分けられる形になる。PCA の2個でも、よく見れば直線は引けるが、すき間がとても狭かった。LDA の方が、<em>品種の間のすき間が広い</em>。</p>
+<h4>道具でやる</h4>
+<div class="cd">
+<div><code>from sklearn.discriminant_analysis import (</code><span></span></div>
+<div class="i1"><code>    LinearDiscriminantAnalysis as LDA)</code><span>名前が長いので、LDA と呼ぶことにする</span></div>
+<div><code>lda = LDA(n_components=2)</code><span></span></div>
+<div class="on"><code>X_train_lda = lda.fit_transform(X_train_std, y_train)</code><span>PCA と違い、<b><code>y_train</code> も渡す</b></span></div>
+</div>
+<p>まとめた2個で、ロジスティック回帰を学習する。</p>
+<div class="cd">
+<div><code>lr = LogisticRegression(multi_class='ovr', random_state=1,</code><span></span></div>
+<div class="i4"><code>                        solver='lbfgs')</code><span></span></div>
+<div><code>lr = lr.fit(X_train_lda, y_train)</code><span></span></div>
+<div><code>plot_decision_regions(X_train_lda, y_train, classifier=lr)</code><span></span></div>
+<div><code>plt.xlabel('LD 1')</code><span></span></div>
+<div><code>plt.ylabel('LD 2')</code><span></span></div>
+<div><code>plt.legend(loc='lower left')</code><span></span></div>
+<div><code>plt.tight_layout()</code><span></span></div>
+<div><code>plt.show()</code><span></span></div>
+</div>
+<div class="cd">
+<div><code>X_test_lda = lda.transform(X_test_std)</code><span>テストは、変えるだけ</span></div>
+<div><code>plot_decision_regions(X_test_lda, y_test, classifier=lr)</code><span></span></div>
+<div><code>plt.xlabel('LD 1')</code><span></span></div>
+<div><code>plt.ylabel('LD 2')</code><span></span></div>
+<div><code>plt.legend(loc='lower left')</code><span></span></div>
+<div><code>plt.tight_layout()</code><span></span></div>
+<div><code>plt.show()</code><span></span></div>
+</div>
+<div class="g g2">
+<figure class="k"><div class="h">訓練データ（124本）</div><!--fig lda_zone_tr--><figcaption>真ん中の、境目すれすれの三角が1本。あとは余裕がある。</figcaption></figure>
+<figure class="k"><div class="h">テストデータ（54本）</div><!--fig lda_zone_te--><figcaption>外れなし。<em>正解率 100%</em>。</figcaption></figure>
+</div>
+<table class="tt"><thead><tr><th>学習に使った特徴</th><th>訓練</th><th>テスト</th></tr></thead><tbody>
+<tr><td>13個、全部</td><td class="num">100%</td><td class="num">100%</td></tr>
+<tr><td>PCA の2個</td><td class="num">98.4%</td><td class="num">92.6%</td></tr>
+<tr><td>LDA の2個</td><td class="num">100%</td><td class="num"><em>100%</em></td></tr>
+</tbody></table>
+<p>同じ2個でも、LDA は1本も外さない。正解を知って向きを選んだぶん、分類には強い。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>本では、訓練データで1本外れている</dt><dd>境目すれすれの、品種2の1本。1位と2位の点数が −1.94 と −1.97 で、ほとんど同点。scikit-learn の版で計算が少し変わり、どちらにも転ぶ（1.2.2 と 1.10 では、外れなし）。自分で <code>S_W</code> から作った W でも、この1本は外れる。本には、正則化を弱めれば境目が動いて当たるようになる、とある。それよりも、テストで全部当たることの方が大事。</dd>
+<dt>LDA だけで、分類もできる？</dt><dd>できる。<code>lda.predict(X_test_std)</code> で、そのまま答えが出る。このワインでは、それでもテスト100%。</dd>
+</dl></div>
+<div class="next"><p>PCA も LDA も、「掛けて足す」だけだった。それでは解けない形もある。</p></div>
+</section>
+
+<section class="sheet" id="c-5-3-1">
+<div class="no"><b>5.3</b>p.157〜158（5.3、5.3.1）</div>
+<h3>掛けて足すだけでは、<wbr>まとめられない形は？</h3>
+<div class="ans"><em>曲がった形</em>。まっすぐ影を落とすと、つぶれて重なる。</div>
+<p>これまでの方法の多くは、「データは、だいたい直線で分けられる」と考えていた。</p>
+<ul class="pt">
+<li>パーセプトロンは、直線で分けられないと終わらない（2.2）</li>
+<li>ADALINE・ロジスティック回帰・ふつうの SVM は、直線からはみ出した点を「ノイズのせい」と考える</li>
+</ul>
+<p>でも、現実のデータは、曲がっていることの方が多い。</p>
+<div class="g g2">
+<figure class="k"><div class="h">直線で分けられる</div><!--fig sep_ok--><figcaption>PCA や LDA が得意な形。</figcaption></figure>
+<figure class="k"><div class="h">曲がっている</div><!--fig sep_ring--><figcaption>どの向きに影を落としても、丸と三角が重なる。</figcaption></figure>
+</div>
+<h4>巻いた紙を、もう一度</h4>
+<p>1.2.3 で見た、巻いた紙（ロールケーキの形）。3次元の中に、2次元の紙が丸まって入っている。</p>
+<div class="g g2">
+<figure class="k"><div class="h">影を落とす（PCA のやり方）</div><!--fig roll_squash--><figcaption>違う層の点が重なる。</figcaption></figure>
+<figure class="k"><div class="h">巻きをほどく（非線形）</div><!--fig roll2d--><figcaption>紙の上の並びが、そのまま残る。</figcaption></figure>
+</div>
+<p>どれくらい違うか、うずまきの1周ちがいの2点で測ってみる。まっすぐ測ると <b>6.3</b>、紙の上を歩くと <b>59.6</b>（うずまきの半径が 6.3 から 12.6 になる所）。すぐ隣に見えて、本当は10倍近く遠い。</p>
+<p>この「高い次元の中に、丸まって入っている低い次元の面」を<b>多様体</b>（たようたい）と言う。それをほどいて広げる方法をまとめて、<b>多様体学習</b>と呼ぶ。Isomap（アイソマップ）や LLE（局所線形埋め込み）が代表。掛けて足すだけでは作れない変え方なので、<b>非線形の次元削減</b>とも言う。</p>
+<h4>強いけれど、使いにくい</h4>
+<p>つまみ（ハイパーパラメータ）が合わないと、<span class="miss">つぶれた、意味のない図</span>が出る。しかも、もとのデータは高次元なので目で見られず、<em>うまくほどけたのかを確かめにくい</em>。2次元や3次元では、足りないことも多い。だから今でも、分かりやすい PCA や LDA を使う人は多い。</p>
+<p>もっと知りたいときは、<a href="https://scikit-learn.org/stable/modules/manifold.html">scikit-learn の説明書</a>（英語）に、絵つきでまとまっている。</p>
+<div class="next"><p>その中で、「眺めるため」にいちばんよく使われるのが t-SNE。</p></div>
+</section>
+
+<section class="sheet" id="c-5-3-2">
+<div class="no"><b>5.3.2</b>p.158〜161</div>
+<h3>64次元のデータを、<wbr>1枚の図で見るには？</h3>
+<div class="ans"><b>t-SNE</b>。もとの空間で近い点を、<em>紙の上でも近くに</em>置く。</div>
+<p>t-SNE は、「ティースニー」と読む（t-distributed stochastic neighbor embedding、t分布型確率的近傍埋め込み）。</p>
+<h4>考え方：「ご近所さん」を守る</h4>
+<ol class="tejun">
+<li>もとの空間で、点どうしの距離を測り、<em>「ご近所さんである確率」</em>に直す。近いほど高い</li>
+<li>紙の上に点を置き、同じように確率を出す</li>
+<li>2つの確率が似るまで、紙の上の点を少しずつ動かす</li>
+</ol>
+<p>小さい例で、1 を計算してみる。ある点から見て、B は距離 1、C は距離 3 にいる。近さを \(e^{-d^2/2}\) で数にすると、</p>
+<table class="tt"><thead><tr><th>相手</th><th>距離</th><th>近さ \(e^{-d^2/2}\)</th><th>確率（合計が1になるよう割る）</th></tr></thead><tbody>
+<tr><td>B</td><td class="num">1</td><td class="num">0.607</td><td class="num"><em>98%</em></td></tr>
+<tr><td>C</td><td class="num">3</td><td class="num">0.011</td><td class="num">2%</td></tr>
+</tbody></table>
+<p>距離は3倍なのに、確率は約50倍違う。<em>近くの点だけを強く気にして、遠くの点はほとんど気にしない</em>。だから、曲がった形でも、ご近所どうしの並びは守られる。</p>
+<h4>手書き数字で試す</h4>
+<p>0 から 9 の手書き数字を、8×8 のマス目で写した画像が <b>1,797枚</b>。マス目1つの濃さが、1つの特徴。つまり<b>64次元</b>。</p>
+<div class="cd">
+<div><code>from sklearn.datasets import load_digits</code><span></span></div>
+<div><code>digits = load_digits()</code><span>scikit-learn に入っている練習用データ</span></div>
+<div><code> </code><span></span></div>
+<div><code>fig, ax = plt.subplots(1, 4)</code><span>横に4つ並べる</span></div>
+<div><code>for i in range(4):</code><span></span></div>
+<div class="i1"><code>    ax[i].imshow(digits.images[i], cmap='Greys')</code><span>最初の4枚を描く</span></div>
+<div><code>plt.show()</code><span></span></div>
+</div>
+<figure class="k wide"><!--fig dig4--><figcaption>最初の4枚。64個の数だけで、数字の形が見える。</figcaption></figure>
+<div class="cd">
+<div><code>digits.data.shape</code><span>→ (1797, 64)。1行が1枚、1列が1マス</span></div>
+</div>
+<p><code>digits.images</code> は 8×8 の絵の形、<code>digits.data</code> はそれを1行に並べた表の形。</p>
+<div class="cd">
+<div><code>y_digits = digits.target</code><span>正解の数字</span></div>
+<div><code>X_digits = digits.data</code><span>64個の特徴</span></div>
+<div><code> </code><span></span></div>
+<div><code>from sklearn.manifold import TSNE</code><span></span></div>
+<div class="on"><code>tsne = TSNE(n_components=2, init='pca',</code><span>2次元に。最初の置き場所は PCA で決める</span></div>
+<div class="on i3"><code>            random_state=123)</code><span></span></div>
+<div class="on"><code>X_digits_tsne = tsne.fit_transform(X_digits)</code><span>数秒かかる</span></div>
+</div>
+<p><code>init='pca'</code> は、最初に点を置く場所を、でたらめではなく PCA の結果にする指定。その方が、全体の並びがくずれにくいという研究がある（Kobak と Linderman、2021年）。</p>
+<div class="cd">
+<div><code>import matplotlib.patheffects as PathEffects</code><span>文字に、白い縁を付ける道具</span></div>
+<div><code> </code><span></span></div>
+<div><code>def plot_projection(x, colors):</code><span></span></div>
+<div class="i1"><code>    f = plt.figure(figsize=(8, 8))</code><span></span></div>
+<div class="i1"><code>    ax = plt.subplot(aspect='equal')</code><span>縦と横の目盛りを、同じ幅に</span></div>
+<div class="i1"><code>    for i in range(10):</code><span></span></div>
+<div class="i2"><code>        plt.scatter(x[colors == i, 0], x[colors == i, 1])</code><span>数字ごとに、色を変えて打つ</span></div>
+<div class="i1"><code>    for i in range(10):</code><span></span></div>
+<div class="i2"><code>        xtext, ytext = np.median(x[colors == i, :], axis=0)</code><span>その数字の、真ん中（中央値）</span></div>
+<div class="i2"><code>        txt = ax.text(xtext, ytext, str(i), fontsize=24)</code><span>そこに、数字を書く</span></div>
+<div class="i2"><code>        txt.set_path_effects([</code><span></span></div>
+<div class="i3"><code>            PathEffects.Stroke(linewidth=5, foreground="w"),</code><span></span></div>
+<div class="i3"><code>            PathEffects.Normal()])</code><span></span></div>
+<div><code> </code><span></span></div>
+<div><code>plot_projection(X_digits_tsne, y_digits)</code><span></span></div>
+<div><code>plt.show()</code><span></span></div>
+</div>
+<div class="g g2">
+<figure class="k"><div class="h">PCA で2個にすると</div><!--fig dig_pca--><figcaption>真ん中で混ざる。いちばん近い点が同じ数字なのは、<b>59%</b>。</figcaption></figure>
+<figure class="k"><div class="h">t-SNE で2個にすると</div><!--fig dig_tsne--><figcaption>数字ごとに<em>島</em>ができる。いちばん近い点が同じ数字なのは、<em>99%</em>。</figcaption></figure>
+</div>
+<p>（点は、1,797枚から240枚を選んで描いた。緑の大きい数字が、その数字の真ん中）</p>
+<p>t-SNE も、正解を使っていない。<code>y_digits</code> を渡したのは、色を付けるためだけ。それでも、同じ数字が集まる。</p>
+<p>完ぺきではない。別の島に入ってしまった数字もある。手書きなので、9 に見える 3 や、3 に見える 9 が、本当にある。</p>
+<h4>気をつけること</h4>
+<table class="tt"><thead><tr><th>できないこと</th><th>理由</th></tr></thead><tbody>
+<tr><td>新しいデータを、同じ図に足す</td><td>t-SNE は「混ぜ方」W を作らない。今ある点を、直接並べるだけ。<code>transform</code> も無い</td></tr>
+<tr><td>分類の前処理に使う</td><td>新しいデータを変えられないから。t-SNE は<em>眺める専用</em></td></tr>
+<tr><td>島と島の間の距離を、読む</td><td>ご近所だけを守っているので、遠くの距離は当てにならない</td></tr>
+</tbody></table>
+<p>つまみは、ほかにもある。<b>perplexity</b>（パープレキシティ。ご近所を、何点くらいと考えるか。はじめは 30）と、<b>学習率</b>（1回に、どれくらい動かすか）。値を変えると、図の見た目がかなり変わる。実際に触って確かめられる<a href="https://distill.pub/2016/misread-tsne/">すばらしい記事</a>（英語）がある。もとの論文は<a href="https://www.jmlr.org/papers/volume9/vandermaaten08a/vandermaaten08a.pdf">こちら</a>（英語）。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>似た方法に、UMAP がある</dt><dd>「ユーマップ」。t-SNE と同じくらいきれいな図が出て、たいてい t-SNE より速い。しかも<em>新しいデータも変えられる</em>ので、学習の前処理にも使える。scikit-learn には入っていないが、同じ書き方で使える<a href="https://umap-learn.readthedocs.io">道具</a>（英語）がある。</dd>
+</dl></div>
+</section>
+
+<section class="sheet" id="c-5-まとめ">
+<div class="no">第5章のふり返り</div>
+<h3>3つのまとめ方を、<wbr>見くらべる</h3>
+<h4>表でくらべる</h4>
+<table class="tt"><thead><tr><th></th><th>PCA</th><th>LDA</th><th>t-SNE</th></tr></thead><tbody>
+<tr><td>まとめる向き</td><td>いちばん広がる</td><td>クラスがいちばん分かれる</td><td>向きは無い。ご近所を守って並べる</td></tr>
+<tr><td>正解のラベル</td><td>使わない</td><td>使う</td><td>使わない</td></tr>
+<tr><td>変え方</td><td>掛けて足す（線形）</td><td>掛けて足す（線形）</td><td>曲がった形もほどく（非線形）</td></tr>
+<tr><td>何個まで</td><td>特徴の数まで</td><td>クラスの数−1 まで</td><td>ふつう2か3</td></tr>
+<tr><td>新しいデータ</td><td>変えられる</td><td>変えられる</td><td><span class="miss">変えられない</span></td></tr>
+<tr><td>使う場面</td><td>圧縮、眺める、分類の前</td><td>分類の前</td><td>眺めるだけ</td></tr>
+</tbody></table>
+<h4>PCA と LDA は、分解する行列が違うだけ</h4>
+<table class="tt"><thead><tr><th>手順</th><th>PCA</th><th>LDA</th></tr></thead><tbody>
+<tr><td>作る行列</td><td>共分散行列 \(\Sigma\)</td><td>\(\mathbf S_W^{-1}\mathbf S_B\)（間÷内）</td></tr>
+<tr><td>固有値の意味</td><td>その向きの分散</td><td>その向きの、クラスの分かれやすさ</td></tr>
+<tr><td>そのあと</td><td>大きい順に k 本選んで、W を作り、掛ける</td><td>同じ</td></tr>
+</tbody></table>
+<h4>第5章は、こうつながっている</h4>
+<ul class="chain">
+<li><span>捨てた特徴にも、情報がある</span><b>捨てずに混ぜて、少なくまとめる</b></li>
+<li><span>どの向きにまとめるか決めたい</span><b>いちばん広がる向き＝共分散行列の固有ベクトル（PCA）</b></li>
+<li><span>何個残すか決めたい</span><b>分散説明率を、足していって見る</b></li>
+<li><span>混ぜた特徴の意味が分からない</span><b>負荷量（もとの特徴との相関）を見る</b></li>
+<li><span>PCA は、品種を知らない</span><b>クラス間÷クラス内が大きい向きを選ぶ（LDA）</b></li>
+<li><span>曲がった形は、影では重なる</span><b>ご近所を守って並べる（t-SNE）。ただし眺める専用</b></li>
+</ul>
+<div class="ox"><div class="bh">分かったか確かめる（押すと答えが出る）</div><ol>
+<li class="oxq" data-a="x"><span class="oxt">PCA は、効かない特徴を捨てる方法</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：捨てない。全部を混ぜて、新しい特徴を作る</span></li>
+<li class="oxq" data-a="o"><span class="oxt">PCA の前には、標準化が要る</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">○：目盛りの大きい特徴だけに引っぱられるから</span></li>
+<li class="oxq" data-a="o"><span class="oxt">共分散行列の固有値は、その向きに影を落としたときの分散</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">○：だから、固有値がいちばん大きい向きが PC1</span></li>
+<li class="oxq" data-a="x"><span class="oxt">固有ベクトルの符号（＋−）が本と逆なら、計算が間違っている</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：向きを逆にしても、固有ベクトル。左右が逆の図になるだけ</span></li>
+<li class="oxq" data-a="o"><span class="oxt">PC1 と PC2 の間には、相関が無い</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">○：直角に取ってあるから</span></li>
+<li class="oxq" data-a="x"><span class="oxt">PCA は、正解のラベルを使って向きを選ぶ</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：使わない。使うのは LDA</span></li>
+<li class="oxq" data-a="x"><span class="oxt">10クラスのデータを、LDA で20個の特徴にまとめられる</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：最大で、10−1＝9個まで</span></li>
+<li class="oxq" data-a="o"><span class="oxt">LDA は、クラスの中が固まり、クラスどうしが離れる向きを選ぶ</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">○：間÷内 が大きい向き</span></li>
+<li class="oxq" data-a="x"><span class="oxt">訓練データを t-SNE で2個にして学習し、新しいデータも同じように変えて分類する</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：t-SNE は、新しいデータを変えられない。PCA・LDA・UMAP を使う</span></li>
+<li class="oxq" data-a="x"><span class="oxt">t-SNE の図で島が離れているほど、もとの空間でも遠い</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：守られているのは、ご近所の並びだけ。島の間の距離は当てにならない</span></li>
+</ol></div>
+<h4>手を動かして確かめる</h4>
+<p>次のコードは、<b>標準化 → PCA → 分類</b>を1本につないだ型。<code>n_components</code> に小数を渡すと、「分散の90%が残る数だけ」と頼める。</p>
+<div class="cd">
+<div><code>from sklearn.decomposition import PCA</code><span></span></div>
+<div><code>from sklearn.linear_model import LogisticRegression</code><span></span></div>
+<div><code>from sklearn.pipeline import make_pipeline</code><span>道具を、順番につなぐ（第6章）</span></div>
+<div><code>from sklearn.preprocessing import StandardScaler</code><span></span></div>
+<div><code> </code><span></span></div>
+<div><code>model = make_pipeline(</code><span></span></div>
+<div class="i1"><code>    StandardScaler(),</code><span></span></div>
+<div class="i1"><code>    PCA(n_components=0.9),</code><span>0〜1 の小数＝残したい割合。整数＝個数</span></div>
+<div class="i1"><code>    LogisticRegression(max_iter=5000))</code><span></span></div>
+<div><code>model.fit(X_train, y_train)</code><span>標準化していない、もとのデータを渡す</span></div>
+<div><code>print(model.named_steps['pca'].n_components_,</code><span>選ばれた個数 → <b>8</b></span></div>
+<div class="i1"><code>      model.score(X_test, y_test))</code><span>テストの正解率 → <b>1.0</b></span></div>
+</div>
+<ol class="task">
+<li><h5>1　主成分を何個にすると、テストが全部当たる？</h5>
+<p>1個から13個まで、順に試す。上の型を、そのまま使う。</p>
+<div class="cd">
+<div><code>for k in range(1, 14):</code><span></span></div>
+<div class="i1"><code>    m = make_pipeline(</code><span></span></div>
+<div class="i2"><code>        StandardScaler(), PCA(n_components=k),</code><span></span></div>
+<div class="i2"><code>        LogisticRegression(max_iter=5000))</code><span></span></div>
+<div class="i1"><code>    m.fit(X_train, y_train)</code><span></span></div>
+<div class="i1"><code>    print(k, round(m.score(X_test, y_test), 3))</code><span></span></div>
+</div>
+<details><summary>答え</summary>
+<p>1個で 87.0%、2〜4個で 92.6%、5個で 94.4%、6〜7個で 98.1%、<b>8個から100%</b>。分散の90%を残す数（8個）と、ちょうど同じになった。13個のうち5個ぶんは、無くても困らない。</p>
+<p>（本文の 5.1.5 は <code>multi_class='ovr'</code> を付けているので、1個・5個・7個のときだけ、少し違う数になる）</p>
+</details>
+</li>
+<li><h5>2　標準化を忘れると、どうなる？</h5>
+<p>同じ2個でも、標準化するかしないかで比べる。</p>
+<div class="cd">
+<div><code>without = make_pipeline(</code><span>標準化なし</span></div>
+<div class="i1"><code>    PCA(n_components=2),</code><span></span></div>
+<div class="i1"><code>    LogisticRegression(max_iter=5000))</code><span></span></div>
+<div><code>with_std = make_pipeline(</code><span>標準化あり</span></div>
+<div class="i1"><code>    StandardScaler(), PCA(n_components=2),</code><span></span></div>
+<div class="i1"><code>    LogisticRegression(max_iter=5000))</code><span></span></div>
+<div><code>for m in [without, with_std]:</code><span></span></div>
+<div class="i1"><code>    m.fit(X_train, y_train)</code><span></span></div>
+<div class="i1"><code>    ratio = m.named_steps['pca'].explained_variance_ratio_</code><span></span></div>
+<div class="i1"><code>    print(ratio.round(3), round(m.score(X_test, y_test), 3))</code><span></span></div>
+</div>
+<details><summary>答え</summary>
+<p>標準化なしだと、分散説明率は 0.998 と 0.002。1個でほぼ100%なので、うまくいったように見える。でも、テストの正解率は <b>64.8%</b>。Proline 1つを見ているだけだから。標準化すると、分散説明率は 0.370 と 0.184 に下がるのに、正解率は <b>92.6%</b> に上がる。<em>分散説明率が高ければ良い、とは限らない</em>。</p>
+</details>
+</li>
+<li><h5>3　手書き数字の64個は、何個まで減らせる？</h5>
+<div class="cd">
+<div><code>from sklearn.datasets import load_digits</code><span></span></div>
+<div><code>from sklearn.model_selection import train_test_split</code><span></span></div>
+<div><code>D = load_digits()</code><span></span></div>
+<div><code>U_train, U_test, v_train, v_test = train_test_split(</code><span>ワインの変数とまざらない名前にする</span></div>
+<div class="i1"><code>    D.data, D.target, test_size=0.3, random_state=0,</code><span></span></div>
+<div class="i1"><code>    stratify=D.target)</code><span></span></div>
+<div><code>for k in [2, 5, 10, 20, 40, 64]:</code><span></span></div>
+<div class="i1"><code>    m = make_pipeline(</code><span></span></div>
+<div class="i2"><code>        PCA(n_components=k),</code><span>目盛りがどれも同じ（濃さ 0〜16）なので、標準化しない</span></div>
+<div class="i2"><code>        LogisticRegression(max_iter=5000))</code><span></span></div>
+<div class="i1"><code>    m.fit(U_train, v_train)</code><span></span></div>
+<div class="i1"><code>    ratio = m.named_steps['pca'].explained_variance_ratio_.sum()</code><span></span></div>
+<div class="i1"><code>    print(k, round(ratio, 2), round(m.score(U_test, v_test), 3))</code><span></span></div>
+</div>
+<details><summary>答え</summary>
+<p>2個で約58%、5個で 85.0%、<b>10個で 94.1%</b>、20個で約95%、64個全部で 96.7%。（約と書いた所は、実行するたびに少し変わる。大きい表のときの PCA は、乱数を使った速い計算をするから）64個を10個にしても、正解率は2.6ポイントしか落ちない。画像の端のマスはいつも白く、隣のマスどうしは似ているので、まとめやすい。</p>
+</details>
+</li>
+</ol>
+<h4>英語では、こう書く</h4>
+<div class="en">
+<div><b>次元削減</b><span>dimensionality reduction</span></div>
+<div><b>特徴量抽出</b><span>feature extraction</span></div>
+<div><b>主成分分析</b><span>principal component analysis (PCA)</span></div>
+<div><b>主成分</b><span>principal component</span></div>
+<div><b>分散</b><span>variance</span></div>
+<div><b>共分散行列</b><span>covariance matrix</span></div>
+<div><b>固有ベクトル・固有値</b><span>eigenvector / eigenvalue</span></div>
+<div><b>固有分解</b><span>eigendecomposition</span></div>
+<div><b>分散説明率</b><span>explained variance ratio</span></div>
+<div><b>射影</b><span>projection</span></div>
+<div><b>負荷量</b><span>loading</span></div>
+<div><b>線形判別分析</b><span>linear discriminant analysis (LDA)</span></div>
+<div><b>クラス内変動行列</b><span>within-class scatter matrix</span></div>
+<div><b>クラス間変動行列</b><span>between-class scatter matrix</span></div>
+<div><b>階数</b><span>rank</span></div>
+<div><b>多様体学習</b><span>manifold learning</span></div>
+</div>
+<p>標準化して、PCA でまとめて、学習する。手順が増えてきた。「何個にまとめるか」「正則化の強さ」と、決めるつまみも増えた。これを1本につないで、<b>テストデータを汚さずに</b>、いちばん良いつまみを選ぶ方法が、次の第6章。</p>
 </section>
 
 </div>
