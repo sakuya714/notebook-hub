@@ -5634,7 +5634,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div><code>x_max = X_train_std[:, 0].max() + 1</code><span></span></div>
 <div><code>y_min = X_train_std[:, 1].min() - 1</code><span></span></div>
 <div><code>y_max = X_train_std[:, 1].max() + 1</code><span></span></div>
-<div><code>xx, yy = np.meshgrid(np.arange(x_min, x_max, 0.1),</code><span>細かい点を、すき間なく並べる（2.3 と同じ）</span></div>
+<div><code>xx, yy = np.meshgrid(np.arange(x_min, x_max, 0.1),</code><span>細かい点を、すき間なく並べる（2.2.2 と同じ）</span></div>
 <div class="i4"><code>                     np.arange(y_min, y_max, 0.1))</code><span></span></div>
 <div><code>f, axarr = plt.subplots(nrows=2, ncols=2,</code><span>図を 2×2 に並べる</span></div>
 <div class="i4"><code>                        sharex='col', sharey='row',</code><span></span></div>
@@ -5927,7 +5927,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <p>500本作れば、時間も、覚えておく量も、500倍近くになる。良くなるのは、たいてい数ポイント。見合うかどうかは、考えて決める。</p>
 <p>有名な例が <b>Netflix Prize</b>（<a href="https://en.wikipedia.org/wiki/Netflix_Prize">説明</a>、英語）。映画の好みを当てるコンテストで、賞金は100万ドル。優勝したのは、たくさんのモデルのアンサンブルだった。でも Netflix は、そのままは使わなかった。精度の伸びが、本番に入れる手間に見合わない、という判断だった（<a href="https://netflixtechblog.com/netflix-recommendations-beyond-the-5-stars-part-1-55838468f429">本人たちの説明</a>、英語）。</p>
 <div class="qa"><b>ここで迷いやすい</b><dl>
-<dt>AdaBoost の結果が、本と違う</dt><dd>新しい scikit-learn では、中の計算のしかたが1種類に減った。1.2 では本と同じ 1.000/0.917、1.10 では 0.968/0.917 になる。テストの点は同じ。</dd>
+<dt>AdaBoost の結果が、本と違う</dt><dd>新しい scikit-learn では、中の計算のしかたが1種類に減った。版が 1.2 なら本と同じ 1.000/0.917、1.10 なら 0.968/0.917 になる。テストの点は同じ。</dd>
 <dt>バギングと AdaBoost が、同じ 0.917。どちらがいい？</dt><dd>この24本では、決められない。テストを見て選ぶのも、だめ（6.2.1）。訓練データの交差検証で比べる。</dd>
 </dl></div>
 <div class="next"><p>重みを変える代わりに、「差」そのものを次に渡す方法がある。</p></div>
@@ -5954,7 +5954,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>7.5.2</b>p.225〜226</div>
 <h3>なぜ「勾配」と<wbr>言う？</h3>
 <div class="ans">差の正体が、<em>損失を減らす向き（マイナスの勾配）</em>だから。</div>
-<p>2.4 の勾配降下法と、同じ考え方。あのときは、損失が減る向きに<b>重み</b>を少しずつ動かした。今度は、損失が減る向きに<b>予測</b>を少しずつ動かす。その動かし方を、木に覚えさせる。</p>
+<p>2.3.1 の勾配降下法と、同じ考え方。あのときは、損失が減る向きに<b>重み</b>を少しずつ動かした。今度は、損失が減る向きに<b>予測</b>を少しずつ動かす。その動かし方を、木に覚えさせる。</p>
 <ol class="tejun">
 <li><b>はじめの予測</b>を、全員同じ値にする。損失がいちばん小さくなる1つの数（\(F_0\)）</li>
 <li><b>差を出す</b>。予測をどちらに動かせば、損失が減るか（2a）</li>
