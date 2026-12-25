@@ -226,15 +226,15 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 </style>
 
 <nav class="chips" aria-label="目次">
-<a href="#c-目次">目次</a><a href="#c-全体の地図">地図</a><a href="#c-1-1">1章</a><a href="#c-1-4">1.4 順番</a><a href="#c-1-5">1.5 Python</a><a href="#c-2-1">2章</a><a href="#c-2-2-1">2.2 コード</a><a href="#c-2-3">2.3 ADALINE</a><a href="#c-3-1">3章</a><a href="#c-3-3">3.3 確率</a><a href="#c-3-4-1">3.4 SVM</a><a href="#c-3-5-1">3.5 カーネル</a><a href="#c-3-6">3.6 木</a><a href="#c-3-7">3.7 k-NN</a><a href="#c-4-1-1">4章</a><a href="#c-4-2-1">4.2 文字</a><a href="#c-4-3">4.3 分ける</a><a href="#c-4-4">4.4 大きさ</a><a href="#c-4-5-1">4.5 選ぶ</a><a href="#c-4-6">4.6 重要度</a><a href="#c-5-1">5章</a><a href="#c-5-1-1">5.1 PCA</a><a href="#c-5-2-1">5.2 LDA</a><a href="#c-5-3-1">5.3 t-SNE</a><a href="#c-6-1-1">6章</a><a href="#c-6-1-2">6.1 つなぐ</a><a href="#c-6-2-1">6.2 測る</a><a href="#c-6-3-1">6.3 見分ける</a><a href="#c-6-4-1">6.4 探す</a><a href="#c-6-5-1">6.5 ものさし</a><a href="#c-6-6">6.6 かたより</a>
+<a href="#c-目次">目次</a><a href="#c-全体の地図">地図</a><a href="#c-1-1">1章</a><a href="#c-1-4">1.4 順番</a><a href="#c-1-5">1.5 Python</a><a href="#c-2-1">2章</a><a href="#c-2-2-1">2.2 コード</a><a href="#c-2-3">2.3 ADALINE</a><a href="#c-3-1">3章</a><a href="#c-3-3">3.3 確率</a><a href="#c-3-4-1">3.4 SVM</a><a href="#c-3-5-1">3.5 カーネル</a><a href="#c-3-6">3.6 木</a><a href="#c-3-7">3.7 k-NN</a><a href="#c-4-1-1">4章</a><a href="#c-4-2-1">4.2 文字</a><a href="#c-4-3">4.3 分ける</a><a href="#c-4-4">4.4 大きさ</a><a href="#c-4-5-1">4.5 選ぶ</a><a href="#c-4-6">4.6 重要度</a><a href="#c-5-1">5章</a><a href="#c-5-1-1">5.1 PCA</a><a href="#c-5-2-1">5.2 LDA</a><a href="#c-5-3-1">5.3 t-SNE</a><a href="#c-6-1-1">6章</a><a href="#c-6-1-2">6.1 つなぐ</a><a href="#c-6-2-1">6.2 測る</a><a href="#c-6-3-1">6.3 見分ける</a><a href="#c-6-4-1">6.4 探す</a><a href="#c-6-5-1">6.5 ものさし</a><a href="#c-6-6">6.6 かたより</a><a href="#c-7-1">7章</a><a href="#c-7-2-1">7.2 多数決</a><a href="#c-7-3-1">7.3 バギング</a><a href="#c-7-4-1">7.4 AdaBoost</a><a href="#c-7-5-1">7.5 勾配</a>
 </nav>
 
 <div class="zk">
 <header class="cover">
-<div class="eyebrow">『Python機械学習プログラミング PyTorch &amp; scikit-learn編』の第1〜6章を、自分の言葉で書き直したノート</div>
-<h1><span class="t">Python機械学習</span><span class="k">第1〜6章</span></h1>
+<div class="eyebrow">『Python機械学習プログラミング PyTorch &amp; scikit-learn編』の第1〜7章を、自分の言葉で書き直したノート</div>
+<h1><span class="t">Python機械学習</span><span class="k">第1〜7章</span></h1>
 <p class="lead">本を開かなくても、ここを上から読めば身につくように書いた。番号と順番は本の節と同じで、抜かした節は無い。見出しの下の太い1行が、その節の答え。節の頭の帯が、全体の中の今いる場所。</p>
-<div id="c-目次"><div class="toc"><div><b>第1章　言葉と流れと道具</b><div><a href="#c-1-1" class="" data-g="どんな技術"><i>1.1</i>機械学習は何をする技術か<u>p.2</u></a><a href="#c-1-2" class="" data-g="3つの種類" data-s="3つを比べる"><i>1.2</i>3種類の機械学習<u>p.2〜3</u></a><a href="#c-1-2-1" class="sub" data-s="教師あり"><i>1.2.1</i>教師あり学習：分類と回帰<u>p.3〜6</u></a><a href="#c-1-2-2" class="sub" data-s="強化"><i>1.2.2</i>強化学習<u>p.6〜7</u></a><a href="#c-1-2-3" class="sub" data-s="教師なし"><i>1.2.3</i>教師なし学習：クラスタリングと次元削減<u>p.7〜9</u></a><a href="#c-1-3" class="" data-g="記号と言葉"><i>1.3</i>記号と言葉の読み方<u>p.9〜12</u></a><a href="#c-1-4" class="" data-g="作る順番" data-s="地図"><i>1.4</i>作る順番の地図<u>p.12〜14</u></a><a href="#c-1-4-1" class="sub" data-s="前処理"><i>1.4.1</i>前処理<u>p.12〜13</u></a><a href="#c-1-4-2" class="sub" data-s="モデルを選ぶ"><i>1.4.2</i>モデルを選ぶ<u>p.13〜14</u></a><a href="#c-1-4-3" class="sub" data-s="実力を測る"><i>1.4.3</i>実力を測る<u>p.14</u></a><a href="#c-1-5" class="" data-g="道具"><i>1.5</i>Python・pip・conda・環境<u>p.14〜18</u></a><a href="#c-1-まとめ" class=""><i></i>ふり返り<u>p.18</u></a></div></div><div><b>第2章　線の見つけ方</b><div><a href="#c-2-1" class="" data-g="パーセプトロン" data-s="始まり"><i>2.1</i>神経細胞のまね<u>p.19〜20</u></a><a href="#c-2-1-1" class="sub" data-s="答えの出し方"><i>2.1.1</i>答えの出し方<u>p.20〜22</u></a><a href="#c-2-1-2" class="sub" data-s="直し方"><i>2.1.2</i>直し方（学習規則）<u>p.22〜25</u></a><a href="#c-2-2-1" class="sub" data-g="コード" data-s="自分で書く"><i>2.2.1</i>パーセプトロンのコード<u>p.26〜29</u></a><a href="#c-2-2-2" class="sub" data-s="花で動かす"><i>2.2.2</i>アヤメで動かす<u>p.29〜35</u></a><a href="#c-2-3" class="" data-g="ADALINE" data-s="考え方"><i>2.3</i>ADALINE<u>p.35〜36</u></a><a href="#c-2-3-1" class="sub" data-s="坂を下る"><i>2.3.1</i>坂を下る（勾配降下法）<u>p.36〜39</u></a><a href="#c-2-3-2" class="sub" data-s="コードと学習率"><i>2.3.2</i>ADALINE のコードと学習率<u>p.39〜43</u></a><a href="#c-2-3-3" class="sub" data-s="標準化"><i>2.3.3</i>標準化<u>p.43〜45</u></a><a href="#c-2-3-4" class="sub" data-s="少しずつ進む"><i>2.3.4</i>確率的勾配降下法<u>p.45〜50</u></a><a href="#c-2-まとめ" class=""><i></i>ふり返り<u>p.50</u></a></div></div><div class="w"><b>第3章　分類の方法を、使いくらべる</b><div><a href="#c-3-1" class="" data-g="選び方"><i>3.1</i>方法の選び方<u>p.52</u></a><a href="#c-3-2" class="" data-g="scikit-learn"><i>3.2</i>scikit-learn の使い方<u>p.52〜57</u></a><a href="#c-3-3" class="" data-g="ロジスティック回帰" data-s="何が足りない"><i>3.3</i>ロジスティック回帰<u>p.58</u></a><a href="#c-3-3-1" class="sub" data-s="確率に変える"><i>3.3.1</i>合計点を確率に変える<u>p.58〜62</u></a><a href="#c-3-3-2" class="sub" data-s="外れ具合を測る"><i>3.3.2</i>確率の損失<u>p.62〜65</u></a><a href="#c-3-3-3" class="sub" data-s="自分で書く"><i>3.3.3</i>自分で書くコード<u>p.65〜68</u></a><a href="#c-3-3-4" class="sub" data-s="3種類に広げる"><i>3.3.4</i>scikit-learn で3種類<u>p.68〜71</u></a><a href="#c-3-3-5" class="sub" data-s="合わせすぎを防ぐ"><i>3.3.5</i>正則化<u>p.71〜75</u></a><a href="#c-3-4-1" class="sub" data-g="SVM" data-s="いちばん広い道"><i>3.4.1</i>SVM：いちばん広い道<u>p.75〜76</u></a><a href="#c-3-4-2" class="sub" data-s="はみ出しを許す"><i>3.4.2</i>はみ出しを許す<u>p.76〜78</u></a><a href="#c-3-4-3" class="sub" data-s="データが多いとき"><i>3.4.3</i>データが多すぎるとき<u>p.78</u></a><a href="#c-3-5-1" class="sub" data-g="カーネル" data-s="持ち上げて分ける"><i>3.5.1</i>カーネル：持ち上げて分ける<u>p.78〜80</u></a><a href="#c-3-5-2" class="sub" data-s="計算の近道"><i>3.5.2</i>カーネルトリックと RBF<u>p.80〜84</u></a><a href="#c-3-6" class="" data-g="決定木" data-s="どんな方法"><i>3.6</i>決定木<u>p.84</u></a><a href="#c-3-6-1" class="sub" data-s="良い質問"><i>3.6.1</i>良い質問の選び方<u>p.84〜90</u></a><a href="#c-3-6-2" class="sub" data-s="花で育てる"><i>3.6.2</i>花で木を育てる<u>p.90〜92</u></a><a href="#c-3-6-3" class="sub" data-s="たくさん育てる"><i>3.6.3</i>ランダムフォレスト<u>p.92〜95</u></a><a href="#c-3-7" class="" data-g="k 最近傍法"><i>3.7</i>k 最近傍法<u>p.95〜99</u></a><a href="#c-3-まとめ" class=""><i></i>ふり返り<u>p.99</u></a></div></div><div class="w"><b>第4章　データを整える</b><div><a href="#c-4-1-1" class="" data-g="抜けた値" data-s="見つける"><i>4.1</i>抜けた値を見つける<u>p.101〜103</u></a><a href="#c-4-1-2" class="sub" data-s="捨てる"><i>4.1.2</i>行や列を捨てる<u>p.103〜104</u></a><a href="#c-4-1-3" class="sub" data-s="埋める"><i>4.1.3</i>平均などで埋める<u>p.104〜105</u></a><a href="#c-4-1-4" class="sub" data-s="fit と transform"><i>4.1.4</i>fit と transform の役目<u>p.105〜106</u></a><a href="#c-4-2-1" class="" data-g="文字の値" data-s="2つの種類"><i>4.2</i>順序と名義、2つの種類<u>p.106〜107</u></a><a href="#c-4-2-2" class="sub" data-s="練習用の表"><i>4.2.2</i>練習用の表を作る<u>p.107</u></a><a href="#c-4-2-3" class="sub" data-s="順番あり"><i>4.2.3</i>順番のある文字を数字に<u>p.107〜108</u></a><a href="#c-4-2-4" class="sub" data-s="ラベル"><i>4.2.4</i>ラベルを番号に<u>p.108〜109</u></a><a href="#c-4-2-5" class="sub" data-s="one-hot"><i>4.2.5</i>順番の無い文字：one-hot<u>p.109〜112</u></a><a href="#c-4-2-6" class="sub" data-s="境目で分ける"><i>4.2.6</i>差が分からない順序の値<u>p.112</u></a><a href="#c-4-3" class="" data-g="分ける"><i>4.3</i>ワインのデータを、訓練とテストに<u>p.113〜115</u></a><a href="#c-4-4" class="" data-g="大きさ"><i>4.4</i>特徴の大きさをそろえる<u>p.115〜117</u></a><a href="#c-4-5-1" class="" data-g="特徴を選ぶ" data-s="L1 と L2"><i>4.5</i>過学習を減らす手と、L1・L2<u>p.117〜118</u></a><a href="#c-4-5-2" class="sub" data-s="L2 の絵"><i>4.5.2</i>L2 を絵で見る<u>p.118〜120</u></a><a href="#c-4-5-3" class="sub" data-s="L1 で 0 にする"><i>4.5.3</i>L1 で、要らない重みを 0 に<u>p.120〜123</u></a><a href="#c-4-5-4" class="sub" data-s="1つずつ外す"><i>4.5.4</i>1つずつ外して選ぶ（SBS）<u>p.123〜129</u></a><a href="#c-4-6" class="" data-g="重要度"><i>4.6</i>ランダムフォレストの重要度<u>p.130〜132</u></a><a href="#c-4-まとめ" class=""><i></i>ふり返り<u>p.132</u></a></div></div><div class="w"><b>第5章　特徴を少なくまとめる</b><div><a href="#c-5-1" class="" data-g="PCA" data-s="混ぜて減らす"><i>5.1</i>捨てずに、混ぜて減らす<u>p.133</u></a><a href="#c-5-1-1" class="sub" data-s="広がる向き"><i>5.1.1</i>いちばん広がる向きと、7つの手順<u>p.134〜135</u></a><a href="#c-5-1-1b" class="sub" data-s="固有ベクトル"><i>5.1.1</i>固有ベクトルと固有値<u>p.135</u></a><a href="#c-5-1-2" class="sub" data-s="取り出す"><i>5.1.2</i>ワインの主成分を取り出す<u>p.135〜138</u></a><a href="#c-5-1-3" class="sub" data-s="何個残す"><i>5.1.3</i>何個残すか：分散説明率<u>p.138〜139</u></a><a href="#c-5-1-4" class="sub" data-s="2個に変える"><i>5.1.4</i>13個を2個に変える<u>p.139〜142</u></a><a href="#c-5-1-5" class="sub" data-s="道具で"><i>5.1.5</i>scikit-learn の PCA<u>p.142〜145</u></a><a href="#c-5-1-6" class="sub" data-s="中身を見る"><i>5.1.6</i>主成分の中身：負荷量<u>p.145〜146</u></a><a href="#c-5-2-1" class="" data-g="LDA" data-s="分かれる向き"><i>5.2</i>PCA と LDA の違い<u>p.147〜148</u></a><a href="#c-5-2-2" class="sub" data-s="間÷内"><i>5.2.2</i>「分かれている」の測り方と、手順<u>p.148</u></a><a href="#c-5-2-3" class="sub" data-s="2つの行列"><i>5.2.3</i>2つの変動行列<u>p.149〜151</u></a><a href="#c-5-2-4" class="sub" data-s="何個まで"><i>5.2.4</i>線形判別を選ぶ。クラスの数−1まで<u>p.151〜154</u></a><a href="#c-5-2-5" class="sub" data-s="試す"><i>5.2.5</i>データを変えて、分類する<u>p.154〜156</u></a><a href="#c-5-3-1" class="" data-g="t-SNE" data-s="曲がった形"><i>5.3</i>曲がった形と、多様体学習<u>p.157〜158</u></a><a href="#c-5-3-2" class="sub" data-s="ご近所を守る"><i>5.3.2</i>t-SNE で、手書き数字を眺める<u>p.158〜161</u></a><a href="#c-5-まとめ" class=""><i></i>ふり返り<u>p.162</u></a></div></div><div class="w"><b>第6章　モデルを正しく測り、つまみを決める</b><div><a href="#c-6-1-1" class="" data-g="つなぐ" data-s="データ"><i>6.1</i>この章のデータ<u>p.163〜165</u></a><a href="#c-6-1-2" class="sub" data-s="1本につなぐ"><i>6.1.2</i>前処理と学習を1本につなぐ<u>p.165〜166</u></a><a href="#c-6-2-1" class="" data-g="測る" data-s="3つに分ける"><i>6.2.1</i>テストデータを何度も使わない<u>p.167〜168</u></a><a href="#c-6-2-2" class="sub" data-s="交差検証"><i>6.2.2</i>k分割交差検証<u>p.168〜172</u></a><a href="#c-6-3-1" class="" data-g="見分ける" data-s="学習曲線"><i>6.3.1</i>データを増やすべきか：学習曲線<u>p.172〜174</u></a><a href="#c-6-3-2" class="sub" data-s="検証曲線"><i>6.3.2</i>つまみの良い値：検証曲線<u>p.175〜176</u></a><a href="#c-6-4-1" class="" data-g="探す" data-s="全部試す"><i>6.4.1</i>グリッドサーチ<u>p.176〜178</u></a><a href="#c-6-4-2" class="sub" data-s="ランダム"><i>6.4.2</i>ランダムサーチ<u>p.178〜180</u></a><a href="#c-6-4-3" class="sub" data-s="早めに捨てる"><i>6.4.3</i>Successive Halving<u>p.180〜181</u></a><a href="#c-6-4-4" class="sub" data-s="入れ子"><i>6.4.4</i>モデルどうしを公平に比べる<u>p.182〜183</u></a><a href="#c-6-5-1" class="" data-g="ものさし" data-s="混同行列"><i>6.5.1</i>外し方は2種類：混同行列<u>p.183〜185</u></a><a href="#c-6-5-2" class="sub" data-s="再現率"><i>6.5.2</i>再現率・適合率・F1・MCC<u>p.185〜188</u></a><a href="#c-6-5-3" class="sub" data-s="ROC"><i>6.5.3</i>ROC曲線とAUC<u>p.188〜190</u></a><a href="#c-6-5-4" class="sub" data-s="3種類以上"><i>6.5.4</i>3種類以上のときの平均<u>p.190〜191</u></a><a href="#c-6-6" class="" data-g="かたより"><i>6.6</i>片方のクラスが少ないとき<u>p.191〜193</u></a><a href="#c-6-まとめ" class=""><i></i>ふり返り<u>p.194</u></a></div></div></div></div>
+<div id="c-目次"><div class="toc"><div><b>第1章　言葉と流れと道具</b><div><a href="#c-1-1" class="" data-g="どんな技術"><i>1.1</i>機械学習は何をする技術か<u>p.2</u></a><a href="#c-1-2" class="" data-g="3つの種類" data-s="3つを比べる"><i>1.2</i>3種類の機械学習<u>p.2〜3</u></a><a href="#c-1-2-1" class="sub" data-s="教師あり"><i>1.2.1</i>教師あり学習：分類と回帰<u>p.3〜6</u></a><a href="#c-1-2-2" class="sub" data-s="強化"><i>1.2.2</i>強化学習<u>p.6〜7</u></a><a href="#c-1-2-3" class="sub" data-s="教師なし"><i>1.2.3</i>教師なし学習：クラスタリングと次元削減<u>p.7〜9</u></a><a href="#c-1-3" class="" data-g="記号と言葉"><i>1.3</i>記号と言葉の読み方<u>p.9〜12</u></a><a href="#c-1-4" class="" data-g="作る順番" data-s="地図"><i>1.4</i>作る順番の地図<u>p.12〜14</u></a><a href="#c-1-4-1" class="sub" data-s="前処理"><i>1.4.1</i>前処理<u>p.12〜13</u></a><a href="#c-1-4-2" class="sub" data-s="モデルを選ぶ"><i>1.4.2</i>モデルを選ぶ<u>p.13〜14</u></a><a href="#c-1-4-3" class="sub" data-s="実力を測る"><i>1.4.3</i>実力を測る<u>p.14</u></a><a href="#c-1-5" class="" data-g="道具"><i>1.5</i>Python・pip・conda・環境<u>p.14〜18</u></a><a href="#c-1-まとめ" class=""><i></i>ふり返り<u>p.18</u></a></div></div><div><b>第2章　線の見つけ方</b><div><a href="#c-2-1" class="" data-g="パーセプトロン" data-s="始まり"><i>2.1</i>神経細胞のまね<u>p.19〜20</u></a><a href="#c-2-1-1" class="sub" data-s="答えの出し方"><i>2.1.1</i>答えの出し方<u>p.20〜22</u></a><a href="#c-2-1-2" class="sub" data-s="直し方"><i>2.1.2</i>直し方（学習規則）<u>p.22〜25</u></a><a href="#c-2-2-1" class="sub" data-g="コード" data-s="自分で書く"><i>2.2.1</i>パーセプトロンのコード<u>p.26〜29</u></a><a href="#c-2-2-2" class="sub" data-s="花で動かす"><i>2.2.2</i>アヤメで動かす<u>p.29〜35</u></a><a href="#c-2-3" class="" data-g="ADALINE" data-s="考え方"><i>2.3</i>ADALINE<u>p.35〜36</u></a><a href="#c-2-3-1" class="sub" data-s="坂を下る"><i>2.3.1</i>坂を下る（勾配降下法）<u>p.36〜39</u></a><a href="#c-2-3-2" class="sub" data-s="コードと学習率"><i>2.3.2</i>ADALINE のコードと学習率<u>p.39〜43</u></a><a href="#c-2-3-3" class="sub" data-s="標準化"><i>2.3.3</i>標準化<u>p.43〜45</u></a><a href="#c-2-3-4" class="sub" data-s="少しずつ進む"><i>2.3.4</i>確率的勾配降下法<u>p.45〜50</u></a><a href="#c-2-まとめ" class=""><i></i>ふり返り<u>p.50</u></a></div></div><div class="w"><b>第3章　分類の方法を、使いくらべる</b><div><a href="#c-3-1" class="" data-g="選び方"><i>3.1</i>方法の選び方<u>p.52</u></a><a href="#c-3-2" class="" data-g="scikit-learn"><i>3.2</i>scikit-learn の使い方<u>p.52〜57</u></a><a href="#c-3-3" class="" data-g="ロジスティック回帰" data-s="何が足りない"><i>3.3</i>ロジスティック回帰<u>p.58</u></a><a href="#c-3-3-1" class="sub" data-s="確率に変える"><i>3.3.1</i>合計点を確率に変える<u>p.58〜62</u></a><a href="#c-3-3-2" class="sub" data-s="外れ具合を測る"><i>3.3.2</i>確率の損失<u>p.62〜65</u></a><a href="#c-3-3-3" class="sub" data-s="自分で書く"><i>3.3.3</i>自分で書くコード<u>p.65〜68</u></a><a href="#c-3-3-4" class="sub" data-s="3種類に広げる"><i>3.3.4</i>scikit-learn で3種類<u>p.68〜71</u></a><a href="#c-3-3-5" class="sub" data-s="合わせすぎを防ぐ"><i>3.3.5</i>正則化<u>p.71〜75</u></a><a href="#c-3-4-1" class="sub" data-g="SVM" data-s="いちばん広い道"><i>3.4.1</i>SVM：いちばん広い道<u>p.75〜76</u></a><a href="#c-3-4-2" class="sub" data-s="はみ出しを許す"><i>3.4.2</i>はみ出しを許す<u>p.76〜78</u></a><a href="#c-3-4-3" class="sub" data-s="データが多いとき"><i>3.4.3</i>データが多すぎるとき<u>p.78</u></a><a href="#c-3-5-1" class="sub" data-g="カーネル" data-s="持ち上げて分ける"><i>3.5.1</i>カーネル：持ち上げて分ける<u>p.78〜80</u></a><a href="#c-3-5-2" class="sub" data-s="計算の近道"><i>3.5.2</i>カーネルトリックと RBF<u>p.80〜84</u></a><a href="#c-3-6" class="" data-g="決定木" data-s="どんな方法"><i>3.6</i>決定木<u>p.84</u></a><a href="#c-3-6-1" class="sub" data-s="良い質問"><i>3.6.1</i>良い質問の選び方<u>p.84〜90</u></a><a href="#c-3-6-2" class="sub" data-s="花で育てる"><i>3.6.2</i>花で木を育てる<u>p.90〜92</u></a><a href="#c-3-6-3" class="sub" data-s="たくさん育てる"><i>3.6.3</i>ランダムフォレスト<u>p.92〜95</u></a><a href="#c-3-7" class="" data-g="k 最近傍法"><i>3.7</i>k 最近傍法<u>p.95〜99</u></a><a href="#c-3-まとめ" class=""><i></i>ふり返り<u>p.99</u></a></div></div><div class="w"><b>第4章　データを整える</b><div><a href="#c-4-1-1" class="" data-g="抜けた値" data-s="見つける"><i>4.1</i>抜けた値を見つける<u>p.101〜103</u></a><a href="#c-4-1-2" class="sub" data-s="捨てる"><i>4.1.2</i>行や列を捨てる<u>p.103〜104</u></a><a href="#c-4-1-3" class="sub" data-s="埋める"><i>4.1.3</i>平均などで埋める<u>p.104〜105</u></a><a href="#c-4-1-4" class="sub" data-s="fit と transform"><i>4.1.4</i>fit と transform の役目<u>p.105〜106</u></a><a href="#c-4-2-1" class="" data-g="文字の値" data-s="2つの種類"><i>4.2</i>順序と名義、2つの種類<u>p.106〜107</u></a><a href="#c-4-2-2" class="sub" data-s="練習用の表"><i>4.2.2</i>練習用の表を作る<u>p.107</u></a><a href="#c-4-2-3" class="sub" data-s="順番あり"><i>4.2.3</i>順番のある文字を数字に<u>p.107〜108</u></a><a href="#c-4-2-4" class="sub" data-s="ラベル"><i>4.2.4</i>ラベルを番号に<u>p.108〜109</u></a><a href="#c-4-2-5" class="sub" data-s="one-hot"><i>4.2.5</i>順番の無い文字：one-hot<u>p.109〜112</u></a><a href="#c-4-2-6" class="sub" data-s="境目で分ける"><i>4.2.6</i>差が分からない順序の値<u>p.112</u></a><a href="#c-4-3" class="" data-g="分ける"><i>4.3</i>ワインのデータを、訓練とテストに<u>p.113〜115</u></a><a href="#c-4-4" class="" data-g="大きさ"><i>4.4</i>特徴の大きさをそろえる<u>p.115〜117</u></a><a href="#c-4-5-1" class="" data-g="特徴を選ぶ" data-s="L1 と L2"><i>4.5</i>過学習を減らす手と、L1・L2<u>p.117〜118</u></a><a href="#c-4-5-2" class="sub" data-s="L2 の絵"><i>4.5.2</i>L2 を絵で見る<u>p.118〜120</u></a><a href="#c-4-5-3" class="sub" data-s="L1 で 0 にする"><i>4.5.3</i>L1 で、要らない重みを 0 に<u>p.120〜123</u></a><a href="#c-4-5-4" class="sub" data-s="1つずつ外す"><i>4.5.4</i>1つずつ外して選ぶ（SBS）<u>p.123〜129</u></a><a href="#c-4-6" class="" data-g="重要度"><i>4.6</i>ランダムフォレストの重要度<u>p.130〜132</u></a><a href="#c-4-まとめ" class=""><i></i>ふり返り<u>p.132</u></a></div></div><div class="w"><b>第5章　特徴を少なくまとめる</b><div><a href="#c-5-1" class="" data-g="PCA" data-s="混ぜて減らす"><i>5.1</i>捨てずに、混ぜて減らす<u>p.133</u></a><a href="#c-5-1-1" class="sub" data-s="広がる向き"><i>5.1.1</i>いちばん広がる向きと、7つの手順<u>p.134〜135</u></a><a href="#c-5-1-1b" class="sub" data-s="固有ベクトル"><i>5.1.1</i>固有ベクトルと固有値<u>p.135</u></a><a href="#c-5-1-2" class="sub" data-s="取り出す"><i>5.1.2</i>ワインの主成分を取り出す<u>p.135〜138</u></a><a href="#c-5-1-3" class="sub" data-s="何個残す"><i>5.1.3</i>何個残すか：分散説明率<u>p.138〜139</u></a><a href="#c-5-1-4" class="sub" data-s="2個に変える"><i>5.1.4</i>13個を2個に変える<u>p.139〜142</u></a><a href="#c-5-1-5" class="sub" data-s="道具で"><i>5.1.5</i>scikit-learn の PCA<u>p.142〜145</u></a><a href="#c-5-1-6" class="sub" data-s="中身を見る"><i>5.1.6</i>主成分の中身：負荷量<u>p.145〜146</u></a><a href="#c-5-2-1" class="" data-g="LDA" data-s="分かれる向き"><i>5.2</i>PCA と LDA の違い<u>p.147〜148</u></a><a href="#c-5-2-2" class="sub" data-s="間÷内"><i>5.2.2</i>「分かれている」の測り方と、手順<u>p.148</u></a><a href="#c-5-2-3" class="sub" data-s="2つの行列"><i>5.2.3</i>2つの変動行列<u>p.149〜151</u></a><a href="#c-5-2-4" class="sub" data-s="何個まで"><i>5.2.4</i>線形判別を選ぶ。クラスの数−1まで<u>p.151〜154</u></a><a href="#c-5-2-5" class="sub" data-s="試す"><i>5.2.5</i>データを変えて、分類する<u>p.154〜156</u></a><a href="#c-5-3-1" class="" data-g="t-SNE" data-s="曲がった形"><i>5.3</i>曲がった形と、多様体学習<u>p.157〜158</u></a><a href="#c-5-3-2" class="sub" data-s="ご近所を守る"><i>5.3.2</i>t-SNE で、手書き数字を眺める<u>p.158〜161</u></a><a href="#c-5-まとめ" class=""><i></i>ふり返り<u>p.162</u></a></div></div><div class="w"><b>第6章　モデルを正しく測り、つまみを決める</b><div><a href="#c-6-1-1" class="" data-g="つなぐ" data-s="データ"><i>6.1</i>この章のデータ<u>p.163〜165</u></a><a href="#c-6-1-2" class="sub" data-s="1本につなぐ"><i>6.1.2</i>前処理と学習を1本につなぐ<u>p.165〜166</u></a><a href="#c-6-2-1" class="" data-g="測る" data-s="3つに分ける"><i>6.2.1</i>テストデータを何度も使わない<u>p.167〜168</u></a><a href="#c-6-2-2" class="sub" data-s="交差検証"><i>6.2.2</i>k分割交差検証<u>p.168〜172</u></a><a href="#c-6-3-1" class="" data-g="見分ける" data-s="学習曲線"><i>6.3.1</i>データを増やすべきか：学習曲線<u>p.172〜174</u></a><a href="#c-6-3-2" class="sub" data-s="検証曲線"><i>6.3.2</i>つまみの良い値：検証曲線<u>p.175〜176</u></a><a href="#c-6-4-1" class="" data-g="探す" data-s="全部試す"><i>6.4.1</i>グリッドサーチ<u>p.176〜178</u></a><a href="#c-6-4-2" class="sub" data-s="ランダム"><i>6.4.2</i>ランダムサーチ<u>p.178〜180</u></a><a href="#c-6-4-3" class="sub" data-s="早めに捨てる"><i>6.4.3</i>Successive Halving<u>p.180〜181</u></a><a href="#c-6-4-4" class="sub" data-s="入れ子"><i>6.4.4</i>モデルどうしを公平に比べる<u>p.182〜183</u></a><a href="#c-6-5-1" class="" data-g="ものさし" data-s="混同行列"><i>6.5.1</i>外し方は2種類：混同行列<u>p.183〜185</u></a><a href="#c-6-5-2" class="sub" data-s="再現率"><i>6.5.2</i>再現率・適合率・F1・MCC<u>p.185〜188</u></a><a href="#c-6-5-3" class="sub" data-s="ROC"><i>6.5.3</i>ROC曲線とAUC<u>p.188〜190</u></a><a href="#c-6-5-4" class="sub" data-s="3種類以上"><i>6.5.4</i>3種類以上のときの平均<u>p.190〜191</u></a><a href="#c-6-6" class="" data-g="かたより"><i>6.6</i>片方のクラスが少ないとき<u>p.191〜193</u></a><a href="#c-6-まとめ" class=""><i></i>ふり返り<u>p.194</u></a></div></div><div class="w"><b>第7章　何個ものモデルに、多数決をさせる</b><div><a href="#c-7-1" class="" data-g="なぜ強い"><i>7.1</i>なぜ、集めると強くなるか<u>p.195〜199</u></a><a href="#c-7-2-1" class="" data-g="多数決" data-s="票の重み"><i>7.2.1</i>多数決を自分で作る<u>p.199〜204</u></a><a href="#c-7-2-2" class="sub" data-s="3つを集める"><i>7.2.2</i>3つのモデルを集めて試す<u>p.204〜207</u></a><a href="#c-7-2-3" class="sub" data-s="中身とつまみ"><i>7.2.3</i>分けた面と、中のつまみ<u>p.207〜212</u></a><a href="#c-7-3-1" class="" data-g="バギング" data-s="くじ引き"><i>7.3.1</i>データをくじ引きで変える<u>p.212〜213</u></a><a href="#c-7-3-2" class="sub" data-s="効くもの"><i>7.3.2</i>ワインで、1本の木と比べる<u>p.213〜216</u></a><a href="#c-7-4-1" class="" data-g="AdaBoost" data-s="仕組み"><i>7.4.1</i>外れを、次に引きつぐ<u>p.216〜222</u></a><a href="#c-7-4-2" class="sub" data-s="使う"><i>7.4.2</i>切り株500本で試す<u>p.222〜224</u></a><a href="#c-7-5-1" class="" data-g="勾配" data-s="差を渡す"><i>7.5.1</i>AdaBoost との違い<u>p.224〜225</u></a><a href="#c-7-5-2" class="sub" data-s="手順"><i>7.5.2</i>勾配ブースティングの手順<u>p.225〜226</u></a><a href="#c-7-5-3" class="sub" data-s="分類の式"><i>7.5.3</i>分類のときの差と、葉の答え<u>p.226〜228</u></a><a href="#c-7-5-4" class="sub" data-s="手で計算"><i>7.5.4</i>3人のデータで手計算<u>p.228〜230</u></a><a href="#c-7-5-5" class="sub" data-s="XGBoost"><i>7.5.5</i>XGBoost を使う<u>p.230〜232</u></a><a href="#c-7-まとめ" class=""><i></i>ふり返り<u>p.232</u></a></div></div></div></div>
 </header>
 
 <section class="sheet" id="c-はじめに">
@@ -247,15 +247,15 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <figure class="k"><div class="h"><i>3</i>線を引く</div><!--fig iris_split--><figcaption>線より上なら三角、下なら丸。この線があれば、<b>新しく拾った花</b>も見分けられる。</figcaption></figure>
 </div>
 <p>3 の線は、人が目で見て引いたものではない。100本のデータから、プログラムが自分で見つけた線。<b>どうやって見つけたのか？</b> 第2章は、ほぼこの1問だけを解いている。第1章は、その前に、言葉と流れと道具をそろえる章。第3章は、花を3種類に増やして、7つの方法で同じ問いを解く章。</p>
-<p>そのあとは、同じ流れをもっと確かにしていく。第4章は、学習の前に、データの抜けや文字を整える章。第5章は、たくさんの特徴を、少ない数にまとめる章。第6章は、できたモデルを正しく測り、つまみを決める章。</p>
+<p>そのあとは、同じ流れをもっと確かにしていく。第4章は、学習の前に、データの抜けや文字を整える章。第5章は、たくさんの特徴を、少ない数にまとめる章。第6章は、できたモデルを正しく測り、つまみを決める章。第7章は、いくつものモデルに多数決をさせる章。</p>
 <h4>読み方</h4>
 <table class="tt"><thead><tr><th class="nw">周</th><th>読む所</th></tr></thead><tbody>
 <tr><td class="nw">1周目</td><td>太い1行、本文、図、表。コードは緑の行だけ眺める。7割分かれば先へ進む</td></tr>
 <tr><td class="nw">2周目</td><td>コードと「ここで迷いやすい」を読み、章の最後の問題を解く</td></tr>
 </tbody></table>
-<table class="tt tmin"><thead><tr><th>かかる分</th><th>1章</th><th>2章</th><th>3章</th><th>4章</th><th>5章</th><th>6章</th></tr></thead><tbody>
-<tr><td>1周目</td><td>25</td><td>30</td><td>50</td><td>25</td><td>25</td><td>35</td></tr>
-<tr><td>2周目</td><td>5</td><td>20</td><td>30</td><td>30</td><td>30</td><td>35</td></tr>
+<table class="tt tmin"><thead><tr><th>かかる分</th><th>1章</th><th>2章</th><th>3章</th><th>4章</th><th>5章</th><th>6章</th><th>7章</th></tr></thead><tbody>
+<tr><td>1周目</td><td>25</td><td>30</td><td>50</td><td>25</td><td>25</td><td>25</td><td>20</td></tr>
+<tr><td>2周目</td><td>5</td><td>20</td><td>30</td><td>30</td><td>30</td><td>30</td><td>35</td></tr>
 </tbody></table>
 <p class="cap">1分に500字で計算した目安。コードを動かす時間は別</p>
 <p>コードは、右上の「コピー」を押すと、右側の説明を除いて写せる。1.5 で用意する Jupyter に、章の頭から順に貼れば動く。</p>
@@ -268,7 +268,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="bmap" id="bmap">
 <div class="bg"><b>土台<u>言葉と道具</u></b><div><a class="bc" href="#c-1-1"><i>1</i><span>言葉・流れ・道具</span><small>機械学習の3種類、作る順番、Python</small></a></div></div>
 <div class="bg"><b>分類の基本<u>方法を覚える</u></b><div><a class="bc" href="#c-2-1"><i>2</i><span>自分で書く</span><small>パーセプトロン、ADALINE、勾配降下法</small></a><a class="bc" href="#c-3-1"><i>3</i><span>道具を借りて、使いくらべる</span><small>ロジスティック回帰、SVM、決定木、ランダムフォレスト、k 最近傍法</small></a></div></div>
-<div class="bg"><b>うまく作る技術<u>成績を上げる</u></b><div><a class="bc" href="#c-4-1-1"><i>4</i><span>データを整える</span><small>抜けた値、文字の特徴、特徴量選択</small></a><a class="bc" href="#c-5-1"><i>5</i><span>特徴を少なくまとめる</span><small>主成分分析（PCA）、LDA、t-SNE</small></a><a class="bc" href="#c-6-1-1"><i>6</i><span>正しく測って、調整する</span><small>交差検証、グリッドサーチ、適合率と再現率</small></a><div class="bc"><i>7</i><span>モデルを組み合わせる</span><small>バギング、AdaBoost、勾配ブースティング</small></div></div></div>
+<div class="bg"><b>うまく作る技術<u>成績を上げる</u></b><div><a class="bc" href="#c-4-1-1"><i>4</i><span>データを整える</span><small>抜けた値、文字の特徴、特徴量選択</small></a><a class="bc" href="#c-5-1"><i>5</i><span>特徴を少なくまとめる</span><small>主成分分析（PCA）、LDA、t-SNE</small></a><a class="bc" href="#c-6-1-1"><i>6</i><span>正しく測って、調整する</span><small>交差検証、グリッドサーチ、適合率と再現率</small></a><a class="bc" href="#c-7-1"><i>7</i><span>モデルを組み合わせる</span><small>バギング、AdaBoost、勾配ブースティング</small></a></div></div>
 <div class="bg"><b>いろいろな問題<u>分類の外へ</u></b><div><div class="bc"><i>8</i><span>文章を分類する</span><small>映画の感想が良いか悪いか、TF-IDF</small></div><div class="bc"><i>9</i><span>数を当てる（回帰）</span><small>線形回帰、RANSAC、多項式回帰</small></div><div class="bc"><i>10</i><span>まとまりを見つける</span><small>k-means、階層的クラスタリング、DBSCAN</small></div></div></div>
 <div class="bg"><b>ニューラルネット<u>ディープラーニングの土台</u></b><div><div class="bc"><i>11</i><span>自分で書く</span><small>多層パーセプトロン、誤差逆伝播法</small></div><div class="bc"><i>12</i><span>PyTorch に慣れる</span><small>テンソル、データの渡し方、活性化関数</small></div><div class="bc"><i>13</i><span>PyTorch を使いこなす</span><small>自動微分、PyTorch Lightning</small></div></div></div>
 <div class="bg"><b>ディープラーニング<u>データの形ごとに</u></b><div><div class="bc"><i>14</i><span>画像</span><small>畳み込みニューラルネット（CNN）</small></div><div class="bc"><i>15</i><span>順番のあるデータ</span><small>RNN、LSTM</small></div><div class="bc"><i>16</i><span>文章</span><small>Transformer、GPT、BERT</small></div><div class="bc"><i>17</i><span>新しいデータを作る</span><small>敵対的生成ネットワーク（GAN）</small></div><div class="bc"><i>18</i><span>つながりのあるデータ</span><small>グラフニューラルネット（GNN）</small></div></div></div>
@@ -5327,6 +5327,913 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div><b>データの漏れ</b><span>data leakage</span></div>
 </div>
 <p>1つのモデルを、正しく測って、正しく選べるようになった。次は、<b>何個ものモデルに多数決をさせて</b>、1つのときより強くする。それが、第7章のアンサンブル学習。</p>
+</section>
+
+
+<div class="chd" data-c="7"><h2>第7章　何個ものモデルに、多数決をさせる</h2><p>1人の専門家より、何人かで相談した方が、間違いは減る。機械学習でも同じ。1つずつは大したことのないモデルでも、うまく組み合わせると、ずっと強くなる。これが<b>アンサンブル学習</b>（ensemble、合奏）。この章でできるようになることは3つ。①なぜ組み合わせると強くなるのかを、計算で説明できる。②<b>バギング</b>と<b>ブースティング</b>の違いが分かり、使い分けられる。③実務やコンテストでよく使われる <b>XGBoost</b> を動かせる。</p>
+<dl class="wh"><dt>ここまで</dt><dd>1つのモデルを、正しく測って選べる（第6章）。</dd><dt class="on">この章</dt><dd class="on">1.4 の地図の「学習」に、もう一段強い道具を足す。表のデータでは、今も主役。</dd><dt>このあと</dt><dd>第8章は、ここまでの道具で、映画の感想文が「ほめている」か「けなしている」かを当てる。</dd></dl></div>
+
+<section class="sheet" id="c-7-1">
+<div class="no"><b>7.1</b>p.195〜199</div>
+<h3>なぜ、集めると<wbr>強くなる？</h3>
+<div class="ans"><em>間違い方がばらばらなら</em>、多数決で間違いが打ち消されるから。</div>
+<p><b>アンサンブル法</b>は、いくつかのモデルの答えをまとめて、1つの答えにする方法。まとめ方の基本は、多数決。</p>
+<figure class="k wide"><!--fig vote3--><figcaption>2種類に分けるときは、半分を超えた方（<b>多数決</b>）。3種類以上のときは、半分に届かなくても、いちばん票の多いもの（<b>相対多数決</b>）。</figcaption></figure>
+<figure class="k wide"><!--fig ens_flow--><figcaption>流れは、学習 → それぞれが答える → 投票。モデルは、種類の違うもの（決定木・SVM・ロジスティック回帰など）でも、同じ種類にデータを少しずつ変えて学習させたものでもいい。3.6.3 のランダムフォレストは、後の方。</figcaption></figure>
+<p>いちばん多い値を<b>最頻値</b>（mode）と言う。答えを \(\hat{y}\)、\(j\) 番目のモデルの答えを \(C_j(x)\) と書くと、</p>
+<div class="eq">\[\hat{y}=\text{mode}\{C_1(x),\,C_2(x),\,\ldots,\,C_m(x)\}\]</div>
+<p>クラスを ＋1 と −1 にしておけば、<em>全部足して、0 以上なら ＋1</em>、と書いても同じ。</p>
+<h4>11個集めると、間違いは 25% から 3.4% に減る</h4>
+<p>1個ずつは、4回に1回（25%）まちがえるモデルを、11個集める。多数決がまちがえるのは、11個のうち<b>6個以上が、同時に</b>まちがえたときだけ。</p>
+<figure class="k wide"><!--fig binom--><figcaption>同時にまちがえる数の確率。ふつうは2個か3個で、6個以上になるのは、全部足しても 3.4% しかない。</figcaption></figure>
+<p>計算はこう。「\(k\) 個がまちがえ、残りが当たる」確率を、\(k\) が6から11まで足す。誤分類率を \(\varepsilon\)（イプシロン）と書く。</p>
+<div class="eq">\[P=\sum_{k=6}^{11}\binom{11}{k}\,0.25^{k}\,(1-0.25)^{11-k}=0.034\]</div>
+<dl class="terms">
+<dt>\(0.25^k\)</dt><dd>\(k\) 個がまちがえる確率</dd>
+<dt>\((1-0.25)^{11-k}\)</dt><dd>残りが当たる確率</dd>
+<dt>\(\binom{11}{k}\)</dt><dd>11個から、まちがえる \(k\) 個を選ぶ選び方の数。<b>二項係数</b>と言う。高校で習う \({}_{11}C_k\) と同じ</dd>
+</dl>
+<p>二項係数は、\(\frac{n!}{(n-k)!\,k!}\) で計算する。<code>!</code> は階乗で、3!＝3×2×1＝6。手で確かめるなら、<b>3個</b>のときが簡単。まちがえるのは、2個か3個が外れたときだけ。</p>
+<div class="eq">\[3\times0.25^2\times0.75+0.25^3=0.141+0.016=0.156\]</div>
+<p>3個でも、25% が 15.6% に減っている。</p>
+<div class="cd">
+<div><code>from scipy.special import comb</code><span>選び方の数（二項係数）を計算する道具</span></div>
+<div><code>import math</code><span></span></div>
+<div><code> </code><span></span></div>
+<div class="on"><code>def ensemble_error(n_classifier, error):</code><span>モデルの数と、1個の誤分類率を渡す</span></div>
+<div class="on i1"><code>    k_start = int(math.ceil(n_classifier / 2.))</code><span>半分以上。<code>ceil</code> は切り上げ（5.5 → 6）</span></div>
+<div class="on i1"><code>    probs = [comb(n_classifier, k)</code><span></span></div>
+<div class="on i3"><code>             * error**k</code><span></span></div>
+<div class="on i3"><code>             * (1-error)**(n_classifier - k)</code><span></span></div>
+<div class="on i3"><code>             for k in range(k_start, n_classifier + 1)]</code><span>6個、7個、…、11個のときの確率</span></div>
+<div class="on i1"><code>    return sum(probs)</code><span>全部足す</span></div>
+<div><code> </code><span></span></div>
+<div><code>ensemble_error(n_classifier=11, error=0.25)</code><span>→ <b>0.0343</b></span></div>
+</div>
+<h4>1個の強さを変えてみる</h4>
+<div class="cd">
+<div><code>import numpy as np</code><span></span></div>
+<div><code>import matplotlib.pyplot as plt</code><span></span></div>
+<div><code>error_range = np.arange(0.0, 1.01, 0.01)</code><span>0%、1%、…、100%</span></div>
+<div><code>ens_errors = [ensemble_error(n_classifier=11, error=error)</code><span></span></div>
+<div class="i3"><code>              for error in error_range]</code><span></span></div>
+<div><code>plt.plot(error_range, ens_errors,</code><span></span></div>
+<div class="i2"><code>         label='Ensemble error', linewidth=2)</code><span></span></div>
+<div><code>plt.plot(error_range, error_range, linestyle='--',</code><span>1個のままのとき</span></div>
+<div class="i2"><code>         label='Base error', linewidth=2)</code><span></span></div>
+<div><code>plt.xlabel('Base error')</code><span></span></div>
+<div><code>plt.ylabel('Base/Ensemble error')</code><span></span></div>
+<div><code>plt.legend(loc='upper left')</code><span></span></div>
+<div><code>plt.grid(alpha=0.5)</code><span></span></div>
+<div><code>plt.show()</code><span></span></div>
+</div>
+<figure class="k wide"><!--fig ens_err--><figcaption>緑が、11個の多数決。点線（1個のまま）より下なら、集めた方が得。1個が 50% より少しでも良ければ得になり、数を増やすほど、差は大きくなる。</figcaption></figure>
+<p>条件は2つ。</p>
+<ul class="pt">
+<li>1個ずつが、<b>当てずっぽう（50%）より良い</b>こと。悪いモデルを集めると、もっと悪くなる</li>
+<li><b>まちがい方が、ばらばら</b>なこと。全員が同じ問題でまちがえるなら、何個集めても同じ</li>
+</ul>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>本当に、まちがい方はばらばら？</dt><dd>完全には、ならない。同じデータで学習するので、難しい問題ではみんな外れる。だから、上の計算ほどは減らない。<b>どうやって、ばらばらにするか</b>が、この章のテーマ。バギングもブースティングも、そのための工夫。</dd>
+<dt>モデルの数が偶数で、同点になったら？</dt><dd>この計算では、半分以上が外れたら「まちがい」と数えている（10個なら、5対5も外れ扱い）。同点を避けたいなら、奇数にする。</dd>
+</dl></div>
+<div class="next"><p>仕組みは分かった。まずは、多数決を自分で作ってみる。</p></div>
+</section>
+
+<section class="sheet" id="c-7-2-1">
+<div class="no"><b>7.2.1</b>p.199〜204（7.2、7.2.1）</div>
+<h3>強いモデルの1票を、<wbr>重くするには？</h3>
+<div class="ans">票に<em>重みを掛けて</em>足す。答えではなく<em>確率</em>を足す方法もある。</div>
+<p>3つのモデルが、0、0、1 と答えたとする。ふつうの多数決なら、2対1で <b>0</b>。</p>
+<p>でも、3つ目のモデルがとても優秀なら、その1票を重くしたい。重みを 0.2、0.2、0.6 にすると、</p>
+<table class="tt"><thead><tr><th>クラス</th><th>票の合計</th><th></th></tr></thead><tbody>
+<tr><td>0</td><td>0.2＋0.2＝0.4</td><td></td></tr>
+<tr><td>1</td><td>0.6</td><td><em>こちらの勝ち</em></td></tr>
+</tbody></table>
+<p>0.6 は 0.2 の3倍なので、「3つ目だけ3票持っている」（0、0、1、1、1 の多数決）と考えても同じ。式ではこう書く。</p>
+<div class="eq">\[\hat{y}=\arg\max_{i}\sum_{j=1}^{m}w_j\,\chi\bigl(C_j(x)=i\bigr)\]</div>
+<dl class="terms">
+<dt>\(\arg\max_i\)</dt><dd>いちばん大きくなる \(i\)（クラス）を答える</dd>
+<dt>\(w_j\)</dt><dd>\(j\) 番目のモデルの重み</dd>
+<dt>\(\chi(\cdots)\)</dt><dd>中身が合っていれば 1、違えば 0。「カイ」と読む。票を入れたかどうかを表す</dd>
+</dl>
+<div class="cd">
+<div><code>import numpy as np</code><span></span></div>
+<div class="on"><code>np.argmax(np.bincount([0, 0, 1],</code><span><code>bincount</code>：0 と 1 が何票か数える</span></div>
+<div class="on i4"><code>                      weights=[0.2, 0.2, 0.6]))</code><span>重み付きで数えると [0.4, 0.6] → 答えは <b>1</b></span></div>
+</div>
+<h4>確率を平均する</h4>
+<p>「たぶん0」と「絶対に0」を、同じ1票にするのは、もったいない。確率を出せるモデル（3.3.1）なら、<b>確率に重みを掛けて足す</b>。</p>
+<table class="tt"><thead><tr><th>モデル</th><th>重み</th><th>0 の確率</th><th>1 の確率</th></tr></thead><tbody>
+<tr><td>C1</td><td class="num">0.2</td><td class="num">0.9</td><td class="num">0.1</td></tr>
+<tr><td>C2</td><td class="num">0.2</td><td class="num">0.8</td><td class="num">0.2</td></tr>
+<tr><td>C3</td><td class="num">0.6</td><td class="num">0.4</td><td class="num">0.6</td></tr>
+<tr><td>重みを掛けて足す</td><td></td><td class="num"><em>0.58</em></td><td class="num">0.42</td></tr>
+</tbody></table>
+<p>0 の方は、0.2×0.9＋0.2×0.8＋0.6×0.4＝0.58。答えは <b>0</b> になる。3つ目は「1」と言ったが、自信は 60% しかなかった。</p>
+<div class="cd">
+<div><code>ex = np.array([[0.9, 0.1],</code><span></span></div>
+<div class="i3"><code>               [0.8, 0.2],</code><span></span></div>
+<div class="i3"><code>               [0.4, 0.6]])</code><span></span></div>
+<div class="on"><code>p = np.average(ex, axis=0, weights=[0.2, 0.2, 0.6])</code><span>列ごとに、重み付きの平均</span></div>
+<div><code>p</code><span>→ [0.58, 0.42]</span></div>
+</div>
+<div class="cd">
+<div><code>np.argmax(p)</code><span>→ <b>0</b></span></div>
+</div>
+<h4>1つのクラスにまとめる</h4>
+<p>長いけれど、やっていることは「全部を学習する」「全部に聞いて、まとめる」の2つだけ。</p>
+<div class="cd">
+<div><code>from sklearn.base import BaseEstimator, ClassifierMixin</code><span></span></div>
+<div><code>from sklearn.base import clone</code><span></span></div>
+<div><code>from sklearn.preprocessing import LabelEncoder</code><span></span></div>
+<div><code>from sklearn.pipeline import _name_estimators</code><span>モデルに、自動で名前を付ける道具</span></div>
+<div><code> </code><span></span></div>
+<div><code>class MajorityVoteClassifier(ClassifierMixin,</code><span>この2つを受けつぐと、<code>score</code> や</span></div>
+<div class="i4"><code>                             BaseEstimator):</code><span><code>set_params</code> が、書かなくても使える</span></div>
+<div class="i1"><code>    def __init__(self, classifiers,</code><span></span></div>
+<div class="i4"><code>                 vote='classlabel', weights=None):</code><span><code>vote</code>：答えの多数決か、確率の平均か</span></div>
+<div class="i2"><code>        self.classifiers = classifiers</code><span></span></div>
+<div class="i2"><code>        self.named_classifiers = {</code><span></span></div>
+<div class="i3"><code>            key: value for key, value</code><span></span></div>
+<div class="i3"><code>            in _name_estimators(classifiers)}</code><span></span></div>
+<div class="i2"><code>        self.vote = vote</code><span></span></div>
+<div class="i2"><code>        self.weights = weights</code><span></span></div>
+<div><code> </code><span></span></div>
+<div class="i1"><code>    def fit(self, X, y):</code><span></span></div>
+<div class="i2"><code>        if self.vote not in ('probability', 'classlabel'):</code><span>指定のまちがいを、先に見つける</span></div>
+<div class="i3"><code>            raise ValueError(</code><span></span></div>
+<div class="i4"><code>                "vote must be 'probability' or "</code><span></span></div>
+<div class="i4"><code>                f"'classlabel'; got (vote={self.vote})")</code><span></span></div>
+<div class="i2"><code>        if (self.weights and</code><span></span></div>
+<div class="i4"><code>                len(self.weights) != len(self.classifiers)):</code><span></span></div>
+<div class="i3"><code>            raise ValueError(</code><span></span></div>
+<div class="i4"><code>                'Number of classifiers and weights must '</code><span></span></div>
+<div class="i4"><code>                f'be equal; got {len(self.weights)} weights, '</code><span></span></div>
+<div class="i4"><code>                f'{len(self.classifiers)} classifiers')</code><span></span></div>
+<div class="i2"><code>        self.lablenc_ = LabelEncoder()</code><span>クラスの名前を、0、1、… に直す</span></div>
+<div class="i2"><code>        self.lablenc_.fit(y)</code><span></span></div>
+<div class="i2"><code>        self.classes_ = self.lablenc_.classes_</code><span></span></div>
+<div class="i2"><code>        self.classifiers_ = []</code><span></span></div>
+<div class="i2"><code>        for clf in self.classifiers:</code><span></span></div>
+<div class="on i3"><code>            fitted_clf = clone(clf).fit(</code><span>1つずつ写しを作って、学習する</span></div>
+<div class="on i4"><code>                X, self.lablenc_.transform(y))</code><span></span></div>
+<div class="i3"><code>            self.classifiers_.append(fitted_clf)</code><span></span></div>
+<div class="i2"><code>        return self</code><span></span></div>
+<div><code> </code><span></span></div>
+<div class="i1"><code>    def predict(self, X):</code><span></span></div>
+<div class="i2"><code>        if self.vote == 'probability':</code><span></span></div>
+<div class="i3"><code>            maj_vote = np.argmax(self.predict_proba(X), axis=1)</code><span>確率の平均で決める</span></div>
+<div class="i2"><code>        else:</code><span></span></div>
+<div class="i3"><code>            predictions = np.asarray(</code><span></span></div>
+<div class="i4"><code>                [clf.predict(X) for clf in self.classifiers_]).T</code><span>全員の答えを集める。<code>.T</code> で、1行が1件になる</span></div>
+<div class="on i3"><code>            maj_vote = np.apply_along_axis(</code><span>1行ずつ、</span></div>
+<div class="on i4"><code>                lambda x: np.argmax(</code><span></span></div>
+<div class="on i4"><code>                    np.bincount(x, weights=self.weights)),</code><span>重み付きの多数決をする</span></div>
+<div class="on i4"><code>                axis=1, arr=predictions)</code><span></span></div>
+<div class="i2"><code>        return self.lablenc_.inverse_transform(maj_vote)</code><span>0、1 を、もとの名前に戻す</span></div>
+<div><code> </code><span></span></div>
+<div class="i1"><code>    def predict_proba(self, X):</code><span></span></div>
+<div class="i2"><code>        probas = np.asarray(</code><span></span></div>
+<div class="i3"><code>            [clf.predict_proba(X) for clf in self.classifiers_])</code><span></span></div>
+<div class="i2"><code>        return np.average(probas, axis=0,</code><span>確率の、重み付き平均</span></div>
+<div class="i4"><code>                          weights=self.weights)</code><span></span></div>
+<div><code> </code><span></span></div>
+<div class="i1"><code>    def get_params(self, deep=True):</code><span>グリッドサーチ（6.4.1）で、中のつまみを触れるように</span></div>
+<div class="i2"><code>        if not deep:</code><span></span></div>
+<div class="i3"><code>            return super().get_params(deep=False)</code><span></span></div>
+<div class="i2"><code>        out = self.named_classifiers.copy()</code><span></span></div>
+<div class="i2"><code>        for name, step in self.named_classifiers.items():</code><span></span></div>
+<div class="i3"><code>            for key, value in step.get_params(deep=True).items():</code><span></span></div>
+<div class="i4"><code>                out[f'{name}__{key}'] = value</code><span>「モデルの名前__つまみの名前」</span></div>
+<div class="i2"><code>        return out</code><span></span></div>
+</div>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>自分で作らないといけない？</dt><dd>ふだんは要らない。scikit-learn に、もっと高機能な <a href="https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.VotingClassifier.html"><code>VotingClassifier</code></a>（英語）がある。<code>voting='hard'</code> が答えの多数決、<code>'soft'</code> が確率の平均。</dd>
+<dt>本と、継ぐ順番が違う</dt><dd>本は <code>(BaseEstimator, ClassifierMixin)</code>。新しい scikit-learn（1.10 で確認）でこの順のまま次の節の交差検証をすると、結果が <code>nan</code>（計算できない）になる。<code>ClassifierMixin</code> を先に書けば、1.2 でも 1.10 でも、同じ結果になった。</dd>
+</dl></div>
+<div class="next"><p>3つの違うモデルを集めて、試す。</p></div>
+</section>
+
+<section class="sheet" id="c-7-2-2">
+<div class="no"><b>7.2.2</b>p.204〜207</div>
+<h3>本当に、1つのときより<wbr>良くなる？</h3>
+<div class="ans">なった。単独では 0.85〜0.92 だった AUC が、3つで <em>0.98</em> に上がる。</div>
+<p>アヤメのデータを使う。やさしすぎるので、わざと難しくする。使うのは、見分けにくい2種類（Versicolor と Virginica）の100本だけ。特徴も、がく片の幅と花びらの長さの2つだけ。</p>
+<div class="cd">
+<div><code>from sklearn import datasets</code><span></span></div>
+<div><code>from sklearn.model_selection import train_test_split</code><span></span></div>
+<div><code>from sklearn.preprocessing import StandardScaler</code><span></span></div>
+<div><code>iris = datasets.load_iris()</code><span></span></div>
+<div><code>X, y = iris.data[50:, [1, 2]], iris.target[50:]</code><span>51本目から後ろ＝あとの2種類</span></div>
+<div><code>le = LabelEncoder()</code><span></span></div>
+<div><code>y = le.fit_transform(y)</code><span>1、2 を、0、1 に直す</span></div>
+<div><code>X_train, X_test, y_train, y_test = \</code><span></span></div>
+<div class="i1"><code>    train_test_split(X, y, test_size=0.5,</code><span>半分ずつ、50本と50本</span></div>
+<div class="i4"><code>                     random_state=1, stratify=y)</code><span></span></div>
+</div>
+<p><b>考え方の違う</b>3つを選ぶ。まちがい方が、ばらけやすいから。</p>
+<div class="cd">
+<div><code>from sklearn.model_selection import cross_val_score</code><span></span></div>
+<div><code>from sklearn.linear_model import LogisticRegression</code><span></span></div>
+<div><code>from sklearn.tree import DecisionTreeClassifier</code><span></span></div>
+<div><code>from sklearn.neighbors import KNeighborsClassifier</code><span></span></div>
+<div><code>from sklearn.pipeline import Pipeline</code><span></span></div>
+<div><code>clf1 = LogisticRegression(C=0.001,</code><span>直線で分ける。正則化を、とても強くしてある</span></div>
+<div class="i4"><code>                          solver='lbfgs', random_state=1)</code><span></span></div>
+<div><code>clf2 = DecisionTreeClassifier(max_depth=1,</code><span>質問1つだけの木。<b>決定株</b>（切り株）と言う</span></div>
+<div class="i4"><code>                              criterion='entropy',</code><span></span></div>
+<div class="i4"><code>                              random_state=0)</code><span></span></div>
+<div><code>clf3 = KNeighborsClassifier(n_neighbors=1,</code><span>いちばん近い1本に合わせる</span></div>
+<div class="i4"><code>                            p=2, metric='minkowski')</code><span></span></div>
+<div class="on"><code>pipe1 = Pipeline([['sc', StandardScaler()],</code><span>標準化が要るものだけ、パイプラインにする</span></div>
+<div class="on i4"><code>                  ['clf', clf1]])</code><span><code>Pipeline</code> は、道具の名前を自分で付ける書き方</span></div>
+<div class="on"><code>pipe3 = Pipeline([['sc', StandardScaler()],</code><span></span></div>
+<div class="on i4"><code>                  ['clf', clf3]])</code><span></span></div>
+<div><code>clf_labels = ['Logistic regression', 'Decision tree', 'KNN']</code><span></span></div>
+<div><code>print('10-fold cross validation:\n')</code><span></span></div>
+<div><code>for clf, label in zip([pipe1, clf2, pipe3], clf_labels):</code><span></span></div>
+<div class="i1"><code>    scores = cross_val_score(estimator=clf,</code><span></span></div>
+<div class="i4"><code>                             X=X_train, y=y_train,</code><span></span></div>
+<div class="i4"><code>                             cv=10, scoring='roc_auc')</code><span>ものさしは AUC（6.5.3）</span></div>
+<div class="i1"><code>    print(f'ROC AUC: {scores.mean():.2f} '</code><span>→ 0.92、0.87、0.85</span></div>
+<div class="i2"><code>          f'(+/- {scores.std():.2f}) [{label}]')</code><span></span></div>
+</div>
+<p>決定木だけ標準化しないのは、1つの特徴をある値で切るだけなので、目盛りの大きさに左右されないから。直線（ロジスティック回帰）と距離（k近傍法）は、左右される（4.4）。</p>
+<h4>3つをまとめる</h4>
+<div class="cd">
+<div class="on"><code>mv_clf = MajorityVoteClassifier(</code><span></span></div>
+<div class="on i1"><code>    classifiers=[pipe1, clf2, pipe3])</code><span></span></div>
+<div><code>clf_labels += ['Majority voting']</code><span></span></div>
+<div><code>all_clf = [pipe1, clf2, pipe3, mv_clf]</code><span></span></div>
+<div><code>for clf, label in zip(all_clf, clf_labels):</code><span></span></div>
+<div class="i1"><code>    scores = cross_val_score(estimator=clf,</code><span></span></div>
+<div class="i4"><code>                             X=X_train, y=y_train,</code><span></span></div>
+<div class="i4"><code>                             cv=10, scoring='roc_auc')</code><span></span></div>
+<div class="i1"><code>    print(f'ROC AUC: {scores.mean():.2f} '</code><span>最後の行 → <b>0.98 (+/- 0.05)</b></span></div>
+<div class="i2"><code>          f'(+/- {scores.std():.2f}) [{label}]')</code><span></span></div>
+</div>
+<table class="tt"><thead><tr><th>モデル</th><th>AUC の平均</th><th>ばらつき</th></tr></thead><tbody>
+<tr><td>ロジスティック回帰</td><td class="num">0.92</td><td class="num">0.15</td></tr>
+<tr><td>決定株</td><td class="num">0.87</td><td class="num">0.18</td></tr>
+<tr><td>k近傍法</td><td class="num">0.85</td><td class="num">0.13</td></tr>
+<tr><td><b>3つの多数決</b></td><td class="num"><em>0.98</em></td><td class="num"><em>0.05</em></td></tr>
+</tbody></table>
+<p>平均が上がっただけでなく、<em>ばらつきも小さく</em>なった。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>たまたまでは？</dt><dd>100本の分け方（訓練とテスト）を60通り変えて、テストの AUC を測ってみた。平均は、ロジスティック回帰 0.94、決定株 0.91、k近傍法 0.86、多数決 <b>0.96</b>。60回のうち85%で、多数決がいちばん良かった（同点も含む）。</dd>
+<dt>決定木や k近傍法の「確率」は、どこから来る？</dt><dd>決定木は、行き着いた葉に入っていた訓練データの割合。三角8本・丸2本なら、三角の確率 80%。k近傍法は、近くの k 本の割合。ロジスティック回帰のように、確率の式から出した数ではないので、「80%」をそのまま信じすぎない。</dd>
+</dl></div>
+<div class="next"><p>訓練データの中では良かった。では、テストでは？</p></div>
+</section>
+
+<section class="sheet" id="c-7-2-3">
+<div class="no"><b>7.2.3</b>p.207〜212</div>
+<h3>まとめたモデルの、<wbr>中身とつまみ</h3>
+<div class="ans">3つの分け方を<em>重ね合わせた形</em>になる。中のつまみも、まとめて探せる。</div>
+<p>テストデータで、ROC 曲線を描く。</p>
+<div class="cd">
+<div><code>from sklearn.metrics import roc_curve</code><span></span></div>
+<div><code>from sklearn.metrics import auc</code><span></span></div>
+<div><code>colors = ['black', 'orange', 'blue', 'green']</code><span></span></div>
+<div><code>linestyles = [':', '--', '-.', '-']</code><span></span></div>
+<div><code>for clf, label, clr, ls in zip(all_clf, clf_labels,</code><span></span></div>
+<div class="i4"><code>                               colors, linestyles):</code><span></span></div>
+<div class="i1"><code>    clf.fit(X_train, y_train)</code><span></span></div>
+<div class="i1"><code>    y_pred = clf.predict_proba(X_test)[:, 1]</code><span>クラス1の確率</span></div>
+<div class="i1"><code>    fpr, tpr, thresholds = roc_curve(y_true=y_test,</code><span></span></div>
+<div class="i4"><code>                                     y_score=y_pred)</code><span></span></div>
+<div class="i1"><code>    roc_auc = auc(x=fpr, y=tpr)</code><span>→ 0.95、0.90、0.86、<b>0.95</b></span></div>
+<div class="i1"><code>    plt.plot(fpr, tpr, color=clr, linestyle=ls,</code><span></span></div>
+<div class="i3"><code>             label=f'{label} (auc = {roc_auc:.2f})')</code><span></span></div>
+<div><code>plt.legend(loc='lower right')</code><span></span></div>
+<div><code>plt.plot([0, 1], [0, 1], linestyle='--',</code><span></span></div>
+<div class="i2"><code>         color='gray', linewidth=2)</code><span></span></div>
+<div><code>plt.xlim([-0.1, 1.1])</code><span></span></div>
+<div><code>plt.ylim([-0.1, 1.1])</code><span></span></div>
+<div><code>plt.grid(alpha=0.5)</code><span></span></div>
+<div><code>plt.xlabel('False positive rate (FPR)')</code><span></span></div>
+<div><code>plt.ylabel('True positive rate (TPR)')</code><span></span></div>
+<div><code>plt.show()</code><span></span></div>
+</div>
+<figure class="k wide"><!--fig roc7--><figcaption>多数決は 0.95。でも、ロジスティック回帰だけでも 0.95 で、同じ。50本しかないので、分け方しだいで順位は入れかわる（6.2.1 のばらつき）。</figcaption></figure>
+<p>なぜ、このテストでは差が付かなかったのか。50本の答え合わせを見ると分かる。</p>
+<figure class="k wide"><!--fig agree--><figcaption>多数決で救われるのは、<em>1つだけが外れた</em>花（緑）。3つとも同じようにまちがえた4本（珊瑚色）は、どうにもならない。7.1 の「まちがい方がばらばらなら」という条件は、ここに効く。</figcaption></figure>
+<h4>分けた面を見る</h4>
+<div class="g g2">
+<figure class="k"><div class="h">ロジスティック回帰</div><!--fig iz_lr--><figcaption>まっすぐな、斜めの線。</figcaption></figure>
+<figure class="k"><div class="h">決定株</div><!--fig iz_tree--><figcaption>横の線、1本だけ。</figcaption></figure>
+<figure class="k"><div class="h">k近傍法（k＝1）</div><!--fig iz_knn--><figcaption>近い点に合わせて、でこぼこ。</figcaption></figure>
+<figure class="k"><div class="h">多数決</div><!--fig iz_mv--><figcaption><em>3つのうち2つ以上</em>が「三角」と言った所。決定株に似た線に、k近傍法のでこぼこが少し入る。</figcaption></figure>
+</div>
+<div class="cd">
+<div><code>from itertools import product</code><span></span></div>
+<div><code>sc = StandardScaler()</code><span>決定木の図も、同じ目盛りにそろえる</span></div>
+<div><code>X_train_std = sc.fit_transform(X_train)</code><span></span></div>
+<div><code>x_min = X_train_std[:, 0].min() - 1</code><span></span></div>
+<div><code>x_max = X_train_std[:, 0].max() + 1</code><span></span></div>
+<div><code>y_min = X_train_std[:, 1].min() - 1</code><span></span></div>
+<div><code>y_max = X_train_std[:, 1].max() + 1</code><span></span></div>
+<div><code>xx, yy = np.meshgrid(np.arange(x_min, x_max, 0.1),</code><span>細かい点を、すき間なく並べる（2.3 と同じ）</span></div>
+<div class="i4"><code>                     np.arange(y_min, y_max, 0.1))</code><span></span></div>
+<div><code>f, axarr = plt.subplots(nrows=2, ncols=2,</code><span>図を 2×2 に並べる</span></div>
+<div class="i4"><code>                        sharex='col', sharey='row',</code><span></span></div>
+<div class="i4"><code>                        figsize=(7, 5))</code><span></span></div>
+<div><code>for idx, clf, tt in zip(product([0, 1], [0, 1]),</code><span>(0,0)、(0,1)、(1,0)、(1,1) の順</span></div>
+<div class="i4"><code>                        all_clf, clf_labels):</code><span></span></div>
+<div class="i1"><code>    clf.fit(X_train_std, y_train)</code><span></span></div>
+<div class="i1"><code>    Z = clf.predict(np.c_[xx.ravel(), yy.ravel()])</code><span>全部の点の答え</span></div>
+<div class="i1"><code>    Z = Z.reshape(xx.shape)</code><span></span></div>
+<div class="i1"><code>    ax = axarr[idx[0], idx[1]]</code><span></span></div>
+<div class="i1"><code>    ax.contourf(xx, yy, Z, alpha=0.3)</code><span>答えごとに塗る</span></div>
+<div class="i1"><code>    ax.scatter(X_train_std[y_train==0, 0],</code><span></span></div>
+<div class="i3"><code>               X_train_std[y_train==0, 1],</code><span></span></div>
+<div class="i3"><code>               c='blue', marker='^', s=50)</code><span></span></div>
+<div class="i1"><code>    ax.scatter(X_train_std[y_train==1, 0],</code><span></span></div>
+<div class="i3"><code>               X_train_std[y_train==1, 1],</code><span></span></div>
+<div class="i3"><code>               c='green', marker='o', s=50)</code><span></span></div>
+<div class="i1"><code>    ax.set_title(tt)</code><span></span></div>
+<div><code>plt.text(-3.5, -5., s='Sepal width [standardized]',</code><span>横軸の名前</span></div>
+<div class="i2"><code>         ha='center', va='center', fontsize=12)</code><span></span></div>
+<div><code>plt.text(-12.5, 4.5, s='Petal length [standardized]',</code><span>縦軸の名前</span></div>
+<div class="i2"><code>         ha='center', va='center',</code><span></span></div>
+<div class="i2"><code>         fontsize=12, rotation=90)</code><span></span></div>
+<div><code>plt.show()</code><span></span></div>
+</div>
+<h4>中のつまみを、まとめて探す</h4>
+<p><code>get_params()</code> で、つまみの名前が全部見える。</p>
+<div class="cd">
+<div><code>list(mv_clf.get_params().keys())</code><span><code>pipeline-1__clf__C</code> や <code>decisiontreeclassifier__max_depth</code> など</span></div>
+</div>
+<div class="cd">
+<div><code>from sklearn.model_selection import GridSearchCV</code><span></span></div>
+<div class="on"><code>params = {'decisiontreeclassifier__max_depth': [1, 2],</code><span>決定木の深さ</span></div>
+<div class="on i2"><code>          'pipeline-1__clf__C': [0.001, 0.1, 100.0]}</code><span>1つ目のパイプラインの、<code>clf</code> の C</span></div>
+<div><code>grid = GridSearchCV(estimator=mv_clf,</code><span></span></div>
+<div class="i4"><code>                    param_grid=params,</code><span></span></div>
+<div class="i4"><code>                    cv=10, scoring='roc_auc')</code><span></span></div>
+<div><code>grid.fit(X_train, y_train)</code><span></span></div>
+<div><code>for r, _ in enumerate(grid.cv_results_['mean_test_score']):</code><span></span></div>
+<div class="i1"><code>    mean_score = grid.cv_results_['mean_test_score'][r]</code><span></span></div>
+<div class="i1"><code>    std_dev = grid.cv_results_['std_test_score'][r]</code><span></span></div>
+<div class="i1"><code>    params = grid.cv_results_['params'][r]</code><span></span></div>
+<div class="i1"><code>    print(f'{mean_score:.3f} +/- {std_dev:.2f} {params}')</code><span>→ 0.983 が4つ、0.967 が2つ</span></div>
+<div><code>print(f'Best parameters: {grid.best_params_}')</code><span>→ 深さ1、C＝0.001</span></div>
+<div><code>print(f'ROC AUC : {grid.best_score_:.2f}')</code><span>→ 0.98</span></div>
+</div>
+<p>木の深さは、1でも2でも同じ。C＝100（正則化がとても弱い）のときだけ、少し下がった。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>本には「正則化を弱めた場合（C＝0.001）が最もよい」とある</dt><dd>逆。C は強さの<b>逆数</b>なので、0.001 は正則化がとても<b>強い</b>（3.3.5）。弱めた C＝100 では、0.967 に下がっている。</dd>
+<dt>スタッキングとは違う？</dt><dd>違う。<b>スタッキング</b>（stacking、積み重ね）は2段重ね。1段目のモデルたちの答えを、2段目のモデル（ふつうはロジスティック回帰）に入れて、「だれの答えを、どれくらい信じるか」を<b>学習で</b>決める。scikit-learn では <a href="https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.StackingClassifier.html"><code>StackingClassifier</code></a>。くわしくは、<a href="https://www.youtube.com/watch?v=8T2emza6g80">著者の動画</a>、最初の論文（<a href="https://doi.org/10.1016/S0893-6080(05)80023-1">Wolpert、1992年</a>）、<a href="https://rasbt.github.io/mlxtend/user_guide/classifier/StackingCVClassifier/">mlxtend の説明</a>、<a href="https://github.com/MLWave/Kaggle-Ensemble-Guide">コンテスト向けの手引き</a>（どれも英語）。</dd>
+</dl></div>
+<div class="next"><p>モデルの種類を変えなくても、ばらばらにする方法がある。</p></div>
+</section>
+
+<section class="sheet" id="c-7-3-1">
+<div class="no"><b>7.3.1</b>p.212〜213（7.3、7.3.1）</div>
+<h3>同じ種類のモデルを、<wbr>ばらばらにするには？</h3>
+<div class="ans"><em>データをくじ引きで変える</em>。それがバギング。</div>
+<p><b>バギング</b>（bagging）は、モデルごとに、少し違うデータで学習させる。違うデータは、もとのデータから<b>復元抽出</b>（引いた人を戻しながら引く）で作る。これを<b>ブートストラップ標本</b>と言う。</p>
+<figure class="k wide"><!--fig boot--><figcaption>7人から、7回引いた例。緑は、2回以上選ばれた人。毎回、<b>選ばれない人</b>も出る。だから、木ごとに見ているデータが違い、まちがい方もばらける。</figcaption></figure>
+<ol class="tejun">
+<li>くじ引きで、もとと同じ大きさのデータを作る</li>
+<li>そのデータで、木を1本育てる（ふつうは、枝刈りしない深い木）</li>
+<li>1〜2 を、何百回もくり返す</li>
+<li>多数決で答える</li>
+</ol>
+<p>名前は、<b>B</b>ootstrap <b>agg</b>regat<b>ing</b>（くじ引きして集める）から来ている。</p>
+<p>3.6.3 の<b>ランダムフォレスト</b>は、バギングの仲間。データだけでなく、<em>枝分かれのたびに使う特徴も、くじ引きする</em>。だから、木どうしがもっと似なくなる。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>毎回、何割の人が選ばれる？</dt><dd>人数が多ければ、約63%。残りの約37%は、その木が一度も見ていない。</dd>
+<dt>だれが考えた？</dt><dd>Leo Breiman（<a href="https://doi.org/10.1023/A:1018054314350">1996年の論文</a>、英語。最初の報告は1994年）。データが少し変わると答えが大きく変わる「不安定なモデル」ほど、バギングで良くなることを示した。</dd>
+</dl></div>
+<div class="next"><p>ワインのデータで、1本の木と比べる。</p></div>
+</section>
+
+<section class="sheet" id="c-7-3-2">
+<div class="no"><b>7.3.2</b>p.213〜216</div>
+<h3>バギングは、<wbr>何を直してくれる？</h3>
+<div class="ans"><em>過学習（バリアンス）</em>。学習不足は、直らない。</div>
+<p>4.3 のワインから、種類2と3だけ、特徴はアルコールと OD280/OD315 の2つだけを使う。</p>
+<div class="cd">
+<div><code>import pandas as pd</code><span></span></div>
+<div><code>df_wine = pd.read_csv('https://archive.ics.uci.edu/ml/'</code><span>つながらないときは、公式コードの ch07 にある</span></div>
+<div class="i4"><code>                      'machine-learning-databases/'</code><span><code>wine.data</code> を、ファイル名で指定する</span></div>
+<div class="i4"><code>                      'wine/wine.data', header=None)</code><span></span></div>
+<div><code>df_wine.columns = ['Class label', 'Alcohol',</code><span></span></div>
+<div class="i4"><code>                   'Malic acid', 'Ash',</code><span></span></div>
+<div class="i4"><code>                   'Alcalinity of ash', 'Magnesium',</code><span></span></div>
+<div class="i4"><code>                   'Total phenols', 'Flavanoids',</code><span></span></div>
+<div class="i4"><code>                   'Nonflavanoid phenols',</code><span></span></div>
+<div class="i4"><code>                   'Proanthocyanins',</code><span></span></div>
+<div class="i4"><code>                   'Color intensity', 'Hue',</code><span></span></div>
+<div class="i4"><code>                   'OD280/OD315 of diluted wines',</code><span></span></div>
+<div class="i4"><code>                   'Proline']</code><span></span></div>
+<div><code>df_wine = df_wine[df_wine['Class label'] != 1]</code><span>種類1を捨てる</span></div>
+<div><code>y = df_wine['Class label'].values</code><span></span></div>
+<div><code>X = df_wine[['Alcohol',</code><span></span></div>
+<div class="i3"><code>             'OD280/OD315 of diluted wines']].values</code><span></span></div>
+<div><code>le = LabelEncoder()</code><span></span></div>
+<div><code>y = le.fit_transform(y)</code><span>2、3 を、0、1 に直す</span></div>
+<div><code>X_train, X_test, y_train, y_test = \</code><span></span></div>
+<div class="i1"><code>    train_test_split(X, y, test_size=0.2,</code><span>訓練95本、テスト24本</span></div>
+<div class="i4"><code>                     random_state=1, stratify=y)</code><span></span></div>
+</div>
+<div class="cd">
+<div><code>from sklearn.ensemble import BaggingClassifier</code><span></span></div>
+<div><code>tree = DecisionTreeClassifier(criterion='entropy',</code><span></span></div>
+<div class="i4"><code>                              max_depth=None,</code><span>深さを決めない</span></div>
+<div class="i4"><code>                              random_state=1)</code><span></span></div>
+<div class="on"><code>bag = BaggingClassifier(tree,</code><span>何を集めるか</span></div>
+<div class="on i4"><code>                        n_estimators=500,</code><span>500本</span></div>
+<div class="i4"><code>                        max_samples=1.0,</code><span>もとと同じ数だけ引く</span></div>
+<div class="i4"><code>                        max_features=1.0,</code><span>特徴は、全部使う</span></div>
+<div class="on i4"><code>                        bootstrap=True,</code><span>復元抽出する</span></div>
+<div class="i4"><code>                        bootstrap_features=False,</code><span></span></div>
+<div class="i4"><code>                        n_jobs=1, random_state=1)</code><span></span></div>
+</div>
+<div class="cd">
+<div><code>from sklearn.metrics import accuracy_score</code><span></span></div>
+<div><code>tree = tree.fit(X_train, y_train)</code><span></span></div>
+<div><code>y_train_pred = tree.predict(X_train)</code><span></span></div>
+<div><code>y_test_pred = tree.predict(X_test)</code><span></span></div>
+<div><code>tree_train = accuracy_score(y_train, y_train_pred)</code><span></span></div>
+<div><code>tree_test = accuracy_score(y_test, y_test_pred)</code><span></span></div>
+<div><code>print(f'Decision tree train/test accuracies '</code><span></span></div>
+<div class="i1"><code>      f'{tree_train:.3f}/{tree_test:.3f}')</code><span>→ 1.000 / <b>0.833</b></span></div>
+</div>
+<div class="cd">
+<div><code>bag = bag.fit(X_train, y_train)</code><span></span></div>
+<div><code>y_train_pred = bag.predict(X_train)</code><span></span></div>
+<div><code>y_test_pred = bag.predict(X_test)</code><span></span></div>
+<div><code>bag_train = accuracy_score(y_train, y_train_pred)</code><span></span></div>
+<div><code>bag_test = accuracy_score(y_test, y_test_pred)</code><span></span></div>
+<div><code>print(f'Bagging train/test accuracies '</code><span></span></div>
+<div class="i1"><code>      f'{bag_train:.3f}/{bag_test:.3f}')</code><span>→ 1.000 / <b>0.917</b></span></div>
+</div>
+<p>1本の木は、訓練 100%・テスト 83.3%。はっきり過学習している。500本のバギングは、テストが 91.7% に上がった。</p>
+<div class="g g2">
+<figure class="k"><div class="h">1本の決定木</div><!--fig wz_tree--><figcaption>少しの点に合わせた、角ばった切れ目。</figcaption></figure>
+<figure class="k"><div class="h">500本のバギング</div><!--fig wz_bag--><figcaption>500本の平均なので、1本の木のくせが薄まる。</figcaption></figure>
+</div>
+<div class="cd">
+<div><code>x_min = X_train[:, 0].min() - 1</code><span></span></div>
+<div><code>x_max = X_train[:, 0].max() + 1</code><span></span></div>
+<div><code>y_min = X_train[:, 1].min() - 1</code><span></span></div>
+<div><code>y_max = X_train[:, 1].max() + 1</code><span></span></div>
+<div><code>xx, yy = np.meshgrid(np.arange(x_min, x_max, 0.1),</code><span></span></div>
+<div class="i4"><code>                     np.arange(y_min, y_max, 0.1))</code><span></span></div>
+<div><code> </code><span></span></div>
+<div><code>def plot_two(models, titles):</code><span>7.4.2 でも使うので、関数にした</span></div>
+<div class="i1"><code>    f, axarr = plt.subplots(nrows=1, ncols=2,</code><span></span></div>
+<div class="i4"><code>                            sharex='col', sharey='row',</code><span></span></div>
+<div class="i4"><code>                            figsize=(8, 3))</code><span></span></div>
+<div class="i1"><code>    for ax, clf, tt in zip(axarr, models, titles):</code><span></span></div>
+<div class="i2"><code>        clf.fit(X_train, y_train)</code><span></span></div>
+<div class="i2"><code>        Z = clf.predict(np.c_[xx.ravel(), yy.ravel()])</code><span></span></div>
+<div class="i2"><code>        ax.contourf(xx, yy, Z.reshape(xx.shape), alpha=0.3)</code><span></span></div>
+<div class="i2"><code>        ax.scatter(X_train[y_train==0, 0],</code><span></span></div>
+<div class="i4"><code>                   X_train[y_train==0, 1],</code><span></span></div>
+<div class="i4"><code>                   c='blue', marker='^')</code><span></span></div>
+<div class="i2"><code>        ax.scatter(X_train[y_train==1, 0],</code><span></span></div>
+<div class="i4"><code>                   X_train[y_train==1, 1],</code><span></span></div>
+<div class="i4"><code>                   c='green', marker='o')</code><span></span></div>
+<div class="i2"><code>        ax.set_title(tt)</code><span></span></div>
+<div class="i2"><code>        ax.set_xlabel('Alcohol')</code><span></span></div>
+<div class="i1"><code>    axarr[0].set_ylabel('OD280/OD315 of diluted wines')</code><span></span></div>
+<div class="i1"><code>    plt.tight_layout()</code><span></span></div>
+<div class="i1"><code>    plt.show()</code><span></span></div>
+<div><code> </code><span></span></div>
+<div><code>plot_two([tree, bag], ['Decision tree', 'Bagging'])</code><span></span></div>
+</div>
+<h4>効くのは、バリアンスだけ</h4>
+<p>バギングは、ばらつく答えを平均して、落ち着かせる。だから、過学習しやすい<b>深い木</b>と相性がいい。逆に、単純すぎる木（決定株）を何本集めても、みんな同じように単純なので、良くならない。次の 7.4 の最後で、グラフで見る。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>83.3% と 91.7% は、大きな差？</dt><dd>テストは24本しかないので、違いは<b>2本</b>だけ。分け方を60通り変えて測ると、平均は1本の木 86.5%、バギング 87.2%（50本）で、ほぼ同じだった。特徴2つ・95本の小さいデータでは、効果が見えにくい。もっと大きいデータでは、はっきり差が出る（7.4.2 のグラフ）。</dd>
+<dt>本の図 7-8 と、軸の名前が逆</dt><dd>本の図は、横に OD280/OD315、縦に Alcohol と書いてある。でも、横の値は 11〜15 で、これはアルコール度数。コードの <code>X</code> も、1列目（横）が Alcohol。このノートの図とコードは、正しい方に直してある。</dd>
+<dt><code>base_estimator=tree</code> と書いてある本もある</dt><dd>この本がそう。この名前は、新しい scikit-learn では <code>estimator</code> に変わり、<code>base_estimator</code> はもう使えない。上のように、名前を付けずに最初に書けば、どちらの版でも動く。</dd>
+</dl></div>
+<div class="next"><p>では、学習不足のモデルを強くするには？</p></div>
+</section>
+
+<section class="sheet" id="c-7-4-1">
+<div class="no"><b>7.4.1</b>p.216〜222（7.4、7.4.1）</div>
+<h3>弱いモデルを、<wbr>強くするには？</h3>
+<div class="ans"><em>前の人が外した問題</em>を、次の人に重点的に解かせる。それがブースティング。</div>
+<figure class="k wide"><!--fig par_seq--><figcaption>バギングは、全員が同時に、別々に学習する。<b>ブースティング</b>（boosting、押し上げる）は、1人ずつ順番に、前の人の外れを引きついで学習する。</figcaption></figure>
+<p>集めるのは、当てずっぽうより少しだけ良い<b>弱学習器</b>。決定株（深さ1の木）が、よく使われる。いちばん有名なのが <b>AdaBoost</b>（adaptive boosting、適応するブースティング）。</p>
+<h4>もともとの考え方</h4>
+<p>最初のブースティングは、3人組だった。</p>
+<ol class="tejun">
+<li>訓練データから、非復元抽出で一部を取り、1人目を学習する</li>
+<li>別の一部を取り、そこに<b>1人目が外したデータの半分</b>を足して、2人目を学習する</li>
+<li><b>1人目と2人目の答えが割れたデータ</b>だけで、3人目を学習する</li>
+<li>3人で多数決する</li>
+</ol>
+<p>AdaBoost は、データを取り分けない。<em>全員のデータを使い、1件ごとの重みを変える</em>。</p>
+<h4>10個のデータで、3回やってみる</h4>
+<p>数直線の上の10個。1〜3 と 7〜9 が三角（＋1）、4〜6 と 10 が丸（−1）。縦の線1本では、絶対に分けられない。印の大きさが、<b>データの重み</b>。</p>
+<figure class="k wide"><!--fig ada3--><figcaption>輪で囲んだのが、外れ。外れたデータは次の回で大きくなり、次の線は、それを当てる場所に引かれる。3本を、発言力を掛けて足すと、10個とも当たる。</figcaption></figure>
+<h4>1回目の計算を、手で追う</h4>
+<p><b>① 最初は、全員同じ重み</b>。10個なので、0.1 ずつ（合計1）。</p>
+<p><b>② 線を引く</b>。3 と 4 の間で切り、左を三角、右を丸とする。7、8、9 が外れ。</p>
+<p><b>③ 外れの重みを足す</b>。これが誤分類率 \(\varepsilon\)。0.1×3＝<b>0.3</b>。</p>
+<p><b>④ この線の発言力 \(\alpha\) を決める</b>。</p>
+<div class="eq">\[\alpha=0.5\,\log\frac{1-\varepsilon}{\varepsilon}=0.5\,\log\frac{0.7}{0.3}=0.42\]</div>
+<table class="tt"><thead><tr><th>外れの重み \(\varepsilon\)</th><th>発言力 \(\alpha\)</th><th>意味</th></tr></thead><tbody>
+<tr><td>0.1</td><td class="num">1.10</td><td>とても当たる。発言力が大きい</td></tr>
+<tr><td>0.3</td><td class="num">0.42</td><td>まあまあ</td></tr>
+<tr><td>0.5</td><td class="num">0</td><td>当てずっぽう。発言力なし</td></tr>
+</tbody></table>
+<p><b>⑤ 重みを付け直す</b>。当たれば \(e^{-\alpha}\) 倍、外れれば \(e^{\alpha}\) 倍。</p>
+<div class="eq">\[w\leftarrow w\times\exp(-\alpha\times\hat{y}\times y)\]</div>
+<p>正解 \(y\) も予測 \(\hat{y}\) も ＋1 か −1 なので、当たれば掛け算が ＋1、外れれば −1 になる。1つの式で、両方を書けている。当たりは 0.1×0.655＝0.065、外れは 0.1×1.528＝0.153。</p>
+<p><b>⑥ 合計が1になるように割る</b>。合計は 0.916 なので、当たりは <b>0.071</b>、外れは <b>0.167</b>。</p>
+<div class="key"><p>ここが大事：付け直した後、外れた3個の重みの合計は 0.167×3＝<b>0.5</b>。つまり、<em>さっきの線は、新しい重みでは「半々」＝当てずっぽうと同じ</em>になる。だから、次は必ず、違う線が選ばれる。</p></div>
+<div class="cd">
+<div><code>y = np.array([1, 1, 1, -1, -1, -1, 1, 1, 1, -1])</code><span>正解</span></div>
+<div><code>yhat = np.array([1, 1, 1, -1, -1, -1, -1, -1, -1, -1])</code><span>1本目の線の答え</span></div>
+<div><code>correct = (y == yhat)</code><span>当たっていれば True</span></div>
+<div><code>weights = np.full(10, 0.1)</code><span>① 全員 0.1</span></div>
+<div class="on"><code>epsilon = np.sum(weights[~correct])</code><span>③ <code>~</code> は「でない」。外れの重みの合計 → 0.3</span></div>
+<div class="on"><code>alpha_j = 0.5 * np.log((1-epsilon) / epsilon)</code><span>④ → 0.4236</span></div>
+<div class="on"><code>weights = weights * np.exp(-alpha_j * yhat * y)</code><span>⑤ 当たり 0.0655、外れ 0.1528</span></div>
+<div class="on"><code>weights = weights / np.sum(weights)</code><span>⑥ 合計を1にする</span></div>
+<div><code>print(epsilon, alpha_j)</code><span></span></div>
+<div><code>print(weights.round(4))</code><span>→ 0.0714 と 0.1667</span></div>
+</div>
+<h4>最後に、足して決める</h4>
+<div class="eq">\[\hat{y}=\text{sign}\Bigl(\sum_{j=1}^{m}\alpha_j\,C_j(x)\Bigr)\]</div>
+<p>「1」のデータなら、1本目が＋、2本目が＋、3本目が−。0.42＋0.65−0.75＝<b>＋0.32</b> なので、三角。当たり。<code>sign</code> は、プラスかマイナスかだけを見る、という印。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>本のコードでは <code>np.mean(~correct)</code> だった</dt><dd>1回目だけは、同じ 0.3 になる。全員の重みが 0.1 だから。2回目からは重みが違うので、上のように<b>重みを足す</b>のが正しい（本の手順 2c の式も、そうなっている）。</dd>
+<dt>本の表 7-1 は 0.072</dt><dd>途中で丸めた値。きちんと計算すると 0.0714（本の本文でも、最後は 0.0714）。</dd>
+<dt>外れにこだわりすぎない？</dt><dd>そこが弱点。まちがったラベルやノイズも、必死に当てようとする。Breiman は、ブースティングはバイアスもバリアンスも下げられる、と書いたが（<a href="https://doi.org/10.1214/aos/1024691079">論文</a>、英語）、実際には過学習しやすいことも知られている。</dd>
+<dt>だれが考えた？</dt><dd>もとの考えは Schapire（<a href="http://rob.schapire.net/papers/strengthofweak.pdf">1990年</a>）。AdaBoost は Freund と Schapire（<a href="https://cseweb.ucsd.edu/~yfreund/papers/boostingexperiments.pdf">1996年</a>。どちらも英語）。2人は2003年に、理論計算機科学の賞、ゲーデル賞を受けた。</dd>
+</dl></div>
+<div class="next"><p>同じことを、道具に500回やらせる。</p></div>
+</section>
+
+<section class="sheet" id="c-7-4-2">
+<div class="no"><b>7.4.2</b>p.222〜224</div>
+<h3>切り株500本で、<wbr>どこまで行ける？</h3>
+<div class="ans">訓練 91.6% の切り株が、500本で<em>訓練 100%・テスト 91.7%</em> になる。</div>
+<p>ワインの同じデータで、決定株1本と比べる。</p>
+<div class="cd">
+<div><code>from sklearn.ensemble import AdaBoostClassifier</code><span></span></div>
+<div><code>tree = DecisionTreeClassifier(criterion='entropy',</code><span></span></div>
+<div class="i4"><code>                              max_depth=1,</code><span>切り株</span></div>
+<div class="i4"><code>                              random_state=1)</code><span></span></div>
+<div class="on"><code>ada = AdaBoostClassifier(tree,</code><span></span></div>
+<div class="on i4"><code>                         n_estimators=500,</code><span>500回くり返す</span></div>
+<div class="on i4"><code>                         learning_rate=0.1,</code><span>1本ごとの発言力を、小さくする</span></div>
+<div class="i4"><code>                         random_state=1)</code><span></span></div>
+<div><code>tree = tree.fit(X_train, y_train)</code><span></span></div>
+<div><code>y_train_pred = tree.predict(X_train)</code><span></span></div>
+<div><code>y_test_pred = tree.predict(X_test)</code><span></span></div>
+<div><code>tree_train = accuracy_score(y_train, y_train_pred)</code><span></span></div>
+<div><code>tree_test = accuracy_score(y_test, y_test_pred)</code><span></span></div>
+<div><code>print(f'Decision tree train/test accuracies '</code><span></span></div>
+<div class="i1"><code>      f'{tree_train:.3f}/{tree_test:.3f}')</code><span>→ 0.916 / 0.875（学習不足）</span></div>
+</div>
+<div class="cd">
+<div><code>ada = ada.fit(X_train, y_train)</code><span></span></div>
+<div><code>y_train_pred = ada.predict(X_train)</code><span></span></div>
+<div><code>y_test_pred = ada.predict(X_test)</code><span></span></div>
+<div><code>ada_train = accuracy_score(y_train, y_train_pred)</code><span></span></div>
+<div><code>ada_test = accuracy_score(y_test, y_test_pred)</code><span></span></div>
+<div><code>print(f'AdaBoost train/test accuracies '</code><span></span></div>
+<div class="i1"><code>      f'{ada_train:.3f}/{ada_test:.3f}')</code><span>→ <b>1.000 / 0.917</b></span></div>
+</div>
+<div class="g g2">
+<figure class="k"><div class="h">決定株1本</div><!--fig wz_stump--><figcaption>横の線、1本だけ。</figcaption></figure>
+<figure class="k"><div class="h">AdaBoost</div><!--fig wz_ada--><figcaption>線を500本重ねて、段のある形を作った。</figcaption></figure>
+</div>
+<div class="cd">
+<div><code>plot_two([tree, ada], ['Decision tree', 'AdaBoost'])</code><span>7.3.2 で作った関数</span></div>
+</div>
+<p>バイアス（学習不足）は減った。代わりに、訓練とテストの差が開き、バリアンスは増えている。</p>
+<h4>バギングとブースティング、直すものが違う</h4>
+<p>もっと大きいデータ（第6章と同じ、しこりの検査。569人・特徴30個）で、木を増やしながら、10分割の交差検証をした。</p>
+<figure class="k wide"><!--fig curve3--><figcaption><b>切り株</b>は、バギングで集めても 91% のまま（灰）。ブースティングなら 97% まで伸びる（緑）。<b>深い木</b>は、バギングで 92% から 96% に伸びる。</figcaption></figure>
+<table class="tt"><thead><tr><th></th><th>バギング</th><th>ブースティング</th></tr></thead><tbody>
+<tr><td>作り方</td><td>同時に、別々に</td><td>順番に、前の外れを引きついで</td></tr>
+<tr><td>集めるもの</td><td>深い木（過学習しやすい）</td><td>浅い木（学習不足）</td></tr>
+<tr><td>直すもの</td><td><em>バリアンス</em></td><td><em>バイアス</em></td></tr>
+<tr><td>木を増やしすぎると</td><td>あまり困らない</td><td>過学習することがある</td></tr>
+<tr><td>手分け</td><td>できる（速い）</td><td>できない（前が終わるのを待つ）</td></tr>
+</tbody></table>
+<h4>強さには、代金がかかる</h4>
+<p>500本作れば、時間も、覚えておく量も、500倍近くになる。良くなるのは、たいてい数ポイント。見合うかどうかは、考えて決める。</p>
+<p>有名な例が <b>Netflix Prize</b>（<a href="https://en.wikipedia.org/wiki/Netflix_Prize">説明</a>、英語）。映画の好みを当てるコンテストで、賞金は100万ドル。優勝したのは、たくさんのモデルのアンサンブルだった。でも Netflix は、そのままは使わなかった。精度の伸びが、本番に入れる手間に見合わない、という判断だった（<a href="https://netflixtechblog.com/netflix-recommendations-beyond-the-5-stars-part-1-55838468f429">本人たちの説明</a>、英語）。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>AdaBoost の結果が、本と違う</dt><dd>新しい scikit-learn では、中の計算のしかたが1種類に減った。1.2 では本と同じ 1.000/0.917、1.10 では 0.968/0.917 になる。テストの点は同じ。</dd>
+<dt>バギングと AdaBoost が、同じ 0.917。どちらがいい？</dt><dd>この24本では、決められない。テストを見て選ぶのも、だめ（6.2.1）。訓練データの交差検証で比べる。</dd>
+</dl></div>
+<div class="next"><p>重みを変える代わりに、「差」そのものを次に渡す方法がある。</p></div>
+</section>
+
+<section class="sheet" id="c-7-5-1">
+<div class="no"><b>7.5.1</b>p.224〜225（7.5、7.5.1）</div>
+<h3>外れの重みではなく、<wbr>「差」を渡すと？</h3>
+<div class="ans"><b>勾配ブースティング</b>。次の木は、<em>正解との差</em>を当てる。</div>
+<p>正解が 100 の問題を、3本の木で当てる。</p>
+<figure class="k wide"><!--fig golf--><figcaption>1本目が 70 と答えた。残りは 30。2本目の木は、正解の 100 ではなく、<b>この 30 を当てるように</b>学習する。20 と答えたので、合計 90。3本目は、残りの 10 を当てにいく。</figcaption></figure>
+<p>ゴルフと同じ。毎回、<em>今いる場所からカップまでの残り</em>を打つ。全部足したものが、答えになる。</p>
+<table class="tt"><thead><tr><th></th><th>AdaBoost</th><th>勾配ブースティング</th></tr></thead><tbody>
+<tr><td>次の木に渡すもの</td><td>重みを変えた、同じ正解</td><td><em>正解と予測の差</em></td></tr>
+<tr><td>使う木</td><td>切り株（深さ1）</td><td>少し深い木（深さ3〜6、葉が8〜64枚）</td></tr>
+<tr><td>木ごとの発言力</td><td>木ごとに違う（α）</td><td>全部同じ（<b>学習率</b> η）</td></tr>
+<tr><td>同じところ</td><td>弱い木を、順番に足す</td><td>弱い木を、順番に足す</td></tr>
+</tbody></table>
+<p><b>XGBoost</b> という有名な道具の、土台になっている考え方。Kaggle（データ分析のコンテスト）で、たくさんの優勝者が使ったことで広まった。</p>
+<div class="next"><p>「差」を、もう少し正確に決める。</p></div>
+</section>
+
+<section class="sheet" id="c-7-5-2">
+<div class="no"><b>7.5.2</b>p.225〜226</div>
+<h3>なぜ「勾配」と<wbr>言う？</h3>
+<div class="ans">差の正体が、<em>損失を減らす向き（マイナスの勾配）</em>だから。</div>
+<p>2.4 の勾配降下法と、同じ考え方。あのときは、損失が減る向きに<b>重み</b>を少しずつ動かした。今度は、損失が減る向きに<b>予測</b>を少しずつ動かす。その動かし方を、木に覚えさせる。</p>
+<ol class="tejun">
+<li><b>はじめの予測</b>を、全員同じ値にする。損失がいちばん小さくなる1つの数（\(F_0\)）</li>
+<li><b>差を出す</b>。予測をどちらに動かせば、損失が減るか（2a）</li>
+<li>その差を当てる<b>木を1本</b>育てる（2b）</li>
+<li><b>葉ごとに</b>、いくつ足せば損失がいちばん減るかを決める（2c）</li>
+<li><b>学習率を掛けて</b>、今の予測に足す（2d）。2a に戻り、決めた本数だけくり返す</li>
+</ol>
+<p>式で書くと、こうなる。</p>
+<div class="eq">\[F_0(x)=\arg\min_{\hat{y}}\sum_{i=1}^{n}L(y_i,\hat{y})\]</div>
+<div class="eq">\[r_{im}=-\frac{\partial L(y_i,F(x_i))}{\partial F(x_i)}\ \ \Bigl(F=F_{m-1}\Bigr)\]</div>
+<div class="eq">\[\gamma_{jm}=\arg\min_{\gamma}\sum_{x_i\in R_{jm}}L(y_i,\,F_{m-1}(x_i)+\gamma)\]</div>
+<div class="eq">\[F_m(x)=F_{m-1}(x)+\eta\,\gamma_m\]</div>
+<dl class="terms">
+<dt>\(L\)</dt><dd>損失。正解と予測が、どれくらい離れているか</dd>
+<dt>\(\arg\min\)</dt><dd>いちばん小さくなる値を答える</dd>
+<dt>\(r_{im}\)</dt><dd>\(m\) 本目の木が当てる「差」。<b>擬似残差</b>と言う</dd>
+<dt>\(\partial L/\partial F\)</dt><dd>予測を少し増やしたとき、損失がどれだけ増えるか（傾き）。だから、マイナスを付けると「減る向き」</dd>
+<dt>\(R_{jm}\)</dt><dd>\(m\) 本目の木の、\(j\) 番目の葉に入ったデータ</dd>
+<dt>\(\gamma_{jm}\)</dt><dd>その葉の答え。「ガンマ」と読む</dd>
+<dt>\(\eta\)</dt><dd>学習率。ふつう 0.01〜1。「イータ」と読む</dd>
+</dl>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>なぜ、学習率を掛けて小さくする？</dt><dd>1本の木を信じすぎないため。少しずつ動かす方が、過学習しにくい。その代わり、木の数がたくさん要る。</dd>
+<dt>「差」なら、ただの引き算では？</dt><dd>数を当てる問題（回帰）なら、だいたいそれで合っている。2乗の損失 \(\frac12(y-F)^2\) を微分してマイナスを付けると、ちょうど \(y-F\) になる。分類では「正解 − 確率」になる（次の節）。どちらも同じ手順で書けるように、勾配で決めている。</dd>
+<dt>もっと詳しく</dt><dd>著者の<a href="https://www.youtube.com/watch?v=zblsrxc7XpM">回帰の解説動画</a>、もとの論文（<a href="https://doi.org/10.1214/aos/1013203451">Friedman、2001年</a>。3種類以上の分類は 4.6節。どちらも英語）。</dd>
+</dl></div>
+<div class="next"><p>分類のときの「差」を、計算する。</p></div>
+</section>
+
+<section class="sheet" id="c-7-5-3">
+<div class="no"><b>7.5.3</b>p.226〜228</div>
+<h3>分類では、<wbr>何を足していく？</h3>
+<div class="ans">確率ではなく、<em>対数オッズ</em>。渡す差は「<em>正解 − 確率</em>」になる。</div>
+<p>3.3.1 で見た<b>対数オッズ</b>を使う。確率 \(p\) を、マイナス無限大からプラス無限大の数に直したもの。</p>
+<div class="eq">\[\hat{y}=\log\frac{p}{1-p}\qquad p=\frac{1}{1+e^{-\hat{y}}}\]</div>
+<p>確率をそのまま足していくと、すぐ 1 を超えてしまい、意味が無くなる。対数オッズなら、いくら足しても、確率に戻せば 0〜1 に収まる。</p>
+<h4>損失を、対数オッズで書き直す</h4>
+<p>もとは、3.3.3 のロジスティック損失。</p>
+<div class="eq">\[L=-y\log p-(1-y)\log(1-p)\]</div>
+<p>\(p\) に、上の式を入れて整理すると、</p>
+<div class="eq">\[L=\log(1+e^{\hat{y}})-y\,\hat{y}\]</div>
+<p>途中はこう。\(p=\frac{e^{\hat{y}}}{1+e^{\hat{y}}}\) なので、\(\log p=\hat{y}-\log(1+e^{\hat{y}})\)、\(\log(1-p)=-\log(1+e^{\hat{y}})\)。もとの式に入れると、\(y\log(1+e^{\hat{y}})\) が打ち消し合って、上の形になる。</p>
+<h4>微分すると、とても簡単になる</h4>
+<div class="eq">\[\frac{\partial L}{\partial\hat{y}}=\frac{e^{\hat{y}}}{1+e^{\hat{y}}}-y=p-y\]</div>
+<p>マイナスを付けた、減る向き（擬似残差）は、</p>
+<div class="key"><p>差 \(r=y-p\)　＝　<em>正解 − 今の確率</em></p></div>
+<p>正解が 1 で、今の確率が 0.67 なら、差は ＋0.33。「あと 0.33 上げてほしい」という意味になる。</p>
+<h4>葉の答えは、こう決まる</h4>
+<p>差の平均を、そのまま足すのではない。葉ごとに、損失がいちばん減る量を計算すると、</p>
+<div class="eq">\[\gamma=\frac{\sum_i(y_i-p_i)}{\sum_i p_i(1-p_i)}\]</div>
+<p>上は、その葉の差の合計。下の \(p(1-p)\) は、確率が 0.5 に近いほど大きく、0 や 1 に近いほど小さい。<em>単位を、確率の差から対数オッズに直す</em>ための割り算、と読めばいい。足すのは、<em>その葉に入ったデータだけ</em>。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>この式は、どこから？</dt><dd>損失の「傾き」を、「曲がり具合」で割った形（ニュートン法の1歩）。傾きの合計が \(\sum(y-p)\)、曲がり具合の合計（もう一度微分したもの）が \(\sum p(1-p)\)。本でも、途中は省かれている。</dd>
+<dt>分類なのに、決定木が数を答える？</dt><dd>そう。中で使っているのは、数を当てる<b>回帰の木</b>（第9章）。差を当てたいから。</dd>
+</dl></div>
+<div class="next"><p>3人のデータで、全部を手で計算する。</p></div>
+</section>
+
+<section class="sheet" id="c-7-5-4">
+<div class="no"><b>7.5.4</b>p.228〜230</div>
+<h3>3人のデータで、<wbr>手で計算すると？</h3>
+<div class="ans">1本の木を足すだけで、3人とも<em>正解に近づく</em>。</div>
+<table class="tt"><thead><tr><th>番号</th><th>x1</th><th>x2</th><th>正解 y</th></tr></thead><tbody>
+<tr><td>1</td><td class="num">1.12</td><td class="num">1.4</td><td class="num">1</td></tr>
+<tr><td>2</td><td class="num">2.45</td><td class="num">2.1</td><td class="num">0</td></tr>
+<tr><td>3</td><td class="num">3.54</td><td class="num">1.2</td><td class="num">1</td></tr>
+</tbody></table>
+<p><b>① はじめの予測</b>。1 が2人、0 が1人なので、オッズは 2÷1＝2。対数オッズは \(\log 2\)＝<b>0.69</b>。全員、これから始める。</p>
+<p><b>② 確率に直して、差を出す</b>（2a）。\(p=\frac{1}{1+e^{-0.69}}\)＝<b>0.67</b>。3人中2人が 1 なので、当たり前の数。差は、1番と3番が 1−0.67＝<b>＋0.33</b>、2番が 0−0.67＝<b>−0.67</b>。</p>
+<p><b>③ 差を当てる木を育てて、葉の答えを出す</b>（2b、2c）。</p>
+<figure class="k wide"><!--fig gb_tree--><figcaption>x2 が 2 より大きいかで分けると、差がプラスの人とマイナスの人に、きれいに分かれる。左の葉は (0.33＋0.33)÷(0.67×0.33×2)＝1.5。右の葉は −0.67÷(0.67×0.33)＝−3.0。</figcaption></figure>
+<p><b>④ 学習率 0.1 を掛けて足す</b>（2d）。1番と3番は 0.69＋0.15＝<b>0.84</b>、2番は 0.69−0.30＝<b>0.39</b>。</p>
+<table class="tt"><thead><tr><th>番号</th><th>正解</th><th>はじめの確率</th><th>1本足した後</th><th>残りの差</th></tr></thead><tbody>
+<tr><td>1</td><td class="num">1</td><td class="num">0.67</td><td class="num"><em>0.70</em></td><td class="num">＋0.30</td></tr>
+<tr><td>2</td><td class="num">0</td><td class="num">0.67</td><td class="num"><em>0.60</em></td><td class="num">−0.60</td></tr>
+<tr><td>3</td><td class="num">1</td><td class="num">0.67</td><td class="num"><em>0.70</em></td><td class="num">＋0.30</td></tr>
+</tbody></table>
+<p>1 の人は上がり、0 の人は下がった。残りの差も小さくなった。2本目の木は、この<b>残りの差</b>を当てにいく。これを、決めた本数になるか、差が十分に小さくなるまで、くり返す。</p>
+<figure class="k wide"><!--fig gb_p--><figcaption>木を30本まで足したときの確率。最後は、0.5 を境目にして、0 か 1 を答える。</figcaption></figure>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>本の数字と、少し違う</dt><dd>本は、途中を 0.67 に丸めてから計算しているので、葉の答えが 1.49 と −3.03、予測が 0.839 と 0.387 になっている。丸めずに計算すると、1.5 と −3.0、0.843 と 0.393。scikit-learn の <code>GradientBoostingClassifier</code> で同じ計算をしても、丸めない方と一致した（ふり返りの課題3で確かめる）。</dd>
+<dt>ロジスティック回帰と、最後の決め方が同じ？</dt><dd>同じ。対数オッズを確率に直して、0.5 で分ける。違うのは、対数オッズの作り方。木を足して作るので、境目は直線ではなく、曲がった形になる。</dd>
+</dl></div>
+<div class="next"><p>これを速くしたのが、XGBoost。</p></div>
+</section>
+
+<section class="sheet" id="c-7-5-5">
+<div class="no"><b>7.5.5</b>p.230〜232</div>
+<h3>実際には、<wbr>何を使う？</h3>
+<div class="ans"><b>XGBoost</b>。使い方は、<em>scikit-learn と同じ</em>。</div>
+<p>勾配ブースティングは、木を順番に作るので時間がかかる。XGBoost（extreme gradient boosting）は、計算の工夫と近似で、それを大きく速くしたもの。まず、入れる（ターミナルで）。</p>
+<div class="cd nc">
+<div><code>pip install xgboost</code><span>本と同じ版にするなら <code>pip install xgboost==1.5.0</code></span></div>
+</div>
+<div class="cd">
+<div><code>import xgboost as xgb</code><span></span></div>
+<div class="on"><code>model = xgb.XGBClassifier(n_estimators=1000,</code><span>木を1,000本</span></div>
+<div class="on i4"><code>                          learning_rate=0.01,</code><span>学習率。小さくしたぶん、本数を増やす</span></div>
+<div class="on i4"><code>                          max_depth=4,</code><span>木の深さ。2〜6 がふつう</span></div>
+<div class="i4"><code>                          random_state=1)</code><span></span></div>
+<div><code>gbm = model.fit(X_train, y_train)</code><span>使い方は、今までと同じ</span></div>
+<div><code>y_train_pred = gbm.predict(X_train)</code><span></span></div>
+<div><code>y_test_pred = gbm.predict(X_test)</code><span></span></div>
+<div><code>gbm_train = accuracy_score(y_train, y_train_pred)</code><span></span></div>
+<div><code>gbm_test = accuracy_score(y_test, y_test_pred)</code><span></span></div>
+<div><code>print(f'XGboost train/test accuracies '</code><span></span></div>
+<div class="i1"><code>      f'{gbm_train:.3f}/{gbm_test:.3f}')</code><span>→ <b>0.968 / 0.917</b></span></div>
+</div>
+<h4>3つのつまみ</h4>
+<table class="tt"><thead><tr><th>つまみ</th><th>ふつうの値</th><th>動かすと</th></tr></thead><tbody>
+<tr><td class="nw"><code>learning_rate</code></td><td class="nw">0.01〜0.1</td><td>小さいほど、木がたくさん要る</td></tr>
+<tr><td class="nw"><code>n_estimators</code></td><td class="nw">100〜1000</td><td>多すぎると、過学習する</td></tr>
+<tr><td class="nw"><code>max_depth</code></td><td class="nw">2〜6</td><td>深いほど、複雑な形を覚える</td></tr>
+</tbody></table>
+<p>学習率と本数は、セットで決める。学習率を10分の1にしたら、本数は10倍くらい要る、と考える。</p>
+<h4>似た道具</h4>
+<table class="tt"><thead><tr><th>道具</th><th>特徴</th></tr></thead><tbody>
+<tr><td class="nw"><b>scikit-learn</b></td><td><code>GradientBoostingClassifier</code>。基本形。小さいデータなら、これで十分（<a href="https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.GradientBoostingClassifier.html">説明</a>）</td></tr>
+<tr><td class="nw"><b>scikit-learn</b></td><td><code>HistGradientBoostingClassifier</code>。速い版。LightGBM を参考にして作られた（<a href="https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingClassifier.html">説明</a>）</td></tr>
+<tr><td class="nw"><b>XGBoost</b></td><td>いちばん有名（<a href="https://xgboost.readthedocs.io/en/stable/">公式</a>）</td></tr>
+<tr><td><b>LightGBM</b></td><td>大きいデータで速い（<a href="https://lightgbm.readthedocs.io/en/latest/">公式</a>）</td></tr>
+<tr><td><b>CatBoost</b></td><td>文字のカテゴリをそのまま渡せる（<a href="https://catboost.ai">公式</a>）</td></tr>
+</tbody></table>
+<p>（リンク先は、どれも英語）</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>本にある <code>use_label_encoder=False</code> は？</dt><dd>もう要らない。古い版で出る警告を消すためのもの。クラスは、いつも 0 から始まる整数で渡せばいい（このノートは、ずっとそうしている）。文字のクラスなら、<code>LabelEncoder</code>（4.2.3）で先に直す。</dd>
+<dt><code>libomp</code> が無い、というエラーが出た</dt><dd>Mac で出ることがある。ターミナルで <code>brew install libomp</code> としてから、もう一度試す。入れ方の詳しい説明は、<a href="https://xgboost.readthedocs.io/en/stable/install.html">公式のページ</a>（英語）。ほかのつまみは、<a href="https://xgboost.readthedocs.io/en/stable/python/python_api.html">こちら</a>（英語）。</dd>
+</dl></div>
+</section>
+
+<section class="sheet" id="c-7-まとめ">
+<div class="no">第7章のふり返り</div>
+<h3>集め方を、<wbr>1枚にまとめる</h3>
+<h4>4つの集め方をくらべる</h4>
+<table class="tt"><thead><tr><th>集め方</th><th>ばらばらにする方法</th><th>直すもの</th><th>代表</th></tr></thead><tbody>
+<tr><td><b>多数決</b></td><td>種類の違うモデルを使う</td><td>それぞれの弱点</td><td>Voting<wbr>Classifier</td></tr>
+<tr><td><b>バギング</b></td><td>データをくじ引きする</td><td>バリアンス（過学習）</td><td>ランダムフォレスト</td></tr>
+<tr><td><b>AdaBoost</b></td><td>外れの重みを大きくする</td><td>バイアス（学習不足）</td><td>切り株を足す</td></tr>
+<tr><td><b>勾配ブースティング</b></td><td>残りの差を、次が当てる</td><td>バイアス（学習不足）</td><td>XGBoost</td></tr>
+</tbody></table>
+<h4>迷ったときの選び方</h4>
+<ol class="tejun">
+<li>まず、<em>ロジスティック回帰など1つのモデル</em>で測る。これが基準になる</li>
+<li>表のデータで、手間をかけたくない → <b>ランダムフォレスト</b>。つまみがほぼ要らない</li>
+<li>もっと上げたい → <b>XGBoost</b> などの勾配ブースティング。つまみを探す（6.4）</li>
+<li>それでも足りない → 種類の違うモデルで、多数決かスタッキング</li>
+</ol>
+<h4>第7章は、こうつながっている</h4>
+<ul class="chain">
+<li><span>1つのモデルには、限界がある</span><b>何個も集めて、多数決にする</b></li>
+<li><span>同じまちがい方をすると、意味が無い</span><b>まちがい方を、ばらばらにする</b></li>
+<li><span>種類を変えるのは、手間がかかる</span><b>データをくじ引きで変える（バギング）</b></li>
+<li><span>バギングでは、学習不足が直らない</span><b>外れを次に引きつぐ（AdaBoost）</b></li>
+<li><span>重みより、直接「差」を渡したい</span><b>勾配ブースティング</b></li>
+<li><span>順番に作るので、遅い</span><b>工夫して速くした XGBoost</b></li>
+</ul>
+<div class="ox"><div class="bh">分かったか確かめる（押すと答えが出る）</div><ol>
+<li class="oxq" data-a="o"><span class="oxt">誤分類率 25% のモデルを11個集め、まちがい方がばらばらなら、多数決の誤分類率は約3%</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">○：6個以上が同時に外れる確率。3.4%</span></li>
+<li class="oxq" data-a="x"><span class="oxt">誤分類率 60% のモデルでも、たくさん集めれば良くなる</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：50% より悪いと、集めるほど悪くなる</span></li>
+<li class="oxq" data-a="o"><span class="oxt">重みが 0.2、0.2、0.6 のとき、3つ目のモデルの1票は、ほかの3倍</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">○：0.6÷0.2＝3</span></li>
+<li class="oxq" data-a="x"><span class="oxt">バギングでは、木ごとに訓練データが同じ</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：復元抽出で、毎回変える</span></li>
+<li class="oxq" data-a="o"><span class="oxt">ランダムフォレストは、バギングに「特徴のくじ引き」を足したもの</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">○：木どうしが、もっと似なくなる</span></li>
+<li class="oxq" data-a="x"><span class="oxt">切り株をバギングで100本集めれば、学習不足が直る</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：ほとんど直らない。直すのはブースティング</span></li>
+<li class="oxq" data-a="o"><span class="oxt">AdaBoost では、外れたデータの重みが次の回で大きくなる</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">○：次の木が、そこを当てにいく</span></li>
+<li class="oxq" data-a="x"><span class="oxt">ブースティングの木は、同時に手分けして作れる</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：前の木の結果を待つので、順番にしか作れない</span></li>
+<li class="oxq" data-a="o"><span class="oxt">勾配ブースティングの分類で、次の木が当てるのは「正解 − 確率」</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">○：損失を減らす向きが、ちょうどこの形になる</span></li>
+<li class="oxq" data-a="x"><span class="oxt">学習率を小さくしたら、木の数も減らす</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：逆。1本ごとの進みが小さくなるので、増やす</span></li>
+</ol></div>
+<h4>手を動かして確かめる</h4>
+<p>これが、この章のまとめの型。<b>何種類ものモデルを、同じ条件で比べる</b>。自分のデータでも、最初の1行を入れかえれば動く（10〜20秒かかる）。</p>
+<div class="cd">
+<div><code>from sklearn.datasets import load_breast_cancer</code><span>第6章と同じデータが、最初から入っている</span></div>
+<div><code>from sklearn.model_selection import StratifiedKFold</code><span></span></div>
+<div><code>from sklearn.pipeline import make_pipeline</code><span></span></div>
+<div><code>from sklearn.ensemble import RandomForestClassifier</code><span></span></div>
+<div><code>from sklearn.ensemble import GradientBoostingClassifier</code><span></span></div>
+<div><code>A, b = load_breast_cancer(return_X_y=True)</code><span>自分のデータなら、特徴 A と正解 b を入れる</span></div>
+<div><code>stump = DecisionTreeClassifier(max_depth=1, random_state=1)</code><span></span></div>
+<div><code>deep = DecisionTreeClassifier(random_state=1)</code><span></span></div>
+<div><code>models = {</code><span></span></div>
+<div class="i1"><code>    'LogReg': make_pipeline(StandardScaler(),</code><span></span></div>
+<div class="i4"><code>                            LogisticRegression()),</code><span>→ <b>0.979</b></span></div>
+<div class="i1"><code>    'Tree': deep,</code><span>→ 0.924</span></div>
+<div class="i1"><code>    'Bagging': BaggingClassifier(</code><span></span></div>
+<div class="i2"><code>        deep, n_estimators=100, random_state=1),</code><span>→ 0.958</span></div>
+<div class="i1"><code>    'Forest': RandomForestClassifier(random_state=1),</code><span>→ 0.960</span></div>
+<div class="i1"><code>    'Stump': stump,</code><span>→ 0.889</span></div>
+<div class="i1"><code>    'AdaBoost': AdaBoostClassifier(</code><span></span></div>
+<div class="i2"><code>        stump, n_estimators=100, random_state=1),</code><span>→ 0.968</span></div>
+<div class="i1"><code>    'GradBoost': GradientBoostingClassifier(</code><span></span></div>
+<div class="i2"><code>        random_state=1)}</code><span>→ 0.965</span></div>
+<div><code>cv = StratifiedKFold(10, shuffle=True, random_state=1)</code><span></span></div>
+<div><code>for name, m in models.items():</code><span></span></div>
+<div class="i1"><code>    s = cross_val_score(m, A, b, cv=cv)</code><span></span></div>
+<div class="i1"><code>    print(f'{name:10s} {s.mean():.3f} +/- {s.std():.3f}')</code><span></span></div>
+</div>
+<p>木は、集めると 92% から 96〜97% に伸びた。でも、いちばん良かったのは、<b>ただのロジスティック回帰</b>。このデータは、まっすぐな線でよく分かれるから。<em>アンサンブルが、いつも勝つわけではない</em>。だから、簡単なモデルから測る。</p>
+<ol class="task">
+<li><h5>1　1個の強さと、集める数を変えると？</h5>
+<p>7.1 の <code>ensemble_error</code> で、誤分類率 40% と 60% のモデルを、11個と101個集める。</p>
+<div class="cd">
+<div><code>for e in [0.4, 0.6]:</code><span></span></div>
+<div class="i1"><code>    for n in [11, 101]:</code><span></span></div>
+<div class="i2"><code>        print(e, n, round(ensemble_error(n, e), 3))</code><span></span></div>
+</div>
+<details><summary>答え</summary>
+<p>40% なら、11個で <b>24.7%</b>、101個で <b>2.1%</b>。60% なら、11個で 75.3%、101個で <b>97.9%</b>。50% を境に、集めるほど、良い方にも悪い方にも極端になる。</p>
+</details>
+</li>
+<li><h5>2　AdaBoost を、自分で3回まわすと？</h5>
+<p>7.4.1 の10個のデータで、図と同じ線が選ばれるか確かめる。切る場所を全部試して、外れの重みがいちばん小さい線を選ぶ。</p>
+<div class="cd">
+<div><code>px = np.arange(1, 11)</code><span></span></div>
+<div><code>py = np.array([1, 1, 1, -1, -1, -1, 1, 1, 1, -1])</code><span></span></div>
+<div><code>w = np.full(10, 0.1)</code><span></span></div>
+<div><code>total = np.zeros(10)</code><span></span></div>
+<div><code>for m in range(3):</code><span></span></div>
+<div class="i1"><code>    best = None</code><span></span></div>
+<div class="i1"><code>    for t in np.arange(1.5, 10):</code><span>切る場所</span></div>
+<div class="i2"><code>        for left in [1, -1]:</code><span>左を＋にするか、−にするか</span></div>
+<div class="i3"><code>            h = np.where(px &lt; t, left, -left)</code><span></span></div>
+<div class="i3"><code>            eps = w[h != py].sum()</code><span>外れの重みの合計</span></div>
+<div class="i3"><code>            if best is None or eps &lt; best[0] - 1e-9:</code><span></span></div>
+<div class="i4"><code>                best = (eps, t, h)</code><span></span></div>
+<div class="i1"><code>    eps, t, h = best</code><span></span></div>
+<div class="i1"><code>    alpha = 0.5 * np.log((1 - eps) / eps)</code><span></span></div>
+<div class="i1"><code>    w = w * np.exp(-alpha * h * py)</code><span></span></div>
+<div class="i1"><code>    w = w / w.sum()</code><span></span></div>
+<div class="i1"><code>    total += alpha * h</code><span>発言力を掛けて足す</span></div>
+<div class="i1"><code>    miss = (np.sign(total) != py).sum()</code><span>ここまでの合計での、外れの数</span></div>
+<div class="i1"><code>    print(t, round(eps, 3), round(alpha, 2), miss)</code><span></span></div>
+</div>
+<details><summary>答え</summary>
+<p>切る場所は 3.5 → 9.5 → 6.5、発言力は 0.42 → 0.65 → 0.75。ここまでの合計での外れは、3個 → 3個 → <b>0個</b>。1本ずつでは絶対に分けられないデータが、3本で全部当たった。</p>
+</details>
+</li>
+<li><h5>3　勾配ブースティングの1本目を、自分で計算すると？</h5>
+<p>7.5.4 の手計算を、コードと scikit-learn の両方で確かめる。</p>
+<div class="cd">
+<div><code>X3 = np.array([[1.12, 1.4], [2.45, 2.1], [3.54, 1.2]])</code><span></span></div>
+<div><code>y3 = np.array([1, 0, 1])</code><span></span></div>
+<div><code>F = np.full(3, np.log(2))</code><span>はじめの対数オッズ</span></div>
+<div><code>p = 1 / (1 + np.exp(-F))</code><span>確率</span></div>
+<div><code>r = y3 - p</code><span>差</span></div>
+<div><code>left = X3[:, 1] &lt; 2</code><span>左の葉に入る人</span></div>
+<div><code>g = np.zeros(3)</code><span></span></div>
+<div><code>for leaf in [left, ~left]:</code><span></span></div>
+<div class="i1"><code>    g[leaf] = (r[leaf].sum()</code><span>葉の答え</span></div>
+<div class="i3"><code>               / (p * (1 - p))[leaf].sum())</code><span></span></div>
+<div><code>print((F + 0.1 * g).round(3))</code><span>自分で計算した、新しい対数オッズ</span></div>
+<div><code> </code><span></span></div>
+<div><code>sk = GradientBoostingClassifier(</code><span></span></div>
+<div class="i1"><code>    n_estimators=1, learning_rate=0.1, max_depth=1)</code><span></span></div>
+<div><code>sk.fit(X3, y3)</code><span></span></div>
+<div><code>print(sk.decision_function(X3).round(3))</code><span>scikit-learn の計算</span></div>
+</div>
+<details><summary>答え</summary>
+<p>どちらも <b>[0.843, 0.393, 0.843]</b>。<code>n_estimators</code> を増やすと、2本目、3本目と足していける。中で起きているのは、この計算のくり返しだけ。</p>
+</details>
+</li>
+</ol>
+<h4>英語では、こう書く</h4>
+<div class="en">
+<div><b>アンサンブル学習</b><span>ensemble learning</span></div>
+<div><b>多数決</b><span>majority voting</span></div>
+<div><b>相対多数決</b><span>plurality voting</span></div>
+<div><b>スタッキング</b><span>stacking</span></div>
+<div><b>バギング</b><span>bagging</span></div>
+<div><b>ブートストラップ標本</b><span>bootstrap sample</span></div>
+<div><b>ブースティング</b><span>boosting</span></div>
+<div><b>弱学習器</b><span>weak learner</span></div>
+<div><b>決定株</b><span>decision stump</span></div>
+<div><b>重み付き誤分類率</b><span>weighted error rate</span></div>
+<div><b>勾配ブースティング</b><span>gradient boosting</span></div>
+<div><b>擬似残差</b><span>pseudo-residual</span></div>
+<div><b>学習率</b><span>learning rate</span></div>
+<div><b>対数オッズ</b><span>log-odds</span></div>
+</div>
+<p>ここまでの7章で、表のデータを分類する道具は、ひととおりそろった。整える（第4章）、まとめる（第5章）、測る（第6章）、集める（第7章）。第8章では、数字の表ではなく<b>文章</b>を相手にする。映画の感想文を、どうやって特徴の数字に直すか、から始まる。</p>
 </section>
 
 </div>
