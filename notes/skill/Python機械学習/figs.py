@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Python機械学習（第1〜3章）の図。グラフの数字は全部ここで計算して描く（流れ図と、花・神経細胞・分類の小さい絵は手で書いた）。
+"""Python機械学習（第1〜4章）の図。グラフの数字は全部ここで計算して描く（流れ図と、花・神経細胞・分類の小さい絵は手で書いた）。
 色の約束：丸＝クラス0（青緑）／三角＝クラス1（オレンジ）／四角＝クラス2（グレー）／緑＝探しているもの（線・w・b）と、その動き／珊瑚＝外れ。"""
 import math
 import random
@@ -1625,3 +1625,187 @@ def curse():
         y, v = 10 + i * 38, .1 ** (1 / m)
         o += text(62, y + 18, f"{m}個", "t-m f-ink", "end") + _box(72, y, 176, 26, "cell", 4) + _box(72, y, round(176 * v, 1), 26, "cellg", 4) + text(256, y + 18, f"{v * 100:.0f}%", "t-m gt")
     return svg(300, 200, o, "データの1割を集めるのに、軸ごとに必要な幅。特徴が100個なら98%")
+
+
+# ═════ 第4章 ═════
+def _tab(rows, hl=None, gray=None, w=300, cw=46, x0=52, idx=True, head=("A", "B", "C", "D")):
+    """小さな表の絵。hl＝緑で塗るマス、gray＝薄くするマス、None の値は点線の空きマス"""
+    hl, gray = hl or {}, gray or set()
+    n = len(head)
+    x0 = (w - cw * n - (24 if idx else 0)) / 2 + (24 if idx else 0)
+    b = "".join(text(x0 + cw * j + cw / 2, 20, h, "t-m f-ink3", "middle") for j, h in enumerate(head))
+    for i, r in enumerate(rows):
+        y = 30 + i * 38
+        if idx:
+            b += text(x0 - 14, y + 21, str(i), "t-m f-ink3", "middle")
+        for j, v in enumerate(r):
+            x = x0 + cw * j
+            if (i, j) in gray:
+                b += f'<g opacity=".28">{_box(x + 2, y, cw - 4, 32, "bx", 5)}' + text(x + cw / 2, y + 21, "" if v is None else v, "t-m f-ink3", "middle") + "</g>"
+            elif v is None:
+                b += f'<rect x="{x + 2}" y="{y}" width="{cw - 4}" height="32" rx="5" class="wx" stroke-dasharray="4 3"/>' + text(x + cw / 2, y + 21, "NaN", "t-m f-warn", "middle")
+            else:
+                g = (i, j) in hl
+                b += _box(x + 2, y, cw - 4, 32, "cellg" if g else "bx", 5) + text(x + cw / 2, y + 21, v, "t-l gt" if g else "t-m f-ink", "middle")
+    return b, 30 + len(rows) * 38 + 6
+
+
+_NA = [["1", "2", "3", "4"], ["5", "6", None, "8"], ["10", "11", "12", None]]
+
+
+def _na(label, **k):
+    b, h = _tab(k.pop("rows", _NA), **k)
+    return svg(300, h, b, label)
+
+
+def na_raw(): return _na("3行4列の表。1行目のCと2行目のDが抜けている")
+def na_row(): return _na("抜けのある行を捨てると、0行目だけが残る", gray={(i, j) for i in (1, 2) for j in range(4)})
+def na_col(): return _na("抜けのある列を捨てると、AとBだけが残る", gray={(i, j) for i in range(3) for j in (2, 3)})
+def na_fill(): return _na("抜けた所を列の平均で埋める。Cは7.5、Dは6", rows=[["1", "2", "3", "4"], ["5", "6", "7.5", "8"], ["10", "11", "12", "6"]], hl={(1, 2): 1, (2, 3): 1})
+
+
+def api_tf():
+    b = arrow_defs("a1")
+    b += _lab(14, 8, 118, 40, "訓練データ") + _lab(208, 8, 118, 40, "テストデータ")
+    b += _lab(110, 100, 120, 44, "変換器", "平均などを覚える", "cellg", "t-l gt")
+    b += _lab(14, 200, 118, 42, "変えた", "訓練データ") + _lab(208, 200, 118, 42, "変えた", "テストデータ")
+    b += _arr([(98, 48), (140, 98)], "a1", "gx") + text(126, 72, "① fit", "t-l gt")
+    b += _arr([(40, 48), (40, 198)], "a1") + text(48, 172, "② transform", "t-m f-ink2")
+    b += _arr([(300, 48), (300, 198)], "a1") + text(292, 172, "③ transform", "t-m f-ink2", "end")
+    return svg(340, 250, b, "変換器：訓練データでfitし、訓練とテストの両方をtransformする")
+
+
+def api_est():
+    b = arrow_defs("a2")
+    b += _lab(8, 8, 104, 40, "訓練データ") + _lab(118, 8, 104, 40, "正解のラベル", "", "bg1")
+    b += _lab(228, 8, 104, 40, "テストデータ")
+    b += _lab(54, 100, 122, 44, "予測器", "重みなどを覚える", "cellg", "t-l gt")
+    b += _lab(214, 200, 118, 42, "予測した", "ラベル", "bg1")
+    b += _arr([(60, 48), (92, 98)], "a2", "gx") + _arr([(170, 48), (138, 98)], "a2", "gx") + text(115, 78, "① fit", "t-l gt", "middle")
+    b += _arr([(280, 48), (280, 198)], "a2") + _arr([(176, 122), (274, 122)], "a2") + text(225, 113, "② predict", "t-m f-ink2", "middle")
+    return svg(340, 250, b, "予測器：訓練データと正解でfitし、テストデータのラベルをpredictする")
+
+
+def oh_bad():
+    b = arrow_defs("o1") + _arr([(30, 90), (286, 90)], "o1")
+    for x, n, v in ((62, "blue", 0), (150, "green", 1), (238, "red", 2)):
+        b += _dot(x, 90, 7, "f-link" if v == 0 else "gf" if v == 1 else "f-ou") + text(x, 116, str(v), "t-l f-ink", "middle") + text(x, 134, n, "t-m f-ink2", "middle")
+    b += f'<path d="M62,78 Q106,50 150,78" class="s-ax"/>' + text(106, 54, "1", "t-l f-ink2", "middle")
+    b += f'<path d="M62,74 Q150,-14 238,74" class="wx"/>' + text(150, 22, "2（2倍遠い？）", "t-l f-warn", "middle")
+    return svg(300, 146, b, "色を番号にすると、blueとredが2倍遠くなる")
+
+
+def oh_good():
+    head, rows = ("blue", "green", "red"), [("blue", 1, 0, 0), ("green", 0, 1, 0), ("red", 0, 0, 1)]
+    b = "".join(text(118 + 62 * j, 20, h, "t-m f-ink3", "middle") for j, h in enumerate(head))
+    for i, (n, *r) in enumerate(rows):
+        y = 30 + i * 38
+        b += text(74, y + 21, n, "t-m f-ink", "end")
+        for j, v in enumerate(r):
+            b += _box(92 + 62 * j, y, 52, 32, "cellg" if v else "bx", 5) + text(118 + 62 * j, y + 21, str(v), "t-l gt" if v else "t-m f-ink3", "middle")
+    return svg(300, 146, b, "one-hot：色ごとに列を作り、当てはまる所だけ1")
+
+
+def scale6():
+    ex = [0, 1, 2, 3, 4, 5]
+    m = 2.5
+    s = math.sqrt(sum((v - m) ** 2 for v in ex) / 6)
+    b = ""
+    X = lambda v: 330 + v * 78
+    for y, n, f, c in ((34, "もとの値", lambda v: v - 2.5, "f-ink3"), (100, "標準化", lambda v: (v - m) / s, "gf"), (166, "正規化", lambda v: v / 5, "f-ou")):
+        b += text(20, y + 5, n, "t-l f-ink")
+        b += f'<path d="M110,{y} L570,{y}" class="ringl"/>'
+        if n != "もとの値":
+            b += f'<path d="M{X(0)},{y - 14} L{X(0)},{y + 14}" class="s-ink"/>'
+        for v in ex:
+            p = f(v)
+            b += _dot(X(p), y, 6, c)
+            lab = f"{v}" if n == "もとの値" else f"{p:.2f}".replace("-", "−") if n == "標準化" else f"{p:g}"
+            if n == "正規化":
+                b += text(X(p), y + (24 if v % 2 == 0 else -14), lab, "t-s f-ink2", "middle")
+            else:
+                b += text(X(p), y + 24, lab, "t-s f-ink2", "middle")
+    return svg(590, 200, b, "0から5の6つの値を、標準化と正規化で変えた結果")
+
+
+# ───── 4.5 罰の絵：損失 (w1−1)²＋(w2−3)²、予算 1.5 ─────
+def _geo(kind):
+    fr = _Frame(-2.1, 3.1, -2.1, 4.6, 300, 372, 14, 14, 14, 14)
+    r = 1.5
+    k = fr.sx
+    b = ""
+    if kind == "l2":
+        b += f'<circle cx="{fr.X(0):.1f}" cy="{fr.Y(0):.1f}" r="{r * k:.1f}" class="plate"/>'
+    if kind == "l1":
+        b += f'<path d="{path([(fr.X(x), fr.Y(y)) for x, y in ((r, 0), (0, r), (-r, 0), (0, -r))])} z" class="plate"/>'
+    best = {"l2": (r / math.sqrt(10), 3 * r / math.sqrt(10)), "l1": (0, r)}.get(kind)
+    R = [.5, 1, 1.5, 2.1, 2.7] if not best else [.5, 1, math.hypot(best[0] - 1, best[1] - 3), 2.4]
+    clip = f'<clipPath id="gc{kind}"><rect x="6" y="6" width="288" height="360"/></clipPath><g clip-path="url(#gc{kind})">'
+    b += clip + "".join(f'<circle cx="{fr.X(1):.1f}" cy="{fr.Y(3):.1f}" r="{q * k:.1f}" class="{"s-ink" if best and i == 2 else "ringl"}"/>' for i, q in enumerate(R)) + "</g>"
+    b += fr.line((-2.05, 0), (3.05, 0), "s-ax") + fr.line((0, -2.05), (0, 4.5), "s-ax")
+    b += text(fr.X(3.05), fr.Y(0) + 16, "w₁", "t-l f-ink2", "end") + text(fr.X(0) - 8, fr.Y(4.4) + 6, "w₂", "t-l f-ink2 halo", "end")
+    b += _dot(fr.X(1), fr.Y(3), 5, "f-ink") + text(fr.X(1) + 9, fr.Y(3) - 7, "谷の底（1, 3）", "t-m f-ink halo")
+    if best:
+        b += _dot(fr.X(best[0]), fr.Y(best[1]), 7, "gf")
+        if kind == "l1":
+            b += text(fr.X(0) - 10, fr.Y(1.5) - 2, "w₁＝0", "t-l gt halo", "end")
+        else:
+            b += fr.line((best[0] + .12, best[1] - .12), (1.5, .62), "gx") + text(fr.X(1.52), fr.Y(.62) + 12, "触れた所", "t-l gt halo")
+        b += text(fr.X(-.6), fr.Y(-.5) + 4, "予算", "t-m gt", "middle")
+    return svg(300, 372, b, {"mse": "損失の谷の底が答え", "l2": "円の予算と輪が触れる所", "l1": "ひし形の角で触れて、w1がちょうど0"}[kind])
+
+
+def geo_mse(): return _geo("mse")
+def geo_l2(): return _geo("l2")
+def geo_l2b(): return _geo("l2").replace("gcl2", "gcl2b")
+def geo_l1(): return _geo("l1")
+
+
+# L1 正則化パス（品種2の機械。公式コードと同じ C＝10^-4〜10^5 を動かした結果。1行が C 1つ）
+_L1P = """0 0 0 0 0 0 0 0 0 0 0 0 0|0 0 0 0 0 0 0 0 0 0 0 0 0|0 0 0 0 0 0 0 0 0 0 0 0 0|-.77 -.04 0 0 0 0 0 0 0 -.82 .01 .06 -.42|-1.54 -.39 -1 .37 -.06 0 .67 0 0 -1.93 1.23 0 -2.23|-2.69 -1.1 -2.85 1.44 0 0 1.88 .97 0 -6.06 2.39 0 -5.36|-4.3 -2.01 -5 2.59 -.17 0 3.39 1.98 0 -12.48 3.94 .22 -10.88|-5.97 -2.93 -6.98 3.85 -.98 0 4.46 2.32 -.27 -17.71 5.41 .75 -14.98|-6.83 -3.29 -7.89 4.39 -1.48 -.01 5.38 2.45 -.8 -20.03 5.84 1.15 -16.75|-6.98 -3.33 -8.05 4.48 -1.54 -.03 5.46 2.45 -.87 -20.3 5.94 1.21 -16.92"""
+
+
+def l1_path():
+    W = [[float(v) for v in r.split()] for r in _L1P.split("|")]
+    fr = _Frame(-4, 5, -22, 8, 590, 330, 40, 130, 14, 40)
+    b = fr.axes("C（10の何乗か）→ 罰が弱い", "重み", range(-4, 6), (-20, -15, -10, -5, 0, 5))
+    b += fr.line((-4, 0), (5, 0), "s-ink", 'stroke-dasharray="5 4"')
+    for j in range(13):
+        c = {0: "gx w3", 9: "orx", 12: "lkx"}.get(j, "ringl")
+        b += fr.way([(k - 4, W[k][j]) for k in range(10)], c)
+    for j, n, c, dy in ((9, "Color intensity", "t-m t1x", 4), (12, "Proline", "t-m f-link", 4), (0, "Alcohol", "t-m gt", 10), (10, "Hue など", "t-m f-ink3", 0)):
+        b += text(fr.X(5) + 6, fr.Y(W[9][j]) + dy, n, c.replace("t1x", "f-ou"))
+    return svg(590, 330, b, "Cを大きくするほど、0でない重みが増えていく")
+
+
+_SBS = (.9677, 1, 1, 1, 1, 1, 1, .9677, .9677, .9677, 1, .9355, .7742)          # 特徴13個 → 1個（公式コードを動かした結果）
+
+
+def sbs_curve():
+    fr = _Frame(.4, 13.4, .7, 1.07, 340, 240, 34, 10, 14, 40)
+    b = fr.axes("特徴の数", "検証の正解率", (1, 3, 5, 7, 9, 11, 13), (.7, .8, .9, 1))
+    p = [(13 - i, v) for i, v in enumerate(_SBS)]
+    b += fr.way(p) + "".join(_dot(fr.X(x), fr.Y(y), 4) for x, y in p) + fr.ring((3, 1), "wx", 10) + text(fr.X(3), fr.Y(.9) + 4, "3個で100%", "t-m f-warn")
+    return svg(340, 240, b, "特徴を減らしていったときの、検証データの正解率")
+
+
+def sbs_split():
+    b = arrow_defs("sp")
+    W = 560 / 178
+    b += _lab(15, 10, 124 * W - 3, 46, "訓練データ 124本", "SBS に渡すのは、ここだけ") + _lab(15 + 124 * W, 10, 54 * W, 46, "テスト 54本", "最後まで触らない", "bg1")
+    b += _arr([(15 + 62 * W, 56), (15 + 62 * W, 88)], "sp") + text(15 + 62 * W + 10, 78, "SBS の中で、さらに分ける", "t-m f-ink2")
+    b += _lab(15, 92, 93 * W - 3, 46, "学習用 93本", "特徴を変えて、何度も学習する", "cellg", "t-m gt") + _lab(15 + 93 * W, 92, 31 * W - 3, 46, "検証 31本", "採点する", "cellg", "t-m gt")
+    return svg(590, 148, b, "訓練データ124本を、SBSの中で学習用93本と検証用31本に分ける")
+
+
+_RF = (("Proline", .1855), ("Flavanoids", .1748), ("Color intensity", .1439), ("OD280/OD315", .1362), ("Alcohol", .1185), ("Hue", .0587), ("Total phenols", .0509), ("Magnesium", .0314),
+       ("Malic acid", .0256), ("Proanthocyanins", .0256), ("Alcalinity of ash", .0224), ("Nonflavanoid phenols", .0134), ("Ash", .0133))
+
+
+def rf_bar():
+    b = ""
+    for i, (n, v) in enumerate(_RF):
+        y = 8 + i * 24
+        b += text(168, y + 13, n, "t-m f-ink" if i < 5 else "t-m f-ink2", "end") + f'<rect x="178" y="{y}" width="{v * 1900:.1f}" height="17" rx="3" class="{"gf" if i < 5 else "bx"}"/>'
+        b += text(178 + v * 1900 + 8, y + 13, f"{v:.3f}", "t-m gt" if i < 5 else "t-s f-ink3")
+    return svg(590, 324, b, "ランダムフォレストの重要度。上から5つが0.1を超える")

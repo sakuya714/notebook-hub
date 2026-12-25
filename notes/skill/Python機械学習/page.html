@@ -218,18 +218,20 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
   .now .bk b span{display:none} .now .sb a{padding:2px 8px} .en{columns:1} .chd{padding:20px 16px} .wh{grid-template-columns:minmax(0,1fr); gap:0} .wh dd{margin-bottom:8px}
   .cd.has > div:first-child code{padding-right:70px} .cd.has > div:first-child span{padding-right:0}
 }
+.halo{paint-order:stroke; stroke:var(--sheet); stroke-width:6px; stroke-linejoin:round}
+.zk .tmin th,.zk .tmin td{text-align:center; padding-left:4px; padding-right:4px} .zk .tmin th:first-child,.zk .tmin td:first-child{text-align:left; white-space:nowrap}
 </style>
 
 <nav class="chips" aria-label="目次">
-<a href="#c-目次">目次</a><a href="#c-全体の地図">地図</a><a href="#c-1-1">1章</a><a href="#c-1-4">1.4 順番</a><a href="#c-1-5">1.5 Python</a><a href="#c-2-1">2章</a><a href="#c-2-2-1">2.2 コード</a><a href="#c-2-3">2.3 ADALINE</a><a href="#c-3-1">3章</a><a href="#c-3-3">3.3 確率</a><a href="#c-3-4-1">3.4 SVM</a><a href="#c-3-5-1">3.5 カーネル</a><a href="#c-3-6">3.6 木</a><a href="#c-3-7">3.7 k-NN</a>
+<a href="#c-目次">目次</a><a href="#c-全体の地図">地図</a><a href="#c-1-1">1章</a><a href="#c-1-4">1.4 順番</a><a href="#c-1-5">1.5 Python</a><a href="#c-2-1">2章</a><a href="#c-2-2-1">2.2 コード</a><a href="#c-2-3">2.3 ADALINE</a><a href="#c-3-1">3章</a><a href="#c-3-3">3.3 確率</a><a href="#c-3-4-1">3.4 SVM</a><a href="#c-3-5-1">3.5 カーネル</a><a href="#c-3-6">3.6 木</a><a href="#c-3-7">3.7 k-NN</a><a href="#c-4-1-1">4章</a><a href="#c-4-2-1">4.2 文字</a><a href="#c-4-3">4.3 分ける</a><a href="#c-4-4">4.4 大きさ</a><a href="#c-4-5-1">4.5 選ぶ</a><a href="#c-4-6">4.6 重要度</a>
 </nav>
 
 <div class="zk">
 <header class="cover">
-<div class="eyebrow">『Python機械学習プログラミング PyTorch &amp; scikit-learn編』の第1〜3章を、自分の言葉で書き直したノート</div>
-<h1><span class="t">Python機械学習</span><span class="k">第1〜3章</span></h1>
+<div class="eyebrow">『Python機械学習プログラミング PyTorch &amp; scikit-learn編』の第1〜4章を、自分の言葉で書き直したノート</div>
+<h1><span class="t">Python機械学習</span><span class="k">第1〜4章</span></h1>
 <p class="lead">本を開かなくても、ここを上から読めば身につくように書いた。番号と順番は本の節と同じで、抜かした節は無い。見出しの下の太い1行が、その節の答え。節の頭の帯が、全体の中の今いる場所。</p>
-<div id="c-目次"><div class="toc"><div><b>第1章　言葉と流れと道具</b><div><a href="#c-1-1" class="" data-g="どんな技術"><i>1.1</i>機械学習は何をする技術か<u>p.2</u></a><a href="#c-1-2" class="" data-g="3つの種類" data-s="3つを比べる"><i>1.2</i>3種類の機械学習<u>p.2〜3</u></a><a href="#c-1-2-1" class="sub" data-s="教師あり"><i>1.2.1</i>教師あり学習：分類と回帰<u>p.3〜6</u></a><a href="#c-1-2-2" class="sub" data-s="強化"><i>1.2.2</i>強化学習<u>p.6〜7</u></a><a href="#c-1-2-3" class="sub" data-s="教師なし"><i>1.2.3</i>教師なし学習：クラスタリングと次元削減<u>p.7〜9</u></a><a href="#c-1-3" class="" data-g="記号と言葉"><i>1.3</i>記号と言葉の読み方<u>p.9〜12</u></a><a href="#c-1-4" class="" data-g="作る順番" data-s="地図"><i>1.4</i>作る順番の地図<u>p.12〜14</u></a><a href="#c-1-4-1" class="sub" data-s="前処理"><i>1.4.1</i>前処理<u>p.12〜13</u></a><a href="#c-1-4-2" class="sub" data-s="モデルを選ぶ"><i>1.4.2</i>モデルを選ぶ<u>p.13〜14</u></a><a href="#c-1-4-3" class="sub" data-s="実力を測る"><i>1.4.3</i>実力を測る<u>p.14</u></a><a href="#c-1-5" class="" data-g="道具"><i>1.5</i>Python・pip・conda・環境<u>p.14〜18</u></a><a href="#c-1-まとめ" class=""><i></i>ふり返り<u>p.18</u></a></div></div><div><b>第2章　線の見つけ方</b><div><a href="#c-2-1" class="" data-g="パーセプトロン" data-s="始まり"><i>2.1</i>神経細胞のまね<u>p.19〜20</u></a><a href="#c-2-1-1" class="sub" data-s="答えの出し方"><i>2.1.1</i>答えの出し方<u>p.20〜22</u></a><a href="#c-2-1-2" class="sub" data-s="直し方"><i>2.1.2</i>直し方（学習規則）<u>p.22〜25</u></a><a href="#c-2-2-1" class="sub" data-g="コード" data-s="自分で書く"><i>2.2.1</i>パーセプトロンのコード<u>p.26〜29</u></a><a href="#c-2-2-2" class="sub" data-s="花で動かす"><i>2.2.2</i>アヤメで動かす<u>p.29〜35</u></a><a href="#c-2-3" class="" data-g="ADALINE" data-s="考え方"><i>2.3</i>ADALINE<u>p.35〜36</u></a><a href="#c-2-3-1" class="sub" data-s="坂を下る"><i>2.3.1</i>坂を下る（勾配降下法）<u>p.36〜39</u></a><a href="#c-2-3-2" class="sub" data-s="コードと学習率"><i>2.3.2</i>ADALINE のコードと学習率<u>p.39〜43</u></a><a href="#c-2-3-3" class="sub" data-s="標準化"><i>2.3.3</i>標準化<u>p.43〜45</u></a><a href="#c-2-3-4" class="sub" data-s="少しずつ進む"><i>2.3.4</i>確率的勾配降下法<u>p.45〜50</u></a><a href="#c-2-まとめ" class=""><i></i>ふり返り<u>p.50</u></a></div></div><div class="w"><b>第3章　分類の方法を、使いくらべる</b><div><a href="#c-3-1" class="" data-g="選び方"><i>3.1</i>方法の選び方<u>p.52</u></a><a href="#c-3-2" class="" data-g="scikit-learn"><i>3.2</i>scikit-learn の使い方<u>p.52〜57</u></a><a href="#c-3-3" class="" data-g="ロジスティック回帰" data-s="何が足りない"><i>3.3</i>ロジスティック回帰<u>p.58</u></a><a href="#c-3-3-1" class="sub" data-s="確率に変える"><i>3.3.1</i>合計点を確率に変える<u>p.58〜62</u></a><a href="#c-3-3-2" class="sub" data-s="外れ具合を測る"><i>3.3.2</i>確率の損失<u>p.62〜65</u></a><a href="#c-3-3-3" class="sub" data-s="自分で書く"><i>3.3.3</i>自分で書くコード<u>p.65〜68</u></a><a href="#c-3-3-4" class="sub" data-s="3種類に広げる"><i>3.3.4</i>scikit-learn で3種類<u>p.68〜71</u></a><a href="#c-3-3-5" class="sub" data-s="合わせすぎを防ぐ"><i>3.3.5</i>正則化<u>p.71〜75</u></a><a href="#c-3-4-1" class="sub" data-g="SVM" data-s="いちばん広い道"><i>3.4.1</i>SVM：いちばん広い道<u>p.75〜76</u></a><a href="#c-3-4-2" class="sub" data-s="はみ出しを許す"><i>3.4.2</i>はみ出しを許す<u>p.76〜78</u></a><a href="#c-3-4-3" class="sub" data-s="データが多いとき"><i>3.4.3</i>データが多すぎるとき<u>p.78</u></a><a href="#c-3-5-1" class="sub" data-g="カーネル" data-s="持ち上げて分ける"><i>3.5.1</i>カーネル：持ち上げて分ける<u>p.78〜80</u></a><a href="#c-3-5-2" class="sub" data-s="計算の近道"><i>3.5.2</i>カーネルトリックと RBF<u>p.80〜84</u></a><a href="#c-3-6" class="" data-g="決定木" data-s="どんな方法"><i>3.6</i>決定木<u>p.84</u></a><a href="#c-3-6-1" class="sub" data-s="良い質問"><i>3.6.1</i>良い質問の選び方<u>p.84〜90</u></a><a href="#c-3-6-2" class="sub" data-s="花で育てる"><i>3.6.2</i>花で木を育てる<u>p.90〜92</u></a><a href="#c-3-6-3" class="sub" data-s="たくさん育てる"><i>3.6.3</i>ランダムフォレスト<u>p.92〜95</u></a><a href="#c-3-7" class="" data-g="k 最近傍法"><i>3.7</i>k 最近傍法<u>p.95〜99</u></a><a href="#c-3-まとめ" class=""><i></i>ふり返り<u>p.99</u></a></div></div></div></div>
+<div id="c-目次"><div class="toc"><div><b>第1章　言葉と流れと道具</b><div><a href="#c-1-1" class="" data-g="どんな技術"><i>1.1</i>機械学習は何をする技術か<u>p.2</u></a><a href="#c-1-2" class="" data-g="3つの種類" data-s="3つを比べる"><i>1.2</i>3種類の機械学習<u>p.2〜3</u></a><a href="#c-1-2-1" class="sub" data-s="教師あり"><i>1.2.1</i>教師あり学習：分類と回帰<u>p.3〜6</u></a><a href="#c-1-2-2" class="sub" data-s="強化"><i>1.2.2</i>強化学習<u>p.6〜7</u></a><a href="#c-1-2-3" class="sub" data-s="教師なし"><i>1.2.3</i>教師なし学習：クラスタリングと次元削減<u>p.7〜9</u></a><a href="#c-1-3" class="" data-g="記号と言葉"><i>1.3</i>記号と言葉の読み方<u>p.9〜12</u></a><a href="#c-1-4" class="" data-g="作る順番" data-s="地図"><i>1.4</i>作る順番の地図<u>p.12〜14</u></a><a href="#c-1-4-1" class="sub" data-s="前処理"><i>1.4.1</i>前処理<u>p.12〜13</u></a><a href="#c-1-4-2" class="sub" data-s="モデルを選ぶ"><i>1.4.2</i>モデルを選ぶ<u>p.13〜14</u></a><a href="#c-1-4-3" class="sub" data-s="実力を測る"><i>1.4.3</i>実力を測る<u>p.14</u></a><a href="#c-1-5" class="" data-g="道具"><i>1.5</i>Python・pip・conda・環境<u>p.14〜18</u></a><a href="#c-1-まとめ" class=""><i></i>ふり返り<u>p.18</u></a></div></div><div><b>第2章　線の見つけ方</b><div><a href="#c-2-1" class="" data-g="パーセプトロン" data-s="始まり"><i>2.1</i>神経細胞のまね<u>p.19〜20</u></a><a href="#c-2-1-1" class="sub" data-s="答えの出し方"><i>2.1.1</i>答えの出し方<u>p.20〜22</u></a><a href="#c-2-1-2" class="sub" data-s="直し方"><i>2.1.2</i>直し方（学習規則）<u>p.22〜25</u></a><a href="#c-2-2-1" class="sub" data-g="コード" data-s="自分で書く"><i>2.2.1</i>パーセプトロンのコード<u>p.26〜29</u></a><a href="#c-2-2-2" class="sub" data-s="花で動かす"><i>2.2.2</i>アヤメで動かす<u>p.29〜35</u></a><a href="#c-2-3" class="" data-g="ADALINE" data-s="考え方"><i>2.3</i>ADALINE<u>p.35〜36</u></a><a href="#c-2-3-1" class="sub" data-s="坂を下る"><i>2.3.1</i>坂を下る（勾配降下法）<u>p.36〜39</u></a><a href="#c-2-3-2" class="sub" data-s="コードと学習率"><i>2.3.2</i>ADALINE のコードと学習率<u>p.39〜43</u></a><a href="#c-2-3-3" class="sub" data-s="標準化"><i>2.3.3</i>標準化<u>p.43〜45</u></a><a href="#c-2-3-4" class="sub" data-s="少しずつ進む"><i>2.3.4</i>確率的勾配降下法<u>p.45〜50</u></a><a href="#c-2-まとめ" class=""><i></i>ふり返り<u>p.50</u></a></div></div><div class="w"><b>第3章　分類の方法を、使いくらべる</b><div><a href="#c-3-1" class="" data-g="選び方"><i>3.1</i>方法の選び方<u>p.52</u></a><a href="#c-3-2" class="" data-g="scikit-learn"><i>3.2</i>scikit-learn の使い方<u>p.52〜57</u></a><a href="#c-3-3" class="" data-g="ロジスティック回帰" data-s="何が足りない"><i>3.3</i>ロジスティック回帰<u>p.58</u></a><a href="#c-3-3-1" class="sub" data-s="確率に変える"><i>3.3.1</i>合計点を確率に変える<u>p.58〜62</u></a><a href="#c-3-3-2" class="sub" data-s="外れ具合を測る"><i>3.3.2</i>確率の損失<u>p.62〜65</u></a><a href="#c-3-3-3" class="sub" data-s="自分で書く"><i>3.3.3</i>自分で書くコード<u>p.65〜68</u></a><a href="#c-3-3-4" class="sub" data-s="3種類に広げる"><i>3.3.4</i>scikit-learn で3種類<u>p.68〜71</u></a><a href="#c-3-3-5" class="sub" data-s="合わせすぎを防ぐ"><i>3.3.5</i>正則化<u>p.71〜75</u></a><a href="#c-3-4-1" class="sub" data-g="SVM" data-s="いちばん広い道"><i>3.4.1</i>SVM：いちばん広い道<u>p.75〜76</u></a><a href="#c-3-4-2" class="sub" data-s="はみ出しを許す"><i>3.4.2</i>はみ出しを許す<u>p.76〜78</u></a><a href="#c-3-4-3" class="sub" data-s="データが多いとき"><i>3.4.3</i>データが多すぎるとき<u>p.78</u></a><a href="#c-3-5-1" class="sub" data-g="カーネル" data-s="持ち上げて分ける"><i>3.5.1</i>カーネル：持ち上げて分ける<u>p.78〜80</u></a><a href="#c-3-5-2" class="sub" data-s="計算の近道"><i>3.5.2</i>カーネルトリックと RBF<u>p.80〜84</u></a><a href="#c-3-6" class="" data-g="決定木" data-s="どんな方法"><i>3.6</i>決定木<u>p.84</u></a><a href="#c-3-6-1" class="sub" data-s="良い質問"><i>3.6.1</i>良い質問の選び方<u>p.84〜90</u></a><a href="#c-3-6-2" class="sub" data-s="花で育てる"><i>3.6.2</i>花で木を育てる<u>p.90〜92</u></a><a href="#c-3-6-3" class="sub" data-s="たくさん育てる"><i>3.6.3</i>ランダムフォレスト<u>p.92〜95</u></a><a href="#c-3-7" class="" data-g="k 最近傍法"><i>3.7</i>k 最近傍法<u>p.95〜99</u></a><a href="#c-3-まとめ" class=""><i></i>ふり返り<u>p.99</u></a></div></div><div class="w"><b>第4章　データを整える</b><div><a href="#c-4-1-1" class="" data-g="抜けた値" data-s="見つける"><i>4.1</i>抜けた値を見つける<u>p.101〜103</u></a><a href="#c-4-1-2" class="sub" data-s="捨てる"><i>4.1.2</i>行や列を捨てる<u>p.103〜104</u></a><a href="#c-4-1-3" class="sub" data-s="埋める"><i>4.1.3</i>平均などで埋める<u>p.104〜105</u></a><a href="#c-4-1-4" class="sub" data-s="fit と transform"><i>4.1.4</i>fit と transform の役目<u>p.105〜106</u></a><a href="#c-4-2-1" class="" data-g="文字の値" data-s="2つの種類"><i>4.2</i>順序と名義、2つの種類<u>p.106〜107</u></a><a href="#c-4-2-2" class="sub" data-s="練習用の表"><i>4.2.2</i>練習用の表を作る<u>p.107</u></a><a href="#c-4-2-3" class="sub" data-s="順番あり"><i>4.2.3</i>順番のある文字を数字に<u>p.107〜108</u></a><a href="#c-4-2-4" class="sub" data-s="ラベル"><i>4.2.4</i>ラベルを番号に<u>p.108〜109</u></a><a href="#c-4-2-5" class="sub" data-s="one-hot"><i>4.2.5</i>順番の無い文字：one-hot<u>p.109〜112</u></a><a href="#c-4-2-6" class="sub" data-s="境目で分ける"><i>4.2.6</i>差が分からない順序の値<u>p.112</u></a><a href="#c-4-3" class="" data-g="分ける"><i>4.3</i>ワインのデータを、訓練とテストに<u>p.113〜115</u></a><a href="#c-4-4" class="" data-g="大きさ"><i>4.4</i>特徴の大きさをそろえる<u>p.115〜117</u></a><a href="#c-4-5-1" class="" data-g="特徴を選ぶ" data-s="L1 と L2"><i>4.5</i>過学習を減らす手と、L1・L2<u>p.117〜118</u></a><a href="#c-4-5-2" class="sub" data-s="L2 の絵"><i>4.5.2</i>L2 を絵で見る<u>p.118〜120</u></a><a href="#c-4-5-3" class="sub" data-s="L1 で 0 にする"><i>4.5.3</i>L1 で、要らない重みを 0 に<u>p.120〜123</u></a><a href="#c-4-5-4" class="sub" data-s="1つずつ外す"><i>4.5.4</i>1つずつ外して選ぶ（SBS）<u>p.123〜129</u></a><a href="#c-4-6" class="" data-g="重要度"><i>4.6</i>ランダムフォレストの重要度<u>p.130〜132</u></a><a href="#c-4-まとめ" class=""><i></i>ふり返り<u>p.132</u></a></div></div></div></div>
 </header>
 
 <section class="sheet" id="c-はじめに">
@@ -242,10 +244,15 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <figure class="k"><div class="h"><i>3</i>線を引く</div><!--fig iris_split--><figcaption>線より上なら三角、下なら丸。この線があれば、<b>新しく拾った花</b>も見分けられる。</figcaption></figure>
 </div>
 <p>3 の線は、人が目で見て引いたものではない。100本のデータから、プログラムが自分で見つけた線。<b>どうやって見つけたのか？</b> 第2章は、ほぼこの1問だけを解いている。第1章は、その前に、言葉と流れと道具をそろえる章。第3章は、花を3種類に増やして、7つの方法で同じ問いを解く章。</p>
+<p>そのあとは、同じ流れをもっと確かにしていく。第4章は、学習の前に、データの抜けや文字を整える章。</p>
 <h4>読み方</h4>
-<table class="tt"><thead><tr><th class="nw">周</th><th>読む所</th><th class="nw">1章</th><th class="nw">2章</th><th class="nw">3章</th></tr></thead><tbody>
-<tr><td class="nw">1周目</td><td>太い1行、本文、図、表。コードは緑の行だけ眺める。7割分かれば先へ進む</td><td class="nw">25分</td><td class="nw">30分</td><td class="nw">50分</td></tr>
-<tr><td class="nw">2周目</td><td>コードと「ここで迷いやすい」を読み、章の最後の問題を解く</td><td class="nw">5分</td><td class="nw">20分</td><td class="nw">30分</td></tr>
+<table class="tt"><thead><tr><th class="nw">周</th><th>読む所</th></tr></thead><tbody>
+<tr><td class="nw">1周目</td><td>太い1行、本文、図、表。コードは緑の行だけ眺める。7割分かれば先へ進む</td></tr>
+<tr><td class="nw">2周目</td><td>コードと「ここで迷いやすい」を読み、章の最後の問題を解く</td></tr>
+</tbody></table>
+<table class="tt tmin"><thead><tr><th>かかる分</th><th>1章</th><th>2章</th><th>3章</th><th>4章</th></tr></thead><tbody>
+<tr><td>1周目</td><td>25</td><td>30</td><td>50</td><td>25</td></tr>
+<tr><td>2周目</td><td>5</td><td>20</td><td>30</td><td>30</td></tr>
 </tbody></table>
 <p class="cap">1分に500字で計算した目安。コードを動かす時間は別</p>
 <p>コードは、右上の「コピー」を押すと、右側の説明を除いて写せる。1.5 で用意する Jupyter に、章の頭から順に貼れば動く。</p>
@@ -258,7 +265,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="bmap" id="bmap">
 <div class="bg"><b>土台<u>言葉と道具</u></b><div><a class="bc" href="#c-1-1"><i>1</i><span>言葉・流れ・道具</span><small>機械学習の3種類、作る順番、Python</small></a></div></div>
 <div class="bg"><b>分類の基本<u>方法を覚える</u></b><div><a class="bc" href="#c-2-1"><i>2</i><span>自分で書く</span><small>パーセプトロン、ADALINE、勾配降下法</small></a><a class="bc" href="#c-3-1"><i>3</i><span>道具を借りて、使いくらべる</span><small>ロジスティック回帰、SVM、決定木、ランダムフォレスト、k 最近傍法</small></a></div></div>
-<div class="bg"><b>うまく作る技術<u>成績を上げる</u></b><div><div class="bc"><i>4</i><span>データを整える</span><small>抜けた値、文字の特徴、特徴量選択</small></div><div class="bc"><i>5</i><span>特徴を少なくまとめる</span><small>主成分分析（PCA）、LDA、t-SNE</small></div><div class="bc"><i>6</i><span>正しく測って、調整する</span><small>交差検証、グリッドサーチ、適合率と再現率</small></div><div class="bc"><i>7</i><span>モデルを組み合わせる</span><small>バギング、AdaBoost、勾配ブースティング</small></div></div></div>
+<div class="bg"><b>うまく作る技術<u>成績を上げる</u></b><div><a class="bc" href="#c-4-1-1"><i>4</i><span>データを整える</span><small>抜けた値、文字の特徴、特徴量選択</small></a><div class="bc"><i>5</i><span>特徴を少なくまとめる</span><small>主成分分析（PCA）、LDA、t-SNE</small></div><div class="bc"><i>6</i><span>正しく測って、調整する</span><small>交差検証、グリッドサーチ、適合率と再現率</small></div><div class="bc"><i>7</i><span>モデルを組み合わせる</span><small>バギング、AdaBoost、勾配ブースティング</small></div></div></div>
 <div class="bg"><b>いろいろな問題<u>分類の外へ</u></b><div><div class="bc"><i>8</i><span>文章を分類する</span><small>映画の感想が良いか悪いか、TF-IDF</small></div><div class="bc"><i>9</i><span>数を当てる（回帰）</span><small>線形回帰、RANSAC、多項式回帰</small></div><div class="bc"><i>10</i><span>まとまりを見つける</span><small>k-means、階層的クラスタリング、DBSCAN</small></div></div></div>
 <div class="bg"><b>ニューラルネット<u>ディープラーニングの土台</u></b><div><div class="bc"><i>11</i><span>自分で書く</span><small>多層パーセプトロン、誤差逆伝播法</small></div><div class="bc"><i>12</i><span>PyTorch に慣れる</span><small>テンソル、データの渡し方、活性化関数</small></div><div class="bc"><i>13</i><span>PyTorch を使いこなす</span><small>自動微分、PyTorch Lightning</small></div></div></div>
 <div class="bg"><b>ディープラーニング<u>データの形ごとに</u></b><div><div class="bc"><i>14</i><span>画像</span><small>畳み込みニューラルネット（CNN）</small></div><div class="bc"><i>15</i><span>順番のあるデータ</span><small>RNN、LSTM</small></div><div class="bc"><i>16</i><span>文章</span><small>Transformer、GPT、BERT</small></div><div class="bc"><i>17</i><span>新しいデータを作る</span><small>敵対的生成ネットワーク（GAN）</small></div><div class="bc"><i>18</i><span>つながりのあるデータ</span><small>グラフニューラルネット（GNN）</small></div></div></div>
@@ -2649,6 +2656,906 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 </div>
 <p>この章のデータは、すぐ使えるきれいな表だった。実際のデータには、抜けている値や、数字ではない特徴が混ざっている。それを直すのが、次の第4章（データの前処理）。特徴を選ぶ、少ない特徴にまとめる、という話は第4〜5章。どの方法の、どのつまみが良いのかをきちんと比べる方法は、第6章でやる。</p>
 </section>
+
+<div class="chd" data-c="4"><h2>第4章　データを整える</h2><p>第3章のデータは、すぐ使えるきれいな表だった。実際の表には、抜けた値や、数字でない値が混ざっている。この章でできるようになることは3つ。①抜けた値と文字の値を、学習に使える数字に直せる。②特徴の大きさをそろえる理由と、2つのやり方の違いを言える。③13個の特徴から、効くものだけを3通りの方法で選べる。</p>
+<dl class="wh"><dt>ここまで</dt><dd>7つの分類の方法を、きれいなデータで使いくらべた。</dd><dt class="on">この章</dt><dd class="on">1.4 の地図の、いちばん最初の「前処理」。方法は替えずに、入れるデータの方を良くする。</dd><dt>このあと</dt><dd>第5章は、特徴を捨てずに「混ぜて少なくまとめる」方法。第6章は、下ごしらえから学習までを1本につなぎ、正しく測る方法。</dd></dl></div>
+
+<section class="sheet" id="c-4-1-1">
+<div class="no"><b>4.1</b>p.101〜103（4.1、4.1.1）</div>
+<h3>抜けている値を、<wbr>どう見つける？</h3>
+<div class="ans"><code>isnull().sum()</code> で、列ごとに抜けた数を数える。直すのは、数えてから。</div>
+<p>実際のデータは、よく抜けている。集めるときの間違い、測れなかった値、アンケートの空欄。こういう抜けた値を<b>欠損値</b>（または欠測値）と言う。</p>
+<p>表の中では、空欄のままか、<code>NaN</code>（Not a Number＝数ではない、の目印）になっている。データベースから来た表では <code>NULL</code>（不明、の意味）と書かれることが多い。</p>
+<p>ほとんどの計算の道具は、欠損値があると止まるか、<em>気づかないうちにおかしな答え</em>を出す。だから、学習の前に必ず片づける。</p>
+<h4>小さな表で見る</h4>
+<p><b>CSV</b> は、値をコンマで区切っただけの文字のファイル。それを、表（pandas の <code>DataFrame</code>）に読み込む。</p>
+<div class="cd">
+<div><code>import pandas as pd</code><span></span></div>
+<div><code>from io import StringIO</code><span>文字列を、ファイルのように扱う道具</span></div>
+<div><code> </code><span></span></div>
+<div><code>csv_data = '''A,B,C,D</code><span>1行目は、列の名前</span></div>
+<div><code>1.0,2.0,3.0,4.0</code><span></span></div>
+<div><code>5.0,6.0,,8.0</code><span>コンマが2つ続く。C が抜けている</span></div>
+<div><code>10.0,11.0,12.0,'''</code><span>最後が空。D が抜けている</span></div>
+<div><code>df = pd.read_csv(StringIO(csv_data))</code><span>手元のファイルなら <code>pd.read_csv('ファイル名')</code></span></div>
+<div><code>df</code><span>抜けた2か所が <code>NaN</code> になる</span></div>
+</div>
+<div class="side">
+<figure class="k"><!--fig na_raw--></figure>
+<div><p>行が1件のデータ、列が1つの特徴。抜けているのは、1行目の C と、2行目の D（行の番号は 0 から数える）。</p>
+<p><code>StringIO</code> は、例のために使っただけ。ふつうはファイルを読む。</p></div>
+</div>
+<h4>大きい表では、数えてもらう</h4>
+<div class="cd">
+<div class="on"><code>df.isnull().sum()</code><span>列ごとの、抜けた数 → A 0、B 0、<b>C 1、D 1</b></span></div>
+</div>
+<p><code>isnull()</code> は、表のマス1つずつに「抜けているか」を答える（抜けていれば <code>True</code>、値があれば <code>False</code>）。<code>sum()</code> は、<code>True</code> を 1 として列ごとに足す。</p>
+<h4>DataFrame と、NumPy の配列</h4>
+<p>scikit-learn は、もともと NumPy の配列だけを受け取る道具だった。今は、ほとんどの関数が <code>DataFrame</code> もそのまま受け取る。それでも、中の計算は NumPy の配列なので、本は、できれば配列で渡すのをすすめている。<code>df.values</code> で、いつでも中身を配列として取り出せる。</p>
+<div class="cd">
+<div><code>df.values</code><span>列の名前が外れた、数字だけの配列</span></div>
+</div>
+<div class="next"><p>見つけたら、選べるのは2つ。捨てるか、埋めるか。</p></div>
+</section>
+
+<section class="sheet" id="c-4-1-2">
+<div class="no"><b>4.1.2</b>p.103〜104</div>
+<h3>抜けた所は、<wbr>捨てていい？</h3>
+<div class="ans"><code>dropna</code> で、行か列ごと捨てられる。いちばん簡単。でも、<em>使える値まで一緒に捨ててしまう</em>。</div>
+<div class="g g3">
+<figure class="k"><div class="h">行を捨てる</div><!--fig na_row--><figcaption><code>axis=0</code>。抜けのある行を捨てる。残るのは1行だけ。</figcaption></figure>
+<figure class="k"><div class="h">列を捨てる</div><!--fig na_col--><figcaption><code>axis=1</code>。抜けのある列を捨てる。C と D が丸ごと消える。</figcaption></figure>
+<figure class="k"><div class="h">埋める（次の節）</div><!--fig na_fill--><figcaption>列の平均で埋める。何も捨てない。</figcaption></figure>
+</div>
+<div class="cd">
+<div><code>df.dropna(axis=0)</code><span>抜けが1つでもある<b>行</b>を捨てる（書かなければ、これになる）</span></div>
+<div><code>df.dropna(axis=1)</code><span>抜けが1つでもある<b>列</b>を捨てる</span></div>
+<div><code>df.dropna(how='all')</code><span><b>全部</b>の値が抜けた行だけを捨てる。今の表には無いので、何も減らない</span></div>
+<div><code>df.dropna(thresh=4)</code><span>値が <b>4つ以上</b>ある行だけを残す → 0行目だけ</span></div>
+<div><code>df.dropna(subset=['C'])</code><span><b>C が抜けた</b>行だけを捨てる → 0行目と2行目が残る</span></div>
+</div>
+<p>Jupyter は、1つの枠の最後の行の結果だけを出す。違いを見るときは、1行ずつ別の枠で動かす。どの命令も、捨てたあとの新しい表を返す。<code>df</code> そのものは変わらない。残したいときは <code>df = df.dropna()</code> のように受け取る。</p>
+<h4>捨てすぎると、どうなる？</h4>
+<ul class="pt">
+<li><b>行を捨てすぎる</b>：学習に使えるデータが減り、結果が当てにならなくなる</li>
+<li><b>列を捨てすぎる</b>：種類を見分ける手がかりごと、無くなることがある</li>
+</ul>
+<p>どれくらい減るか、計算してみる。特徴が13個あり、どの値も10%の確率で抜けるとする。13個が全部そろっている行は、0.9 を13回掛けて <b>約25%</b>。<span class="miss">4分の3の行を捨てる</span>ことになる。</p>
+<div class="next"><p>だから、ふつうは捨てずに埋める。</p></div>
+</section>
+
+<section class="sheet" id="c-4-1-3">
+<div class="no"><b>4.1.3</b>p.104〜105</div>
+<h3>抜けた所を、<wbr>何で埋める？</h3>
+<div class="ans">同じ列の、ほかの値から見当を付ける。いちばんよく使うのは、<em>列の平均</em>（<b>平均値補完</b>）。</div>
+<p>抜けた値を、ほかのデータから見当を付けて埋めることを、<b>補間</b>や<b>補完</b>と言う。</p>
+<div class="cd">
+<div><code>from sklearn.impute import SimpleImputer</code><span>impute は「補う」</span></div>
+<div><code>import numpy as np</code><span></span></div>
+<div><code> </code><span></span></div>
+<div><code>imr = SimpleImputer(missing_values=np.nan, strategy='mean')</code><span>何を抜けと見なすか（<code>NaN</code>）、何で埋めるか（平均）</span></div>
+<div class="on"><code>imr = imr.fit(df.values)</code><span>列ごとの平均を<b>覚える</b></span></div>
+<div class="on"><code>imputed_data = imr.transform(df.values)</code><span>覚えた平均で<b>埋める</b></span></div>
+<div><code>imputed_data</code><span>C は <b>7.5</b>、D は <b>6</b> で埋まる</span></div>
+</div>
+<p>手で確かめる。C の列に残っているのは 3 と 12 なので、平均は (3＋12)÷2＝<b>7.5</b>。D は 4 と 8 で、(4＋8)÷2＝<b>6</b>。</p>
+<h4>何で埋めるか（strategy）</h4>
+<table class="tt"><thead><tr><th class="nw">strategy</th><th>埋める値</th><th>向いているとき</th></tr></thead><tbody>
+<tr><td><code>'mean'</code></td><td>平均</td><td>数字の列。まずこれ</td></tr>
+<tr><td class="nw"><code>'median'</code></td><td>中央値（小さい順に並べた、真ん中の値）</td><td>飛び抜けた値が混ざった、数字の列</td></tr>
+<tr><td class="nw"><code>'most_frequent'</code></td><td>いちばん多く出てくる値（最頻値）</td><td>「赤・緑・青」のような、文字の列。平均が計算できないから</td></tr>
+</tbody></table>
+<p>pandas だけでも、1行で同じことができる。</p>
+<div class="cd">
+<div><code>df.fillna(df.mean())</code><span>抜けた所を、列の平均で埋める。結果は上と同じ</span></div>
+</div>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>1行で書けるのに、なぜ SimpleImputer を使う？</dt><dd><b>訓練データの平均を覚えておける</b>から。新しく来たデータの抜けも、同じ平均で埋められる。<code>fillna</code> だと、自分で平均を取っておく必要がある。</dd>
+<dt>もっと上手に埋められない？</dt><dd><code>KNNImputer</code> がある。k 最近傍法（3.7）と同じ考え方で、似ている行を探し、その行たちの値の平均で埋める。ほかの方法は、<a href="https://scikit-learn.org/stable/modules/impute.html">scikit-learn の説明書</a>（英語）にある。</dd>
+<dt>抜けていること自体に、意味があるときは？</dt><dd>ある。アンケートの「年収」が空欄の人には、書きたくない理由があるかもしれない。<code>SimpleImputer</code> に <code>add_indicator=True</code> を付けると、「抜けていたか」を 0 と 1 で表す列も足してくれる。</dd>
+</dl></div>
+<div class="next"><p><code>fit</code> で覚えて、<code>transform</code> で変える。この2段構えは、scikit-learn の道具に共通の作りになっている。</p></div>
+</section>
+
+<section class="sheet" id="c-4-1-4">
+<div class="no"><b>4.1.4</b>p.105〜106</div>
+<h3>fit と transform&nbsp;は、<wbr>なぜ分かれている？</h3>
+<div class="ans">覚えるのは<em>訓練データだけ</em>、変えるのは<em>訓練とテストの両方</em>だから。</div>
+<div class="g g2">
+<figure class="k"><div class="h">変換器（データを変える）</div><!--fig api_tf--><figcaption><code>fit</code> で訓練データから覚え、同じ物差しで両方を変える。例：<code>SimpleImputer</code>、<code>StandardScaler</code></figcaption></figure>
+<figure class="k"><div class="h">予測器（答えを出す）</div><!--fig api_est--><figcaption><code>fit</code> に正解も渡して学習し、<code>predict</code> で答えを出す。例：第3章の7つの方法</figcaption></figure>
+</div>
+<p>左が<b>変換器</b>（transformer）。データを、使いやすい形に変える道具。右が第3章で使ってきた分類の道具で、<b>推定器</b>（estimator）の仲間。形はよく似ている。違うのは、<code>fit</code> に<b>正解のラベルも渡す</b>ことと、最後が <code>transform</code> ではなく <code>predict</code> なこと。</p>
+<table class="tt"><thead><tr><th class="nw">命令</th><th>すること</th><th class="nw">持っている道具の呼び名</th></tr></thead><tbody>
+<tr><td><code>fit</code></td><td>データから覚える（平均、重みなど）</td><td>推定器</td></tr>
+<tr><td class="nw"><code>transform</code></td><td>覚えたことを使って、データを変える</td><td>変換器</td></tr>
+<tr><td class="nw"><code>predict</code></td><td>覚えたことを使って、答えを出す</td><td>予測器</td></tr>
+<tr><td><code>score</code></td><td>どれくらい当たるかを測る</td><td>モデル</td></tr>
+</tbody></table>
+<p>1つの道具が、2つ以上の役を持つこともある。<code>fit_transform</code> は、<code>fit</code> と <code>transform</code> を続けてやる近道。<span class="miss">訓練データにだけ使う</span>。</p>
+<p>変えるデータの特徴の数は、<code>fit</code> のときと同じでないといけない。4列で覚えた道具に、3列の表は渡せない。</p>
+<div class="key"><p>テストデータで <code>fit</code> をやり直さない。テストは「まだ見ていない、未来のデータ」の代わり。その平均を先に使うと、カンニングになる（1.4.1 の標準化の話と同じ）。</p></div>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>この transformer は、ChatGPT の Transformer と同じ？</dt><dd>名前が同じだけで、別のもの。あちらはニューラルネットワークの形の名前で、第16章に出てくる。</dd>
+</dl></div>
+<div class="next"><p>抜けた値は片づいた。次は、「赤」や「M サイズ」のような、数字でない値。</p></div>
+</section>
+
+<section class="sheet" id="c-4-2-1">
+<div class="no"><b>4.2</b>p.106〜107（4.2、4.2.1）</div>
+<h3>文字の特徴には、<wbr>どんな種類がある？</h3>
+<div class="ans">順番があるか、ないか。<em>順番があれば数字に、なければ別々の列に</em>する。</div>
+<p>「赤・緑」「M・L」のように、いくつかの決まった中から選ぶ値を、<b>カテゴリデータ</b>と言う。学習の計算は数字でしかできないので、数字に直す（<b>エンコーディング</b>）。直し方は、順番があるかどうかで変わる。</p>
+<table class="tt"><thead><tr><th class="nw">種類</th><th>順番</th><th>例</th></tr></thead><tbody>
+<tr><td><b>順序特徴量</b>（ordinal）</td><td>ある</td><td>T シャツのサイズ。XL ＞ L ＞ M と並べられる</td></tr>
+<tr><td><b>名義特徴量</b>（nominal）</td><td>ない</td><td>T シャツの色。赤が青より大きい、とは言えない</td></tr>
+<tr><td>数値の特徴</td><td>もともと数字</td><td>値段</td></tr>
+</tbody></table>
+<div class="next"><p>この3つが全部入った表を作って、1つずつ直していく。</p></div>
+</section>
+
+<section class="sheet" id="c-4-2-2">
+<div class="no"><b>4.2.2</b>p.107</div>
+<h3>練習用の表を<wbr>作る</h3>
+<div class="ans">T シャツ3枚の、色・サイズ・値段・分類。直し方が、4列とも違う。</div>
+<div class="cd">
+<div><code>import pandas as pd</code><span></span></div>
+<div><code>df = pd.DataFrame([</code><span>行を並べて、表を作る</span></div>
+<div class="i1"><code>    ['green', 'M', 10.1, 'class2'],</code><span></span></div>
+<div class="i1"><code>    ['red', 'L', 13.5, 'class1'],</code><span></span></div>
+<div class="i1"><code>    ['blue', 'XL', 15.3, 'class2']])</code><span></span></div>
+<div><code>df.columns = ['color', 'size', 'price', 'classlabel']</code><span>列に名前を付ける</span></div>
+<div><code>df</code><span></span></div>
+</div>
+<table class="tt"><thead><tr><th class="nw">列</th><th>中身</th><th class="nw">種類</th><th>直し方</th></tr></thead><tbody>
+<tr><td><code>color</code></td><td>色</td><td>名義</td><td>色ごとに列を作る（4.2.5）</td></tr>
+<tr><td><code>size</code></td><td>サイズ</td><td>順序</td><td>順番どおりの数字にする（4.2.3）</td></tr>
+<tr><td><code>price</code></td><td>値段</td><td>数値</td><td>そのままでいい</td></tr>
+<tr><td class="nw"><code>classlabel</code></td><td>当てたい答え</td><td>ラベル</td><td>0 からの番号にする（4.2.4）</td></tr>
+</tbody></table>
+<p>ラベルは、いちばん最後の列に置いた。この本に出てくる分類の方法は、ラベルの番号に<b>順番の意味を持たせない</b>。だから、番号は何でもいい。</p>
+</section>
+
+<section class="sheet" id="c-4-2-3">
+<div class="no"><b>4.2.3</b>p.107〜108</div>
+<h3>順番のある文字は、<wbr>どう数字にする？</h3>
+<div class="ans">順番どおりの数字を、<em>人が決めて</em>対応表にする。</div>
+<p>「XL は L より大きい」とは、機械には分からない。自動で順番を見つけてくれる道具は無いので、自分で書く。ここでは、XL＝L＋1＝M＋2 と、差が同じだと分かっているとする。</p>
+<div class="cd">
+<div><code>size_mapping = {'XL': 3, 'L': 2, 'M': 1}</code><span>対応表（辞書）。左の文字を、右の数字にする</span></div>
+<div class="on"><code>df['size'] = df['size'].map(size_mapping)</code><span><code>map</code> は、列の値を1つずつ対応表で置き換える</span></div>
+<div><code>df</code><span>M が <b>1</b>、L が <b>2</b>、XL が <b>3</b> になる</span></div>
+</div>
+<p>もとの文字に戻したいときは、対応表を逆さにする。</p>
+<div class="cd">
+<div><code>inv_size_mapping = {v: k for k, v in size_mapping.items()}</code><span>左と右を入れ替えた表 → {3: 'XL', 2: 'L', 1: 'M'}</span></div>
+<div><code>df['size'].map(inv_size_mapping)</code><span>M、L、XL に戻る</span></div>
+</div>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>対応表に無い値が来たら？</dt><dd><code>NaN</code> になる。たとえば S が混ざっていると、そこだけ抜けた値になる。直したあとに <code>isnull().sum()</code> で確かめるといい。</dd>
+</dl></div>
+</section>
+
+<section class="sheet" id="c-4-2-4">
+<div class="no"><b>4.2.4</b>p.108〜109</div>
+<h3>ラベルの文字は、<wbr>どう番号にする？</h3>
+<div class="ans">順番に意味は無いので、0 から並べるだけ。<em><code>LabelEncoder</code></em> がやってくれる。</div>
+<p>scikit-learn の分類の道具は、ほとんどが、文字のラベルを中で整数に直してくれる。それでも、自分で整数にしてから渡すのが安全。うっかりした不具合を避けられる。</p>
+<h4>自分で対応表を作る</h4>
+<div class="cd">
+<div><code>import numpy as np</code><span></span></div>
+<div><code>class_mapping = {label: idx for idx, label in</code><span><code>enumerate</code> が、0 から番号を付ける</span></div>
+<div class="i4"><code>                 enumerate(np.unique(df['classlabel']))}</code><span><code>np.unique</code> は、重なりを除いて並べる</span></div>
+<div><code>class_mapping</code><span>{'class1': <b>0</b>, 'class2': <b>1</b>}</span></div>
+</div>
+<div class="cd">
+<div><code>df['classlabel'] = df['classlabel'].map(class_mapping)</code><span>文字 → 番号</span></div>
+<div><code>inv_class_mapping = {v: k for k, v in class_mapping.items()}</code><span></span></div>
+<div><code>df['classlabel'] = df['classlabel'].map(inv_class_mapping)</code><span>番号 → 文字（もとに戻した）</span></div>
+</div>
+<h4>道具に任せる</h4>
+<div class="cd">
+<div><code>from sklearn.preprocessing import LabelEncoder</code><span></span></div>
+<div><code>class_le = LabelEncoder()</code><span></span></div>
+<div class="on"><code>y = class_le.fit_transform(df['classlabel'].values)</code><span>種類を覚えて、番号に変える</span></div>
+<div><code>y</code><span><b>[1 0 1]</b></span></div>
+</div>
+<div class="cd">
+<div><code>class_le.inverse_transform(y)</code><span>番号から文字へ戻す → class2、class1、class2</span></div>
+</div>
+<p>種類が N 個あれば、0 から N−1 までの番号になる。</p>
+<div class="next"><p>便利なので、色の列にも <code>LabelEncoder</code> を使いたくなる。それが、よくある間違い。</p></div>
+</section>
+
+<section class="sheet" id="c-4-2-5">
+<div class="no"><b>4.2.5</b>p.109〜112</div>
+<h3>色を番号にすると、<wbr>何がまずい？</h3>
+<div class="ans">無いはずの順番ができてしまう。<em>色ごとに列を作り、当てはまる列だけ 1</em> にする（<b>one-hot エンコーディング</b>）。</div>
+<h4>やってはいけない例</h4>
+<div class="cd">
+<div><code>X = df[['color', 'size', 'price']].values</code><span></span></div>
+<div><code>color_le = LabelEncoder()</code><span></span></div>
+<div><code>X[:, 0] = color_le.fit_transform(X[:, 0])</code><span>色の列を、番号に変える</span></div>
+<div><code>X</code><span>green が 1、red が 2、blue が <b>0</b> になった</span></div>
+</div>
+<div class="g g2">
+<figure class="k"><div class="h">番号にすると</div><!--fig oh_bad--><figcaption>blue ＜ green ＜ red という順番が生まれる。blue と red の差は、blue と green の差の2倍。どちらも、本当は無い関係。</figcaption></figure>
+<figure class="k"><div class="h">列に分けると</div><!--fig oh_good--><figcaption>どの2色を比べても、違う所は同じ2か所。遠さがそろう。</figcaption></figure>
+</div>
+<p>計算は、数字の大きさをそのまま信じる。だから「red は green より大きい」という、うその手がかりで学習してしまう。それなりの答えは出るが、いちばん良い答えにはならない。<span class="miss">エラーにならないので、気づきにくい</span>。</p>
+<h4>one-hot エンコーディング</h4>
+<p>色ごとに新しい列を1つずつ作る。その列を<b>ダミー特徴量</b>と言う。青い T シャツなら、blue＝1、green＝0、red＝0。1 が立つのは、いつも1か所だけ。</p>
+<div class="cd">
+<div><code>from sklearn.preprocessing import OneHotEncoder</code><span></span></div>
+<div><code>X = df[['color', 'size', 'price']].values</code><span>もとの表から、取り直す</span></div>
+<div><code>color_ohe = OneHotEncoder()</code><span></span></div>
+<div class="on"><code>color_ohe.fit_transform(X[:, 0].reshape(-1, 1)).toarray()</code><span>色の列だけを渡す。列の順番は blue、green、red</span></div>
+</div>
+<dl class="terms">
+<dt><code>reshape(-1, 1)</code></dt><dd>1列だけ取り出すと、ただの数の並びになってしまう。それを「3行1列の表」の形に戻す。<code>-1</code> は「数は任せる」の意味</dd>
+<dt><code>toarray()</code></dt><dd>0 が多い表なので、1 の場所だけを覚える省エネの形で返ってくる（<b>疎行列</b>）。それを、ふつうの表に直す</dd>
+</dl>
+<h4>列ごとに、違う直し方をする</h4>
+<p><code>ColumnTransformer</code> は、「どの列に、何をするか」をまとめて頼む道具。（名前、道具、列の番号）を並べる。</p>
+<div class="cd">
+<div><code>from sklearn.compose import ColumnTransformer</code><span></span></div>
+<div><code>X = df[['color', 'size', 'price']].values</code><span></span></div>
+<div><code>c_transf = ColumnTransformer([</code><span></span></div>
+<div class="i1"><code>    ('onehot', OneHotEncoder(), [0]),</code><span>0列目（色）は、one-hot</span></div>
+<div class="i1"><code>    ('nothing', 'passthrough', [1, 2])])</code><span>1・2列目は、何もしないで通す</span></div>
+<div><code>c_transf.fit_transform(X).astype(float)</code><span>5列になる：blue、green、red、サイズ、値段</span></div>
+</div>
+<h4>pandas なら、もっと短い</h4>
+<div class="cd">
+<div class="on"><code>pd.get_dummies(df[['price', 'color', 'size']])</code><span>文字の列だけが、列に分かれる。数字の列は、そのまま</span></div>
+</div>
+<p>新しい pandas（2.0 から）では、1 と 0 の代わりに <code>True</code> と <code>False</code> で出る。数字にしたいときは <code>dtype=int</code> を付ける。</p>
+<h4>列を1つ、減らしてもいい</h4>
+<p>3列のうち2列が分かれば、残りの1列は必ず分かる。green＝0 で red＝0 なら、blue に決まっている。つまり、<em>1列は、余り</em>。</p>
+<p>この余りが、困ることもある。列どうしの関係が強すぎることを<b>多重共線性</b>と言う（3.3.5 の共線性）。逆行列（割り算の、行列版）を使う方法では、計算が不安定になり、答えが大きくぶれる。1列捨てれば防げて、しかも情報は減らない。</p>
+<div class="cd">
+<div><code>pd.get_dummies(df[['price', 'color', 'size']],</code><span></span></div>
+<div class="i3"><code>               drop_first=True)</code><span>最初の列（blue）を捨てる</span></div>
+</div>
+<div class="cd">
+<div><code>color_ohe = OneHotEncoder(categories='auto', drop='first')</code><span>こちらは <code>drop='first'</code>。<code>'auto'</code> は、種類をデータから見つける</span></div>
+<div><code>c_transf = ColumnTransformer([</code><span></span></div>
+<div class="i1"><code>    ('onehot', color_ohe, [0]),</code><span></span></div>
+<div class="i1"><code>    ('nothing', 'passthrough', [1, 2])])</code><span></span></div>
+<div><code>c_transf.fit_transform(X).astype(float)</code><span>4列になる：green、red、サイズ、値段</span></div>
+</div>
+<h4>種類がとても多いとき</h4>
+<p>都道府県なら47列、郵便番号なら何万列にもなる。そういうときのために、列を増やしすぎない直し方もある。</p>
+<table class="tt"><thead><tr><th class="nw">直し方</th><th>やり方</th><th>色が3種類なら</th></tr></thead><tbody>
+<tr><td>one-hot</td><td>種類の数だけ列を作る。K 種類なら K 列（1つ捨てて K−1 列）</td><td>3列（2列）</td></tr>
+<tr><td>バイナリエンコーディング</td><td>番号を2進数で書き、1けたを1列にする。log₂K 列くらいで済む</td><td>2列</td></tr>
+<tr><td>カウントエンコーディング</td><td>訓練データに出てきた回数に置き換える。頻度エンコーディングとも言う</td><td>1列</td></tr>
+</tbody></table>
+<p>種類が1000個なら、one-hot は1000列、バイナリは10列。ただし、列が少ないから成績が良い、とは限らない。どれにするかも、試して決めるつまみの1つ（ハイパーパラメータ）と考える。まとめて入った道具に <a href="https://contrib.scikit-learn.org/category_encoders/">category_encoders</a> がある。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>サイズは、one-hot にしなくていい？</dt><dd>順番があるので、数字のままでいい。one-hot にすると、「XL は L より大きい」という手がかりが消えてしまう。</dd>
+<dt>決定木でも、番号にしてはいけない？</dt><dd>害は小さい。木は「番号が 1 以下か」と何度も聞けば、色を1つずつ切り分けられる。距離や重みを使う方法（k 最近傍法、ロジスティック回帰、SVM）では、はっきり害が出る。</dd>
+</dl></div>
+</section>
+
+<section class="sheet" id="c-4-2-6">
+<div class="no"><b>4.2.6</b>p.112</div>
+<h3>順番はあるが、<wbr>差が分からないときは？</h3>
+<div class="ans">「<em>M より大きい？</em>」「<em>L より大きい？</em>」の、はい・いいえに分ける。</div>
+<p>4.2.3 では、M・L・XL を 1・2・3 にした。これは「M と L の差は、L と XL の差と同じ」と言っているのと同じこと。そう言い切れないときは、境目ごとの質問に分ける。</p>
+<div class="cd">
+<div><code>df = pd.DataFrame([['green', 'M', 10.1, 'class2'],</code><span>もとの表を、作り直す</span></div>
+<div class="i4"><code>                   ['red', 'L', 13.5, 'class1'],</code><span></span></div>
+<div class="i4"><code>                   ['blue', 'XL', 15.3, 'class2']])</code><span></span></div>
+<div><code>df.columns = ['color', 'size', 'price', 'classlabel']</code><span></span></div>
+<div class="on"><code>df['x &gt; M'] = df['size'].apply(</code><span>M より大きいか</span></div>
+<div class="i1"><code>    lambda x: 1 if x in {'L', 'XL'} else 0)</code><span>L か XL なら 1</span></div>
+<div class="on"><code>df['x &gt; L'] = df['size'].apply(</code><span>L より大きいか</span></div>
+<div class="i1"><code>    lambda x: 1 if x == 'XL' else 0)</code><span>XL なら 1</span></div>
+<div><code>del df['size']</code><span>もとの列は、もう要らない</span></div>
+<div><code>df</code><span></span></div>
+</div>
+<table class="tt"><thead><tr><th>サイズ</th><th class="num">x > M</th><th class="num">x > L</th></tr></thead><tbody>
+<tr><td>M</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td>L</td><td class="num">1</td><td class="num">0</td></tr>
+<tr><td>XL</td><td class="num">1</td><td class="num">1</td></tr>
+</tbody></table>
+<p><code>apply</code> は、列の値を1つずつ関数に通す。<code>lambda</code> は、その場で作る1行の関数。</p>
+<p>これなら、順番は残る（大きいほど 1 が増える）。しかも、列ごとに別の重みが付くので、「M と L の差」と「L と XL の差」を、<em>データから別々に学べる</em>。</p>
+<div class="next"><p>文字の直し方は、これで全部。ここからは、本物のデータ（ワイン）で進める。</p></div>
+</section>
+
+<section class="sheet" id="c-4-3">
+<div class="no"><b>4.3</b>p.113〜115</div>
+<h3>テスト用に、<wbr>何割取っておく？</h3>
+<div class="ans">6:4・7:3・8:2 のどれかがふつう。データが多いほど、テストの割合は小さくていい。</div>
+<h4>ワインのデータ</h4>
+<p>イタリアの同じ地域で、違う3つの品種のブドウから作ったワイン。<b>178本</b>を、<b>13個の成分</b>で測ってある。品種（ラベル）は 1・2・3。機械学習の練習用データを集めた <a href="https://archive.ics.uci.edu/dataset/109/wine">UCI Machine Learning Repository</a> で公開されている。</p>
+<div class="cd">
+<div><code>df_wine = pd.read_csv('https://archive.ics.uci.edu/ml/'</code><span>つながらないときは、公式コードの ch04 にある</span></div>
+<div class="i4"><code>                      'machine-learning-databases/wine/wine.data',</code><span><code>wine.data</code> を、ファイル名で指定する</span></div>
+<div class="i4"><code>                      header=None)</code><span>列の名前が入っていないファイル</span></div>
+<div><code>df_wine.columns = ['Class label', 'Alcohol', 'Malic acid', 'Ash',</code><span>名前を付ける</span></div>
+<div class="i4"><code>                   'Alcalinity of ash', 'Magnesium',</code><span></span></div>
+<div class="i4"><code>                   'Total phenols', 'Flavanoids',</code><span></span></div>
+<div class="i4"><code>                   'Nonflavanoid phenols', 'Proanthocyanins',</code><span></span></div>
+<div class="i4"><code>                   'Color intensity', 'Hue',</code><span></span></div>
+<div class="i4"><code>                   'OD280/OD315 of diluted wines', 'Proline']</code><span></span></div>
+<div><code>print('Class labels', np.unique(df_wine['Class label']))</code><span>→ <b>[1 2 3]</b></span></div>
+<div><code>df_wine.head()</code><span>最初の5行を見る</span></div>
+</div>
+<p>13個の成分の、いちばん小さい値と大きい値。あとで何度も出てくるので、ここに置いておく。</p>
+<table class="tt"><thead><tr><th class="nw">名前</th><th>何の値か</th><th class="num">最小</th><th class="num">最大</th></tr></thead><tbody>
+<tr><td>Alcohol</td><td>アルコール度数</td><td class="num">11.03</td><td class="num">14.83</td></tr>
+<tr><td>Malic acid</td><td>リンゴ酸</td><td class="num">0.74</td><td class="num">5.80</td></tr>
+<tr><td>Ash</td><td>灰分（燃やしたあとに残るミネラル）</td><td class="num">1.36</td><td class="num">3.23</td></tr>
+<tr><td>Alcalinity of ash</td><td>灰分のアルカリ度</td><td class="num">10.6</td><td class="num">30.0</td></tr>
+<tr><td>Magnesium</td><td>マグネシウム</td><td class="num">70</td><td class="num">162</td></tr>
+<tr><td>Total phenols</td><td>全フェノール（渋みや色のもと）</td><td class="num">0.98</td><td class="num">3.88</td></tr>
+<tr><td>Flavanoids</td><td>フラボノイド（フェノールの仲間）</td><td class="num">0.34</td><td class="num">5.08</td></tr>
+<tr><td>Nonflavanoid phenols</td><td>それ以外のフェノール</td><td class="num">0.13</td><td class="num">0.66</td></tr>
+<tr><td>Proanthocyanins</td><td>プロアントシアニン（渋みのもと）</td><td class="num">0.41</td><td class="num">3.58</td></tr>
+<tr><td>Color intensity</td><td>色の濃さ</td><td class="num">1.28</td><td class="num">13.0</td></tr>
+<tr><td>Hue</td><td>色合い</td><td class="num">0.48</td><td class="num">1.71</td></tr>
+<tr><td>OD280/OD315</td><td>薄めたワインが光を吸う量の、比</td><td class="num">1.27</td><td class="num">4.00</td></tr>
+<tr><td>Proline</td><td>プロリン（アミノ酸の1つ）</td><td class="num">278</td><td class="num">1680</td></tr>
+</tbody></table>
+<h4>分ける</h4>
+<div class="cd">
+<div><code>from sklearn.model_selection import train_test_split</code><span></span></div>
+<div><code>X, y = df_wine.iloc[:, 1:].values, df_wine.iloc[:, 0].values</code><span><code>iloc</code> は番号で取り出す。1列目から後ろが特徴、0列目がラベル</span></div>
+<div><code>X_train, X_test, y_train, y_test = train_test_split(</code><span></span></div>
+<div class="i1"><code>    X, y, test_size=0.3, random_state=0, stratify=y)</code><span>3割をテストに。品種の割合もそろえる（3.2）</span></div>
+</div>
+<p>訓練が<b>124本</b>（品種ごとに 41・50・33）、テストが<b>54本</b>（18・21・15）になる。</p>
+<h4>割合は、どう決める？</h4>
+<p>テストに回した分は、学習に使えない。多く取りすぎると、学習がもったいない。少なすぎると、測った成績が当てにならない。この2つの引っぱり合いで決める。</p>
+<table class="tt"><thead><tr><th>データの数</th><th>よくある割合（訓練 : テスト）</th></tr></thead><tbody>
+<tr><td>ふつう</td><td>60:40、70:30、80:20</td></tr>
+<tr><td>10万件を超える</td><td>90:10、99:1 でもいい。テストが1万件もあれば、十分に測れる</td></tr>
+</tbody></table>
+<p>もっとくわしくは、<a href="https://arxiv.org/pdf/1811.12808.pdf">著者の論文</a>（英語）と、第6章にある。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>測り終わったら、テストデータは捨てる？</dt><dd>捨てずに、最後に<b>全部のデータで学習し直す</b>のがふつう。データが増える分、良くなりやすい。順番は、訓練データの中でつまみを決める → テストで測る → 満足したら、同じつまみのまま全部で学習し直す。</dd>
+<dt>学習し直したモデルの成績は、どう測る？</dt><dd>測れない。取っておいたデータが、もう残っていないから。また、データが少なくて、テストの中に外れ値があると、足したせいで悪くなることもある。</dd>
+</dl></div>
+<div class="next"><p>表を見ると、Proline は 278〜1680、Hue は 0.48〜1.71。大きさが、まるで違う。</p></div>
+</section>
+
+<section class="sheet" id="c-4-4">
+<div class="no"><b>4.4</b>p.115〜117</div>
+<h3>特徴の大きさは、<wbr>どうそろえる？</h3>
+<div class="ans">0〜1 に収める（<b>正規化</b>）か、平均 0・ばらつき 1 にする（<b>標準化</b>）。<em>迷ったら標準化</em>。</div>
+<p>そろえないと、値の大きい特徴だけが効いてしまう。理由は2つの場面で見える。1つ目が 1〜10、2つ目が 1〜100,000 の特徴だとする。</p>
+<ul class="pt">
+<li><b>ADALINE</b>（2.3）：外れ具合は、2つ目の特徴でほとんど決まる。重みの直しも、そちらにかかりきりになる</li>
+<li><b>k 最近傍法</b>（3.7）：花どうしの距離も、2つ目の特徴だけでほぼ決まる</li>
+</ul>
+<p>ワインで試すと、k 最近傍法のテストの正解率は、そのままなら <b>72.2%</b>、そろえると <b>96.3%</b> になる。</p>
+<p>そろえなくていいのは、<b>決定木とランダムフォレスト</b>くらい。「ある値以下か」と聞くだけなので、大きさを変えても、境目の数字が変わるだけで、分かれ方は同じ。</p>
+<h4>2つのやり方</h4>
+<table class="tt"><thead><tr><th class="nw"></th><th>正規化（min-max スケーリング）</th><th>標準化</th></tr></thead><tbody>
+<tr><td>やること</td><td>いちばん小さい値を 0、大きい値を 1 にする</td><td>平均を 0、標準偏差を 1 にする</td></tr>
+<tr><td>式</td><td>\(\dfrac{x^{(i)}-x_{\min}}{x_{\max}-x_{\min}}\)</td><td>\(\dfrac{x^{(i)}-\mu_x}{\sigma_x}\)</td></tr>
+<tr><td>答えの範囲</td><td>必ず 0〜1（覚えたデータなら）</td><td>決まっていない。だいたい −3〜3</td></tr>
+<tr><td>向くとき</td><td>決まった範囲の値がほしいとき</td><td>勾配降下法を使う方法など、ほとんどの場合</td></tr>
+</tbody></table>
+<p>\(\mu_x\) はその列の平均、\(\sigma_x\) は標準偏差（ばらつきの大きさ）。標準化の式は、2.3.3 と同じもの。</p>
+<p>0 から 5 までの6個の数で、比べてみる。</p>
+<figure class="k wide"><!--fig scale6--><figcaption>どちらも、点の並び方（間隔の比）は変わらない。変わるのは、0 の位置と、目盛りの幅だけ。</figcaption></figure>
+<div class="cd">
+<div><code>ex = np.array([0, 1, 2, 3, 4, 5])</code><span></span></div>
+<div><code>print('standardized:', (ex - ex.mean()) / ex.std())</code><span>標準化 → −1.46、−0.88、−0.29、0.29、0.88、1.46</span></div>
+<div><code>print('normalized:', (ex - ex.min()) / (ex.max() - ex.min()))</code><span>正規化 → 0、0.2、0.4、0.6、0.8、1</span></div>
+</div>
+<h4>なぜ、標準化の方がよく使われる？</h4>
+<ol class="tejun">
+<li><b>学習が始めやすい</b>。ロジスティック回帰や SVM など、多くの方法は、重みを 0 か、0 に近い小さな数から始める。特徴も 0 のまわりに集まっていると、重みを合わせやすい</li>
+<li><b>外れ値に、少し強い</b>。1つだけ 100 が混ざった 1、2、3、4、100 を正規化すると、0、0.01、0.02、0.03、1。ふつうの4つが、すき間なくつぶれる。範囲を 0〜1 と決めてしまうから。標準化なら −0.54、−0.51、−0.49、−0.46、2.0 で、100 が飛び抜けていることも残る</li>
+</ol>
+<p>ただし、標準化しても<b>分布の形は変わらない</b>。左右にゆがんだデータは、ゆがんだまま。釣り鐘の形（正規分布）になるわけではない。</p>
+<h4>道具でやる</h4>
+<div class="cd">
+<div><code>from sklearn.preprocessing import MinMaxScaler</code><span>正規化</span></div>
+<div><code>mms = MinMaxScaler()</code><span></span></div>
+<div><code>X_train_norm = mms.fit_transform(X_train)</code><span>訓練データで覚えて、変える</span></div>
+<div><code>X_test_norm = mms.transform(X_test)</code><span>テストは、変えるだけ</span></div>
+<div><code> </code><span></span></div>
+<div><code>from sklearn.preprocessing import StandardScaler</code><span>標準化</span></div>
+<div><code>stdsc = StandardScaler()</code><span></span></div>
+<div class="on"><code>X_train_std = stdsc.fit_transform(X_train)</code><span><code>fit</code> するのは、訓練データの1回だけ</span></div>
+<div class="on"><code>X_test_std = stdsc.transform(X_test)</code><span>同じ平均と標準偏差で、変える</span></div>
+</div>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>正規化したのに、テストに 1 より大きい値が出た</dt><dd>正しい動き。0 と 1 は、<b>訓練データ</b>の最小と最大で決めたから。このワインでも、テストの値は −0.22 から 1.31 まで広がる。</dd>
+<dt>外れ値が、もっと多いときは？</dt><dd><code>RobustScaler</code>。平均の代わりに<b>中央値</b>を引き、小さい方から25%の値と75%の値の幅で割る。どちらも、飛び抜けた値にほとんど動かされない。小さくて外れ値の多いデータや、過学習しやすいときに向く。上の例なら −1、−0.5、0、0.5、48.5 で、ふつうの4つがきれいに離れる。</dd>
+<dt>「正規化」と書いてあれば、いつも 0〜1 のこと？</dt><dd>分野によって、標準化のことを正規化と呼ぶ人もいる。式を見て確かめる。</dd>
+</dl></div>
+<div class="next"><p>大きさはそろった。次は、13個の特徴のうち、どれが本当に要るのか。</p></div>
+</section>
+
+<section class="sheet" id="c-4-5-1">
+<div class="no"><b>4.5</b>p.117〜118（4.5、4.5.1）</div>
+<h3>過学習は、<wbr>どうやって減らす？</h3>
+<div class="ans">手は4つ。この章では、<em>罰を付ける（L1 正則化）</em>ことと、<em>特徴を減らす</em>ことをやる。</div>
+<p>訓練データではよく当たるのに、テストで外す。これが過学習（3.3.5）。バリアンスが高い、とも言う。原因は、データのわりにモデルが複雑すぎること。</p>
+<table class="tt"><thead><tr><th>減らす手</th><th>どこでやるか</th></tr></thead><tbody>
+<tr><td>訓練データを、もっと集める</td><td>いちばん効くが、集められないことが多い。増やす意味があるかは、第6章で確かめる</td></tr>
+<tr><td>正則化で、複雑さに罰を付ける</td><td>この節から 4.5.3</td></tr>
+<tr><td>つまみの少ない、単純なモデルにする</td><td>第3章（線形のモデル、浅い木）</td></tr>
+<tr><td>データの<b>次元</b>（特徴の数）を減らす</td><td>4.5.4、4.6、第5章</td></tr>
+</tbody></table>
+<h4>L2 と L1、罰の付け方の違い</h4>
+<p>前の章の <b>L2 正則化</b>は、重みの<b>2乗</b>を足した。<b>L1 正則化</b>は、重みの<b>絶対値</b>（マイナスを取った大きさ）を足す。</p>
+<div class="eq">\[\text{L2}:\ \lVert\mathbf{w}\rVert_2^2=\sum_{j=1}^{m}w_j^2\qquad\quad \text{L1}:\ \lVert\mathbf{w}\rVert_1=\sum_{j=1}^{m}|w_j|\]</div>
+<p>違いは小さく見えるが、結果は大きく変わる。</p>
+<table class="tt"><thead><tr><th class="nw"></th><th>L2</th><th>L1</th></tr></thead><tbody>
+<tr><td>重みは、どうなる</td><td>全体が小さくなる。0 にはならない</td><td><em>いくつかが、ちょうど 0</em> になる</td></tr>
+<tr><td>使い道</td><td>過学習を抑える</td><td>過学習を抑える ＋ 要らない特徴を見つける</td></tr>
+</tbody></table>
+<p>重みが 0 の特徴は、使っていないのと同じ。つまり L1 は、<em>学習しながら、特徴を選んでくれる</em>。ほとんどが 0 の状態を<b>疎</b>（スパース）と言う。関係のない特徴がたくさんあるとき、とくに、特徴の数がデータの数より多いときに役立つ。</p>
+<div class="next"><p>なぜ L1 だけが、ちょうど 0 になるのか。絵で見る。</p></div>
+</section>
+
+<section class="sheet" id="c-4-5-2">
+<div class="no"><b>4.5.2</b>p.118〜120</div>
+<h3>L2 の罰は、<wbr>絵にするとどうなる？</h3>
+<div class="ans">重みに「予算」を決めて、<em>円の中でいちばん低い所</em>を選ぶこと。</div>
+<p>重みが2つだけの場合を、真上から見る。横が \(w_1\)、縦が \(w_2\)。輪は、損失が同じ高さの所をつないだ線（2.3.3 の谷の図と同じ）。輪の中心が、損失のいちばん小さい所。</p>
+<div class="g g2">
+<figure class="k"><div class="h">罰なし</div><!--fig geo_mse--><figcaption>谷の底（1, 3）が、そのまま答え。訓練データに、いちばん合う重み。</figcaption></figure>
+<figure class="k"><div class="h">L2 の罰あり</div><!--fig geo_l2--><figcaption>重みは、色の付いた円の外に出られない。円の中でいちばん損失が小さいのは、輪と円が触れる所。(0.47, 1.42)</figcaption></figure>
+</div>
+<p>この例の損失は \((w_1-1)^2+(w_2-3)^2\)。ふつうの MSE の輪は、だ円になる。ここでは手で計算できるように、丸い谷にした。</p>
+<h4>「罰を足す」と「予算を決める」は、同じこと</h4>
+<p>正則化は「損失＋λ×罰」の合計を、いちばん小さくすること。罰が大きいと合計が増えるので、重みは勝手に大きくなれない。これは、「重みの大きさは、ここまで」と予算を決めて、その中で損失をいちばん小さくするのと、同じ答えになる。</p>
+<table class="tt"><thead><tr><th>λ（罰の強さ）</th><th>円（予算）</th><th>重み</th></tr></thead><tbody>
+<tr><td>大きくする</td><td>狭くなる</td><td>0 に近づく</td></tr>
+<tr><td>とても大きくする</td><td>ほとんど点になる</td><td>ほぼ全部 0</td></tr>
+<tr><td>0 にする</td><td>円が無いのと同じ</td><td>谷の底（罰なしの答え）</td></tr>
+</tbody></table>
+<p>訓練データに一番合う重みから、わざと離れる。だからバイアスは少し増える。その代わり、訓練データが変わっても答えがぶれにくくなり、バリアンスが下がる。データが少ないときほど、この取り引きが得になる。</p>
+</section>
+
+<section class="sheet" id="c-4-5-3">
+<div class="no"><b>4.5.3</b>p.120〜123</div>
+<h3>L1 だと、<wbr>なぜちょうど 0 になる？</h3>
+<div class="ans">予算の形が、<em>とがったひし形</em>だから。いちばん低い所が、角（どれかの重みが 0 の所）に来やすい。</div>
+<div class="g g2">
+<figure class="k"><div class="h">L2：円</div><!--fig geo_l2b--><figcaption>円には角が無い。触れる所は、ふつう、どちらの重みも 0 ではない。</figcaption></figure>
+<figure class="k"><div class="h">L1：ひし形</div><!--fig geo_l1--><figcaption>角は、軸の上にある。そこで触れると、片方の重みがちょうど 0。ここでは <em>w₁＝0</em>、w₂＝1.5。</figcaption></figure>
+</div>
+<p>絶対値の合計 \(|w_1|+|w_2|\) が同じ点をつなぐと、ひし形になる。だから、予算の形がひし形。どの辺の上も、角に比べると損失が高い。確かめると、角 (0, 1.5) の損失は 1²＋1.5²＝<b>3.25</b>。辺の上の (0.5, 1) は 0.5²＋2²＝<b>4.25</b>。角の勝ち。</p>
+<h4>もう1つの見方：0 に近づいたとき、引っぱる力が残るか</h4>
+<p>重みが1つだけで考える。損失は \((w-1)^2\)。罰が無ければ、答えは 1。</p>
+<table class="tt"><thead><tr><th class="nw">罰の強さ λ</th><th>L2：\(\lambda w^2\) を足す</th><th>L1：\(\lambda|w|\) を足す</th></tr></thead><tbody>
+<tr><td class="num">0.5</td><td class="num">0.67</td><td class="num">0.75</td></tr>
+<tr><td class="num">1</td><td class="num">0.5</td><td class="num">0.5</td></tr>
+<tr><td class="num">2</td><td class="num">0.33</td><td class="num"><em>0</em></td></tr>
+<tr><td class="num">10</td><td class="num">0.09</td><td class="num">0</td></tr>
+</tbody></table>
+<p>L2 が 0 の方へ引く力は、\(2\lambda w\)。w が小さくなるほど、力も弱くなる。だから、近づくだけで、着かない。L1 の力は、いつも \(\lambda\) のまま。小さくなっても弱まらないので、<em>最後まで引っぱって、0 にしてしまう</em>。</p>
+<p>もっと数学的な説明は、Hastie らの『統計的学習の基礎』の 3.4 節にある。</p>
+<h4>ワインで試す</h4>
+<div class="cd">
+<div><code>from sklearn.linear_model import LogisticRegression</code><span></span></div>
+<div class="on"><code>lr = LogisticRegression(penalty='l1', C=1.0,</code><span><code>penalty='l1'</code> で L1 になる。C は λ の逆（3.3.5）</span></div>
+<div class="i4"><code>                        solver='liblinear', multi_class='ovr')</code><span>解き方も替える。いつもの <code>'lbfgs'</code> は、L1 を解けない</span></div>
+<div><code>lr.fit(X_train_std, y_train)</code><span>標準化したデータで学習する</span></div>
+<div><code>print('Training accuracy:', lr.score(X_train_std, y_train))</code><span>→ <b>1.0</b></span></div>
+<div><code>print('Test accuracy:', lr.score(X_test_std, y_test))</code><span>→ <b>1.0</b></span></div>
+</div>
+<p>訓練もテストも100%。次に、中の重みを見る。<code>multi_class='ovr'</code> は一対他（2.2.1、3.3.4）なので、「その品種か、それ以外か」の機械が3台できている。</p>
+<div class="cd">
+<div><code>print(lr.intercept_)</code><span>b が3つ。品種 1・2・3 の機械の順</span></div>
+<div><code>print(lr.coef_)</code><span>重みの表。3行（機械）× 13列（特徴）</span></div>
+</div>
+<table class="tt"><thead><tr><th class="nw">特徴</th><th class="num">品種1</th><th class="num">品種2</th><th class="num">品種3</th></tr></thead><tbody>
+<tr><td>Alcohol</td><td class="num">1.25</td><td class="num">−1.54</td><td class="num">0.14</td></tr>
+<tr><td>Malic acid</td><td class="num">0.18</td><td class="num">−0.39</td><td class="num">0.17</td></tr>
+<tr><td>Ash</td><td class="num">0.74</td><td class="num">−1.00</td><td class="num">0.36</td></tr>
+<tr><td>Alcalinity of ash</td><td class="num">−1.16</td><td class="num">0.37</td><td class="num"><em>0</em></td></tr>
+<tr><td>Magnesium</td><td class="num"><em>0</em></td><td class="num">−0.06</td><td class="num"><em>0</em></td></tr>
+<tr><td>Total phenols</td><td class="num"><em>0</em></td><td class="num"><em>0</em></td><td class="num"><em>0</em></td></tr>
+<tr><td>Flavanoids</td><td class="num">1.16</td><td class="num">0.67</td><td class="num">−2.43</td></tr>
+<tr><td>Nonflavanoid phenols</td><td class="num"><em>0</em></td><td class="num"><em>0</em></td><td class="num"><em>0</em></td></tr>
+<tr><td>Proanthocyanins</td><td class="num"><em>0</em></td><td class="num"><em>0</em></td><td class="num"><em>0</em></td></tr>
+<tr><td>Color intensity</td><td class="num"><em>0</em></td><td class="num">−1.93</td><td class="num">1.56</td></tr>
+<tr><td>Hue</td><td class="num"><em>0</em></td><td class="num">1.23</td><td class="num">−0.82</td></tr>
+<tr><td>OD280/OD315</td><td class="num">0.55</td><td class="num"><em>0</em></td><td class="num">−0.50</td></tr>
+<tr><td>Proline</td><td class="num">2.51</td><td class="num">−2.23</td><td class="num"><em>0</em></td></tr>
+</tbody></table>
+<p>緑の 0 が、L1 が「要らない」とした所。3台とも 0 の特徴が、3つある（Total phenols など）。答えの出し方は、いつもの合計点。</p>
+<div class="eq">\[z=w_1x_1+\cdots+w_mx_m+b=\sum_{j=1}^{m}x_jw_j+b=\mathbf{w}^{\mathsf T}\mathbf{x}+b\]</div>
+<p>重みは <code>coef_</code>、b は <code>intercept_</code> に入っている。これは scikit-learn の線形のモデルに共通。<code>random_state</code> を書かないと、重みは動かすたびに、ほんの少し変わる。</p>
+<p>この結果は、まだ「ほとんどが 0」とは言えない（0 でない方が多い）。C を小さくすれば、0 はもっと増える。</p>
+<h4>罰の強さを変えて、重みを追う</h4>
+<div class="cd">
+<div><code>import matplotlib.pyplot as plt</code><span></span></div>
+<div><code>fig = plt.figure()</code><span></span></div>
+<div><code>ax = plt.subplot(111)</code><span></span></div>
+<div><code>colors = ['blue', 'green', 'red', 'cyan', 'magenta', 'yellow',</code><span>13本の線の色</span></div>
+<div class="i2"><code>          'black', 'pink', 'lightgreen', 'lightblue',</code><span></span></div>
+<div class="i2"><code>          'gray', 'indigo', 'orange']</code><span></span></div>
+<div><code>weights, params = [], []</code><span></span></div>
+<div><code>for c in np.arange(-4., 6.):</code><span>−4 から 5 まで</span></div>
+<div class="i1"><code>    lr = LogisticRegression(penalty='l1', C=10.**c,</code><span>C は 0.0001 から 100,000 まで</span></div>
+<div class="i4"><code>                            solver='liblinear',</code><span></span></div>
+<div class="i4"><code>                            multi_class='ovr', random_state=0)</code><span></span></div>
+<div class="i1"><code>    lr.fit(X_train_std, y_train)</code><span></span></div>
+<div class="i1"><code>    weights.append(lr.coef_[1])</code><span>品種2 の機械の重みを、取っておく</span></div>
+<div class="i1"><code>    params.append(10**c)</code><span></span></div>
+<div><code>weights = np.array(weights)</code><span></span></div>
+<div><code>for column, color in zip(range(weights.shape[1]), colors):</code><span>特徴ごとに、1本の線</span></div>
+<div class="i1"><code>    plt.plot(params, weights[:, column],</code><span></span></div>
+<div class="i3"><code>             label=df_wine.columns[column + 1], color=color)</code><span></span></div>
+<div><code>plt.axhline(0, color='black', linestyle='--', linewidth=3)</code><span>0 の所に、太い点線</span></div>
+<div><code>plt.xlim([10**(-5), 10**5])</code><span></span></div>
+<div><code>plt.ylabel('Weight coefficient')</code><span></span></div>
+<div><code>plt.xlabel('C (inverse regularization strength)')</code><span></span></div>
+<div><code>plt.xscale('log')</code><span>横の目盛りは、10倍ずつ</span></div>
+<div><code>plt.legend(loc='upper left')</code><span></span></div>
+<div><code>ax.legend(loc='upper center', bbox_to_anchor=(1.38, 1.03),</code><span>名前の一覧は、図の右の外に置く</span></div>
+<div class="i2"><code>          ncol=1, fancybox=True)</code><span></span></div>
+<div><code>plt.show()</code><span></span></div>
+</div>
+<figure class="k wide"><!--fig l1_path--><figcaption>品種2 の機械の、13本の重み。C が 0.01 以下では、全部 0。右へ行く（罰を弱める）ほど、特徴が1つずつ動き出す。</figcaption></figure>
+<p><em>早く動き出した特徴ほど、よく効く特徴</em>。いちばん先に 0 から離れるのは、Alcohol と Color intensity。C＝0.03 では、この2つだけになる。</p>
+<table class="tt"><thead><tr><th class="nw">C</th><th>0 でない特徴（品種1・2・3）</th><th class="num">訓練</th><th class="num">テスト</th></tr></thead><tbody>
+<tr><td class="num">0.03</td><td>1・2・2 個</td><td class="num">91.9%</td><td class="num">90.7%</td></tr>
+<tr><td class="num">0.05</td><td>2・3・4 個</td><td class="num">96.0%</td><td class="num">98.1%</td></tr>
+<tr><td class="num">0.1</td><td>3・6・4 個</td><td class="num">96.0%</td><td class="num">98.1%</td></tr>
+<tr><td class="num">1</td><td>7・9・7 個</td><td class="num">100%</td><td class="num">100%</td></tr>
+</tbody></table>
+<p>13個のうち 2〜4 個だけでも、98.1% 当たる。どの成分を測ればいいかが、これで分かる。</p>
+<div class="qa"><b>ここで迷いやすい</b><dl>
+<dt>書いてあるとおりに打ったら、エラーになった</dt><dd>scikit-learn の版が新しいとき。<code>multi_class</code>（3.3.4）は 1.8 で無くなり、1.10 では <code>penalty</code> も無くなっている。1.5 で作った部屋（本と同じ版）なら、このまま動く。新しい版で書くなら、<code>OneVsRestClassifier(LogisticRegression(l1_ratio=1, C=1.0, solver='saga', max_iter=5000))</code>。解き方が違うので、重みは少し変わる。</dd>
+<dt>L1 は、ほかの方法でも使える？</dt><dd><code>Perceptron</code> も <code>penalty</code> を選べる。数を当てる回帰では、第9章に L2 のリッジ回帰、L1 の LASSO、両方を混ぜた Elastic Net が出てくる。</dd>
+<dt>C を大きくすると、正則化は強くなる？</dt><dd>逆。C は λ の逆数なので、<em>小さいほど強い</em>。</dd>
+</dl></div>
+<div class="next"><p>L1 が使えるのは、重みのある方法だけ。k 最近傍法のように重みが無い方法では、特徴を1つずつ外して試す。</p></div>
+</section>
+
+<section class="sheet" id="c-4-5-4">
+<div class="no"><b>4.5.4</b>p.123〜129</div>
+<h3>重みの無い方法では、<wbr>特徴をどう選ぶ？</h3>
+<div class="ans">全部から始めて、<em>外してもいちばん困らない特徴を1つずつ外す</em>（<b>逐次後退選択</b>、SBS）。</div>
+<h4>特徴を減らす、2つの道</h4>
+<table class="tt"><thead><tr><th class="nw"></th><th>やること</th><th>例えると</th></tr></thead><tbody>
+<tr><td><b>特徴量選択</b></td><td>もとの特徴から、一部を選ぶ。中身は変えない</td><td>13科目から、3科目だけを選ぶ</td></tr>
+<tr><td><b>特徴量抽出</b></td><td>もとの特徴を混ぜて、新しい特徴を作る</td><td>13科目から、「理系の力」という点数を作る</td></tr>
+</tbody></table>
+<p>この章は、選ぶ方。混ぜる方は第5章。どちらも、ねらいは2つ。<b>①計算を軽くする</b>。<b>②関係のない特徴（ノイズ）を除いて、新しいデータでも当たるようにする</b>。②は、正則化のつまみが無い方法で、とくに役立つ。</p>
+<p>選び方も、大きく3つに分かれる。</p>
+<table class="tt"><thead><tr><th class="nw">種類</th><th>どう選ぶ</th><th>良い所と、弱い所</th><th>例</th></tr></thead><tbody>
+<tr><td>フィルタ法</td><td>学習せずに、特徴ごとの点数で選ぶ</td><td>軽い。精度は低め</td><td>情報利得、ジニ係数</td></tr>
+<tr><td>ラッパー法</td><td>学習と採点をくり返して選ぶ</td><td>重い。精度は高め</td><td><b>この節の SBS</b></td></tr>
+<tr><td>埋め込み法</td><td>学習の中で、勝手に選ばれる</td><td>使える方法が限られる</td><td>L1 正則化、LASSO</td></tr>
+</tbody></table>
+<h4>SBS の手順</h4>
+<ol class="tejun">
+<li>全部の特徴から始める。\(k=d\)（d は特徴の数。ワインなら 13）</li>
+<li>1つ外した組を全部試し、成績 \(J\) がいちばん良い外し方を選ぶ。\(x^-=\arg\max J(X_k-x)\)</li>
+<li>その特徴 \(x^-\) を、本当に外す。\(X_{k-1}=X_k-x^-\)、\(k=k-1\)</li>
+<li>残りが、ほしい数になったら終わり。まだなら 2 へ戻る</li>
+</ol>
+<dl class="terms">
+<dt>\(X_k\)</dt><dd>今残っている、k 個の特徴の集まり</dd>
+<dt>\(J\)</dt><dd>その特徴だけで学習したときの成績。ここでは正解率</dd>
+<dt>\(\arg\max\)</dt><dd>「いちばん大きくなるのは、<b>どれを選んだとき</b>か」。値ではなく、選んだもの（特徴）が答え</dd>
+</dl>
+<h4>いちばん良い組が、必ず見つかる？</h4>
+<p>見つかるとは限らない。毎回その場でいちばん良いものを選び、あとから戻らないから。こういう進め方を<b>貪欲法</b>（貪欲探索）と言う。必ず見つけるには、全部の組み合わせを試す（<b>しらみつぶし探索</b>）。けれど、数が違いすぎる。</p>
+<table class="tt"><thead><tr><th class="nw"></th><th>試す回数（特徴13個）</th><th>答え</th></tr></thead><tbody>
+<tr><td>しらみつぶし</td><td>2¹³−1＝<b>8191回</b></td><td>必ずいちばん良い</td></tr>
+<tr><td>SBS</td><td>1＋13＋12＋…＋2＝<b>91回</b></td><td>いちばん良いとは限らないが、近い</td></tr>
+</tbody></table>
+<p>特徴が30個になると、しらみつぶしは10億回を超える。SBS なら465回で済む。</p>
+<h4>自分で書く</h4>
+<div class="cd">
+<div><code>from sklearn.base import clone</code><span></span></div>
+<div><code>from itertools import combinations</code><span>組み合わせを、全部作る道具</span></div>
+<div><code>import numpy as np</code><span></span></div>
+<div><code>from sklearn.metrics import accuracy_score</code><span></span></div>
+<div><code>from sklearn.model_selection import train_test_split</code><span></span></div>
+<div><code> </code><span></span></div>
+<div><code>class SBS:</code><span></span></div>
+<div class="i1"><code>    def __init__(self, estimator, k_features,</code><span>使う方法と、残す特徴の数</span></div>
+<div class="i4"><code>                 scoring=accuracy_score,</code><span>採点の仕方（正解率）</span></div>
+<div class="i4"><code>                 test_size=0.25, random_state=1):</code><span></span></div>
+<div class="i2"><code>        self.scoring = scoring</code><span></span></div>
+<div class="i2"><code>        self.estimator = clone(estimator)</code><span>同じ設定の、新しいモデルを作る</span></div>
+<div class="i2"><code>        self.k_features = k_features</code><span></span></div>
+<div class="i2"><code>        self.test_size = test_size</code><span></span></div>
+<div class="i2"><code>        self.random_state = random_state</code><span></span></div>
+<div><code> </code><span></span></div>
+<div class="i1"><code>    def fit(self, X, y):</code><span></span></div>
+<div class="i2"><code>        X_train, X_test, y_train, y_test = train_test_split(</code><span><span class="miss">渡された訓練データを</span>、さらに分ける</span></div>
+<div class="i3"><code>            X, y, test_size=self.test_size,</code><span></span></div>
+<div class="i3"><code>            random_state=self.random_state)</code><span></span></div>
+<div class="i2"><code>        dim = X_train.shape[1]</code><span>今の特徴の数。はじめは 13</span></div>
+<div class="i2"><code>        self.indices_ = tuple(range(dim))</code><span>残っている特徴の番号（0〜12）</span></div>
+<div class="i2"><code>        self.subsets_ = [self.indices_]</code><span>各段階の、残った特徴の記録</span></div>
+<div class="i2"><code>        score = self._calc_score(X_train, y_train,</code><span>まず、全部の特徴で採点する</span></div>
+<div class="i4"><code>                                 X_test, y_test, self.indices_)</code><span></span></div>
+<div class="i2"><code>        self.scores_ = [score]</code><span>各段階の、成績の記録</span></div>
+<div><code> </code><span></span></div>
+<div class="i2"><code>        while dim &gt; self.k_features:</code><span>ほしい数になるまで</span></div>
+<div class="i3"><code>            scores = []</code><span></span></div>
+<div class="i3"><code>            subsets = []</code><span></span></div>
+<div class="on i3"><code>            for p in combinations(self.indices_, r=dim - 1):</code><span>1つ外した組を、全部</span></div>
+<div class="i4"><code>                score = self._calc_score(X_train, y_train,</code><span>採点する</span></div>
+<div class="i4"><code>                                         X_test, y_test, p)</code><span></span></div>
+<div class="i4"><code>                scores.append(score)</code><span></span></div>
+<div class="i4"><code>                subsets.append(p)</code><span></span></div>
+<div class="on i3"><code>            best = np.argmax(scores)</code><span>成績がいちばん良い組の、番号</span></div>
+<div class="i3"><code>            self.indices_ = subsets[best]</code><span>その組を、残す</span></div>
+<div class="i3"><code>            self.subsets_.append(self.indices_)</code><span></span></div>
+<div class="i3"><code>            dim -= 1</code><span></span></div>
+<div class="i3"><code>            self.scores_.append(scores[best])</code><span></span></div>
+<div class="i2"><code>        self.k_score_ = self.scores_[-1]</code><span>最後の成績</span></div>
+<div class="i2"><code>        return self</code><span></span></div>
+<div><code> </code><span></span></div>
+<div class="i1"><code>    def transform(self, X):</code><span></span></div>
+<div class="i2"><code>        return X[:, self.indices_]</code><span>選んだ特徴の列だけを返す</span></div>
+<div><code> </code><span></span></div>
+<div class="i1"><code>    def _calc_score(self, X_train, y_train, X_test, y_test, indices):</code><span></span></div>
+<div class="i2"><code>        self.estimator.fit(X_train[:, indices], y_train)</code><span>その特徴だけで学習して、</span></div>
+<div class="i2"><code>        y_pred = self.estimator.predict(X_test[:, indices])</code><span>答えを出して、</span></div>
+<div class="i2"><code>        score = self.scoring(y_test, y_pred)</code><span>採点する</span></div>
+<div class="i2"><code>        return score</code><span></span></div>
+</div>
+<p>どの特徴を外すかを、直接は決めていない。「1つ外した組」の中から、いちばん良い組を残している。残らなかった1つが、外れた特徴。</p>
+<figure class="k wide"><!--fig sbs_split--><figcaption>中で分けた採点用の31本を、<b>検証データ</b>と呼ぶ。もとのテストデータは、特徴選びに一度も使わない。使うと、テストに合わせて選んだことになり、最後の成績が当てにならない。</figcaption></figure>
+<h4>k 最近傍法で使う</h4>
+<div class="cd">
+<div><code>from sklearn.neighbors import KNeighborsClassifier</code><span></span></div>
+<div><code>import matplotlib.pyplot as plt</code><span></span></div>
+<div><code>knn = KNeighborsClassifier(n_neighbors=5)</code><span></span></div>
+<div><code>sbs = SBS(knn, k_features=1)</code><span>最後の1個になるまで減らす</span></div>
+<div><code>sbs.fit(X_train_std, y_train)</code><span>渡すのは、<b>訓練データだけ</b></span></div>
+<div><code> </code><span></span></div>
+<div><code>k_feat = [len(k) for k in sbs.subsets_]</code><span>特徴の数（13、12、…、1）</span></div>
+<div><code>plt.plot(k_feat, sbs.scores_, marker='o')</code><span></span></div>
+<div><code>plt.ylim([0.7, 1.02])</code><span></span></div>
+<div><code>plt.ylabel('Accuracy')</code><span></span></div>
+<div><code>plt.xlabel('Number of features')</code><span></span></div>
+<div><code>plt.grid()</code><span>目盛りの線を引く</span></div>
+<div><code>plt.tight_layout()</code><span></span></div>
+<div><code>plt.show()</code><span></span></div>
+</div>
+<div class="side">
+<figure class="k"><!--fig sbs_curve--></figure>
+<div><p>右から左へ読む。13個のときの 96.8% が、減らすと <b>100%</b> に上がる。7〜12個と、<b>3個</b>で100%。特徴が多すぎると「近い・遠い」が当てにならなくなる、次元の呪い（3.7）がやわらいだから、と考えられる。</p>
+<p>2個、1個まで減らすと、さすがに足りない。</p></div>
+</div>
+<p>3個で100%になった、その3つは何か。</p>
+<div class="cd">
+<div><code>k3 = list(sbs.subsets_[10])</code><span>記録の11番目が、特徴3個のとき（0番目が13個だから）</span></div>
+<div><code>print(df_wine.columns[1:][k3])</code><span>→ <b>Alcohol、Malic acid、OD280/OD315</b></span></div>
+</div>
+<h4>取っておいたテストデータで、確かめる</h4>
+<div class="cd">
+<div><code>knn.fit(X_train_std, y_train)</code><span>13個、全部の特徴で</span></div>
+<div><code>print('Training accuracy:', knn.score(X_train_std, y_train))</code><span>→ 0.968</span></div>
+<div><code>print('Test accuracy:', knn.score(X_test_std, y_test))</code><span>→ 0.963</span></div>
+<div><code> </code><span></span></div>
+<div><code>knn.fit(X_train_std[:, k3], y_train)</code><span>選んだ3個だけで</span></div>
+<div><code>print('Training accuracy:', knn.score(X_train_std[:, k3], y_train))</code><span>→ 0.952</span></div>
+<div><code>print('Test accuracy:', knn.score(X_test_std[:, k3], y_test))</code><span>→ 0.926</span></div>
+</div>
+<table class="tt"><thead><tr><th>使う特徴</th><th class="num">訓練</th><th class="num">テスト</th></tr></thead><tbody>
+<tr><td>13個、全部</td><td class="num">96.8%</td><td class="num">96.3%</td></tr>
+<tr><td>選んだ3個</td><td class="num">95.2%</td><td class="num">92.6%</td></tr>
+</tbody></table>
+<p>テストの成績は、少し下がった。3つだけでは、手がかりが足りなかったのかもしれない。検証データが31本しかなく、<em>たまたま</em>3個で100%になっただけ、とも考えられる。小さいデータでは、どう分けたかで結果が大きく変わる。</p>
+<p>それでも、13個を3個に減らして 92.6%。測る手間やお金がかかる場面では、これで十分なこともある。使う特徴が少ないので、理由も説明しやすい。</p>
+<h4>自分で書かなくても、道具がある</h4>
+<table class="tt"><thead><tr><th class="nw">道具</th><th>選び方</th></tr></thead><tbody>
+<tr><td class="nw"><code>SequentialFeatureSelector</code></td><td>この節と、ほぼ同じことをする。scikit-learn の 0.24 から入った。くわしい設定がほしいなら、同じ名前の道具が mlxtend にもある</td></tr>
+<tr><td><code>RFE</code></td><td>重みの小さい特徴から、順に外す（<b>再帰的特徴量削減</b>）</td></tr>
+<tr><td><code>SelectFromModel</code></td><td>木の重要度で選ぶ（次の節）</td></tr>
+<tr><td><code>SelectKBest</code></td><td>特徴を1つずつ、統計の検定で採点して選ぶ</td></tr>
+</tbody></table>
+<p>一覧は、<a href="https://scikit-learn.org/stable/modules/feature_selection.html">scikit-learn の説明書</a>（英語）にある。</p>
+</section>
+
+<section class="sheet" id="c-4-6">
+<div class="no"><b>4.6</b>p.130〜132</div>
+<h3>ランダムフォレストに、<wbr>効く特徴を聞ける？</h3>
+<div class="ans">聞ける。質問に使って<em>どれだけ混ざり具合が減ったか</em>を、木の全部で平均した点数が付いている。</div>
+<p>決定木は、不純度がいちばん減る質問を選んで育つ（3.6.1）。だから、「その特徴の質問で、不純度がどれだけ減ったか」を足していけば、特徴の効き目になる。500本の木で平均すれば、くじ運にも左右されにくい。データが直線で分けられるかどうかは、関係ない。標準化も要らない。</p>
+<div class="cd">
+<div><code>from sklearn.ensemble import RandomForestClassifier</code><span></span></div>
+<div><code>feat_labels = df_wine.columns[1:]</code><span>特徴の名前</span></div>
+<div><code>forest = RandomForestClassifier(n_estimators=500,</code><span>木を500本</span></div>
+<div class="i4"><code>                                random_state=1)</code><span></span></div>
+<div><code>forest.fit(X_train, y_train)</code><span>標準化していない方でいい</span></div>
+<div class="on"><code>importances = forest.feature_importances_</code><span>特徴ごとの<b>重要度</b></span></div>
+<div><code>indices = np.argsort(importances)[::-1]</code><span>大きい順に並べた、特徴の番号</span></div>
+<div><code>for f in range(X_train.shape[1]):</code><span>順位、名前、重要度を出す</span></div>
+<div class="i1"><code>    print("%2d) %-*s %f" % (f + 1, 30,</code><span></span></div>
+<div class="i4"><code>                            feat_labels[indices[f]],</code><span></span></div>
+<div class="i4"><code>                            importances[indices[f]]))</code><span></span></div>
+<div><code> </code><span></span></div>
+<div><code>plt.title('Feature importance')</code><span></span></div>
+<div><code>plt.bar(range(X_train.shape[1]), importances[indices],</code><span>棒グラフ</span></div>
+<div class="i2"><code>        align='center')</code><span></span></div>
+<div><code>plt.xticks(range(X_train.shape[1]), feat_labels[indices],</code><span>名前は、縦に書く</span></div>
+<div class="i2"><code>           rotation=90)</code><span></span></div>
+<div><code>plt.xlim([-1, X_train.shape[1]])</code><span></span></div>
+<div><code>plt.tight_layout()</code><span></span></div>
+<div><code>plt.show()</code><span></span></div>
+</div>
+<figure class="k wide"><!--fig rf_bar--><figcaption>重要度は、全部足すと 1 になる。上の5つ（緑）で、全体の 76%。</figcaption></figure>
+<p>Alcohol と OD280/OD315 は、前の節の SBS が選んだ3つにも入っていた。違うやり方で同じ特徴が出てくると、本当に効いていそうだと思える。</p>
+<h4>似た特徴があると、重要度は当てにならない</h4>
+<p>よく似た特徴が2つあると、木はどちらか片方を使えば済む。そのせいで、もう片方の重要度が低く出たり、2つで点を分け合ったりする。試しに、1位の Proline とまったく同じ列をもう1つ足すと、0.185 が <b>0.138 と 0.151</b> に割れる。中身は変わっていないのに、もとの Proline は1位から3位に下がった。</p>
+<p>「この特徴は効いていない」と言い切る前に、似た特徴が無いかを見る。当たればよくて、理由を読まないなら、気にしなくていい。</p>
+<h4>重要度で、特徴を選ぶ</h4>
+<div class="cd">
+<div><code>from sklearn.feature_selection import SelectFromModel</code><span></span></div>
+<div class="on"><code>sfm = SelectFromModel(forest, threshold=0.1, prefit=True)</code><span>重要度 0.1 以上を残す。<code>prefit</code> は「もう学習済み」</span></div>
+<div><code>X_selected = sfm.transform(X_train)</code><span></span></div>
+<div><code>print('Number of features that meet this threshold',</code><span></span></div>
+<div class="i1"><code>      'criterion:', X_selected.shape[1])</code><span>→ <b>5</b></span></div>
+<div><code>for f in range(X_selected.shape[1]):</code><span>残った5つを出す</span></div>
+<div class="i1"><code>    print("%2d) %-*s %f" % (f + 1, 30,</code><span></span></div>
+<div class="i4"><code>                            feat_labels[indices[f]],</code><span></span></div>
+<div class="i4"><code>                            importances[indices[f]]))</code><span></span></div>
+</div>
+<p><code>fit</code> と <code>transform</code> を持つ変換器なので、下ごしらえの流れの途中に、そのまま組み込める。そのつなぎ方（<code>Pipeline</code>）は、第6章でやる。</p>
+</section>
+
+<section class="sheet" id="c-4-まとめ">
+<div class="no">第4章のふり返り</div>
+<h3>下ごしらえを、<wbr>順番に並べる</h3>
+<h4>表が来たら、この順で見る</h4>
+<ol class="tejun">
+<li><b>抜けた値</b>：<code>isnull().sum()</code> で数える。少なければ捨て、多ければ平均や最頻値で埋める</li>
+<li><b>文字の値</b>：順番があれば数字に、なければ one-hot に。ラベルは 0 からの番号</li>
+<li><b>分ける</b>：訓練とテストに。ここから先の「覚える」作業は、訓練データだけでやる</li>
+<li><b>大きさ</b>：標準化する（木を使うなら、要らない）</li>
+<li><b>特徴を選ぶ</b>：過学習しているとき、特徴が多すぎるとき、測る手間を減らしたいとき</li>
+</ol>
+<div class="key"><p>平均で埋めるのも「覚える」作業。きちんとやるなら、分けてから、訓練データの平均で、訓練とテストの両方を埋める。</p></div>
+<h4>特徴を選ぶ、3つの方法</h4>
+<table class="tt"><thead><tr><th class="nw">方法</th><th>どうやって選ぶ</th><th>ワインで選ばれたもの</th><th>向くとき</th></tr></thead><tbody>
+<tr><td>L1 正則化</td><td>学習すると、要らない重みが 0 になる</td><td>C＝0.03 で、Alcohol と Color intensity（品種2）</td><td>ロジスティック回帰など、重みのある方法</td></tr>
+<tr><td>SBS</td><td>1つずつ外して、採点する</td><td>Alcohol、Malic acid、OD280/OD315</td><td>どの方法でも。ただし時間がかかる</td></tr>
+<tr><td>重要度</td><td>木が、不純度を減らした量</td><td>Proline、Flavanoids、Color intensity、OD280/OD315、Alcohol</td><td>まず、ざっと見たいとき</td></tr>
+</tbody></table>
+<p>選ばれる特徴は、方法で変わる。それでも <b>Alcohol</b> は、3つとも選んだ。</p>
+<h4>第4章は、こうつながっている</h4>
+<ul class="chain">
+<li><span>表に、抜けた値がある</span><b>捨てるか、訓練データの平均で埋める</b></li>
+<li><span>文字のままでは、計算できない</span><b>順番があれば数字、なければ one-hot</b></li>
+<li><span>値の大きい特徴だけが効く</span><b>標準化で、大きさをそろえる</b></li>
+<li><span>特徴が多くて、過学習する</span><b>L1 の罰で、要らない重みを 0 にする</b></li>
+<li><span>重みの無い方法では、L1 が使えない</span><b>1つずつ外して試す（SBS）</b></li>
+<li><span>何度も学習するのは、時間がかかる</span><b>ランダムフォレストの重要度を見る</b></li>
+</ul>
+<div class="ox"><div class="bh">分かったか確かめる（押すと答えが出る）</div><ol>
+<li class="oxq" data-a="x"><span class="oxt"><code>dropna()</code> を呼ぶと、もとの表 <code>df</code> から行が消える</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：消した結果を返すだけ。<code>df</code> は、そのまま</span></li>
+<li class="oxq" data-a="x"><span class="oxt">テストデータの抜けた値は、テストデータの平均で埋める</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：訓練データの平均で埋める。テストで <code>fit</code> はしない</span></li>
+<li class="oxq" data-a="x"><span class="oxt">色（赤・緑・青）は、0・1・2 の番号にすれば、そのまま学習に使える</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：無いはずの順番ができる。one-hot にする</span></li>
+<li class="oxq" data-a="o"><span class="oxt">one-hot で作った3列のうち、1列を捨てても、情報は減らない</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">○：残りの2列がどちらも 0 なら、捨てた色だと分かる</span></li>
+<li class="oxq" data-a="x"><span class="oxt">標準化すると、データは釣り鐘の形（正規分布）になる</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：形は変わらない。平均が 0、標準偏差が 1 になるだけ</span></li>
+<li class="oxq" data-a="x"><span class="oxt">L2 正則化を強くすると、要らない重みがちょうど 0 になる</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：0 に近づくだけ。ちょうど 0 にするのは L1</span></li>
+<li class="oxq" data-a="o"><span class="oxt">L1 正則化は、学習しながら特徴を選んでいる、と言える</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">○：重みが 0 の特徴は、使っていないのと同じだから</span></li>
+<li class="oxq" data-a="x"><span class="oxt">SBS は、いちばん良い特徴の組を必ず見つける</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：その場でいちばん良い外し方を選ぶだけ（貪欲法）。必ずではない</span></li>
+<li class="oxq" data-a="x"><span class="oxt">SBS の採点には、取っておいたテストデータを使う</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：訓練データの中から、検証データを取り分けて使う</span></li>
+<li class="oxq" data-a="x"><span class="oxt">ランダムフォレストの重要度が低い特徴は、必ず役に立たない</span><span class="oxb"><button type="button" data-v="o" aria-label="まる">○</button><button type="button" data-v="x" aria-label="ばつ">×</button></span><span class="oxw">×：よく似た特徴に、点を取られているだけかもしれない</span></li>
+</ol></div>
+<h4>手を動かして確かめる</h4>
+<p>次のコードは、<b>抜けた値と文字の列が混ざった表</b>を、まとめて直す型。列の名前を差しかえれば、そのまま使い回せる。</p>
+<div class="cd">
+<div><code>import numpy as np</code><span></span></div>
+<div><code>import pandas as pd</code><span></span></div>
+<div><code>from sklearn.compose import ColumnTransformer</code><span></span></div>
+<div><code>from sklearn.impute import SimpleImputer</code><span></span></div>
+<div><code>from sklearn.pipeline import make_pipeline</code><span>道具を、順番につなぐ（くわしくは第6章）</span></div>
+<div><code>from sklearn.preprocessing import OneHotEncoder, StandardScaler</code><span></span></div>
+<div><code> </code><span></span></div>
+<div><code>table = pd.DataFrame({</code><span>ここを、自分の表に差しかえる</span></div>
+<div class="i1"><code>    'color': ['green', 'red', np.nan, 'blue', 'red'],</code><span>色が1つ抜けている</span></div>
+<div class="i1"><code>    'size': ['M', 'L', 'XL', 'M', 'L'],</code><span></span></div>
+<div class="i1"><code>    'price': [10.1, 13.5, 15.3, np.nan, 12.8]})</code><span>値段も1つ抜けている</span></div>
+<div><code>table['size'] = table['size'].map({'M': 1, 'L': 2, 'XL': 3})</code><span>順番のある文字は、先に数字へ</span></div>
+<div><code> </code><span></span></div>
+<div><code>numbers = make_pipeline(</code><span>数字の列は、</span></div>
+<div class="i1"><code>    SimpleImputer(strategy='mean'), StandardScaler())</code><span>平均で埋めて、標準化</span></div>
+<div><code>words = make_pipeline(</code><span>文字の列は、</span></div>
+<div class="i1"><code>    SimpleImputer(strategy='most_frequent'),</code><span>いちばん多い値で埋めて、</span></div>
+<div class="i1"><code>    OneHotEncoder(handle_unknown='ignore'))</code><span>one-hot。知らない値が来ても、止まらない</span></div>
+<div><code>prep = ColumnTransformer([</code><span></span></div>
+<div class="i1"><code>    ('numbers', numbers, ['size', 'price']),</code><span>どの列に、</span></div>
+<div class="i1"><code>    ('words', words, ['color'])])</code><span>どれをするか</span></div>
+<div><code>prep.fit_transform(table).round(2)</code><span>5行 × 5列（サイズ、値段、blue、green、red）</span></div>
+</div>
+<ol class="task">
+<li><h5>1　行を捨てるのと、平均で埋めるのと、どちらが当たる？</h5>
+<p>ワインの訓練データの値を、わざと10%消してから、2つのやり方で k 最近傍法を学習する。4.3 で分けた <code>X_train</code> などを、そのまま使う。</p>
+<div class="cd">
+<div><code>from sklearn.neighbors import KNeighborsClassifier</code><span></span></div>
+<div><code>result = []</code><span></span></div>
+<div><code>for seed in range(10):</code><span>消す場所を、10通り</span></div>
+<div class="i1"><code>    rng = np.random.RandomState(seed)</code><span></span></div>
+<div class="i1"><code>    X_miss = X_train.copy()</code><span></span></div>
+<div class="i1"><code>    X_miss[rng.rand(*X_train.shape) &lt; 0.1] = np.nan</code><span>10%の値を消す</span></div>
+<div class="i1"><code>    ok = ~np.isnan(X_miss).any(axis=1)</code><span>抜けが1つも無い行</span></div>
+<div class="i1"><code>    drop = make_pipeline(StandardScaler(), KNeighborsClassifier())</code><span>やり方1：抜けた行を捨てる</span></div>
+<div class="i1"><code>    fill = make_pipeline(SimpleImputer(), StandardScaler(),</code><span>やり方2：平均で埋める</span></div>
+<div class="i4"><code>                         KNeighborsClassifier())</code><span></span></div>
+<div class="i1"><code>    drop.fit(X_miss[ok], y_train[ok])</code><span></span></div>
+<div class="i1"><code>    fill.fit(X_miss, y_train)</code><span></span></div>
+<div class="i1"><code>    result.append([ok.sum(), drop.score(X_test, y_test),</code><span>残った行の数と、テストの正解率</span></div>
+<div class="i4"><code>                   fill.score(X_test, y_test)])</code><span></span></div>
+<div><code>np.mean(result, axis=0).round(3)</code><span>10回の平均</span></div>
+</div>
+<details><summary>答え</summary>
+<p>残る行は、124本のうち平均<b>33.6本</b>だけ。テストの正解率は、捨てると <b>92.0%</b>、埋めると <b>96.7%</b>。値は10%しか消していないのに、行ごと捨てると、データの4分の3が無くなる。</p>
+</details>
+</li>
+<li><h5>2　色を番号にすると、距離はどう狂う？</h5>
+<p>色だけのデータで、2色の間の距離を測る（k 最近傍法が使っている距離）。</p>
+<div class="cd">
+<div><code>from itertools import combinations</code><span></span></div>
+<div><code>number = {'blue': [0], 'green': [1], 'red': [2]}</code><span>番号にした場合</span></div>
+<div><code>onehot = {'blue': [1, 0, 0], 'green': [0, 1, 0], 'red': [0, 0, 1]}</code><span>one-hot にした場合</span></div>
+<div><code>for a, b in combinations(number, 2):</code><span>2色の組を、全部</span></div>
+<div class="i1"><code>    print(a, b,</code><span></span></div>
+<div class="i2"><code>          np.linalg.norm(np.subtract(number[a], number[b])),</code><span>番号のときの距離</span></div>
+<div class="i2"><code>          round(np.linalg.norm(np.subtract(onehot[a], onehot[b])), 2))</code><span>one-hot のときの距離</span></div>
+</div>
+<details><summary>答え</summary>
+<p>番号だと、blue と green が 1、blue と red が 2、green と red が 1。blue と red だけが、2倍遠い。one-hot なら、どの組も 1.41（√2）で同じ。</p>
+</details>
+</li>
+<li><h5>3　SBS が選ぶ3つは、いつも同じ？</h5>
+<p>4.5.4 の <code>SBS</code> の、中での分け方（<code>random_state</code>）を 0 から 5 まで変えて、選ばれた3つと、テストの正解率を見る。</p>
+<div class="cd">
+<div><code>for seed in range(6):</code><span></span></div>
+<div class="i1"><code>    s = SBS(KNeighborsClassifier(n_neighbors=5), k_features=3,</code><span>3個になったら止める</span></div>
+<div class="i3"><code>            random_state=seed)</code><span></span></div>
+<div class="i1"><code>    s.fit(X_train_std, y_train)</code><span></span></div>
+<div class="i1"><code>    k = list(s.indices_)</code><span>選ばれた3つ</span></div>
+<div class="i1"><code>    knn = KNeighborsClassifier(n_neighbors=5)</code><span></span></div>
+<div class="i1"><code>    knn.fit(X_train_std[:, k], y_train)</code><span></span></div>
+<div class="i1"><code>    print(seed, list(df_wine.columns[1:][k]),</code><span></span></div>
+<div class="i2"><code>          round(knn.score(X_test_std[:, k], y_test), 3))</code><span></span></div>
+</div>
+<details><summary>答え</summary>
+<p>毎回、違う3つが選ばれる。テストの正解率も、81.5% から 98.1% まで動く。いちばん良かったのは Flavanoids・Color intensity・Proline で、ランダムフォレストの重要度の上位3つと同じ。1回の分け方だけで「この3つが大事」と決めるのは危ない。何通りにも分けて平均する方法を、第6章でやる。</p>
+</details>
+</li>
+</ol>
+<h4>英語では、こう書く</h4>
+<div class="en">
+<div><b>前処理</b><span>preprocessing</span></div>
+<div><b>欠損値</b><span>missing value</span></div>
+<div><b>補完</b><span>imputation</span></div>
+<div><b>変換器</b><span>transformer</span></div>
+<div><b>推定器</b><span>estimator</span></div>
+<div><b>カテゴリデータ</b><span>categorical data</span></div>
+<div><b>順序特徴量</b><span>ordinal feature</span></div>
+<div><b>名義特徴量</b><span>nominal feature</span></div>
+<div><b>one-hot エンコーディング</b><span>one-hot encoding</span></div>
+<div><b>多重共線性</b><span>multicollinearity</span></div>
+<div><b>特徴量のスケーリング</b><span>feature scaling</span></div>
+<div><b>正規化</b><span>normalization</span></div>
+<div><b>標準化</b><span>standardization</span></div>
+<div><b>疎</b><span>sparse</span></div>
+<div><b>特徴量選択</b><span>feature selection</span></div>
+<div><b>特徴量抽出</b><span>feature extraction</span></div>
+<div><b>貪欲法</b><span>greedy algorithm</span></div>
+<div><b>逐次後退選択</b><span>sequential backward selection (SBS)</span></div>
+<div><b>特徴量の重要度</b><span>feature importance</span></div>
+<div><b>閾値</b><span>threshold</span></div>
+</div>
+<p>この章では、要らない特徴を<b>捨てた</b>。けれど、捨てた10個にも、少しずつ手がかりは入っていたはず。捨てずに、13個を混ぜて2個にまとめる方法がある。それが、次の第5章。</p>
+</section>
+
 </div>
 <script>
 (function(){
