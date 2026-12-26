@@ -1246,6 +1246,53 @@ def logi_flow():
     return svg(460, 230, o, "ロジスティック回帰の流れ。活性化関数がシグモイドになり、その出口の値が確率として読める")
 
 
+def ppn_flow2(): return _net(False).replace('"np', '"np2').replace("#np", "#np2")
+def ada_flow2(): return _net(True).replace('"na', '"na2').replace("#na", "#na2")
+
+
+# ───── 3.3 ADALINE とロジスティック回帰に、長さ20の花を足す ─────
+def _far(logi):
+    """長さ 1・2（丸）と 3・4（三角）で引いた線に、長さ20の三角を足して引き直す。
+    ADALINE は最小二乗の答え、ロジスティック回帰は scikit-learn（C=10）の答え"""
+    fr = _Frame(0, 21, -.35, 1.75, 300, 224, 26, 8, 10, 40)
+    o = fr.axes("花びらの長さ", "", (5, 10, 15, 20), (0, 1))
+    if logi:
+        f, cut = (lambda x: _sig(2.651 * x - 6.627)), 2.5
+        o += fr.line((0, 1), (21, 1), "s-dash") + fr.way([(i * .1, f(i * .1)) for i in range(211)], "gx w3")
+        o += text(fr.X(20), fr.Y(1.17), "ずれ ほぼ0", "t-m f-ink", "end")
+    else:
+        old, f, cut = (lambda x: .4 * x - .5), (lambda x: .036 * x + .384), 3.222
+        o += fr.line((.375, old(.375)), (5.4, old(5.4)), "gold") + fr.line((0, f(0)), (21, f(21)), "gx w3")
+        o += text(fr.X(5.9), fr.Y(1.5), "足す前の線", "t-s f-ink2")
+        o += text(fr.X(20), fr.Y(1.25), "これに合わせて寝た", "t-m f-ink", "end")
+    o += fr.line((cut, -.35), (cut, 1.75), "s-dash")
+    o += text(fr.X(cut) + 5, fr.Y(-.27), f"境目 {cut:.1f}", "t-m gt")
+    for x, c in ((1, 0), (2, 0), (3, 1), (4, 1), (20, 1)):
+        o += fr.mark((x, c), c, 5)
+    if not logi:
+        o += fr.ring((3, 1), "wx", 10)
+    return svg(300, 224, o, "長さ20の花を足すと、" + ("ロジスティック回帰の境目は2.5のまま" if logi else "ADALINEの境目は3.2に動き、長さ3の花を外す"))
+
+
+def far_ada(): return _far(False)
+def far_logi(): return _far(True)
+
+
+def log01():
+    """log のグラフ。確率が入る 0〜1 の所だけ色を付ける"""
+    fr = _Frame(0, 3, -4.2, 1.4, 300, 250, 30, 10, 10, 14)
+    o = f'<rect x="{fr.X(0):.1f}" y="{fr.Y(0):.1f}" width="{fr.X(1) - fr.X(0):.1f}" height="{fr.Y(-4.2) - fr.Y(0):.1f}" class="bg1"/>'
+    o += fr.line((0, 0), (3, 0), "s-ax") + fr.line((0, -4.2), (0, 1.4), "s-ax")
+    o += "".join(text(fr.X(0) - 5, fr.Y(v) + 4, f"{v}".replace("-", "−"), "t-s f-ink3", "end") for v in (1, 0, -1, -2, -3, -4))
+    o += fr.way([(math.exp(-4.2 + i * .05), -4.2 + i * .05) for i in range(int((4.2 + math.log(3)) / .05) + 1)], "gx w3")
+    for p in (.1, .5, 1):
+        o += _dot(fr.X(p), fr.Y(math.log(p)), 5)
+    o += text(fr.X(1) + 8, fr.Y(0) + 18, "log 1 ＝ 0", "t-m f-ink") + text(fr.X(1) + 8, fr.Y(-1.15) + 5, "log 0.5 ＝ −0.69", "t-m f-ink") + fr.line((.56, -.78), (1.02, -1.12), "s-dash")
+    o += text(fr.X(1) + 8, fr.Y(-2.3) + 5, "log 0.1 ＝ −2.30", "t-m f-ink") + fr.line((.17, -2.3), (.98, -2.3), "s-dash")
+    o += text(fr.X(1) + 8, fr.Y(-3.6), "確率は、色の所だけ", "t-s f-ink2")
+    return svg(300, 250, o, "logのグラフ。1でちょうど0になり、1より小さいとマイナス")
+
+
 # ───── 3.3.2 損失 ─────
 def nll():
     fr = _Frame(0, 1, 0, 4.8, 460, 290, 34, 14, 14, 40)
