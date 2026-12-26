@@ -2888,6 +2888,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <tr><td class="nw"><code>'median'</code></td><td>中央値（小さい順に並べた、真ん中の値）</td><td>飛び抜けた値が混ざった、数字の列</td></tr>
 <tr><td class="nw"><code>'most_frequent'</code></td><td>いちばん多く出てくる値（最頻値）</td><td>「赤・緑・青」のような、文字の列。平均が計算できないから</td></tr>
 </tbody></table>
+<p>中央値が要るのは、こういうとき。年収が 300万・400万・500万・1億円の4人がいると、平均は<b>2,800万円</b>。誰にも似ていない。中央値なら 450万円で、ふつうの3人に近い。</p>
 <p>pandas だけでも、1行で同じことができる。</p>
 <div class="cd">
 <div><code>df.fillna(df.mean())</code><span>抜けた所を、列の平均で埋める。結果は上と同じ</span></div>
@@ -2904,6 +2905,10 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>4.1.4</b>p.105〜106</div>
 <h3>fit と transform&nbsp;は、<wbr>なぜ分かれている？</h3>
 <div class="ans">覚えるのは<em>訓練データだけ</em>、変えるのは<em>訓練とテストの両方</em>だから。</div>
+<div class="tato"><b>たとえると</b>
+<p>模試の会社は、去年の受験者1万人の平均点とばらつきから、<b>偏差値の換算表</b>を作っておく。今年、1人の答案が届いたら、その表に当てはめて偏差値を出す。</p>
+<p>届いた1人だけで平均を取り直したら、どうなるか。何点を取っても「平均ちょうど」になってしまい、良いのか悪いのか分からない。</p>
+<ul><li><span>去年の1万人</span>訓練データ</li><li><span>換算表を作る</span><code>fit</code></li><li><span>表に当てはめる</span><code>transform</code></li><li><span>届いた1人</span>テストデータ</li></ul></div>
 <div class="g g2">
 <figure class="k"><div class="h">変換器（データを変える）</div><svg viewBox="0 0 340 250" role="img" aria-label="変換器：訓練データでfitし、訓練とテストの両方をtransformする" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink3"/></marker><marker id="a1o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ou"/></marker></defs><rect x="14" y="8" width="118" height="40" rx="8" class="bx"/><text x="73.0" y="33.0" class="t-l f-ink" text-anchor="middle" >訓練データ</text><rect x="208" y="8" width="118" height="40" rx="8" class="bx"/><text x="267.0" y="33.0" class="t-l f-ink" text-anchor="middle" >テストデータ</text><rect x="110" y="100" width="120" height="44" rx="8" class="cellg"/><text x="170.0" y="119.0" class="t-l gt" text-anchor="middle" >変換器</text><text x="170.0" y="136.0" class="t-s f-ink2" text-anchor="middle" >平均などを覚える</text><rect x="14" y="200" width="118" height="42" rx="8" class="bx"/><text x="73.0" y="218.0" class="t-l f-ink" text-anchor="middle" >変えた</text><text x="73.0" y="235.0" class="t-s f-ink2" text-anchor="middle" >訓練データ</text><rect x="208" y="200" width="118" height="42" rx="8" class="bx"/><text x="267.0" y="218.0" class="t-l f-ink" text-anchor="middle" >変えた</text><text x="267.0" y="235.0" class="t-s f-ink2" text-anchor="middle" >テストデータ</text><path d="M98.0,48.0 L140.0,98.0" class="gx" marker-end="url(#a1)"/><text x="126.0" y="72.0" class="t-l gt" text-anchor="start" >① fit</text><path d="M40.0,48.0 L40.0,198.0" class="s-ax" marker-end="url(#a1)"/><text x="48.0" y="172.0" class="t-m f-ink2" text-anchor="start" >② transform</text><path d="M300.0,48.0 L300.0,198.0" class="s-ax" marker-end="url(#a1)"/><text x="292.0" y="172.0" class="t-m f-ink2" text-anchor="end" >③ transform</text></svg><figcaption><code>fit</code> で訓練データから覚え、同じ物差しで両方を変える。例：<code>SimpleImputer</code>、<code>StandardScaler</code></figcaption></figure>
 <figure class="k"><div class="h">予測器（答えを出す）</div><svg viewBox="0 0 340 250" role="img" aria-label="予測器：訓練データと正解でfitし、テストデータのラベルをpredictする" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink3"/></marker><marker id="a2o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ou"/></marker></defs><rect x="8" y="8" width="104" height="40" rx="8" class="bx"/><text x="60.0" y="33.0" class="t-l f-ink" text-anchor="middle" >訓練データ</text><rect x="118" y="8" width="104" height="40" rx="8" class="bg1"/><text x="170.0" y="33.0" class="t-l f-ink" text-anchor="middle" >正解のラベル</text><rect x="228" y="8" width="104" height="40" rx="8" class="bx"/><text x="280.0" y="33.0" class="t-l f-ink" text-anchor="middle" >テストデータ</text><rect x="54" y="100" width="122" height="44" rx="8" class="cellg"/><text x="115.0" y="119.0" class="t-l gt" text-anchor="middle" >予測器</text><text x="115.0" y="136.0" class="t-s f-ink2" text-anchor="middle" >重みなどを覚える</text><rect x="214" y="200" width="118" height="42" rx="8" class="bg1"/><text x="273.0" y="218.0" class="t-l f-ink" text-anchor="middle" >予測した</text><text x="273.0" y="235.0" class="t-s f-ink2" text-anchor="middle" >ラベル</text><path d="M60.0,48.0 L92.0,98.0" class="gx" marker-end="url(#a2)"/><path d="M170.0,48.0 L138.0,98.0" class="gx" marker-end="url(#a2)"/><text x="115.0" y="78.0" class="t-l gt" text-anchor="middle" >① fit</text><path d="M280.0,48.0 L280.0,198.0" class="s-ax" marker-end="url(#a2)"/><path d="M176.0,122.0 L274.0,122.0" class="s-ax" marker-end="url(#a2)"/><text x="225.0" y="113.0" class="t-m f-ink2" text-anchor="middle" >② predict</text></svg><figcaption><code>fit</code> に正解も渡して学習し、<code>predict</code> で答えを出す。例：第3章の7つの方法</figcaption></figure>
@@ -3014,6 +3019,10 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>4.2.5</b>p.109〜112</div>
 <h3>色を番号にすると、<wbr>何がまずい？</h3>
 <div class="ans">無いはずの順番ができてしまう。<em>色ごとに列を作り、当てはまる列だけ 1</em> にする（<b>one-hot エンコーディング</b>）。</div>
+<div class="tato"><b>たとえると</b>
+<p>背番号10の選手は、背番号5の選手の<b>2倍うまいわけではない</b>。番号は、見分けるための名札でしかない。ところが計算機は、数字を見ると「10 は 5 の2倍」と、まじめに受け取る。</p>
+<p>名札のつもりなら、番号をやめて、アンケートのように「青 □　緑 □　赤 □」と<b>チェック欄を並べる</b>。これなら、大きい・小さいは生まれない。</p>
+<ul><li><span>背番号</span><code>LabelEncoder</code> の番号</li><li><span>チェック欄</span>色ごとの列（ダミー特徴量）</li><li><span>印は1つだけ</span>one-hot</li></ul></div>
 <h4>やってはいけない例</h4>
 <div class="cd">
 <div><code>X = df[['color', 'size', 'price']].values</code><span></span></div>
@@ -3055,7 +3064,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <p>新しい pandas（2.0 から）では、1 と 0 の代わりに <code>True</code> と <code>False</code> で出る。数字にしたいときは <code>dtype=int</code> を付ける。</p>
 <h4>列を1つ、減らしてもいい</h4>
 <p>3列のうち2列が分かれば、残りの1列は必ず分かる。green＝0 で red＝0 なら、blue に決まっている。つまり、<em>1列は、余り</em>。</p>
-<p>この余りが、困ることもある。列どうしの関係が強すぎることを<b>多重共線性</b>と言う（3.3.5 の共線性）。逆行列（割り算の、行列版）を使う方法では、計算が不安定になり、答えが大きくぶれる。1列捨てれば防げて、しかも情報は減らない。</p>
+<p>この余りが、困ることもある。列どうしの関係が強すぎることを<b>多重共線性</b>と言う（3.3.5 の共線性）。いつも2人一緒に荷物を運んでいると、<b>どちらがどれだけ力を出したのか、外からは決められない</b>。重みも同じで、どの列に付けていいのかが決まらない。逆行列（割り算の、行列版）を使う方法では、計算が不安定になり、答えが大きくぶれる。1列捨てれば防げて、しかも情報は減らない。</p>
 <div class="cd">
 <div><code>pd.get_dummies(df[['price', 'color', 'size']],</code><span></span></div>
 <div class="i3"><code>               drop_first=True)</code><span>最初の列（blue）を捨てる</span></div>
@@ -3085,7 +3094,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>4.2.6</b>p.112</div>
 <h3>順番はあるが、<wbr>差が分からないときは？</h3>
 <div class="ans">「<em>M より大きい？</em>」「<em>L より大きい？</em>」の、はい・いいえに分ける。</div>
-<p>4.2.3 では、M・L・XL を 1・2・3 にした。これは「M と L の差は、L と XL の差と同じ」と言っているのと同じこと。そう言い切れないときは、境目ごとの質問に分ける。</p>
+<p>4.2.3 では、M・L・XL を 1・2・3 にした。これは「M と L の差は、L と XL の差と同じ」と言っているのと同じこと。けれど、金・銀・銅のメダルを見ても、<b>順番は分かるが、何秒差だったかは分からない</b>。差が同じだと言い切れないときは、境目ごとの質問に分ける。</p>
 <div class="cd">
 <div><code>df = pd.DataFrame([['green', 'M', 10.1, 'class2'],</code><span>もとの表を、作り直す</span></div>
 <div class="i4"><code>                   ['red', 'L', 13.5, 'class1'],</code><span></span></div>
@@ -3169,6 +3178,10 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>4.4</b>p.115〜117</div>
 <h3>特徴の大きさは、<wbr>どうそろえる？</h3>
 <div class="ans">0〜1 に収める（<b>正規化</b>）か、平均 0・ばらつき 1 にする（<b>標準化</b>）。<em>迷ったら標準化</em>。</div>
+<div class="tato"><b>たとえると</b>
+<p>30歳・年収500万円の人に、いちばん似ている人を探す。候補は2人。</p>
+<p>A さんは<b>60歳</b>で、年収は500万円ちょうど。B さんは31歳で、年収501万円。ふつうに考えれば B さん。でも数字のまま比べると、A さんとの差は「30」、B さんとの差は「10,000」（円）。計算機は、<b>30歳も違う A さんを「そっくり」と答える</b>。</p>
+<ul><li><span>年齢と年収</span>大きさの違う特徴</li><li><span>似ている人を探す</span>k 最近傍法</li><li><span>「歳」と「円」を、同じ物差しに直す</span>標準化</li></ul></div>
 <p>そろえないと、値の大きい特徴だけが効いてしまう。理由は2つの場面で見える。1つ目が 1〜10、2つ目が 1〜100,000 の特徴だとする。</p>
 <ul class="pt">
 <li><b>ADALINE</b>（2.3）：外れ具合は、2つ目の特徴でほとんど決まる。重みの直しも、そちらにかかりきりになる</li>
@@ -3183,7 +3196,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <tr><td>答えの範囲</td><td>必ず 0〜1（覚えたデータなら）</td><td>決まっていない。だいたい −3〜3</td></tr>
 <tr><td>向くとき</td><td>決まった範囲の値がほしいとき</td><td>勾配降下法を使う方法など、ほとんどの場合</td></tr>
 </tbody></table>
-<p>\(\mu_x\) はその列の平均、\(\sigma_x\) は標準偏差（ばらつきの大きさ）。標準化の式は、2.3.3 と同じもの。</p>
+<p>\(\mu_x\) はその列の平均、\(\sigma_x\) は標準偏差（ばらつきの大きさ）。標準化の式は、2.3.3 と同じもの。学校の<b>偏差値</b>も、これで作られている（標準化した値を10倍して、50 を足す）。偏差値 60 なら、標準化した値は 1。</p>
 <p>0 から 5 までの6個の数で、比べてみる。</p>
 <figure class="k wide"><svg viewBox="0 0 590 200" role="img" aria-label="0から5の6つの値を、標準化と正規化で変えた結果" xmlns="http://www.w3.org/2000/svg"><text x="20.0" y="39.0" class="t-l f-ink" text-anchor="start" >もとの値</text><path d="M110,34 L570,34" class="ringl"/><circle cx="135.0" cy="34.0" r="6" class="f-ink3"/><text x="135.0" y="58.0" class="t-s f-ink2" text-anchor="middle" >0</text><circle cx="213.0" cy="34.0" r="6" class="f-ink3"/><text x="213.0" y="58.0" class="t-s f-ink2" text-anchor="middle" >1</text><circle cx="291.0" cy="34.0" r="6" class="f-ink3"/><text x="291.0" y="58.0" class="t-s f-ink2" text-anchor="middle" >2</text><circle cx="369.0" cy="34.0" r="6" class="f-ink3"/><text x="369.0" y="58.0" class="t-s f-ink2" text-anchor="middle" >3</text><circle cx="447.0" cy="34.0" r="6" class="f-ink3"/><text x="447.0" y="58.0" class="t-s f-ink2" text-anchor="middle" >4</text><circle cx="525.0" cy="34.0" r="6" class="f-ink3"/><text x="525.0" y="58.0" class="t-s f-ink2" text-anchor="middle" >5</text><text x="20.0" y="105.0" class="t-l f-ink" text-anchor="start" >標準化</text><path d="M110,100 L570,100" class="ringl"/><path d="M330,86 L330,114" class="s-ink"/><circle cx="215.8" cy="100.0" r="6" class="gf"/><text x="215.8" y="124.0" class="t-s f-ink2" text-anchor="middle" >−1.46</text><circle cx="261.5" cy="100.0" r="6" class="gf"/><text x="261.5" y="124.0" class="t-s f-ink2" text-anchor="middle" >−0.88</text><circle cx="307.2" cy="100.0" r="6" class="gf"/><text x="307.2" y="124.0" class="t-s f-ink2" text-anchor="middle" >−0.29</text><circle cx="352.8" cy="100.0" r="6" class="gf"/><text x="352.8" y="124.0" class="t-s f-ink2" text-anchor="middle" >0.29</text><circle cx="398.5" cy="100.0" r="6" class="gf"/><text x="398.5" y="124.0" class="t-s f-ink2" text-anchor="middle" >0.88</text><circle cx="444.2" cy="100.0" r="6" class="gf"/><text x="444.2" y="124.0" class="t-s f-ink2" text-anchor="middle" >1.46</text><text x="20.0" y="171.0" class="t-l f-ink" text-anchor="start" >正規化</text><path d="M110,166 L570,166" class="ringl"/><path d="M330,152 L330,180" class="s-ink"/><circle cx="330.0" cy="166.0" r="6" class="f-ou"/><text x="330.0" y="190.0" class="t-s f-ink2" text-anchor="middle" >0</text><circle cx="345.6" cy="166.0" r="6" class="f-ou"/><text x="345.6" y="152.0" class="t-s f-ink2" text-anchor="middle" >0.2</text><circle cx="361.2" cy="166.0" r="6" class="f-ou"/><text x="361.2" y="190.0" class="t-s f-ink2" text-anchor="middle" >0.4</text><circle cx="376.8" cy="166.0" r="6" class="f-ou"/><text x="376.8" y="152.0" class="t-s f-ink2" text-anchor="middle" >0.6</text><circle cx="392.4" cy="166.0" r="6" class="f-ou"/><text x="392.4" y="190.0" class="t-s f-ink2" text-anchor="middle" >0.8</text><circle cx="408.0" cy="166.0" r="6" class="f-ou"/><text x="408.0" y="152.0" class="t-s f-ink2" text-anchor="middle" >1</text></svg><figcaption>どちらも、点の並び方（間隔の比）は変わらない。変わるのは、0 の位置と、目盛りの幅だけ。</figcaption></figure>
 <div class="cd">
@@ -3229,6 +3242,11 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <tr><td>データの<b>次元</b>（特徴の数）を減らす</td><td>4.5.4、4.6、第5章</td></tr>
 </tbody></table>
 <h4>L2 と L1、罰の付け方の違い</h4>
+<div class="tato"><b>たとえると</b>
+<p>家計を見直してくれる人が、2人いる。</p>
+<p>1人目は、<b>金額が大きいほど厳しく言う</b>。月1万円の出費にはうるさいが、10円まで減れば、もうほとんど何も言わない。だから、どの出費も小さくなるだけで、<b>無くなりはしない</b>。</p>
+<p>2人目は、1万円でも10円でも、<b>同じ強さで言い続ける</b>。使っていないサービスは、最後には解約になる。残るのは、言われ続けても手放せない、本当に要る物だけ。</p>
+<ul><li><span>1人目</span>L2</li><li><span>2人目</span>L1</li><li><span>出費1つ1つ</span>重み</li><li><span>解約</span>重みが、ちょうど 0</li></ul></div>
 <p>前の章の <b>L2 正則化</b>は、重みの<b>2乗</b>を足した。<b>L1 正則化</b>は、重みの<b>絶対値</b>（マイナスを取った大きさ）を足す。</p>
 <div class="eq">\[\text{L2}:\ \lVert\mathbf{w}\rVert_2^2=\sum_{j=1}^{m}w_j^2\qquad\quad \text{L1}:\ \lVert\mathbf{w}\rVert_1=\sum_{j=1}^{m}|w_j|\]</div>
 <p>違いは小さく見えるが、結果は大きく変わる。</p>
@@ -3244,6 +3262,9 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>4.5.2</b>p.118〜120</div>
 <h3>L2 の罰は、<wbr>絵にするとどうなる？</h3>
 <div class="ans">重みに「予算」を決めて、<em>円の中でいちばん低い所</em>を選ぶこと。</div>
+<div class="tato"><b>たとえると</b>
+<p>野原に骨が1本置いてある。犬はそこへ行きたいが、<b>リードで杭につながれている</b>。行けるのは、杭を中心にした円の中だけ。犬は、リードをぴんと張って、<b>円の中でいちばん骨に近い所</b>で止まる。リードを短くするほど、犬は杭のそばに居ることになる。</p>
+<ul><li><span>骨</span>谷の底（損失がいちばん小さい重み）</li><li><span>杭</span>重みが全部 0 の所</li><li><span>リードの長さ</span>予算（λ が大きいほど短い）</li><li><span>犬が止まる所</span>L2 の答え</li></ul></div>
 <p>重みが2つだけの場合を、真上から見る。横が \(w_1\)、縦が \(w_2\)。輪は、損失が同じ高さの所をつないだ線（2.3.3 の谷の図と同じ）。輪の中心が、損失のいちばん小さい所。</p>
 <div class="g g2">
 <figure class="k"><div class="h">罰なし</div><svg viewBox="0 0 300 372" role="img" aria-label="損失の谷の底が答え" xmlns="http://www.w3.org/2000/svg"><clipPath id="gcmse"><rect x="6" y="6" width="288" height="360"/></clipPath><g clip-path="url(#gcmse)"><circle cx="176.2" cy="96.1" r="26.2" class="ringl"/><circle cx="176.2" cy="96.1" r="52.3" class="ringl"/><circle cx="176.2" cy="96.1" r="78.5" class="ringl"/><circle cx="176.2" cy="96.1" r="109.8" class="ringl"/><circle cx="176.2" cy="96.1" r="141.2" class="ringl"/></g><line x1="16.6" y1="250.2" x2="283.4" y2="250.2" class="s-ax" /><line x1="123.8" y1="355.4" x2="123.8" y2="19.1" class="s-ax" /><text x="283.4" y="266.2" class="t-l f-ink2" text-anchor="end" >w₁</text><text x="115.8" y="30.3" class="t-l f-ink2 halo" text-anchor="end" >w₂</text><circle cx="176.2" cy="96.1" r="5" class="f-ink"/><text x="185.2" y="89.1" class="t-m f-ink halo" text-anchor="start" >谷の底（1, 3）</text></svg><figcaption>谷の底（1, 3）が、そのまま答え。訓練データに、いちばん合う重み。</figcaption></figure>
@@ -3264,13 +3285,14 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>4.5.3</b>p.120〜123</div>
 <h3>L1 だと、<wbr>なぜちょうど 0 になる？</h3>
 <div class="ans">予算の形が、<em>とがったひし形</em>だから。いちばん低い所が、角（どれかの重みが 0 の所）に来やすい。</div>
+<p>リードを外して、代わりに<b>ひし形の柵</b>で囲む。犬は、柵ぞいに骨の方へ進んで、とがった角に行き着く。角はどれも、縦か横の軸の上にある。そこでは、<b>片方の重みがちょうど 0</b>。</p>
 <div class="g g2">
 <figure class="k"><div class="h">L2：円</div><svg viewBox="0 0 300 372" role="img" aria-label="円の予算と輪が触れる所" xmlns="http://www.w3.org/2000/svg"><circle cx="123.8" cy="250.2" r="78.5" class="plate"/><clipPath id="gcl2b"><rect x="6" y="6" width="288" height="360"/></clipPath><g clip-path="url(#gcl2b)"><circle cx="176.2" cy="96.1" r="26.2" class="ringl"/><circle cx="176.2" cy="96.1" r="52.3" class="ringl"/><circle cx="176.2" cy="96.1" r="86.9" class="s-ink"/><circle cx="176.2" cy="96.1" r="125.5" class="ringl"/></g><line x1="16.6" y1="250.2" x2="283.4" y2="250.2" class="s-ax" /><line x1="123.8" y1="355.4" x2="123.8" y2="19.1" class="s-ax" /><text x="283.4" y="266.2" class="t-l f-ink2" text-anchor="end" >w₁</text><text x="115.8" y="30.3" class="t-l f-ink2 halo" text-anchor="end" >w₂</text><circle cx="176.2" cy="96.1" r="5" class="f-ink"/><text x="185.2" y="89.1" class="t-m f-ink halo" text-anchor="start" >谷の底（1, 3）</text><circle cx="148.7" cy="177.1" r="7" class="gf"/><line x1="154.9" y1="183.3" x2="202.3" y2="218.3" class="gx" /><text x="203.4" y="230.3" class="t-l gt halo" text-anchor="start" >触れた所</text><text x="92.5" y="279.9" class="t-m gt" text-anchor="middle" >予算</text></svg><figcaption>円には角が無い。触れる所は、ふつう、どちらの重みも 0 ではない。</figcaption></figure>
 <figure class="k"><div class="h">L1：ひし形</div><svg viewBox="0 0 300 372" role="img" aria-label="ひし形の角で触れて、w1がちょうど0" xmlns="http://www.w3.org/2000/svg"><path d="M202.3,250.2 L123.8,173.2 L45.4,250.2 L123.8,327.2 z" class="plate"/><clipPath id="gcl1"><rect x="6" y="6" width="288" height="360"/></clipPath><g clip-path="url(#gcl1)"><circle cx="176.2" cy="96.1" r="26.2" class="ringl"/><circle cx="176.2" cy="96.1" r="52.3" class="ringl"/><circle cx="176.2" cy="96.1" r="94.3" class="s-ink"/><circle cx="176.2" cy="96.1" r="125.5" class="ringl"/></g><line x1="16.6" y1="250.2" x2="283.4" y2="250.2" class="s-ax" /><line x1="123.8" y1="355.4" x2="123.8" y2="19.1" class="s-ax" /><text x="283.4" y="266.2" class="t-l f-ink2" text-anchor="end" >w₁</text><text x="115.8" y="30.3" class="t-l f-ink2 halo" text-anchor="end" >w₂</text><circle cx="176.2" cy="96.1" r="5" class="f-ink"/><text x="185.2" y="89.1" class="t-m f-ink halo" text-anchor="start" >谷の底（1, 3）</text><circle cx="123.8" cy="173.2" r="7" class="gf"/><text x="113.8" y="171.2" class="t-l gt halo" text-anchor="end" >w₁＝0</text><text x="92.5" y="279.9" class="t-m gt" text-anchor="middle" >予算</text></svg><figcaption>角は、軸の上にある。そこで触れると、片方の重みがちょうど 0。ここでは <em>w₁＝0</em>、w₂＝1.5。</figcaption></figure>
 </div>
 <p>絶対値の合計 \(|w_1|+|w_2|\) が同じ点をつなぐと、ひし形になる。だから、予算の形がひし形。どの辺の上も、角に比べると損失が高い。確かめると、角 (0, 1.5) の損失は 1²＋1.5²＝<b>3.25</b>。辺の上の (0.5, 1) は 0.5²＋2²＝<b>4.25</b>。角の勝ち。</p>
 <h4>もう1つの見方：0 に近づいたとき、引っぱる力が残るか</h4>
-<p>重みが1つだけで考える。損失は \((w-1)^2\)。罰が無ければ、答えは 1。</p>
+<p>家計を見直す2人（4.5.1）の話を、数字で確かめる。重みが1つだけで考える。損失は \((w-1)^2\)。罰が無ければ、答えは 1。</p>
 <table class="tt"><thead><tr><th class="nw">罰の強さ λ</th><th>L2：\(\lambda w^2\) を足す</th><th>L1：\(\lambda|w|\) を足す</th></tr></thead><tbody>
 <tr><td class="num">0.5</td><td class="num">0.67</td><td class="num">0.75</td></tr>
 <tr><td class="num">1</td><td class="num">0.5</td><td class="num">0.5</td></tr>
@@ -3363,6 +3385,10 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>4.5.4</b>p.123〜129</div>
 <h3>重みの無い方法では、<wbr>特徴をどう選ぶ？</h3>
 <div class="ans">全部から始めて、<em>外してもいちばん困らない特徴を1つずつ外す</em>（<b>逐次後退選択</b>、SBS）。</div>
+<div class="tato"><b>たとえると</b>
+<p>13人のチームを、少ない人数にしたい。そこで、<b>1人ずつ休ませて試合をしてみる</b>。A さん抜き、B さん抜き、と13通り試して、いちばん成績の落ちなかった1人に、抜けてもらう。残りの12人で、また同じことをする。</p>
+<p>一度抜けた人は、呼び戻さない。だから速い。その代わり、「あの2人が一緒なら強かったのに」を<b>見逃すことがある</b>。</p>
+<ul><li><span>選手</span>特徴</li><li><span>試合の成績</span>検証データの正解率</li><li><span>1人ずつ抜けてもらう</span>逐次後退選択（SBS）</li><li><span>呼び戻さない</span>貪欲法</li></ul></div>
 <h4>特徴を減らす、2つの道</h4>
 <table class="tt"><thead><tr><th class="nw"></th><th>やること</th><th>例えると</th></tr></thead><tbody>
 <tr><td><b>特徴量選択</b></td><td>もとの特徴から、一部を選ぶ。中身は変えない</td><td>13科目から、3科目だけを選ぶ</td></tr>
@@ -3507,7 +3533,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>4.6</b>p.130〜132</div>
 <h3>ランダムフォレストに、<wbr>効く特徴を聞ける？</h3>
 <div class="ans">聞ける。質問に使って<em>どれだけ混ざり具合が減ったか</em>を、木の全部で平均した点数が付いている。</div>
-<p>決定木は、不純度がいちばん減る質問を選んで育つ（3.6.1）。だから、「その特徴の質問で、不純度がどれだけ減ったか」を足していけば、特徴の効き目になる。500本の木で平均すれば、くじ運にも左右されにくい。データが直線で分けられるかどうかは、関係ない。標準化も要らない。</p>
+<p>決定木は、不純度がいちばん減る質問を選んで育つ（3.6.1）。だから、「その特徴の質問で、不純度がどれだけ減ったか」を足していけば、特徴の効き目になる。500本の木で平均すれば、くじ運にも左右されにくい。選手ごとの得点を、500試合ぶん平均した<b>得点ランキング</b>、と思えばいい。データが直線で分けられるかどうかは、関係ない。標準化も要らない。</p>
 <div class="cd">
 <div><code>from sklearn.ensemble import RandomForestClassifier</code><span></span></div>
 <div><code>feat_labels = df_wine.columns[1:]</code><span>特徴の名前</span></div>
@@ -3533,7 +3559,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <figure class="k wide"><svg viewBox="0 0 590 324" role="img" aria-label="ランダムフォレストの重要度。上から5つが0.1を超える" xmlns="http://www.w3.org/2000/svg"><text x="168.0" y="21.0" class="t-m f-ink" text-anchor="end" >Proline</text><rect x="178" y="8" width="352.4" height="17" rx="3" class="gf"/><text x="538.5" y="21.0" class="t-m gt" text-anchor="start" >0.185</text><text x="168.0" y="45.0" class="t-m f-ink" text-anchor="end" >Flavanoids</text><rect x="178" y="32" width="332.1" height="17" rx="3" class="gf"/><text x="518.1" y="45.0" class="t-m gt" text-anchor="start" >0.175</text><text x="168.0" y="69.0" class="t-m f-ink" text-anchor="end" >Color intensity</text><rect x="178" y="56" width="273.4" height="17" rx="3" class="gf"/><text x="459.4" y="69.0" class="t-m gt" text-anchor="start" >0.144</text><text x="168.0" y="93.0" class="t-m f-ink" text-anchor="end" >OD280/OD315</text><rect x="178" y="80" width="258.8" height="17" rx="3" class="gf"/><text x="444.8" y="93.0" class="t-m gt" text-anchor="start" >0.136</text><text x="168.0" y="117.0" class="t-m f-ink" text-anchor="end" >Alcohol</text><rect x="178" y="104" width="225.1" height="17" rx="3" class="gf"/><text x="411.1" y="117.0" class="t-m gt" text-anchor="start" >0.118</text><text x="168.0" y="141.0" class="t-m f-ink2" text-anchor="end" >Hue</text><rect x="178" y="128" width="111.5" height="17" rx="3" class="bx"/><text x="297.5" y="141.0" class="t-s f-ink3" text-anchor="start" >0.059</text><text x="168.0" y="165.0" class="t-m f-ink2" text-anchor="end" >Total phenols</text><rect x="178" y="152" width="96.7" height="17" rx="3" class="bx"/><text x="282.7" y="165.0" class="t-s f-ink3" text-anchor="start" >0.051</text><text x="168.0" y="189.0" class="t-m f-ink2" text-anchor="end" >Magnesium</text><rect x="178" y="176" width="59.7" height="17" rx="3" class="bx"/><text x="245.7" y="189.0" class="t-s f-ink3" text-anchor="start" >0.031</text><text x="168.0" y="213.0" class="t-m f-ink2" text-anchor="end" >Malic acid</text><rect x="178" y="200" width="48.6" height="17" rx="3" class="bx"/><text x="234.6" y="213.0" class="t-s f-ink3" text-anchor="start" >0.026</text><text x="168.0" y="237.0" class="t-m f-ink2" text-anchor="end" >Proanthocyanins</text><rect x="178" y="224" width="48.6" height="17" rx="3" class="bx"/><text x="234.6" y="237.0" class="t-s f-ink3" text-anchor="start" >0.026</text><text x="168.0" y="261.0" class="t-m f-ink2" text-anchor="end" >Alcalinity of ash</text><rect x="178" y="248" width="42.6" height="17" rx="3" class="bx"/><text x="228.6" y="261.0" class="t-s f-ink3" text-anchor="start" >0.022</text><text x="168.0" y="285.0" class="t-m f-ink2" text-anchor="end" >Nonflavanoid phenols</text><rect x="178" y="272" width="25.5" height="17" rx="3" class="bx"/><text x="211.5" y="285.0" class="t-s f-ink3" text-anchor="start" >0.013</text><text x="168.0" y="309.0" class="t-m f-ink2" text-anchor="end" >Ash</text><rect x="178" y="296" width="25.3" height="17" rx="3" class="bx"/><text x="211.3" y="309.0" class="t-s f-ink3" text-anchor="start" >0.013</text></svg><figcaption>重要度は、全部足すと 1 になる。上の5つ（緑）で、全体の 76%。</figcaption></figure>
 <p>Alcohol と OD280/OD315 は、前の節の SBS が選んだ3つにも入っていた。違うやり方で同じ特徴が出てくると、本当に効いていそうだと思える。</p>
 <h4>似た特徴があると、重要度は当てにならない</h4>
-<p>よく似た特徴が2つあると、木はどちらか片方を使えば済む。そのせいで、もう片方の重要度が低く出たり、2つで点を分け合ったりする。試しに、1位の Proline とまったく同じ列をもう1つ足すと、0.185 が <b>0.138 と 0.151</b> に割れる。中身は変わっていないのに、もとの Proline は1位から3位に下がった。</p>
+<p>そっくりな選手が2人いると、出番を分け合うので、1人ずつの得点は低く見える。特徴も同じ。よく似た特徴が2つあると、木はどちらか片方を使えば済む。そのせいで、もう片方の重要度が低く出たり、2つで点を分け合ったりする。試しに、1位の Proline とまったく同じ列をもう1つ足すと、0.185 が <b>0.138 と 0.151</b> に割れる。中身は変わっていないのに、もとの Proline は1位から3位に下がった。</p>
 <p>「この特徴は効いていない」と言い切る前に、似た特徴が無いかを見る。当たればよくて、理由を読まないなら、気にしなくていい。</p>
 <h4>重要度で、特徴を選ぶ</h4>
 <div class="cd">
@@ -3569,6 +3595,14 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <tr><td>重要度</td><td>木が、不純度を減らした量</td><td>Proline、Flavanoids、Color intensity、OD280/OD315、Alcohol</td><td>まず、ざっと見たいとき</td></tr>
 </tbody></table>
 <p>選ばれる特徴は、方法で変わる。それでも <b>Alcohol</b> は、3つとも選んだ。</p>
+<h4>たとえで思い出す</h4>
+<table class="tt"><thead><tr><th>たとえ</th><th>何の話だった？</th></tr></thead><tbody>
+<tr><td>去年の1万人で作った、偏差値の換算表</td><td><code>fit</code> は訓練データだけ。テストは当てはめるだけ</td></tr>
+<tr><td>背番号10は、5の2倍うまいわけではない</td><td>色は番号にせず、one-hot にする</td></tr>
+<tr><td>30歳違う人を「そっくり」と答える</td><td>標準化しないと、値の大きい特徴だけが効く</td></tr>
+<tr><td>同じ強さで言い続けて、解約させる人</td><td>L1 は、要らない重みをちょうど 0 にする</td></tr>
+<tr><td>1人ずつ抜けてもらうチーム</td><td>SBS。呼び戻さないので、最善とは限らない</td></tr>
+</tbody></table>
 <h4>第4章は、こうつながっている</h4>
 <ul class="chain">
 <li><span>表に、抜けた値がある</span><b>捨てるか、訓練データの平均で埋める</b></li>
