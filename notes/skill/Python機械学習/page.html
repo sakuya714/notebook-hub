@@ -5533,6 +5533,10 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>7.1</b>p.195〜199</div>
 <h3>なぜ、集めると<wbr>強くなる？</h3>
 <div class="ans"><em>間違い方がばらばらなら</em>、多数決で間違いが打ち消されるから。</div>
+<div class="tato"><b>たとえると</b>
+<p>○×クイズを、11人で相談して答える。1人ずつは、<b>4問に1回まちがえる</b>。でも、多数決がまちがえるのは、<b>6人以上が、同じ問題で、同時に</b>まちがえたときだけ。めったに起きない。</p>
+<p>ただし、11人が<b>同じ1冊の本</b>だけで勉強していたら、同じ問題でそろってまちがえる。それでは、11人いても1人と変わらない。</p>
+<ul><li><span>1人</span>モデル1個</li><li><span>相談</span>アンサンブル</li><li><span>4問に1回</span>誤分類率 25%</li><li><span>違う本で勉強する</span>まちがい方が、ばらばら</li></ul></div>
 <p><b>アンサンブル法</b>は、いくつかのモデルの答えをまとめて、1つの答えにする方法。まとめ方の基本は、多数決。</p>
 <figure class="k wide"><!--fig vote3--><figcaption>2種類に分けるときは、半分を超えた方（<b>多数決</b>）。3種類以上のときは、半分に届かなくても、いちばん票の多いもの（<b>相対多数決</b>）。</figcaption></figure>
 <figure class="k wide"><!--fig ens_flow--><figcaption>流れは、学習 → それぞれが答える → 投票。モデルは、種類の違うもの（決定木・SVM・ロジスティック回帰など）でも、同じ種類にデータを少しずつ変えて学習させたものでもいい。3.6.3 のランダムフォレストは、後の方。</figcaption></figure>
@@ -5600,7 +5604,12 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>7.2.1</b>p.199〜204（7.2、7.2.1）</div>
 <h3>強いモデルの1票を、<wbr>重くするには？</h3>
 <div class="ans">票に<em>重みを掛けて</em>足す。答えではなく<em>確率</em>を足す方法もある。</div>
-<p>3つのモデルが、0、0、1 と答えたとする。ふつうの多数決なら、2対1で <b>0</b>。</p>
+<div class="tato"><b>たとえると</b>
+<p>天気予報士が3人いる。2人が「晴れ」、1人が「雨」。ふつうの多数決なら、晴れ。</p>
+<p>でも、雨と言った1人が、<b>いつもよく当てる人</b>だったら。その人の票は、重くしたい。</p>
+<p>もう一歩進めて、「晴れか雨か」ではなく<b>「何%か」</b>まで聞く手もある。「たぶん雨かな、60%」と「まちがいなく晴れ、90%」を、同じ1票にしなくて済む。</p>
+<ul><li><span>予報士</span>モデル</li><li><span>よく当てる人の票</span>重み（w）が大きい</li><li><span>何%かまで聞く</span>確率を平均する</li></ul></div>
+<p>晴れを 0、雨を 1 とする。3つのモデルの答えは、0、0、1。ふつうの多数決なら、2対1で <b>0</b>。</p>
 <p>でも、3つ目のモデルがとても優秀なら、その1票を重くしたい。重みを 0.2、0.2、0.6 にすると、</p>
 <table class="tt"><thead><tr><th>クラス</th><th>票の合計</th><th></th></tr></thead><tbody>
 <tr><td>0</td><td>0.2＋0.2＝0.4</td><td></td></tr>
@@ -5619,14 +5628,14 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="on i4"><code>                      weights=[0.2, 0.2, 0.6]))</code><span>重み付きで数えると [0.4, 0.6] → 答えは <b>1</b></span></div>
 </div>
 <h4>確率を平均する</h4>
-<p>「たぶん0」と「絶対に0」を、同じ1票にするのは、もったいない。確率を出せるモデル（3.3.1）なら、<b>確率に重みを掛けて足す</b>。</p>
+<p>今度は、「何%か」まで聞く。確率を出せるモデル（3.3.1）なら、<b>確率に重みを掛けて足す</b>。</p>
 <table class="tt"><thead><tr><th>モデル</th><th>重み</th><th>0 の確率</th><th>1 の確率</th></tr></thead><tbody>
 <tr><td>C1</td><td class="num">0.2</td><td class="num">0.9</td><td class="num">0.1</td></tr>
 <tr><td>C2</td><td class="num">0.2</td><td class="num">0.8</td><td class="num">0.2</td></tr>
 <tr><td>C3</td><td class="num">0.6</td><td class="num">0.4</td><td class="num">0.6</td></tr>
 <tr><td>重みを掛けて足す</td><td></td><td class="num"><em>0.58</em></td><td class="num">0.42</td></tr>
 </tbody></table>
-<p>0 の方は、0.2×0.9＋0.2×0.8＋0.6×0.4＝0.58。答えは <b>0</b> になる。3つ目は「1」と言ったが、自信は 60% しかなかった。</p>
+<p>0 の方は、0.2×0.9＋0.2×0.8＋0.6×0.4＝0.58。答えは <b>0</b>（晴れ）になる。3つ目は「1」（雨）と言ったが、自信は 60% しかなかった。</p>
 <div class="cd">
 <div><code>ex = np.array([[0.9, 0.1],</code><span></span></div>
 <div class="i3"><code>               [0.8, 0.2],</code><span></span></div>
@@ -5880,7 +5889,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <p>木の深さは、1でも2でも同じ。C＝100（正則化がとても弱い）のときだけ、少し下がった。</p>
 <div class="qa"><b>ここで迷いやすい</b><dl>
 <dt>本には「正則化を弱めた場合（C＝0.001）が最もよい」とある</dt><dd>逆。C は強さの<b>逆数</b>なので、0.001 は正則化がとても<b>強い</b>（3.3.5）。弱めた C＝100 では、0.967 に下がっている。</dd>
-<dt>スタッキングとは違う？</dt><dd>違う。<b>スタッキング</b>（stacking、積み重ね）は2段重ね。1段目のモデルたちの答えを、2段目のモデル（ふつうはロジスティック回帰）に入れて、「だれの答えを、どれくらい信じるか」を<b>学習で</b>決める。scikit-learn では <a href="https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.StackingClassifier.html"><code>StackingClassifier</code></a>。くわしくは、<a href="https://www.youtube.com/watch?v=8T2emza6g80">著者の動画</a>、最初の論文（<a href="https://doi.org/10.1016/S0893-6080(05)80023-1">Wolpert、1992年</a>）、<a href="https://rasbt.github.io/mlxtend/user_guide/classifier/StackingCVClassifier/">mlxtend の説明</a>、<a href="https://github.com/MLWave/Kaggle-Ensemble-Guide">コンテスト向けの手引き</a>（どれも英語）。</dd>
+<dt>スタッキングとは違う？</dt><dd>違う。<b>スタッキング</b>（stacking、積み重ね）は2段重ね。1段目のモデルたちの答えを、2段目のモデル（ふつうはロジスティック回帰）に入れて、「だれの答えを、どれくらい信じるか」を<b>学習で</b>決める。予報士3人の上に、<b>3人のくせを覚えた上司</b>が1人いる形。scikit-learn では <a href="https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.StackingClassifier.html"><code>StackingClassifier</code></a>。くわしくは、<a href="https://www.youtube.com/watch?v=8T2emza6g80">著者の動画</a>、最初の論文（<a href="https://doi.org/10.1016/S0893-6080(05)80023-1">Wolpert、1992年</a>）、<a href="https://rasbt.github.io/mlxtend/user_guide/classifier/StackingCVClassifier/">mlxtend の説明</a>、<a href="https://github.com/MLWave/Kaggle-Ensemble-Guide">コンテスト向けの手引き</a>（どれも英語）。</dd>
 </dl></div>
 <div class="next"><p>モデルの種類を変えなくても、ばらばらにする方法がある。</p></div>
 </section>
@@ -5889,6 +5898,10 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>7.3.1</b>p.212〜213（7.3、7.3.1）</div>
 <h3>同じ種類のモデルを、<wbr>ばらばらにするには？</h3>
 <div class="ans"><em>データをくじ引きで変える</em>。それがバギング。</div>
+<div class="tato"><b>たとえると</b>
+<p>全員に同じ問題集を配ると、みんな同じ所を覚えて、同じ所でまちがえる。相談する意味が無い。</p>
+<p>そこで、1人ずつ、<b>違う問題集</b>を作って配る。問題の入った箱から1問引き、書き写したら<b>箱に戻して</b>、また引く。同じ問題が2回入ることも、1回も入らないこともある。だから、1人ずつ覚えることが変わる。</p>
+<ul><li><span>1人</span>木1本</li><li><span>1人ずつの問題集</span>ブートストラップ標本</li><li><span>箱に戻して引く</span>復元抽出</li></ul></div>
 <p><b>バギング</b>（bagging）は、モデルごとに、少し違うデータで学習させる。違うデータは、もとのデータから<b>復元抽出</b>（引いた人を戻しながら引く）で作る。これを<b>ブートストラップ標本</b>と言う。</p>
 <figure class="k wide"><!--fig boot--><figcaption>7人から、7回引いた例。緑は、2回以上選ばれた人。毎回、<b>選ばれない人</b>も出る。だから、木ごとに見ているデータが違い、まちがい方もばらける。</figcaption></figure>
 <ol class="tejun">
@@ -6003,6 +6016,10 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div><code>plot_two([tree, bag], ['Decision tree', 'Bagging'])</code><span></span></div>
 </div>
 <h4>効くのは、バリアンスだけ</h4>
+<div class="tato"><b>たとえると</b>
+<p>3.3.5 のダーツの話で考える。10人に投げてもらい、<b>10本の真ん中</b>を答えにする。</p>
+<p>矢が<b>ばらばらに散る</b>10人なら、右への外れと左への外れが打ち消し合い、真ん中は的に近づく。でも、<b>全員が右に 5cm ずれるくせ</b>を持っていたら、真ん中も、右に 5cm ずれたまま。何人集めても直らない。</p>
+<ul><li><span>10本の真ん中</span>バギングの答え</li><li><span>ばらばらに散る</span>バリアンス（直る）</li><li><span>同じ向きのくせ</span>バイアス（直らない）</li></ul></div>
 <p>バギングは、ばらつく答えを平均して、落ち着かせる。だから、過学習しやすい<b>深い木</b>と相性がいい。逆に、単純すぎる木（決定株）を何本集めても、みんな同じように単純なので、良くならない。次の 7.4 の最後で、グラフで見る。</p>
 <div class="qa"><b>ここで迷いやすい</b><dl>
 <dt>83.3% と 91.7% は、大きな差？</dt><dd>テストは24本しかないので、違いは<b>2本</b>だけ。分け方を60通り変えて測ると、平均は1本の木 86.5%、バギング 87.2%（50本）で、ほぼ同じだった。特徴2つ・95本の小さいデータでは、効果が見えにくい。もっと大きいデータでは、はっきり差が出る（7.4.2 のグラフ）。</dd>
@@ -6016,6 +6033,11 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>7.4.1</b>p.216〜222（7.4、7.4.1）</div>
 <h3>弱いモデルを、<wbr>強くするには？</h3>
 <div class="ans"><em>前の人が外した問題</em>を、次の人に重点的に解かせる。それがブースティング。</div>
+<div class="tato"><b>たとえると</b>
+<p>10問のテストを、3人が<b>順番に</b>受ける。1問10点。1人目は3問まちがえて、70点。</p>
+<p>ここで、<b>配点を付け直す</b>。まちがえた3問は1問17点くらいに上げ、当たった7問は7点くらいに下げる。すると、1人目と同じ答え方では、<b>ちょうど50点</b>しか取れない。2人目が良い点を取るには、1人目の外した問題を当てるしかない。</p>
+<p>3人目も同じ。最後は3人で相談して決める。そのとき、<b>点の良かった人ほど、発言力が大きい</b>。</p>
+<ul><li><span>1人</span>弱いモデル1個（線1本）</li><li><span>配点</span>データの重み</li><li><span>落とした点</span>外れの重みの合計 ε</li><li><span>発言力</span>α</li></ul></div>
 <figure class="k wide"><!--fig par_seq--><figcaption>バギングは、全員が同時に、別々に学習する。<b>ブースティング</b>（boosting、押し上げる）は、1人ずつ順番に、前の人の外れを引きついで学習する。</figcaption></figure>
 <p>集めるのは、当てずっぽうより少しだけ良い<b>弱学習器</b>。決定株（深さ1の木）が、よく使われる。いちばん有名なのが <b>AdaBoost</b>（adaptive boosting、適応するブースティング）。</p>
 <h4>もともとの考え方</h4>
@@ -6031,6 +6053,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <p>数直線の上の10個。1〜3 と 7〜9 が三角（＋1）、4〜6 と 10 が丸（−1）。縦の線1本では、絶対に分けられない。印の大きさが、<b>データの重み</b>。</p>
 <figure class="k wide"><!--fig ada3--><figcaption>輪で囲んだのが、外れ。外れたデータは次の回で大きくなり、次の線は、それを当てる場所に引かれる。3本を、発言力を掛けて足すと、10個とも当たる。</figcaption></figure>
 <h4>1回目の計算を、手で追う</h4>
+<p>テストの話の「100点満点」を「合計1」に変えただけで、することは同じ。</p>
 <p><b>① 最初は、全員同じ重み</b>。10個なので、0.1 ずつ（合計1）。</p>
 <p><b>② 線を引く</b>。3 と 4 の間で切り、左を三角、右を丸とする。7、8、9 が外れ。</p>
 <p><b>③ 外れの重みを足す</b>。これが誤分類率 \(\varepsilon\)。0.1×3＝<b>0.3</b>。</p>
@@ -6110,6 +6133,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 </div>
 <p>バイアス（学習不足）は減った。代わりに、訓練とテストの差が開き、バリアンスは増えている。</p>
 <h4>バギングとブースティング、直すものが違う</h4>
+<p>ダーツで言えば、バギングは<b>散らばった矢の、真ん中を取る</b>。ブースティングは<b>「さっきは右にずれた」と伝えて、次の人に左へ寄せてもらう</b>。だから、全員に共通のくせも直せる。</p>
 <p>もっと大きいデータ（第6章と同じ、しこりの検査。569人・特徴30個）で、木を増やしながら、10分割の交差検証をした。</p>
 <figure class="k wide"><!--fig curve3--><figcaption><b>切り株</b>は、バギングで集めても 91% のまま（灰）。ブースティングなら 97% まで伸びる（緑）。<b>深い木</b>は、バギングで 92% から 96% に伸びる。</figcaption></figure>
 <table class="tt"><thead><tr><th></th><th>バギング</th><th>ブースティング</th></tr></thead><tbody>
@@ -6133,9 +6157,13 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>7.5.1</b>p.224〜225（7.5、7.5.1）</div>
 <h3>外れの重みではなく、<wbr>「差」を渡すと？</h3>
 <div class="ans"><b>勾配ブースティング</b>。次の木は、<em>正解との差</em>を当てる。</div>
-<p>正解が 100 の問題を、3本の木で当てる。</p>
+<div class="tato"><b>たとえると</b>
+<p>ゴルフで、100m 先のカップをねらう。1打目は 70m 飛んだ。2打目にねらうのは、もとの 100m ではなく、<b>残りの 30m</b>。20m 飛べば、次は残りの 10m。</p>
+<p>1打ずつは雑でも、<b>毎回「今いる場所からの残り」を打つ</b>ので、だんだんカップに近づく。</p>
+<ul><li><span>カップ</span>正解</li><li><span>今いる場所</span>今の予測</li><li><span>残りの距離</span>正解との差</li><li><span>1打</span>木1本</li></ul></div>
+<p>同じことを、正解が 100 の問題と、3本の木でやる。</p>
 <figure class="k wide"><!--fig golf--><figcaption>1本目が 70 と答えた。残りは 30。2本目の木は、正解の 100 ではなく、<b>この 30 を当てるように</b>学習する。20 と答えたので、合計 90。3本目は、残りの 10 を当てにいく。</figcaption></figure>
-<p>ゴルフと同じ。毎回、<em>今いる場所からカップまでの残り</em>を打つ。全部足したものが、答えになる。</p>
+<p>全部の木の答えを<em>足したもの</em>が、最後の答えになる。多数決ではない。AdaBoost が<b>配点を変えた同じテスト</b>を渡すのに対して、こちらは<b>残りの距離</b>を渡す。</p>
 <table class="tt"><thead><tr><th></th><th>AdaBoost</th><th>勾配ブースティング</th></tr></thead><tbody>
 <tr><td>次の木に渡すもの</td><td>重みを変えた、同じ正解</td><td><em>正解と予測の差</em></td></tr>
 <tr><td>使う木</td><td>切り株（深さ1）</td><td>少し深い木（深さ3〜6、葉が8〜64枚）</td></tr>
@@ -6150,13 +6178,13 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>7.5.2</b>p.225〜226</div>
 <h3>なぜ「勾配」と<wbr>言う？</h3>
 <div class="ans">差の正体が、<em>損失を減らす向き（マイナスの勾配）</em>だから。</div>
-<p>2.3.1 の勾配降下法と、同じ考え方。あのときは、損失が減る向きに<b>重み</b>を少しずつ動かした。今度は、損失が減る向きに<b>予測</b>を少しずつ動かす。その動かし方を、木に覚えさせる。</p>
+<p>2.3.1 の、霧の中で谷底へ向かう話（勾配降下法）と、同じ考え方。あのときは、損失が減る向きに<b>重み</b>を少しずつ動かした。今度は、損失が減る向きに<b>予測</b>を少しずつ動かす。その動かし方を、木に覚えさせる。</p>
 <ol class="tejun">
-<li><b>はじめの予測</b>を、全員同じ値にする。損失がいちばん小さくなる1つの数（\(F_0\)）</li>
-<li><b>差を出す</b>。予測をどちらに動かせば、損失が減るか（2a）</li>
+<li><b>はじめの予測</b>を、全員同じ値にする。損失がいちばん小さくなる1つの数（\(F_0\)）。ゴルフなら、最初に立つ場所</li>
+<li><b>差を出す</b>。予測をどちらに動かせば、損失が減るか（2a）。カップの向きと、残りの距離</li>
 <li>その差を当てる<b>木を1本</b>育てる（2b）</li>
 <li><b>葉ごとに</b>、いくつ足せば損失がいちばん減るかを決める（2c）</li>
-<li><b>学習率を掛けて</b>、今の予測に足す（2d）。2a に戻り、決めた本数だけくり返す</li>
+<li><b>学習率を掛けて</b>、今の予測に足す（2d）。わざと弱めに打つ。2a に戻り、決めた本数だけくり返す</li>
 </ol>
 <p>式で書くと、こうなる。</p>
 <div class="eq">\[F_0(x)=\arg\min_{\hat{y}}\sum_{i=1}^{n}L(y_i,\hat{y})\]</div>
@@ -6173,7 +6201,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <dt>\(\eta\)</dt><dd>学習率。ふつう 0.01〜1。「イータ」と読む</dd>
 </dl>
 <div class="qa"><b>ここで迷いやすい</b><dl>
-<dt>なぜ、学習率を掛けて小さくする？</dt><dd>1本の木を信じすぎないため。少しずつ動かす方が、過学習しにくい。その代わり、木の数がたくさん要る。</dd>
+<dt>なぜ、学習率を掛けて小さくする？</dt><dd>1本の木を信じすぎないため。力いっぱい打つと、向きがずれたときに大きく外す。軽く刻めば、ずれても次の1打で直せる。だから、過学習しにくい。その代わり、打つ回数（木の数）がたくさん要る。</dd>
 <dt>「差」なら、ただの引き算では？</dt><dd>数を当てる問題（回帰）なら、だいたいそれで合っている。2乗の損失 \(\frac12(y-F)^2\) を微分してマイナスを付けると、ちょうど \(y-F\) になる。分類では「正解 − 確率」になる（次の節）。どちらも同じ手順で書けるように、勾配で決めている。</dd>
 <dt>もっと詳しく</dt><dd>著者の<a href="https://www.youtube.com/watch?v=zblsrxc7XpM">回帰の解説動画</a>、もとの論文（<a href="https://doi.org/10.1214/aos/1013203451">Friedman、2001年</a>。3種類以上の分類は 4.6節。どちらも英語）。</dd>
 </dl></div>
@@ -6186,7 +6214,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="ans">確率ではなく、<em>対数オッズ</em>。渡す差は「<em>正解 − 確率</em>」になる。</div>
 <p>3.3.1 で見た<b>対数オッズ</b>を使う。確率 \(p\) を、マイナス無限大からプラス無限大の数に直したもの。</p>
 <div class="eq">\[\hat{y}=\log\frac{p}{1-p}\qquad p=\frac{1}{1+e^{-\hat{y}}}\]</div>
-<p>確率をそのまま足していくと、すぐ 1 を超えてしまい、意味が無くなる。対数オッズなら、いくら足しても、確率に戻せば 0〜1 に収まる。</p>
+<p>式は難しそうでも、3.3.1 の天気予報士が頭の中で足していた<b>「証拠の点数」</b>のこと。80% に 30% を足すと 110% になり、意味が無くなる。でも、点数なら、いくら足しても困らない。<em>足し算は点数でやり、最後に1回だけ、S 字で確率に戻す</em>。だから、必ず 0〜1 に収まる。</p>
 <h4>損失を、対数オッズで書き直す</h4>
 <p>もとは、3.3.3 のロジスティック損失。</p>
 <div class="eq">\[L=-y\log p-(1-y)\log(1-p)\]</div>
@@ -6201,7 +6229,8 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <h4>葉の答えは、こう決まる</h4>
 <p>差の平均を、そのまま足すのではない。葉ごとに、損失がいちばん減る量を計算すると、</p>
 <div class="eq">\[\gamma=\frac{\sum_i(y_i-p_i)}{\sum_i p_i(1-p_i)}\]</div>
-<p>上は、その葉の差の合計。下の \(p(1-p)\) は、確率が 0.5 に近いほど大きく、0 や 1 に近いほど小さい。<em>単位を、確率の差から対数オッズに直す</em>ための割り算、と読めばいい。足すのは、<em>その葉に入ったデータだけ</em>。</p>
+<p>上は、その葉の差の合計。下の \(p(1-p)\) は、確率が 0.5 に近いほど大きく、0 や 1 に近いほど小さい。<em>単位を、確率の差から対数オッズに直す</em>ための割り算、と読めばいい。円をドルに直すとき、レートで割るのと同じ。足すのは、<em>その葉に入ったデータだけ</em>。</p>
+<p>レートが場所で変わるのは、S 字の坂の急さが違うから。点数を 0.1 上げたとき、確率 50% の所なら 2.5 ポイント上がる。90% の所では、0.9 ポイントしか上がらない。同じだけ確率を動かすのに、<b>端の方ほど、点数がたくさん要る</b>。</p>
 <div class="qa"><b>ここで迷いやすい</b><dl>
 <dt>この式は、どこから？</dt><dd>損失の「傾き」を、「曲がり具合」で割った形（ニュートン法の1歩）。傾きの合計が \(\sum(y-p)\)、曲がり具合の合計（もう一度微分したもの）が \(\sum p(1-p)\)。本でも、途中は省かれている。</dd>
 <dt>分類なのに、決定木が数を答える？</dt><dd>そう。中で使っているのは、数を当てる<b>回帰の木</b>（第9章）。差を当てたいから。</dd>
@@ -6265,7 +6294,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <tr><td class="nw"><code>n_estimators</code></td><td class="nw">100〜1000</td><td>多すぎると、過学習する</td></tr>
 <tr><td class="nw"><code>max_depth</code></td><td class="nw">2〜6</td><td>深いほど、複雑な形を覚える</td></tr>
 </tbody></table>
-<p>学習率と本数は、セットで決める。学習率を10分の1にしたら、本数は10倍くらい要る、と考える。</p>
+<p>学習率と本数は、セットで決める。1打の力を10分の1にしたら、カップまで10倍くらい打つことになる。学習率を10分の1にしたら、本数も10倍くらい、と考える。</p>
 <h4>似た道具</h4>
 <table class="tt"><thead><tr><th>道具</th><th>特徴</th></tr></thead><tbody>
 <tr><td class="nw"><b>scikit-learn</b></td><td><code>GradientBoostingClassifier</code>。基本形。小さいデータなら、これで十分（<a href="https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.GradientBoostingClassifier.html">説明</a>）</td></tr>
@@ -6298,6 +6327,14 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <li>もっと上げたい → <b>XGBoost</b> などの勾配ブースティング。つまみを探す（6.4）</li>
 <li>それでも足りない → 種類の違うモデルで、多数決かスタッキング</li>
 </ol>
+<h4>たとえで思い出す</h4>
+<table class="tt"><thead><tr><th>たとえ</th><th>何の話だった？</th></tr></thead><tbody>
+<tr><td>○×クイズを、11人で相談</td><td>アンサンブル。違う本で勉強した11人だから、効く</td></tr>
+<tr><td>よく当てる予報士の票を重くする</td><td>重み付きの多数決。「何%か」まで聞けば、確率の平均</td></tr>
+<tr><td>くじ引きで、1人ずつ違う問題集</td><td>バギング。散らばった矢は直るが、全員のくせは直らない</td></tr>
+<tr><td>まちがえた問題の配点を上げる</td><td>AdaBoost。同じ答え方では、50点しか取れなくなる</td></tr>
+<tr><td>ゴルフで、残りの距離を打つ</td><td>勾配ブースティング。軽く打つほど、回数が要る</td></tr>
+</tbody></table>
 <h4>第7章は、こうつながっている</h4>
 <ul class="chain">
 <li><span>1つのモデルには、限界がある</span><b>何個も集めて、多数決にする</b></li>
