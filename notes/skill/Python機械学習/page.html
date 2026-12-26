@@ -4641,7 +4641,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <h3>前処理と学習を、<wbr>1本につなぐには？</h3>
 <div class="ans"><code>make_pipeline</code> に、<em>使う順に並べるだけ</em>。</div>
 <p>第4章と第5章では、前処理のたびに、こう書いてきた。「訓練は <code>fit_transform</code>、テストは <code>transform</code>」。道具が増えるほど行が増えて、<b>テストに <code>fit</code> してしまう間違い</b>も起きやすい。</p>
-<p><b>パイプライン</b>（pipeline、管をつないだもの）は、これを1つの道具にまとめる。</p>
+<p><b>パイプライン</b>（pipeline、管をつないだもの）は、これを1つの道具にまとめる。工場のベルトコンベアと同じ。洗う機械、切る機械、味を付ける機械を1本につないで、<b>最初の材料で全部の機械の設定を合わせる</b>（<code>fit</code>）。そのあとは、設定に触らず、流すだけ（<code>predict</code>）。</p>
 <div class="cd">
 <div><code>from sklearn.preprocessing import StandardScaler</code><span></span></div>
 <div><code>from sklearn.decomposition import PCA</code><span></span></div>
@@ -4672,8 +4672,12 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>6.2.1</b>p.167〜168（6.2、6.2.1）</div>
 <h3>テストデータを、<wbr>何度も使うとなぜだめ？</h3>
 <div class="ans">選ぶのに使った時点で、テストは<em>「見たことのある問題」</em>になるから。</div>
+<div class="tato"><b>たとえると</b>
+<p>入試の本番は、1回だけ。ふだんは問題集で勉強して、模試の点を見ながら、合う勉強法を選ぶ。</p>
+<p>もし、本番と同じ問題を先に何度も解いて、いちばん点の良かった勉強法を選んだら、どうなるか。本番の点は高く出る。でも、それは実力ではなく、<b>その問題に慣れただけ</b>。</p>
+<ul><li><span>問題集</span>訓練データ</li><li><span>模試</span>検証データ</li><li><span>本番</span>テストデータ</li><li><span>勉強法</span>つまみ</li></ul></div>
 <p>知りたいのは<b>汎化性能</b>、つまり、見たことのないデータへの実力。それを測るために、データを訓練とテストに分けるやり方を<b>ホールドアウト法</b>と言う。</p>
-<p>でも、実際には、つまみ（ハイパーパラメータ）をいろいろ変えて、いちばん良いものを選びたい（<b>モデル選択</b>）。このとき、テストの正解率を見ながら選ぶと、<span class="miss">たまたまこのテストに合うもの</span>が選ばれる。模試の答えを見ながら勉強して、同じ模試で点を測るのと同じ。</p>
+<p>でも、実際には、つまみ（ハイパーパラメータ）をいろいろ変えて、いちばん良いものを選びたい（<b>モデル選択</b>）。このとき、テストの正解率を見ながら選ぶと、<span class="miss">たまたまこのテストに合うもの</span>が選ばれる。</p>
 <p>そこで、3つに分ける。</p>
 <figure class="k wide"><!--fig split3--><figcaption>選ぶための<b>検証データ</b>を、訓練データの中から取り分ける。テストは、全部決まってから1回だけ使う。</figcaption></figure>
 <ol class="tejun">
@@ -4691,6 +4695,10 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>6.2.2</b>p.168〜172</div>
 <h3>運に左右されずに、<wbr>実力を測るには？</h3>
 <div class="ans"><em>k分割交差検証</em>。全員が1回ずつ試験に回るように、10回測って平均する。</div>
+<div class="tato"><b>たとえると</b>
+<p>模試が1回だけだと、たまたま得意な問題ばかり出ることがある。そこで、問題集を<b>10冊に分ける</b>。9冊で勉強して、残りの1冊を模試にする。</p>
+<p>終わったら、<b>覚えたことを全部忘れて</b>、別の1冊を模試にして、またやる。10冊とも1回ずつ模試になったら、10回の点を平均する。</p>
+<ul><li><span>1冊</span>1組（フォールド）</li><li><span>全部忘れる</span>毎回、モデルを最初から作り直す</li><li><span>10回の平均</span>このモデルの点数</li></ul></div>
 <figure class="k wide"><!--fig cv10--><figcaption>訓練455人を10組に分ける。1組を試験に、残りの9組で学習。試験の組を1つずつずらして、10回くり返す。右は、この章のデータで本当に測った正解率。</figcaption></figure>
 <p>学習に使う組を<b>訓練フォールド</b>、試験に使う組を<b>テストフォールド</b>と言う。10回の正解率 \(E_i\) を平均したものが、このモデルの点数。</p>
 <div class="eq">\[E=\frac{1}{10}\sum_{i=1}^{10}E_i=95.0\%\]</div>
@@ -4759,6 +4767,11 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>6.3.1</b>p.172〜174（6.3、6.3.1）</div>
 <h3>データを増やせば、<wbr>良くなる？</h3>
 <div class="ans"><b>学習曲線</b>で分かる。訓練と検証の間に<em>差があれば、増やす価値がある</em>。</div>
+<div class="tato"><b>たとえると</b>
+<p>伸び悩んでいる生徒が2人いる。問題集を増やせば、点は上がるのか。</p>
+<p>1人目は、<b>問題集でも模試でも点が低い</b>。覚えた公式が1つしか無いので、問題を増やしても伸びない。要るのは、新しい解き方。</p>
+<p>2人目は、<b>問題集は満点なのに、模試で落ちる</b>。答えを丸暗記しているから。こちらは、問題を増やすほど丸暗記しきれなくなり、模試の点が上がっていく。</p>
+<ul><li><span>問題集の点</span>訓練の正解率</li><li><span>模試の点</span>検証の正解率</li><li><span>1人目</span>学習不足（高バイアス）</li><li><span>2人目</span>過学習（高バリアンス）</li></ul></div>
 <p><b>学習曲線</b>は、学習に使う人数を少しずつ増やしながら、訓練と検証の正解率を描いたグラフ。形を見ると、どちらの病気か分かる。同じデータで、わざと悪いモデルを2つ作って比べる。</p>
 <div class="g g2">
 <figure class="k"><div class="h">高バイアス（学習不足）</div><!--fig lc_stump--><figcaption>深さ1の決定木。質問1つだけの、単純すぎるモデル。訓練も検証も低いまま。<span class="miss">人数を増やしても、上がらない</span>。</figcaption></figure>
@@ -4818,7 +4831,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>6.3.2</b>p.175〜176</div>
 <h3>つまみの良い値は、<wbr>どう見つける？</h3>
 <div class="ans"><b>検証曲線</b>。つまみを動かし、<em>検証の正解率がいちばん高い所</em>を探す。</div>
-<p>学習曲線は、横が「人数」だった。<b>検証曲線</b>は、横が「つまみの値」。ここでは、ロジスティック回帰の C（正則化の強さの逆数）を動かす。</p>
+<p>学習曲線は、横が「人数」だった。<b>検証曲線</b>は、横が「つまみの値」。ここでは、ロジスティック回帰の C（正則化の強さの逆数）を動かす。火加減を探すのと同じで、弱すぎれば生焼け（学習不足）、強すぎれば焦げる（過学習）。その間に、ちょうど良い所がある。</p>
 <div class="cd">
 <div><code>from sklearn.model_selection import validation_curve</code><span></span></div>
 <div><code>param_range = [0.001, 0.01, 0.1, 1.0, 10.0, 100.0]</code><span>試す値。10倍ずつ</span></div>
@@ -4865,6 +4878,10 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>6.4.1</b>p.176〜178（6.4、6.4.1）</div>
 <h3>つまみが2つ以上なら、<wbr>どう選ぶ？</h3>
 <div class="ans">候補を<em>全部の組み合わせで試す</em>。それがグリッドサーチ。</div>
+<div class="tato"><b>たとえると</b>
+<p>おいしいパンを焼きたい。人が決めるのは、オーブンの<b>温度</b>と<b>時間</b>。中で生地がどう膨らむかは、焼けば勝手に決まる。</p>
+<p>温度を8通り、時間を8通り用意して、<b>64通りを全部焼いて、味見する</b>。確実だけれど、64回も焼くことになる。</p>
+<ul><li><span>温度と時間</span>ハイパーパラメータ（つまみ）</li><li><span>生地の膨らみ方</span>パラメータ（重み）</li><li><span>味見</span>交差検証</li><li><span>64通り全部</span>グリッドサーチ</li></ul></div>
 <p>モデルには、2種類の数がある。</p>
 <table class="tt"><thead><tr><th></th><th>だれが決める</th><th>例</th></tr></thead><tbody>
 <tr><td><b>パラメータ</b></td><td>学習で、データから決まる</td><td>ロジスティック回帰の重み</td></tr>
@@ -4912,6 +4929,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <h3>全部試す時間がないときは？</h3>
 <div class="ans"><em>でたらめに選んで、決めた回数だけ試す</em>。ランダムサーチの方が、効率がいいことが多い。</div>
 <p>つまみが3つ、それぞれ8通りなら 8×8×8＝512通り。4つなら4,096通り。<b>ランダムサーチ</b>は、組み合わせを乱数で選び、「20回だけ」のように回数を決めて試す。</p>
+<p>パンの話で言えば、味をほとんど決めるのが<b>温度</b>だったとする。温度3通り×時間3通りで9回焼いても、温度は<b>3通り</b>しか試していない。9回とも違う温度で焼けば、同じ9回で<b>9通り</b>試せる。</p>
 <div class="g g2">
 <figure class="k"><div class="h">グリッドサーチ：9回</div><!--fig s_grid--><figcaption>つまみ1は3通りの値しか試せない。当たりの帯が、間に落ちている。</figcaption></figure>
 <figure class="k"><div class="h">ランダムサーチ：9回</div><!--fig s_rand--><figcaption>つまみ1を<em>9通り</em>試せる。同じ回数でも、当たりに触れやすい。</figcaption></figure>
@@ -4958,7 +4976,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>6.4.3</b>p.180〜181</div>
 <h3>見込みのない候補を、<wbr>早めに捨てるには？</h3>
 <div class="ans"><em>少ないデータで予選をして、勝ち残りだけに多くのデータを使う</em>。</div>
-<p><b>Successive Halving</b>（サクセシブ・ハービング。次々に半分にする）は、トーナメントのようなやり方。</p>
+<p><b>Successive Halving</b>（サクセシブ・ハービング。次々に半分にする）は、<b>オーディション</b>のようなやり方。1次審査は1人1分で大勢を見て、残った人だけを、だんだん長く見る。その代わり、後から良くなる人を、早いうちに落としてしまうことはある。</p>
 <ol class="tejun">
 <li>候補を、乱数でたくさん選ぶ</li>
 <li>少ないデータで、全部を学習する</li>
@@ -5002,6 +5020,10 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>6.4.4</b>p.182〜183</div>
 <h3>SVM と決定木、<wbr>公平に比べるには？</h3>
 <div class="ans"><b>入れ子の交差検証</b>。<em>つまみを選ぶ人と、実力を測る人を分ける</em>。</div>
+<div class="tato"><b>たとえると</b>
+<p>2軒の店が、味を競う。72皿作った店と、8皿作った店が、それぞれ<b>「うちのいちばん良かった点」を自分で言う</b>。これでは、たくさん作った店ほど、まぐれの高い点が出やすい。</p>
+<p>そこで、役目を分ける。<b>どの皿を出すかは、店の中で決める。点を付けるのは、外の審査員</b>。</p>
+<ul><li><span>店</span>モデルの種類（SVM、決定木）</li><li><span>店の中の味見</span>内側の交差検証（つまみ選び）</li><li><span>外の審査員</span>外側の交差検証</li></ul></div>
 <p>グリッドサーチの <code>best_score_</code> は、72通りの<b>いちばん良かった点</b>。たまたま運が良かったぶんも入るので、実力より高めに出やすい。その点数どうしを比べると、候補の多いモデルほど得をしてしまう。</p>
 <p>そこで、交差検証を2重にする。</p>
 <figure class="k wide"><!--fig nested--><figcaption>外側で5つに分け、1つを試験用に取っておく。残りの4つの中だけで、内側の交差検証をして、つまみを選ぶ。5×2 の形なので、<b>5×2 交差検証</b>とも言う。</figcaption></figure>
@@ -5048,6 +5070,10 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>6.5.1</b>p.183〜185（6.5、6.5.1）</div>
 <h3>外し方には、<wbr>2種類ある？</h3>
 <div class="ans">ある。<em>悪性を見のがす</em>のと、<em>良性を悪性と言う</em>のは、重さが違う。</div>
+<div class="tato"><b>たとえると</b>
+<p>火災報知器の外し方は、2つある。1つは、<b>火事なのに鳴らない</b>。もう1つは、<b>火事ではないのに、魚を焼いた煙で鳴る</b>。</p>
+<p>どちらも「外れ1回」。でも、うるさいだけで済むのと、家が燃えるのとでは、重さがまるで違う。</p>
+<ul><li><span>鳴る</span>悪性（陽性）と予測する</li><li><span>火事なのに鳴らない</span>偽陰性（見のがし）</li><li><span>魚の煙で鳴る</span>偽陽性（まちがい警報）</li></ul></div>
 <p>予測と実際を表にしたものが、<b>混同行列</b>（confusion matrix）。</p>
 <div class="cd">
 <div><code>from sklearn.metrics import confusion_matrix</code><span></span></div>
@@ -5097,6 +5123,10 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="eq">\[ACC=1-ERR=97.4\%\]</div>
 <p>どちらの外れも、同じ1人として数える。そこで、分母を変える。</p>
 <h4>再現率と適合率：分母が違う</h4>
+<div class="tato"><b>たとえると</b>
+<p>火災報知器の続き。<b>感度を上げる</b>と、火事は1件も見のがさない。代わりに、魚を焼くたびに鳴る。<b>感度を下げる</b>と、鳴ったときは必ず本物の火事。代わりに、小さな火事では鳴らない。</p>
+<p>だから、成績は2つに分けて見る。</p>
+<ul><li><span>本当の火事のうち、鳴った割合</span>再現率</li><li><span>鳴ったうち、本当に火事だった割合</span>適合率</li><li><span>感度を上げる</span>悪性と答える境目を下げる</li></ul></div>
 <table class="tt"><thead><tr><th>ものさし</th><th>分母</th><th>答える質問</th><th>このデータ</th></tr></thead><tbody>
 <tr><td><b>再現率</b>（REC）</td><td><em>本当に悪性の人</em>（TP＋FN）</td><td>悪性の人のうち、何割を見つけた？</td><td>40÷42＝<b>95.2%</b></td></tr>
 <tr><td><b>適合率</b>（PRE）</td><td><em>悪性と言った人</em>（TP＋FP）</td><td>悪性と言ったうち、何割が本当？</td><td>40÷41＝<b>97.6%</b></td></tr>
@@ -5170,7 +5200,11 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>6.5.3</b>p.188〜190</div>
 <h3>境目を決めずに、<wbr>モデルを比べるには？</h3>
 <div class="ans">境目を端から端まで動かした跡が<b>ROC曲線</b>。その<em>下の面積（AUC）</em>で比べる。</div>
-<p>8人の小さい例で、手で描いてみる。丸が良性、三角が悪性。</p>
+<div class="tato"><b>たとえると</b>
+<p>医者が8人のカルテを、<b>怪しい順に1列に並べる</b>。前から何人目までを再検査に回すかは、後で決めればいい。</p>
+<p>今、比べたいのは、線を引く場所ではなく<b>並べ方のうまさ</b>。悪性の人が全員、良性の人より前に来ていれば、満点。</p>
+<ul><li><span>怪しい順</span>モデルが出した確率の順</li><li><span>どこまでを再検査にするか</span>境目</li><li><span>並べ方のうまさ</span>AUC</li></ul></div>
+<p>この8人で、手で描いてみる。丸が良性、三角が悪性。</p>
 <figure class="k wide"><!--fig th8--><figcaption>境目が 0.55 のとき。悪性4人のうち3人を見つけ（真陽性率 75%）、良性4人のうち1人をまちがえた（偽陽性率 25%）。</figcaption></figure>
 <p>境目を右端から左へ動かすと、1人ずつ「悪性」と答える人が増えていく。その人が、</p>
 <ul class="pt">
@@ -5248,6 +5282,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <h3>3種類以上あるときは、<wbr>どう平均する？</h3>
 <div class="ans"><b>マイクロ平均</b>は1件を平等に、<b>マクロ平均</b>は<em>クラスを平等に</em>扱う。</div>
 <p>適合率も再現率も、「陽性か陰性か」の2クラス用。3クラス以上では、「A か、それ以外か」「B か、それ以外か」と、1つずつ2クラスの問題に直して計算し（<b>一対全</b>、OvA）、最後に平均する。その平均のしかたが2つある。</p>
+<p>100人の A 組と、10人の B 組がある学校の、テストの平均点に似ている。<b>全校生徒の平均</b>（マイクロ）は、ほとんど A 組の出来で決まる。<b>組ごとの平均点を出して、それをまた平均</b>（マクロ）すれば、10人の B 組も、A 組と同じ重さになる。</p>
 <table class="tt"><thead><tr><th>クラス</th><th>そう答えた数</th><th>当たり（TP）</th><th>外れ（FP）</th><th>適合率</th></tr></thead><tbody>
 <tr><td>A（多い）</td><td class="num">100</td><td class="num">90</td><td class="num">10</td><td class="num">90%</td></tr>
 <tr><td class="nw">B（少ない）</td><td class="num">10</td><td class="num">5</td><td class="num">5</td><td class="num">50%</td></tr>
@@ -5279,6 +5314,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>6.6</b>p.191〜193</div>
 <h3>9割が良性のデータで、<wbr>正解率90%は良い？</h3>
 <div class="ans"><span class="miss">何も学んでいなくても取れる点数</span>。全員に「良性」と答えるだけで、90%になる。</div>
+<p><b>電池の切れた火災報知器</b>を考える。何があっても鳴らない。それでも、火事が1000日に1日しか無ければ、999日は「鳴らなくて正解」。正解率は <b>99.9%</b> になる。</p>
 <p>片方のクラスが多すぎることを、<b>クラスの不均衡</b>と言う。迷惑メール、カードの不正利用、病気の検査。現実のデータでは、当たり前に起きる。</p>
 <p>わざと、かたよったデータを作る。良性357人と、悪性は40人だけ。</p>
 <div class="cd">
@@ -5363,6 +5399,15 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <tr><td>F1</td><td>再現率と適合率の、低い方に寄せた平均</td><td>両方ほしいとき</td></tr>
 <tr><td>MCC</td><td>4つの数を全部使った、−1〜1 の点</td><td>かたよったデータを、1つの数で見る</td></tr>
 <tr><td>AUC</td><td>陽性を、上に並べられているか</td><td>境目を決める前に、モデルを比べる</td></tr>
+</tbody></table>
+<h4>たとえで思い出す</h4>
+<table class="tt"><thead><tr><th>たとえ</th><th>何の話だった？</th></tr></thead><tbody>
+<tr><td>問題集・模試・本番</td><td>訓練・検証・テスト。本番の問題で、勉強法を選ばない</td></tr>
+<tr><td>10冊に分けて、1冊ずつ模試にする</td><td>k分割交差検証。毎回、最初から作り直す</td></tr>
+<tr><td>公式1つの生徒と、丸暗記の生徒</td><td>学習不足と過学習。データを増やして効くのは、丸暗記の方</td></tr>
+<tr><td>店の中で皿を選び、外の審査員が点を付ける</td><td>入れ子の交差検証</td></tr>
+<tr><td>火災報知器の感度</td><td>上げれば再現率、下げれば適合率が上がる</td></tr>
+<tr><td>電池の切れた報知器でも 99.9%</td><td>かたよったデータで、正解率を信じない</td></tr>
 </tbody></table>
 <h4>第6章は、こうつながっている</h4>
 <ul class="chain">
