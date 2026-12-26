@@ -3718,6 +3718,10 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>5.1.1</b>p.134〜135</div>
 <h3>どの向きに、<wbr>まとめればいい？</h3>
 <div class="ans">データが<em>いちばん広がっている向き</em>。広がっているほど、点どうしの違いが残る。</div>
+<div class="tato"><b>たとえると</b>
+<p>魚を1匹、写真に撮る。撮れるのは1枚だけ。<b>正面から</b>撮ると、小さな丸にしか写らず、何の魚か分からない。<b>真横から</b>撮ると、頭も、ひれも、尾も見分けられる。</p>
+<p>どちらも、立体が平らな1枚になったのは同じ。違うのは、残った手がかりの量。<b>いちばん大きく広がって写る向き</b>から撮れば、いちばん多く残る。</p>
+<ul><li><span>魚</span>もとのデータ</li><li><span>撮る向き</span>主成分</li><li><span>写真</span>まとめた後の特徴</li><li><span>大きく広がって写る</span>分散が大きい</li></ul></div>
 <p>2個の特徴を1個にまとめる、いちばん小さい例で考える。点は6つ。</p>
 <div class="side">
 <figure class="k"><!--fig pca_axes--></figure>
@@ -3769,7 +3773,8 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <h3>固有ベクトルって、<wbr>何のこと？</h3>
 <div class="ans">行列を掛けても、<em>向きが変わらない矢印</em>。伸びた倍率が、固有値。</div>
 <h4>先に、共分散行列を手で作る</h4>
-<p><b>共分散</b>は、2つの特徴が一緒に動く度合い。それぞれの平均からの離れを掛けて、平均する。</p>
+<p><b>共分散</b>は、2つの特徴が一緒に動く度合い。身長が高い人は、体重も重いことが多い（プラス）。気温が上がると、暖房代は下がる（マイナス）。</p>
+<p>それぞれの平均からの離れを掛けて、平均すれば出る。<b>2つとも平均より上か、2つとも下</b>なら、掛けた答えはプラス。片方だけが上なら、マイナスになるから。</p>
 <table class="tt"><thead><tr><th class="nw">点</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_1\times x_1\)</th><th>\(x_2\times x_2\)</th><th>\(x_1\times x_2\)</th></tr></thead><tbody>
 <tr><td class="nw">1</td><td class="num">2</td><td class="num">2</td><td class="num">4</td><td class="num">4</td><td class="num">4</td></tr>
 <tr><td class="nw">2</td><td class="num">−2</td><td class="num">−1</td><td class="num">4</td><td class="num">1</td><td class="num">2</td></tr>
@@ -3784,7 +3789,11 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <p>\(x_1\) の分散が 2、\(x_2\) の分散が 2、2つの共分散が 1。これを表に並べたのが<b>共分散行列</b> \(\Sigma\)（シグマの大文字。足し算の記号 ∑ とは別もの）。</p>
 <div class="eq">\[\Sigma=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\]</div>
 <h4>この行列を、矢印に掛けてみる</h4>
-<p>行列を矢印に掛けると、ふつうは向きが変わる。ところが、向きが変わらない矢印がある。</p>
+<div class="tato"><b>たとえると</b>
+<p>ゴムの布に、いろいろな向きの矢印を描いておく。布を斜めに引っぱると、ほとんどの矢印は、伸びるだけでなく<b>向きまで変わる</b>。でも、<b>引っぱった向きに沿った矢印</b>と、<b>それに直角な矢印</b>だけは、向きが変わらない。変わるとしても、長さだけ。</p>
+<p>布に丸を描いておけば、いちばん伸びた向きに細長い、だ円になる。その長い方の向きが、探していた PC1。</p>
+<ul><li><span>布を引っぱる</span>行列を掛ける</li><li><span>向きの変わらない矢印</span>固有ベクトル</li><li><span>伸びた倍率</span>固有値</li></ul></div>
+<p>数字で確かめる。</p>
 <div class="g g3">
 <figure class="k"><div class="h">（1, 0）に掛ける</div><!--fig eig_a--><figcaption>（2, 1）になる。向きが変わった。</figcaption></figure>
 <figure class="k"><div class="h">（1, 1）に掛ける</div><!--fig eig_b--><figcaption>（3, 3）になる。<em>向きは同じで、3倍</em>。</figcaption></figure>
@@ -3869,7 +3878,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>5.1.3</b>p.138〜139</div>
 <h3>主成分は、<wbr>何個残せばいい？</h3>
 <div class="ans">固有値の割合を足していって決める。ワインは<em>2個で55%、8個で93%</em>。</div>
-<p>固有値は、その向きの分散だった。だから、固有値を全部足すと、データ全体の分散になる。その中の割合を<b>分散説明率</b>と言う。</p>
+<p>固有値は、その向きの分散だった。だから、固有値を全部足すと、データ全体の分散になる。その中の割合を<b>分散説明率</b>と言う。長い話を1行ずつ要約するのに似ていて、1行目に大事な筋の多くが入り、後ろの行ほど、足しても新しく分かることは少ない。</p>
 <div class="eq">\[\text{分散説明率}=\frac{\lambda_j}{\sum_{j=1}^{d}\lambda_j}\]</div>
 <p>さっきの6つの点なら、固有値は 3 と 1。PC1 の分散説明率は 3÷(3＋1)＝<b>75%</b>。1個にまとめても、広がりの4分の3が残る。</p>
 <p>ワインなら、PC1 は 4.84÷13.11＝<b>37.0%</b>。</p>
@@ -3935,7 +3944,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <tr><td>OD280/OD315</td><td class="num">−0.369</td><td class="num">−0.249</td></tr>
 <tr><td>Proline</td><td class="num">−0.297</td><td class="num">0.380</td></tr>
 </tbody></table>
-<p>これが「混ぜ方」。どの特徴も 0 ではない。全部が、少しずつ入っている。</p>
+<p>これが「混ぜ方」。<b>13種類の材料を、どれだけずつ入れるかを書いたレシピ</b>が、PC1 用と PC2 用の2枚ある。どの特徴も 0 ではない。全部が、少しずつ入っている。</p>
 <div class="cd">
 <div><code>X_train_std[0].dot(w)</code><span>1本だけ変える → [2.383, 0.455]</span></div>
 <div class="on"><code>X_train_pca = X_train_std.dot(w)</code><span>124本まとめて。(124×13)×(13×2)＝<b>124×2</b></span></div>
@@ -4042,7 +4051,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>5.1.6</b>p.145〜146</div>
 <h3>PC1 は、<wbr>何でできている？</h3>
 <div class="ans">もとの特徴との<em>相関</em>を見る（負荷量）。PC1 は、ほぼフェノール類の量。</div>
-<p>混ぜて作った特徴には、名前が無い。そこで、もとの13個とどれくらい一緒に動くかを調べる。これを<b>負荷量</b>（loading）と言う。</p>
+<p>混ぜて作った特徴には、名前が無い。中身を知らないミックスジュースを飲んで、「りんごの味が強い」と確かめるように、もとの13個とどれくらい一緒に動くかを調べる。これを<b>負荷量</b>（loading）と言う。</p>
 <p>計算は簡単で、固有ベクトルに、固有値の平方根を掛けるだけ。</p>
 <div class="cd">
 <div class="on"><code>loadings = eigen_vecs * np.sqrt(eigen_vals)</code><span>13×13 の表。1列目が PC1</span></div>
@@ -4090,7 +4099,11 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <h3>正解を知っていたら、<wbr>どの向きにまとめる？</h3>
 <div class="ans">広がる向きではなく、<em>クラスが分かれる向き</em>。それが LDA。</div>
 <p><b>線形判別分析</b>（linear discriminant analysis）、略して <b>LDA</b>。PCA と同じく「混ぜて、少なくまとめる」方法。違うのは、向きの選び方。</p>
-<p>縦に長い2つのグループで、比べてみる。丸が4つ、三角が4つ。</p>
+<div class="tato"><b>たとえると</b>
+<p>校庭に、赤組と白組が、それぞれ<b>縦に長い列</b>を作って並んでいる。写真を1枚だけ撮る。</p>
+<p><b>真横から</b>撮ると、長い列が大きく写る。でも、手前の赤組と奥の白組が重なって、誰がどちらの組か分からない。<b>正面から</b>撮ると、写る幅は狭いが、赤組と白組が左右にきれいに分かれる。</p>
+<ul><li><span>真横から</span>PCA が選ぶ向き</li><li><span>正面から</span>LDA が選ぶ向き</li><li><span>組の色を知っていて選ぶ</span>正解のラベルを使う</li></ul></div>
+<p>図でも比べてみる。丸が4つ、三角が4つ。</p>
 <div class="g g2">
 <figure class="k"><div class="h">PCA が選ぶ向き</div><!--fig lda_bad--><figcaption>縦の分散は 20.6、横は 5.1。PCA は広い方の<b>縦</b>を選ぶ。でも、丸と三角は完全に重なる。</figcaption></figure>
 <figure class="k"><div class="h">LDA が選ぶ向き</div><!--fig lda_good--><figcaption>広がりは小さくても、<em>クラスが分かれる横</em>を選ぶ。</figcaption></figure>
@@ -4114,6 +4127,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>5.2.2</b>p.148</div>
 <h3>「分かれている」を、<wbr>どう数にする？</h3>
 <div class="ans"><em>クラスどうしは遠く、クラスの中は固まっている</em>。この2つの比が大きい向きを選ぶ。</div>
+<p>駅前で、2つの団体を見分ける場面を思い浮かべる。見分けやすいのは、<b>団体どうしが離れていて、それぞれが固まっている</b>とき。離れていても、中の人がばらばらに立っていれば、混ざってしまう。</p>
 <div class="g g2">
 <figure class="k"><div class="h">クラス内：小さいほどいい</div><!--fig scat_w--><figcaption>点から、自分のクラスの平均までの離れ具合。小さければ、中で固まっている。</figcaption></figure>
 <figure class="k"><div class="h">クラス間：大きいほどいい</div><!--fig scat_b--><figcaption>クラスの平均から、全体の平均までの離れ具合。大きければ、クラスどうしが遠い。</figcaption></figure>
@@ -4231,7 +4245,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <p>前の節の小さい例で見る。</p>
 <div class="eq">\[\begin{bmatrix}1\\2\end{bmatrix}\begin{bmatrix}1&amp;2\end{bmatrix}=\begin{bmatrix}1&amp;2\\2&amp;4\end{bmatrix}\]</div>
 <p>2列目（2, 4）は、1列目（1, 2）の2倍。同じ向きのくり返しで、新しい向きは増えていない。このように、<b>本当に別々な列の数</b>を<b>階数</b>（ランク）と言う。この表の階数は 1。13×13 になっても同じで、どの列も、1列目の何倍かになる。</p>
-<p>だから3品種なら、階数1の表を3つ足して、最大3。さらに、3つの離れは「本数を掛けて足すと 0」になる（平均からの離れだから）。2つ決まれば、残りの1つは自動で決まる。結局、独立な向きは <b>3−1＝2</b> 本。</p>
+<p>だから3品種なら、階数1の表を3つ足して、最大3。さらに、3つの離れは「本数を掛けて足すと 0」になる（平均からの離れだから）。2つ決まれば、残りの1つは自動で決まる。平均が 170cm の3人のうち、2人が 172cm と 171cm なら、もう1人は 167cm に決まってしまうのと同じ。結局、独立な向きは <b>3−1＝2</b> 本。</p>
 <div class="qa"><b>ここで迷いやすい</b><dl>
 <dt>データが全部、1本の直線の上に並んでいたら？</dt><dd>PCA でも、共分散行列の階数が1になり、0 でない固有値は1つだけになる。これが、完全な<b>共線性</b>。めったに無い。</dd>
 </dl></div>
@@ -4361,6 +4375,10 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="ans"><b>t-SNE</b>。もとの空間で近い点を、<em>紙の上でも近くに</em>置く。</div>
 <p>t-SNE は、「ティースニー」と読む（t-distributed stochastic neighbor embedding、t分布型確率的近傍埋め込み）。</p>
 <h4>考え方：「ご近所さん」を守る</h4>
+<div class="tato"><b>たとえると</b>
+<p>大きな講堂にいた全員が、<b>小さい教室に引っ越す</b>。先に、1人ずつ「仲の良い人」の表を作っておく。教室では、仲の良い人どうしが近くに座れるように、少しずつ席を動かしていく。</p>
+<p>遠くの人のことは気にしない。だから、仲良しの<b>島はできるが、島と島の間の距離に意味は無い</b>。転校生が来たら、席の決め方が無いので、全員でやり直しになる。</p>
+<ul><li><span>講堂</span>もとの64次元</li><li><span>小さい教室</span>2次元の紙</li><li><span>仲の良さ</span>ご近所さんである確率</li><li><span>転校生</span>新しいデータ（足せない）</li></ul></div>
 <ol class="tejun">
 <li>もとの空間で、点どうしの距離を測り、<em>「ご近所さんである確率」</em>に直す。近いほど高い</li>
 <li>紙の上に点を置き、同じように確率を出す</li>
@@ -4429,7 +4447,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <tr><td>分類の前処理に使う</td><td>新しいデータを変えられないから。t-SNE は<em>眺める専用</em></td></tr>
 <tr><td>島と島の間の距離を、読む</td><td>ご近所だけを守っているので、遠くの距離は当てにならない</td></tr>
 </tbody></table>
-<p>つまみは、ほかにもある。<b>perplexity</b>（パープレキシティ。ご近所を、何点くらいと考えるか。はじめは 30）と、<b>学習率</b>（1回に、どれくらい動かすか）。値を変えると、図の見た目がかなり変わる。実際に触って確かめられる<a href="https://distill.pub/2016/misread-tsne/">すばらしい記事</a>（英語）がある。もとの論文は<a href="https://www.jmlr.org/papers/volume9/vandermaaten08a/vandermaaten08a.pdf">こちら</a>（英語）。</p>
+<p>つまみは、ほかにもある。<b>perplexity</b>（パープレキシティ。ご近所を、何点くらいと考えるか。「仲の良い人」を何人まで数えるか、にあたる。はじめは 30）と、<b>学習率</b>（1回に、どれくらい動かすか）。値を変えると、図の見た目がかなり変わる。実際に触って確かめられる<a href="https://distill.pub/2016/misread-tsne/">すばらしい記事</a>（英語）がある。もとの論文は<a href="https://www.jmlr.org/papers/volume9/vandermaaten08a/vandermaaten08a.pdf">こちら</a>（英語）。</p>
 <div class="qa"><b>ここで迷いやすい</b><dl>
 <dt>似た方法に、UMAP がある</dt><dd>「ユーマップ」。t-SNE と同じくらいきれいな図が出て、たいてい t-SNE より速い。しかも<em>新しいデータも変えられる</em>ので、学習の前処理にも使える。scikit-learn には入っていないが、同じ書き方で使える<a href="https://umap-learn.readthedocs.io">道具</a>（英語）がある。</dd>
 </dl></div>
@@ -4452,6 +4470,14 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <tr><td>作る行列</td><td>共分散行列 \(\Sigma\)</td><td>\(\mathbf S_W^{-1}\mathbf S_B\)（間÷内）</td></tr>
 <tr><td>固有値の意味</td><td>その向きの分散</td><td>その向きの、クラスの分かれやすさ</td></tr>
 <tr><td>そのあと</td><td>大きい順に k 本選んで、W を作り、掛ける</td><td>同じ</td></tr>
+</tbody></table>
+<h4>たとえで思い出す</h4>
+<table class="tt"><thead><tr><th>たとえ</th><th>何の話だった？</th></tr></thead><tbody>
+<tr><td>魚は、真横から撮る</td><td>PCA は、いちばん広がる向きにまとめる</td></tr>
+<tr><td>ゴムの布で、向きの変わらない矢印</td><td>固有ベクトル。伸びた倍率が固有値で、その向きの分散</td></tr>
+<tr><td>13種類の材料のレシピ</td><td>変換行列 W。掛けて足すだけで、まとめられる</td></tr>
+<tr><td>赤組と白組を、正面から撮る</td><td>LDA は、クラスが分かれる向きにまとめる</td></tr>
+<tr><td>仲良しどうしの、席替え</td><td>t-SNE。島の間の距離に意味は無く、転校生は足せない</td></tr>
 </tbody></table>
 <h4>第5章は、こうつながっている</h4>
 <ul class="chain">

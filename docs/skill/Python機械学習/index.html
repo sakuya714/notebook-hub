@@ -3767,6 +3767,10 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>5.1.1</b>p.134〜135</div>
 <h3>どの向きに、<wbr>まとめればいい？</h3>
 <div class="ans">データが<em>いちばん広がっている向き</em>。広がっているほど、点どうしの違いが残る。</div>
+<div class="tato"><b>たとえると</b>
+<p>魚を1匹、写真に撮る。撮れるのは1枚だけ。<b>正面から</b>撮ると、小さな丸にしか写らず、何の魚か分からない。<b>真横から</b>撮ると、頭も、ひれも、尾も見分けられる。</p>
+<p>どちらも、立体が平らな1枚になったのは同じ。違うのは、残った手がかりの量。<b>いちばん大きく広がって写る向き</b>から撮れば、いちばん多く残る。</p>
+<ul><li><span>魚</span>もとのデータ</li><li><span>撮る向き</span>主成分</li><li><span>写真</span>まとめた後の特徴</li><li><span>大きく広がって写る</span>分散が大きい</li></ul></div>
 <p>2個の特徴を1個にまとめる、いちばん小さい例で考える。点は6つ。</p>
 <div class="side">
 <figure class="k"><svg viewBox="0 0 340 340" role="img" aria-label="6つの点。いちばん広がっている右上がりの向きがPC1、それに直角な向きがPC2" xmlns="http://www.w3.org/2000/svg"><defs><marker id="pax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink3"/></marker><marker id="paxo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gf"/></marker></defs><ellipse cx="170.0" cy="170.0" rx="150.6" ry="86.4" transform="rotate(-45 170.0 170.0)" class="bx" opacity=".55"/><line x1="16.9" y1="170.0" x2="323.1" y2="170.0" class="s-ax" /><line x1="170.0" y1="323.1" x2="170.0" y2="16.9" class="s-ax" /><text x="323.1" y="187.0" class="t-m f-ink2" text-anchor="end" >x₁</text><text x="162.0" y="29.3" class="t-m f-ink2" text-anchor="end" >x₂</text><path d="M170.0,170.0 L258.9,81.1" class="gx w3" marker-end="url(#paxo)"/><path d="M170.0,170.0 L123.1,123.1" class="gx w3" marker-end="url(#paxo)"/><circle cx="268.8" cy="71.2" r="5" class="f-ink"/><circle cx="71.2" cy="219.4" r="5" class="f-ink"/><circle cx="219.4" cy="170.0" r="5" class="f-ink"/><circle cx="120.6" cy="120.6" r="5" class="f-ink"/><circle cx="170.0" cy="268.8" r="5" class="f-ink"/><circle cx="170.0" cy="170.0" r="5" class="f-ink"/><text x="273.7" y="108.3" class="t-l gt halo" text-anchor="start" >PC1</text><text x="103.3" y="93.5" class="t-l gt halo" text-anchor="end" >PC2</text></svg></figure>
@@ -3818,7 +3822,8 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <h3>固有ベクトルって、<wbr>何のこと？</h3>
 <div class="ans">行列を掛けても、<em>向きが変わらない矢印</em>。伸びた倍率が、固有値。</div>
 <h4>先に、共分散行列を手で作る</h4>
-<p><b>共分散</b>は、2つの特徴が一緒に動く度合い。それぞれの平均からの離れを掛けて、平均する。</p>
+<p><b>共分散</b>は、2つの特徴が一緒に動く度合い。身長が高い人は、体重も重いことが多い（プラス）。気温が上がると、暖房代は下がる（マイナス）。</p>
+<p>それぞれの平均からの離れを掛けて、平均すれば出る。<b>2つとも平均より上か、2つとも下</b>なら、掛けた答えはプラス。片方だけが上なら、マイナスになるから。</p>
 <table class="tt"><thead><tr><th class="nw">点</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_1\times x_1\)</th><th>\(x_2\times x_2\)</th><th>\(x_1\times x_2\)</th></tr></thead><tbody>
 <tr><td class="nw">1</td><td class="num">2</td><td class="num">2</td><td class="num">4</td><td class="num">4</td><td class="num">4</td></tr>
 <tr><td class="nw">2</td><td class="num">−2</td><td class="num">−1</td><td class="num">4</td><td class="num">1</td><td class="num">2</td></tr>
@@ -3833,7 +3838,11 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <p>\(x_1\) の分散が 2、\(x_2\) の分散が 2、2つの共分散が 1。これを表に並べたのが<b>共分散行列</b> \(\Sigma\)（シグマの大文字。足し算の記号 ∑ とは別もの）。</p>
 <div class="eq">\[\Sigma=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\]</div>
 <h4>この行列を、矢印に掛けてみる</h4>
-<p>行列を矢印に掛けると、ふつうは向きが変わる。ところが、向きが変わらない矢印がある。</p>
+<div class="tato"><b>たとえると</b>
+<p>ゴムの布に、いろいろな向きの矢印を描いておく。布を斜めに引っぱると、ほとんどの矢印は、伸びるだけでなく<b>向きまで変わる</b>。でも、<b>引っぱった向きに沿った矢印</b>と、<b>それに直角な矢印</b>だけは、向きが変わらない。変わるとしても、長さだけ。</p>
+<p>布に丸を描いておけば、いちばん伸びた向きに細長い、だ円になる。その長い方の向きが、探していた PC1。</p>
+<ul><li><span>布を引っぱる</span>行列を掛ける</li><li><span>向きの変わらない矢印</span>固有ベクトル</li><li><span>伸びた倍率</span>固有値</li></ul></div>
+<p>数字で確かめる。</p>
 <div class="g g3">
 <figure class="k"><div class="h">（1, 0）に掛ける</div><svg viewBox="0 0 240 250" role="img" aria-label="（1, 0）に掛けると、向きが変わる" xmlns="http://www.w3.org/2000/svg"><defs><marker id="eg1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink3"/></marker><marker id="eg1ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink2"/></marker></defs><defs><marker id="eg1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink3"/></marker><marker id="eg1bo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gf"/></marker></defs><line x1="12.8" y1="175.1" x2="227.2" y2="175.1" class="s-ax" /><line x1="65.2" y1="237.2" x2="65.2" y2="12.8" class="s-ax" /><path d="M65.2,175.1 L160.5,127.4" class="gx w3" marker-end="url(#eg1bo)"/><path d="M65.2,175.1 L112.9,175.1" class="s-ink" marker-end="url(#eg1ao)"/><text x="100.9" y="196.6" class="t-m f-ink2 halo" text-anchor="start" >（1, 0）</text><text x="129.5" y="110.7" class="t-m gt halo" text-anchor="start" >（2, 1）</text></svg><figcaption>（2, 1）になる。向きが変わった。</figcaption></figure>
 <figure class="k"><div class="h">（1, 1）に掛ける</div><svg viewBox="0 0 240 250" role="img" aria-label="（1, 1）に掛けると、同じ向きのまま3倍" xmlns="http://www.w3.org/2000/svg"><defs><marker id="eg2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink3"/></marker><marker id="eg2ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink2"/></marker></defs><defs><marker id="eg2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink3"/></marker><marker id="eg2bo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gf"/></marker></defs><line x1="12.8" y1="175.1" x2="227.2" y2="175.1" class="s-ax" /><line x1="65.2" y1="237.2" x2="65.2" y2="12.8" class="s-ax" /><path d="M65.2,175.1 L208.2,31.9" class="gx w3" marker-end="url(#eg2bo)"/><path d="M65.2,175.1 L112.9,127.4" class="s-ink" marker-end="url(#eg2ao)"/><text x="120.0" y="139.3" class="t-m f-ink2 halo" text-anchor="start" >（1, 1）</text><text x="115.2" y="36.7" class="t-m gt halo" text-anchor="start" >（3, 3）</text></svg><figcaption>（3, 3）になる。<em>向きは同じで、3倍</em>。</figcaption></figure>
@@ -3918,7 +3927,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>5.1.3</b>p.138〜139</div>
 <h3>主成分は、<wbr>何個残せばいい？</h3>
 <div class="ans">固有値の割合を足していって決める。ワインは<em>2個で55%、8個で93%</em>。</div>
-<p>固有値は、その向きの分散だった。だから、固有値を全部足すと、データ全体の分散になる。その中の割合を<b>分散説明率</b>と言う。</p>
+<p>固有値は、その向きの分散だった。だから、固有値を全部足すと、データ全体の分散になる。その中の割合を<b>分散説明率</b>と言う。長い話を1行ずつ要約するのに似ていて、1行目に大事な筋の多くが入り、後ろの行ほど、足しても新しく分かることは少ない。</p>
 <div class="eq">\[\text{分散説明率}=\frac{\lambda_j}{\sum_{j=1}^{d}\lambda_j}\]</div>
 <p>さっきの6つの点なら、固有値は 3 と 1。PC1 の分散説明率は 3÷(3＋1)＝<b>75%</b>。1個にまとめても、広がりの4分の3が残る。</p>
 <p>ワインなら、PC1 は 4.84÷13.11＝<b>37.0%</b>。</p>
@@ -3984,7 +3993,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <tr><td>OD280/OD315</td><td class="num">−0.369</td><td class="num">−0.249</td></tr>
 <tr><td>Proline</td><td class="num">−0.297</td><td class="num">0.380</td></tr>
 </tbody></table>
-<p>これが「混ぜ方」。どの特徴も 0 ではない。全部が、少しずつ入っている。</p>
+<p>これが「混ぜ方」。<b>13種類の材料を、どれだけずつ入れるかを書いたレシピ</b>が、PC1 用と PC2 用の2枚ある。どの特徴も 0 ではない。全部が、少しずつ入っている。</p>
 <div class="cd">
 <div><code>X_train_std[0].dot(w)</code><span>1本だけ変える → [2.383, 0.455]</span></div>
 <div class="on"><code>X_train_pca = X_train_std.dot(w)</code><span>124本まとめて。(124×13)×(13×2)＝<b>124×2</b></span></div>
@@ -4091,7 +4100,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>5.1.6</b>p.145〜146</div>
 <h3>PC1 は、<wbr>何でできている？</h3>
 <div class="ans">もとの特徴との<em>相関</em>を見る（負荷量）。PC1 は、ほぼフェノール類の量。</div>
-<p>混ぜて作った特徴には、名前が無い。そこで、もとの13個とどれくらい一緒に動くかを調べる。これを<b>負荷量</b>（loading）と言う。</p>
+<p>混ぜて作った特徴には、名前が無い。中身を知らないミックスジュースを飲んで、「りんごの味が強い」と確かめるように、もとの13個とどれくらい一緒に動くかを調べる。これを<b>負荷量</b>（loading）と言う。</p>
 <p>計算は簡単で、固有ベクトルに、固有値の平方根を掛けるだけ。</p>
 <div class="cd">
 <div class="on"><code>loadings = eigen_vecs * np.sqrt(eigen_vals)</code><span>13×13 の表。1列目が PC1</span></div>
@@ -4139,7 +4148,11 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <h3>正解を知っていたら、<wbr>どの向きにまとめる？</h3>
 <div class="ans">広がる向きではなく、<em>クラスが分かれる向き</em>。それが LDA。</div>
 <p><b>線形判別分析</b>（linear discriminant analysis）、略して <b>LDA</b>。PCA と同じく「混ぜて、少なくまとめる」方法。違うのは、向きの選び方。</p>
-<p>縦に長い2つのグループで、比べてみる。丸が4つ、三角が4つ。</p>
+<div class="tato"><b>たとえると</b>
+<p>校庭に、赤組と白組が、それぞれ<b>縦に長い列</b>を作って並んでいる。写真を1枚だけ撮る。</p>
+<p><b>真横から</b>撮ると、長い列が大きく写る。でも、手前の赤組と奥の白組が重なって、誰がどちらの組か分からない。<b>正面から</b>撮ると、写る幅は狭いが、赤組と白組が左右にきれいに分かれる。</p>
+<ul><li><span>真横から</span>PCA が選ぶ向き</li><li><span>正面から</span>LDA が選ぶ向き</li><li><span>組の色を知っていて選ぶ</span>正解のラベルを使う</li></ul></div>
+<p>図でも比べてみる。丸が4つ、三角が4つ。</p>
 <div class="g g2">
 <figure class="k"><div class="h">PCA が選ぶ向き</div><svg viewBox="0 0 300 300" role="img" aria-label="PCAが選ぶ縦の向きでは、2つのクラスが重なる" xmlns="http://www.w3.org/2000/svg"><line x1="33.3" y1="239.1" x2="33.3" y2="16.4" class="s-2" /><line x1="103.3" y1="223.2" x2="33.3" y2="223.2" class="gdash" /><circle cx="103.3" cy="223.2" r="6" class="f-link"/><line x1="103.3" y1="32.3" x2="33.3" y2="32.3" class="gdash" /><circle cx="103.3" cy="32.3" r="6" class="f-link"/><line x1="74.2" y1="127.7" x2="33.3" y2="127.7" class="gdash" /><circle cx="74.2" cy="127.7" r="6" class="f-link"/><line x1="132.5" y1="127.7" x2="33.3" y2="127.7" class="gdash" /><circle cx="132.5" cy="127.7" r="6" class="f-link"/><line x1="220.0" y1="223.2" x2="33.3" y2="223.2" class="gdash" /><path d="M220.0,216.2 L226.6,228.6 L213.4,228.6 z" class="f-ou"/><line x1="220.0" y1="32.3" x2="33.3" y2="32.3" class="gdash" /><path d="M220.0,25.3 L226.6,37.7 L213.4,37.7 z" class="f-ou"/><line x1="190.8" y1="127.7" x2="33.3" y2="127.7" class="gdash" /><path d="M190.8,120.7 L197.4,133.1 L184.2,133.1 z" class="f-ou"/><line x1="249.2" y1="127.7" x2="33.3" y2="127.7" class="gdash" /><path d="M249.2,120.7 L255.8,133.1 L242.6,133.1 z" class="f-ou"/><circle cx="26.9" cy="223.2" r="5" class="f-link"/><path d="M39.8,217.2 L45.4,227.6 L34.1,227.6 z" class="f-ou"/><circle cx="26.9" cy="127.7" r="5" class="f-link"/><path d="M39.8,121.7 L45.4,132.1 L34.1,132.1 z" class="f-ou"/><circle cx="26.9" cy="32.3" r="5" class="f-link"/><path d="M39.8,26.3 L45.4,36.7 L34.1,36.7 z" class="f-ou"/><text x="150.0" y="274.1" class="t-m f-warn" text-anchor="middle" >縦に落とすと、丸と三角が重なる</text></svg><figcaption>縦の分散は 20.6、横は 5.1。PCA は広い方の<b>縦</b>を選ぶ。でも、丸と三角は完全に重なる。</figcaption></figure>
 <figure class="k"><div class="h">LDA が選ぶ向き</div><svg viewBox="0 0 300 300" role="img" aria-label="LDAが選ぶ横の向きでは、2つのクラスが分かれる" xmlns="http://www.w3.org/2000/svg"><line x1="50.8" y1="255.0" x2="278.3" y2="255.0" class="gx" /><line x1="103.3" y1="223.2" x2="103.3" y2="255.0" class="gdash" /><circle cx="103.3" cy="223.2" r="6" class="f-link"/><line x1="103.3" y1="32.3" x2="103.3" y2="255.0" class="gdash" /><circle cx="103.3" cy="32.3" r="6" class="f-link"/><line x1="74.2" y1="127.7" x2="74.2" y2="255.0" class="gdash" /><circle cx="74.2" cy="127.7" r="6" class="f-link"/><line x1="132.5" y1="127.7" x2="132.5" y2="255.0" class="gdash" /><circle cx="132.5" cy="127.7" r="6" class="f-link"/><circle cx="74.2" cy="255.0" r="5" class="f-link"/><circle cx="103.3" cy="255.0" r="5" class="f-link"/><circle cx="132.5" cy="255.0" r="5" class="f-link"/><line x1="220.0" y1="223.2" x2="220.0" y2="255.0" class="gdash" /><path d="M220.0,216.2 L226.6,228.6 L213.4,228.6 z" class="f-ou"/><line x1="220.0" y1="32.3" x2="220.0" y2="255.0" class="gdash" /><path d="M220.0,25.3 L226.6,37.7 L213.4,37.7 z" class="f-ou"/><line x1="190.8" y1="127.7" x2="190.8" y2="255.0" class="gdash" /><path d="M190.8,120.7 L197.4,133.1 L184.2,133.1 z" class="f-ou"/><line x1="249.2" y1="127.7" x2="249.2" y2="255.0" class="gdash" /><path d="M249.2,120.7 L255.8,133.1 L242.6,133.1 z" class="f-ou"/><path d="M190.8,249.0 L196.4,259.4 L185.2,259.4 z" class="f-ou"/><path d="M220.0,249.0 L225.6,259.4 L214.4,259.4 z" class="f-ou"/><path d="M249.2,249.0 L254.8,259.4 L243.6,259.4 z" class="f-ou"/><text x="150.0" y="282.0" class="t-m gt" text-anchor="middle" >横に落とすと、きれいに分かれる</text></svg><figcaption>広がりは小さくても、<em>クラスが分かれる横</em>を選ぶ。</figcaption></figure>
@@ -4163,6 +4176,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="no"><b>5.2.2</b>p.148</div>
 <h3>「分かれている」を、<wbr>どう数にする？</h3>
 <div class="ans"><em>クラスどうしは遠く、クラスの中は固まっている</em>。この2つの比が大きい向きを選ぶ。</div>
+<p>駅前で、2つの団体を見分ける場面を思い浮かべる。見分けやすいのは、<b>団体どうしが離れていて、それぞれが固まっている</b>とき。離れていても、中の人がばらばらに立っていれば、混ざってしまう。</p>
 <div class="g g2">
 <figure class="k"><div class="h">クラス内：小さいほどいい</div><svg viewBox="0 0 300 236" role="img" aria-label="クラス内：点から、自分のクラスの平均までの離れ具合" xmlns="http://www.w3.org/2000/svg"><line x1="47.8" y1="68.5" x2="79.0" y2="76.8" class="gx" /><line x1="87.5" y1="46.5" x2="79.0" y2="76.8" class="gx" /><line x1="110.2" y1="85.0" x2="79.0" y2="76.8" class="gx" /><line x1="70.5" y1="107.0" x2="79.0" y2="76.8" class="gx" /><line x1="184.1" y1="162.0" x2="215.3" y2="160.6" class="gx" /><line x1="218.2" y1="129.0" x2="215.3" y2="160.6" class="gx" /><line x1="252.2" y1="156.5" x2="215.3" y2="160.6" class="gx" /><line x1="206.8" y1="195.0" x2="215.3" y2="160.6" class="gx" /><circle cx="47.8" cy="68.5" r="6" class="f-link"/><circle cx="87.5" cy="46.5" r="6" class="f-link"/><circle cx="110.2" cy="85.0" r="6" class="f-link"/><circle cx="70.5" cy="107.0" r="6" class="f-link"/><path d="M184.1,155.0 L190.7,167.4 L177.5,167.4 z" class="f-ou"/><path d="M218.2,122.0 L224.8,134.4 L211.6,134.4 z" class="f-ou"/><path d="M252.2,149.5 L258.8,161.9 L245.6,161.9 z" class="f-ou"/><path d="M206.8,188.0 L213.4,200.4 L200.2,200.4 z" class="f-ou"/><circle cx="79.0" cy="76.8" r="5" class="f-ink"/><circle cx="215.3" cy="160.6" r="5" class="f-ink"/><text x="69.0" y="98.8" class="t-s f-ink" text-anchor="end" >平均</text><text x="227.3" y="180.6" class="t-s f-ink" text-anchor="start" >平均</text></svg><figcaption>点から、自分のクラスの平均までの離れ具合。小さければ、中で固まっている。</figcaption></figure>
 <figure class="k"><div class="h">クラス間：大きいほどいい</div><svg viewBox="0 0 300 236" role="img" aria-label="クラス間：クラスの平均から、全体の平均までの離れ具合" xmlns="http://www.w3.org/2000/svg"><line x1="79.0" y1="76.8" x2="147.2" y2="118.7" class="gx w3" /><line x1="215.3" y1="160.6" x2="147.2" y2="118.7" class="gx w3" /><circle cx="47.8" cy="68.5" r="6" class="f-link"/><circle cx="87.5" cy="46.5" r="6" class="f-link"/><circle cx="110.2" cy="85.0" r="6" class="f-link"/><circle cx="70.5" cy="107.0" r="6" class="f-link"/><path d="M184.1,155.0 L190.7,167.4 L177.5,167.4 z" class="f-ou"/><path d="M218.2,122.0 L224.8,134.4 L211.6,134.4 z" class="f-ou"/><path d="M252.2,149.5 L258.8,161.9 L245.6,161.9 z" class="f-ou"/><path d="M206.8,188.0 L213.4,200.4 L200.2,200.4 z" class="f-ou"/><circle cx="79.0" cy="76.8" r="5" class="f-ink"/><circle cx="215.3" cy="160.6" r="5" class="f-ink"/><circle cx="147.2" cy="118.7" r="6" class="gf"/><text x="159.2" y="110.7" class="t-m gt" text-anchor="start" >全体の平均</text><text x="88.0" y="71.8" class="t-s f-ink" text-anchor="start" >平均</text><text x="227.3" y="180.6" class="t-s f-ink" text-anchor="start" >平均</text></svg><figcaption>クラスの平均から、全体の平均までの離れ具合。大きければ、クラスどうしが遠い。</figcaption></figure>
@@ -4280,7 +4294,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <p>前の節の小さい例で見る。</p>
 <div class="eq">\[\begin{bmatrix}1\\2\end{bmatrix}\begin{bmatrix}1&amp;2\end{bmatrix}=\begin{bmatrix}1&amp;2\\2&amp;4\end{bmatrix}\]</div>
 <p>2列目（2, 4）は、1列目（1, 2）の2倍。同じ向きのくり返しで、新しい向きは増えていない。このように、<b>本当に別々な列の数</b>を<b>階数</b>（ランク）と言う。この表の階数は 1。13×13 になっても同じで、どの列も、1列目の何倍かになる。</p>
-<p>だから3品種なら、階数1の表を3つ足して、最大3。さらに、3つの離れは「本数を掛けて足すと 0」になる（平均からの離れだから）。2つ決まれば、残りの1つは自動で決まる。結局、独立な向きは <b>3−1＝2</b> 本。</p>
+<p>だから3品種なら、階数1の表を3つ足して、最大3。さらに、3つの離れは「本数を掛けて足すと 0」になる（平均からの離れだから）。2つ決まれば、残りの1つは自動で決まる。平均が 170cm の3人のうち、2人が 172cm と 171cm なら、もう1人は 167cm に決まってしまうのと同じ。結局、独立な向きは <b>3−1＝2</b> 本。</p>
 <div class="qa"><b>ここで迷いやすい</b><dl>
 <dt>データが全部、1本の直線の上に並んでいたら？</dt><dd>PCA でも、共分散行列の階数が1になり、0 でない固有値は1つだけになる。これが、完全な<b>共線性</b>。めったに無い。</dd>
 </dl></div>
@@ -4410,6 +4424,10 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <div class="ans"><b>t-SNE</b>。もとの空間で近い点を、<em>紙の上でも近くに</em>置く。</div>
 <p>t-SNE は、「ティースニー」と読む（t-distributed stochastic neighbor embedding、t分布型確率的近傍埋め込み）。</p>
 <h4>考え方：「ご近所さん」を守る</h4>
+<div class="tato"><b>たとえると</b>
+<p>大きな講堂にいた全員が、<b>小さい教室に引っ越す</b>。先に、1人ずつ「仲の良い人」の表を作っておく。教室では、仲の良い人どうしが近くに座れるように、少しずつ席を動かしていく。</p>
+<p>遠くの人のことは気にしない。だから、仲良しの<b>島はできるが、島と島の間の距離に意味は無い</b>。転校生が来たら、席の決め方が無いので、全員でやり直しになる。</p>
+<ul><li><span>講堂</span>もとの64次元</li><li><span>小さい教室</span>2次元の紙</li><li><span>仲の良さ</span>ご近所さんである確率</li><li><span>転校生</span>新しいデータ（足せない）</li></ul></div>
 <ol class="tejun">
 <li>もとの空間で、点どうしの距離を測り、<em>「ご近所さんである確率」</em>に直す。近いほど高い</li>
 <li>紙の上に点を置き、同じように確率を出す</li>
@@ -4478,7 +4496,7 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <tr><td>分類の前処理に使う</td><td>新しいデータを変えられないから。t-SNE は<em>眺める専用</em></td></tr>
 <tr><td>島と島の間の距離を、読む</td><td>ご近所だけを守っているので、遠くの距離は当てにならない</td></tr>
 </tbody></table>
-<p>つまみは、ほかにもある。<b>perplexity</b>（パープレキシティ。ご近所を、何点くらいと考えるか。はじめは 30）と、<b>学習率</b>（1回に、どれくらい動かすか）。値を変えると、図の見た目がかなり変わる。実際に触って確かめられる<a href="https://distill.pub/2016/misread-tsne/">すばらしい記事</a>（英語）がある。もとの論文は<a href="https://www.jmlr.org/papers/volume9/vandermaaten08a/vandermaaten08a.pdf">こちら</a>（英語）。</p>
+<p>つまみは、ほかにもある。<b>perplexity</b>（パープレキシティ。ご近所を、何点くらいと考えるか。「仲の良い人」を何人まで数えるか、にあたる。はじめは 30）と、<b>学習率</b>（1回に、どれくらい動かすか）。値を変えると、図の見た目がかなり変わる。実際に触って確かめられる<a href="https://distill.pub/2016/misread-tsne/">すばらしい記事</a>（英語）がある。もとの論文は<a href="https://www.jmlr.org/papers/volume9/vandermaaten08a/vandermaaten08a.pdf">こちら</a>（英語）。</p>
 <div class="qa"><b>ここで迷いやすい</b><dl>
 <dt>似た方法に、UMAP がある</dt><dd>「ユーマップ」。t-SNE と同じくらいきれいな図が出て、たいてい t-SNE より速い。しかも<em>新しいデータも変えられる</em>ので、学習の前処理にも使える。scikit-learn には入っていないが、同じ書き方で使える<a href="https://umap-learn.readthedocs.io">道具</a>（英語）がある。</dd>
 </dl></div>
@@ -4501,6 +4519,14 @@ a.bc{border-style:solid; border-color:var(--rule); background:var(--sheet); colo
 <tr><td>作る行列</td><td>共分散行列 \(\Sigma\)</td><td>\(\mathbf S_W^{-1}\mathbf S_B\)（間÷内）</td></tr>
 <tr><td>固有値の意味</td><td>その向きの分散</td><td>その向きの、クラスの分かれやすさ</td></tr>
 <tr><td>そのあと</td><td>大きい順に k 本選んで、W を作り、掛ける</td><td>同じ</td></tr>
+</tbody></table>
+<h4>たとえで思い出す</h4>
+<table class="tt"><thead><tr><th>たとえ</th><th>何の話だった？</th></tr></thead><tbody>
+<tr><td>魚は、真横から撮る</td><td>PCA は、いちばん広がる向きにまとめる</td></tr>
+<tr><td>ゴムの布で、向きの変わらない矢印</td><td>固有ベクトル。伸びた倍率が固有値で、その向きの分散</td></tr>
+<tr><td>13種類の材料のレシピ</td><td>変換行列 W。掛けて足すだけで、まとめられる</td></tr>
+<tr><td>赤組と白組を、正面から撮る</td><td>LDA は、クラスが分かれる向きにまとめる</td></tr>
+<tr><td>仲良しどうしの、席替え</td><td>t-SNE。島の間の距離に意味は無く、転校生は足せない</td></tr>
 </tbody></table>
 <h4>第5章は、こうつながっている</h4>
 <ul class="chain">
